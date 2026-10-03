@@ -1,20 +1,23 @@
-// Contact form handler. Each submitted brief can be delivered up to three ways
-// so a single failure never loses a lead:
-//   1. Emailed to CONTACT_TO via Resend's REST API (instant notification).
+import nodemailer from 'nodemailer'
+
+// Contact form handler. Each submitted brief is delivered two ways so a single
+// failure never loses a lead:
+//   1. Emailed to CONTACT_TO through Gmail SMTP with Nodemailer (instant alert).
 //   2. Appended as a row to a Google Sheet via an Apps Script webhook (record).
-//   3. Posted to a form-backend provider (Formspree / Basin / Getform), which
-//      both stores the submission in its dashboard and emails you.
-// Each is optional. Any one alone is enough — the request succeeds if at least
+// Each is optional. Either alone is enough — the request succeeds if at least
 // one configured sink works, and only fails when every configured sink fails.
 
-const RESEND_ENDPOINT = 'https://api.resend.com/emails'
+// Gmail account that sends the alerts. Use a dedicated account and a Google
+// App Password (not the account password) — see .env.example.
+const SMTP_USER = process.env.SMTP_USER || ''
+const SMTP_PASS = process.env.SMTP_PASS || ''
 const TO = process.env.CONTACT_TO || 'chanchadharsh4@gmail.com'
-// Uses Resend's shared onboarding sender until a verified domain is added.
-const FROM = process.env.CONTACT_FROM || 'Arcvel Contact <onboarding@resend.dev>'
 const SHEET_URL = process.env.SHEET_WEBHOOK_URL || ''
 const SHEET_TOKEN = process.env.SHEET_WEBHOOK_TOKEN || ''
-// Formspree / Basin / Getform endpoint, e.g. https://usebasin.com/f/xxxx
-const FORM_ENDPOINT = process.env.FORM_ENDPOINT || ''
+
+const mailer = SMTP_USER && SMTP_PASS
+  ? nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth: { user: SMTP_USER, pass: SMTP_PASS } })
+  : null
 
 const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string))
 
@@ -66,8 +69,7 @@ type Brief = {
 
 // Returns true/false when configured, or null when this sink is switched off.
 async function sendEmail(b: Brief): Promise<boolean | null> {
-  const apiKey = process.env.RESEND_API_KEY
-  if (!apiKey) return null
+  if (!mailer) return null
 
   const fields: [string, string][] = [
     ['Name', b.name],
@@ -87,18 +89,12 @@ async function sendEmail(b: Brief): Promise<boolean | null> {
   const text = [...fields.map(([k, v]) => `${k}: ${v}`), '', 'Problem:', b.problem].join('\n')
 
   try {
-    const res = await fetch(RESEND_ENDPOINT, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: FROM, to: [TO], reply_to: b.email, subject: `New project brief — ${b.name}`, html, text }),
-    })
-    if (!res.ok) {
-      console.error('Resend error', res.status, await res.text())
-      return false
-    }
+    // The recipient is fixed; the visitor's address only goes in replyTo, so the
+    // form can never be used to send mail to anyone else.
+    await mailer.sendMail({ from: `Arcvel Leads <${SMTP_USER}>`, to: TO, replyTo: b.email, subject: `New project brief — ${b.name}`, html, text })
     return true
   } catch (err) {
-    console.error('Resend request failed', err)
+    console.error('SMTP send failed', err)
     return false
   }
 }
@@ -129,43 +125,9 @@ async function postToSheet(b: Brief): Promise<boolean> {
   }
 }
 
-// Posts the brief to a form-backend provider (Formspree / Basin / Getform).
-// These accept a plain JSON body and use the `email` field as the reply-to.
-async function sendToFormBackend(b: Brief): Promise<boolean | null> {
-  if (!FORM_ENDPOINT) return null
-  try {
-    const res = await fetch(FORM_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        name: b.name,
-        email: b.email,
-        phone: b.phone,
-        role: b.role,
-        company: b.company,
-        website: b.website,
-        'project type': b.type,
-        needs: b.services,
-        timeline: b.timeline,
-        budget: b.budget,
-        'heard via': b.referral,
-        message: b.problem,
-      }),
-    })
-    if (!res.ok) {
-      console.error('Form backend error', res.status, await res.text())
-      return false
-    }
-    return true
-  } catch (err) {
-    console.error('Form backend request failed', err)
-    return false
-  }
-}
-
 export async function POST(request: Request) {
-  if (!process.env.RESEND_API_KEY && !SHEET_URL && !FORM_ENDPOINT) {
-    return Response.json({ error: 'Email is not configured yet. Add FORM_ENDPOINT (Formspree/Basin), RESEND_API_KEY, or SHEET_WEBHOOK_URL to .env.local.' }, { status: 500 })
+  if (!mailer && !SHEET_URL) {
+    return Response.json({ error: 'Contact form is not configured yet. Add SMTP_USER/SMTP_PASS or SHEET_WEBHOOK_URL to .env.local.' }, { status: 500 })
   }
 
   let data: Record<string, unknown>
@@ -207,8 +169,11 @@ export async function POST(request: Request) {
   if (!brief.name || !brief.email || !brief.problem) {
     return Response.json({ error: 'Name, email, and project details are required.' }, { status: 400 })
   }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(brief.email)) {
+    return Response.json({ error: 'Please enter a valid email address.' }, { status: 400 })
+  }
 
-  const outcomes = await Promise.all([sendEmail(brief), appendToSheet(brief), sendToFormBackend(brief)])
+  const outcomes = await Promise.all([sendEmail(brief), appendToSheet(brief)])
   const attempted = outcomes.filter((r): r is boolean => r !== null)
   if (attempted.length > 0 && attempted.every(ok => ok === false)) {
     return Response.json({ error: 'Could not send your message. Please email us directly.' }, { status: 502 })
