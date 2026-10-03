@@ -2,11 +2,12 @@ import { BadgeCheck, Gauge, ShieldCheck, UserCheck } from 'lucide-react'
 import { CTA, CardGrid, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { Faq } from '@/components/faq'
+import { SampleShortlist, VerificationSection } from '@/components/hiring-trust'
 import { industries, recruitmentFaqs, recruitmentModels, recruitmentProcess, recruitmentRoles } from '@/lib/site-data'
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata = pageMetadata(
-  'Tech Recruitment & IT Staffing',
+  'Hire Verified Developers',
   'Arcvel Talent places senior software, AI, cloud, product, and leadership talent through permanent, contract, and contract-to-hire staffing—vetted by engineers.',
   '/recruitment',
 )
@@ -29,12 +30,12 @@ export default function Recruitment() {
     <SiteShell>
       <main>
         <SplitHero
-          eyebrow="ARCVEL TALENT"
-          title="Senior tech talent, vetted by engineers and placed fast."
-          copy="We help ambitious teams hire the software, AI, cloud, product, and leadership talent they need—through permanent, contract, and contract-to-hire staffing built on the same engineering standard as everything else we do."
-          primary={{ label: 'Request Talent', href: '/contact' }}
-          secondary={{ label: 'View staffing models', href: '#staffing-models' }}
-          trust={['Engineer-led vetting', 'Replacement guarantee', 'Compliance handled']}
+          eyebrow="HIRE DEVELOPERS"
+          title="Hire developers you can trust—verified by engineers before you meet them."
+          copy="Built for HR and hiring teams. Every candidate on your shortlist has passed identity, skills, live-interview, and reference checks—and comes with a report you can read in minutes."
+          primary={{ label: 'Request developers', href: '/contact' }}
+          secondary={{ label: 'See how we verify', href: '#verification' }}
+          trust={['Engineer-verified', 'Reference-checked', 'Replacement guarantee']}
         >
           <p className="svc-panel-label">Talent snapshot</p>
           <div className="svc-stats">
@@ -45,6 +46,9 @@ export default function Recruitment() {
           </div>
           <p className="svc-panel-flow">Calibrate <span>→</span> Source <span>→</span> Vet <span>→</span> Shortlist <span>→</span> Onboard</p>
         </SplitHero>
+
+        <VerificationSection />
+        <SampleShortlist />
 
         <section id="staffing-models" className="section shell">
           <SectionHeading eyebrow="STAFFING MODELS" title="Hire the way that fits the work—not the other way around." copy="Whether you need one specialist for a sprint or a permanent leader for the next stage, we match the engagement model to your risk, timeline, and budget." />

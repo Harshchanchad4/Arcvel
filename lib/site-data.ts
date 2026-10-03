@@ -329,3 +329,29 @@ export const recruitmentFaqs: [string, string][] = [
   ['Which roles and industries do you cover?', 'We specialize in technology talent across engineering, AI and data, cloud and DevOps, product, design, QA, and engineering leadership—serving SaaS, fintech, healthcare, e-commerce, logistics, and professional services teams.'],
   ['How do your fees work?', 'Direct hire is a success-based fee owed only when you make a hire. Contract and contract-to-hire are billed at a transparent hourly or monthly rate that includes payroll and compliance. We confirm terms before any work begins.'],
 ]
+
+/* ── Hiring platform (HR-facing) ───────────────────────────────────────── */
+
+// Every check below is something a candidate completes before appearing in a shortlist.
+export const verificationChecks: [string, string][] = [
+  ['Identity & work history', 'We confirm who the candidate is and verify their employment history against what their CV claims.'],
+  ['Hands-on technical assessment', 'A practical, role-specific exercise reviewed by a senior engineer—not a keyword filter or a trivia quiz.'],
+  ['Live engineering interview', 'A conversation with an engineer about real systems they have built, the trade-offs they made, and what they would change.'],
+  ['Communication & collaboration', 'We assess how clearly they explain decisions and work with a team, because that decides whether a hire sticks.'],
+  ['Reference checks', 'We speak to previous managers or colleagues and share the findings with you in the candidate report.'],
+]
+
+// What HR receives with each shortlisted candidate.
+export const candidateReport: [string, string][] = [
+  ['Verified skills', 'What was assessed, how, and where the candidate was strong or weaker.'],
+  ['Engineer’s written assessment', 'A plain-language summary from the engineer who interviewed them—no jargon required to read it.'],
+  ['Reference summary', 'Key points from reference conversations, so there are no surprises after the offer.'],
+  ['Availability & expectations', 'Notice period, work arrangement, location, and compensation expectations stated up front.'],
+]
+
+// Illustrative only — rendered with an "Example" label so it is never mistaken for a real candidate.
+export const sampleShortlist = [
+  { role: 'Senior Backend Engineer', level: 'Senior · 8+ yrs', skills: ['Node.js', 'PostgreSQL', 'AWS', 'Event-driven systems'], checks: ['Identity', 'Technical', 'Interview', 'References'], note: 'Led a payments-service migration; strong on reliability and clear written communication.' },
+  { role: 'Full-Stack Engineer', level: 'Mid–Senior · 5+ yrs', skills: ['TypeScript', 'React', 'Next.js', 'GraphQL'], checks: ['Identity', 'Technical', 'Interview', 'References'], note: 'Owns features end to end; sharp product sense and comfortable with ambiguity.' },
+  { role: 'ML Engineer', level: 'Senior · 6+ yrs', skills: ['Python', 'LLM apps', 'MLOps', 'Evaluation'], checks: ['Identity', 'Technical', 'Interview', 'References'], note: 'Has shipped retrieval and evaluation pipelines to production, not just prototypes.' },
+]
