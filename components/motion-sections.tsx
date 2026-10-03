@@ -30,7 +30,7 @@ export function HeroCopy() {
     >
       <motion.p className="eyebrow" variants={variants}><span className="pulse-dot" /> AI SOFTWARE DEVELOPMENT COMPANY</motion.p>
       <motion.h1 variants={variants}>We Don&apos;t Just Write Code.<br /><span>We Ship Solutions.</span></motion.h1>
-      <motion.p className="hero-lede" variants={variants}>Nexio is an AI software development company helping ambitious companies design, build, automate, and scale high-performance digital products—from custom web platforms and mobile applications to AI agents and intelligent automation.</motion.p>
+      <motion.p className="hero-lede" variants={variants}>Arcvel is an AI software development company helping ambitious companies design, build, automate, and scale high-performance digital products—from custom web platforms and mobile applications to AI agents and intelligent automation.</motion.p>
       <motion.div className="hero-cta-group mt-8 flex flex-wrap gap-3" variants={variants}>
         <Link href="/contact" className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Schedule a Call <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>
         <Link href="/services" className="button-secondary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Explore Services</Link>
@@ -282,9 +282,9 @@ export function ServicesHero() {
         initial={reduce ? false : 'hidden'}
         animate={reduce ? undefined : 'show'}
       >
-        <motion.p className="eyebrow" variants={v}><span className="pulse-dot" /> NEXIO AI SOLUTIONS</motion.p>
+        <motion.p className="eyebrow" variants={v}><span className="pulse-dot" /> ARCVEL AI SOLUTIONS</motion.p>
         <motion.h1 variants={v}>Software engineering &amp; AI development services built for real business problems.</motion.h1>
-        <motion.p className="page-lede" variants={v}>Nexio provides end-to-end AI development, software engineering, mobile, and cloud DevOps services for teams that need clarity, speed, and ownership from idea through production.</motion.p>
+        <motion.p className="page-lede" variants={v}>Arcvel provides end-to-end AI development, software engineering, mobile, and cloud DevOps services for teams that need clarity, speed, and ownership from idea through production.</motion.p>
         <motion.div className="svc-hero-cta" variants={v}>
           <Link href="/contact" className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Start a Project <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>
           <Link href="#capabilities" className="button-secondary inline-flex min-h-12 items-center rounded-sm px-5 py-3">View Capabilities</Link>

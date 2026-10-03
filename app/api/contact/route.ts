@@ -10,7 +10,7 @@
 const RESEND_ENDPOINT = 'https://api.resend.com/emails'
 const TO = process.env.CONTACT_TO || 'chanchadharsh4@gmail.com'
 // Uses Resend's shared onboarding sender until a verified domain is added.
-const FROM = process.env.CONTACT_FROM || 'Nexio Contact <onboarding@resend.dev>'
+const FROM = process.env.CONTACT_FROM || 'Arcvel Contact <onboarding@resend.dev>'
 const SHEET_URL = process.env.SHEET_WEBHOOK_URL || ''
 const SHEET_TOKEN = process.env.SHEET_WEBHOOK_TOKEN || ''
 // Formspree / Basin / Getform endpoint, e.g. https://usebasin.com/f/xxxx

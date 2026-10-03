@@ -7,8 +7,8 @@ import { careerFaqs, careerOpenings, careerProcess, careerValues } from '@/lib/s
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata = pageMetadata(
-  'Careers at Nexio | Software, AI & Cloud Engineering Jobs',
-  'Join Nexio, a senior-only software and AI engineering team. Remote-first roles across full-stack, AI/LLM, mobile, cloud, and design—real ownership, meaningful work, no bureaucracy.',
+  'Careers at Arcvel | Software, AI & Cloud Engineering Jobs',
+  'Join Arcvel, a senior-only software and AI engineering team. Remote-first roles across full-stack, AI/LLM, mobile, cloud, and design—real ownership, meaningful work, no bureaucracy.',
   '/careers',
 )
 
@@ -22,7 +22,7 @@ const cultureMetrics = [
 ]
 
 const applyHref = (role: string) =>
-  `mailto:careers@nexio.ai?subject=${encodeURIComponent(`Application: ${role}`)}`
+  `mailto:careers@arcvel.ai?subject=${encodeURIComponent(`Application: ${role}`)}`
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
@@ -35,14 +35,14 @@ export default function Careers() {
     <SiteShell>
       <main>
         <SplitHero
-          eyebrow="CAREERS AT NEXIO"
+          eyebrow="CAREERS AT ARCVEL"
           title="Build a career doing work that actually matters."
-          copy="Nexio is a senior-only software and AI engineering team. We take on serious problems for ambitious companies—and we hire people who want real ownership, direct communication, and the freedom to do their best work."
+          copy="Arcvel is a senior-only software and AI engineering team. We take on serious problems for ambitious companies—and we hire people who want real ownership, direct communication, and the freedom to do their best work."
           primary={{ label: 'See open roles', href: '#open-roles' }}
-          secondary={{ label: 'Open application', href: 'mailto:careers@nexio.ai?subject=Open%20Application' }}
+          secondary={{ label: 'Open application', href: 'mailto:careers@arcvel.ai?subject=Open%20Application' }}
           trust={['Remote-first', 'Senior-only team', 'Real ownership']}
         >
-          <p className="svc-panel-label">Life at Nexio</p>
+          <p className="svc-panel-label">Life at Arcvel</p>
           <div className="svc-stats">
             <div className="svc-stat"><strong>Remote</strong><span>Work from anywhere</span></div>
             <div className="svc-stat"><strong>Senior</strong><span>No junior bench</span></div>
@@ -56,8 +56,8 @@ export default function Careers() {
           <StatStrip items={cultureMetrics} />
         </section>
 
-        <section id="why-nexio" className="section shell">
-          <SectionHeading eyebrow="WHY NEXIO" title="A place built for engineers who want to do their best work." copy="We keep the team senior, the structure flat, and the work meaningful—so the people who build here can focus on craft and outcomes, not process." />
+        <section id="why-arcvel" className="section shell">
+          <SectionHeading eyebrow="WHY ARCVEL" title="A place built for engineers who want to do their best work." copy="We keep the team senior, the structure flat, and the work meaningful—so the people who build here can focus on craft and outcomes, not process." />
           <div className="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-2">
             {careerValues.map(([title, copy], i) => {
               const Icon = valueIcons[i % valueIcons.length]
@@ -98,7 +98,7 @@ export default function Careers() {
                 <span className="roles-empty-badge">No open roles right now</span>
                 <h3>We're not actively hiring—but we're always talking to great people.</h3>
                 <p>When a role opens up, it starts here. In the meantime, send us an open application telling us what you do and the problems you want to work on. If there's a fit, we'll reach out.</p>
-                <a href="mailto:careers@nexio.ai?subject=Open%20Application" className="button-primary mt-2 inline-flex min-h-12 items-center rounded-sm px-5 py-3">Send an open application <ArrowUpRight className="ml-2 size-4 shrink-0" /></a>
+                <a href="mailto:careers@arcvel.ai?subject=Open%20Application" className="button-primary mt-2 inline-flex min-h-12 items-center rounded-sm px-5 py-3">Send an open application <ArrowUpRight className="ml-2 size-4 shrink-0" /></a>
               </div>
             )}
           </div>
@@ -119,7 +119,7 @@ export default function Careers() {
 
         <section id="faq" className="section approach-section">
           <div className="shell">
-            <SectionHeading eyebrow="FAQ" title="Common questions about working at Nexio." />
+            <SectionHeading eyebrow="FAQ" title="Common questions about working at Arcvel." />
             <Faq items={careerFaqs} />
           </div>
         </section>

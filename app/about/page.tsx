@@ -3,21 +3,21 @@ import { SplitHero } from '@/components/motion-sections'
 import { processSteps } from '@/lib/site-data'
 import { pageMetadata } from '@/lib/metadata'
 
-export const metadata = pageMetadata('About Our Software Development Company', 'Nexio is a B2B software development and AI automation company helping ambitious teams design, build, and scale digital products.', '/about')
+export const metadata = pageMetadata('About Our Software Development Company', 'Arcvel is a B2B software development and AI automation company helping ambitious teams design, build, and scale digital products.', '/about')
 
 export default function About() {
   return (
     <SiteShell>
       <main>
         <SplitHero
-          eyebrow="ABOUT NEXIO"
+          eyebrow="ABOUT ARCVEL"
           title="A software development company built to move your business forward."
-          copy="Nexio is a B2B software engineering and AI automation company helping ambitious teams design, build, automate, and scale digital products."
+          copy="Arcvel is a B2B software engineering and AI automation company helping ambitious teams design, build, automate, and scale digital products."
           primary={{ label: 'Start a Project', href: '/contact' }}
           secondary={{ label: 'See our method', href: '#method' }}
           trust={['Senior-only team', 'Direct communication', 'Full ownership']}
         >
-          <p className="svc-panel-label">The Nexio method</p>
+          <p className="svc-panel-label">The Arcvel method</p>
           <ul className="svc-panel-list">
             {processSteps.map(([n, title]) => (
               <li key={title}><span className="svc-panel-idx">{n}</span> {title}</li>
@@ -30,7 +30,7 @@ export default function About() {
             <div>
               <p className="eyebrow">WHO WE ARE</p>
               <h2>A senior software engineering team for meaningful technical work.</h2>
-              <p>Nexio is a collective of senior engineers spanning frontend, backend, mobile, AI, data, and DevOps—working with startups, growing companies, founders, and operations leaders who need custom software and AI agents to create momentum, not more complexity.</p>
+              <p>Arcvel is a collective of senior engineers spanning frontend, backend, mobile, AI, data, and DevOps—working with startups, growing companies, founders, and operations leaders who need custom software and AI agents to create momentum, not more complexity.</p>
             </div>
             <div className="overlap-stats">
               <div><strong>6</strong><span>DISCIPLINES</span><small>Frontend, backend, mobile, AI, data, and DevOps under one roof.</small></div>
@@ -52,7 +52,7 @@ export default function About() {
 
         <section id="method" className="section approach-section">
           <div className="shell">
-            <SectionHeading eyebrow="THE NEXIO METHOD" title="Five stages of software delivery. One accountable team." />
+            <SectionHeading eyebrow="THE ARCVEL METHOD" title="Five stages of software delivery. One accountable team." />
             <div className="detail-sections process-detail mt-12">
               {processSteps.map(([n, title, copy]) => (
                 <article key={n}><span className="process-number">{n}</span><div><h3>{title}</h3><p>{copy}</p></div></article>

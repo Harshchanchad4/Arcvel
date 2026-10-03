@@ -13,7 +13,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const item = industryData[slug]
-  if (!item) return pageMetadata('Industries', 'Nexio industry expertise and software engineering services.', '/industries/' + slug)
+  if (!item) return pageMetadata('Industries', 'Arcvel industry expertise and software engineering services.', '/industries/' + slug)
   return pageMetadata(item.seoTitle, item.seoDescription, '/industries/' + slug)
 }
 
@@ -26,9 +26,9 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
     name: item.seoTitle,
     description: item.seoDescription,
     serviceType: item.seoTitle,
-    provider: { '@type': 'Organization', name: 'Nexio AI Solutions', url: 'https://nexio.ai' },
+    provider: { '@type': 'Organization', name: 'Arcvel AI Solutions', url: 'https://arcvel.ai' },
     areaServed: 'Worldwide',
-    url: `https://nexio.ai/industries/${slug}`,
+    url: `https://arcvel.ai/industries/${slug}`,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: item.seoTitle,

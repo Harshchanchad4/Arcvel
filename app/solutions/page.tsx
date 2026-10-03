@@ -19,7 +19,7 @@ export default function Solutions() {
     <SiteShell>
       <main>
         <SplitHero
-          eyebrow="NEXIO AI SOLUTIONS"
+          eyebrow="ARCVEL AI SOLUTIONS"
           title="The right technology solution for the problem you&apos;re actually solving."
           copy="We do not force clients into a stack or a trend. We start with the outcome, then choose the strategy, architecture, and engineering path that makes sense—across AI, software, mobile, and cloud."
           primary={{ label: 'Start a Project', href: '/contact' }}

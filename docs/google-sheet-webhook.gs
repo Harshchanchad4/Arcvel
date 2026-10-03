@@ -1,5 +1,5 @@
 /**
- * Nexio contact-form → Google Sheet webhook.
+ * Arcvel contact-form → Google Sheet webhook.
  *
  * Setup:
  *  1. Create a new Google Sheet (in the chanchadharsh4@gmail.com account).

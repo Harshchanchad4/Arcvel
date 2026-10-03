@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/metadata'
 
 export const metadata = pageMetadata(
   'Tech Recruitment & IT Staffing',
-  'Nexio Talent places senior software, AI, cloud, product, and leadership talent through permanent, contract, and contract-to-hire staffing—vetted by engineers.',
+  'Arcvel Talent places senior software, AI, cloud, product, and leadership talent through permanent, contract, and contract-to-hire staffing—vetted by engineers.',
   '/recruitment',
 )
 
@@ -29,7 +29,7 @@ export default function Recruitment() {
     <SiteShell>
       <main>
         <SplitHero
-          eyebrow="NEXIO TALENT"
+          eyebrow="ARCVEL TALENT"
           title="Senior tech talent, vetted by engineers and placed fast."
           copy="We help ambitious teams hire the software, AI, cloud, product, and leadership talent they need—through permanent, contract, and contract-to-hire staffing built on the same engineering standard as everything else we do."
           primary={{ label: 'Request Talent', href: '/contact' }}
@@ -80,7 +80,7 @@ export default function Recruitment() {
 
         <section className="section approach-section">
           <div className="shell">
-            <SectionHeading eyebrow="WHY NEXIO TALENT" title="A recruitment partner that understands the work you're hiring for." copy="We build software ourselves. That means we know what great engineers look like—and we screen for it." />
+            <SectionHeading eyebrow="WHY ARCVEL TALENT" title="A recruitment partner that understands the work you're hiring for." copy="We build software ourselves. That means we know what great engineers look like—and we screen for it." />
             <div className="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-2">
               {whyPartner.map(([title, copy, Icon]) => (
                 <article className="why-item" key={title}>
@@ -110,7 +110,7 @@ export default function Recruitment() {
 
         <section id="faq" className="section approach-section">
           <div className="shell">
-            <SectionHeading eyebrow="FAQ" title="Common questions about hiring through Nexio Talent." />
+            <SectionHeading eyebrow="FAQ" title="Common questions about hiring through Arcvel Talent." />
             <Faq items={recruitmentFaqs} />
           </div>
         </section>

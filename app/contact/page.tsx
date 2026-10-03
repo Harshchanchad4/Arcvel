@@ -3,18 +3,18 @@ import { SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { pageMetadata } from '@/lib/metadata'
 
-export const metadata = pageMetadata('Contact Our Software Development Team', 'Contact Nexio to start a technical conversation about the software, AI, or automation project you are building.', '/contact')
+export const metadata = pageMetadata('Contact Our Software Development Team', 'Contact Arcvel to start a technical conversation about the software, AI, or automation project you are building.', '/contact')
 
 export default function Contact() {
   return (
     <SiteShell>
       <main>
         <SplitHero
-          eyebrow="CONTACT NEXIO"
+          eyebrow="CONTACT ARCVEL"
           title="Let's talk about the software you're building."
           copy="Tell us what you're trying to build, automate, improve, or solve. We'll come prepared to discuss the technical path forward."
           primary={{ label: 'Start the conversation', href: '#project-inquiry' }}
-          secondary={{ label: 'Email us directly', href: 'mailto:hello@nexio.ai?subject=Project%20Inquiry' }}
+          secondary={{ label: 'Email us directly', href: 'mailto:hello@arcvel.ai?subject=Project%20Inquiry' }}
           trust={['Reply within 1 business day', 'Senior engineers', 'No obligation']}
         >
           <p className="svc-panel-label">What happens next</p>

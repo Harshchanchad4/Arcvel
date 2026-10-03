@@ -2,7 +2,7 @@ import { CTA, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero, StatStrip } from '@/components/motion-sections'
 import { pageMetadata } from '@/lib/metadata'
 
-export const metadata = pageMetadata('Software Development Case Studies & Work', 'Examples of the AI, software, and mobile systems Nexio builds for ambitious teams, with detailed case studies coming soon.', '/work')
+export const metadata = pageMetadata('Software Development Case Studies & Work', 'Examples of the AI, software, and mobile systems Arcvel builds for ambitious teams, with detailed case studies coming soon.', '/work')
 
 const workMetrics = [
   { value: 6, label: 'Engineering disciplines in-house' },

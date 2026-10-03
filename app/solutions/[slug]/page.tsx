@@ -119,7 +119,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const item = data[slug]
-  if (!item) return pageMetadata('Solutions', 'Nexio solution capabilities and engineering services.', '/solutions/' + slug)
+  if (!item) return pageMetadata('Solutions', 'Arcvel solution capabilities and engineering services.', '/solutions/' + slug)
   return pageMetadata(item.seoTitle, item.seoDescription, '/solutions/' + slug)
 }
 
@@ -132,9 +132,9 @@ export default async function SolutionDetail({ params }: { params: Promise<{ slu
     name: item.seoTitle,
     description: item.seoDescription,
     serviceType: item.seoTitle,
-    provider: { '@type': 'Organization', name: 'Nexio AI Solutions', url: 'https://nexio.ai' },
+    provider: { '@type': 'Organization', name: 'Arcvel AI Solutions', url: 'https://arcvel.ai' },
     areaServed: 'Worldwide',
-    url: `https://nexio.ai/solutions/${slug}`,
+    url: `https://arcvel.ai/solutions/${slug}`,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: item.seoTitle,

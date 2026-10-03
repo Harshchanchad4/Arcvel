@@ -9,12 +9,12 @@ const sora = Sora({ subsets: ['latin'], weight: ['400', '500', '600', '700'], va
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-inter', display: 'swap' })
 
 export const metadata: Metadata = {
-  title: 'Nexio AI Solutions | AI Software Development Company',
-  description: 'Nexio is an AI software development company helping ambitious companies design, build, automate, and scale high-performance digital products.',
-  metadataBase: new URL('https://nexio.ai'),
-  alternates: { canonical: 'https://nexio.ai' },
-  openGraph: { title: 'Nexio AI Solutions | AI Software Development Company', description: 'Senior engineering for AI automation, software, mobile, and cloud DevOps.', type: 'website', url: 'https://nexio.ai', siteName: 'Nexio AI Solutions' },
-  twitter: { card: 'summary_large_image', title: 'Nexio AI Solutions | AI Software Development Company', description: 'Senior engineering for AI automation, software, mobile, and cloud DevOps.' },
+  title: 'Arcvel AI Solutions | AI Software Development Company',
+  description: 'Arcvel is an AI software development company helping ambitious companies design, build, automate, and scale high-performance digital products.',
+  metadataBase: new URL('https://arcvel.ai'),
+  alternates: { canonical: 'https://arcvel.ai' },
+  openGraph: { title: 'Arcvel AI Solutions | AI Software Development Company', description: 'Senior engineering for AI automation, software, mobile, and cloud DevOps.', type: 'website', url: 'https://arcvel.ai', siteName: 'Arcvel AI Solutions' },
+  twitter: { card: 'summary_large_image', title: 'Arcvel AI Solutions | AI Software Development Company', description: 'Senior engineering for AI automation, software, mobile, and cloud DevOps.' },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     ],
     apple: '/apple-icon.png',
   },
-  generator: 'Nexio AI Solutions',
+  generator: 'Arcvel AI Solutions',
 }
 
 export const viewport: Viewport = {
@@ -36,31 +36,31 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Organization',
-      '@id': 'https://nexio.ai/#organization',
-      name: 'Nexio AI Solutions',
-      url: 'https://nexio.ai',
-      logo: 'https://nexio.ai/icon.svg',
-      description: 'Nexio helps ambitious companies design, build, automate, and scale high-performance digital products with senior software engineering, AI automation, mobile, and cloud DevOps expertise.',
-      email: 'hello@nexio.ai',
+      '@id': 'https://arcvel.ai/#organization',
+      name: 'Arcvel AI Solutions',
+      url: 'https://arcvel.ai',
+      logo: 'https://arcvel.ai/icon.svg',
+      description: 'Arcvel helps ambitious companies design, build, automate, and scale high-performance digital products with senior software engineering, AI automation, mobile, and cloud DevOps expertise.',
+      email: 'hello@arcvel.ai',
       sameAs: [],
     },
     {
       '@type': 'WebSite',
-      '@id': 'https://nexio.ai/#website',
-      url: 'https://nexio.ai',
-      name: 'Nexio AI Solutions',
-      publisher: { '@id': 'https://nexio.ai/#organization' },
+      '@id': 'https://arcvel.ai/#website',
+      url: 'https://arcvel.ai',
+      name: 'Arcvel AI Solutions',
+      publisher: { '@id': 'https://arcvel.ai/#organization' },
     },
     {
       '@type': 'ProfessionalService',
-      '@id': 'https://nexio.ai/#service',
-      name: 'Nexio AI Solutions',
-      image: 'https://nexio.ai/icon.svg',
-      url: 'https://nexio.ai',
+      '@id': 'https://arcvel.ai/#service',
+      name: 'Arcvel AI Solutions',
+      image: 'https://arcvel.ai/icon.svg',
+      url: 'https://arcvel.ai',
       priceRange: '$$',
       areaServed: 'Worldwide',
       description: 'Senior engineering for AI & agentic automation, software engineering, mobile engineering, and cloud & DevOps.',
-      parentOrganization: { '@id': 'https://nexio.ai/#organization' },
+      parentOrganization: { '@id': 'https://arcvel.ai/#organization' },
     },
   ],
 }
