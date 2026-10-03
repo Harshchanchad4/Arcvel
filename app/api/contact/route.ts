@@ -106,6 +106,11 @@ async function sendEmail(b: Brief): Promise<boolean | null> {
 // Appends one row to the Google Sheet through its Apps Script web app.
 async function appendToSheet(b: Brief): Promise<boolean | null> {
   if (!SHEET_URL) return null
+  // Apps Script web apps occasionally fail on a cold start, so retry once.
+  return (await postToSheet(b)) || postToSheet(b)
+}
+
+async function postToSheet(b: Brief): Promise<boolean> {
   try {
     const res = await fetch(SHEET_URL, {
       method: 'POST',
@@ -172,9 +177,11 @@ export async function POST(request: Request) {
 
   const get = (k: string) => (typeof data[k] === 'string' ? (data[k] as string).trim() : '')
 
-  // Honeypot: real users never see or fill the `company_url` field. If it has a
+  // Honeypot: real users never see or fill the `_gotcha` field. If it has a
   // value, it's a bot — pretend success so the bot gets no signal, but do nothing.
-  if (get('company_url')) {
+  // Logged so a misfiring honeypot (e.g. browser autofill) is visible, not silent.
+  if (get('_gotcha')) {
+    console.warn('Contact form: submission dropped by honeypot', { email: get('email') ? '[provided]' : '[none]' })
     return Response.json({ ok: true })
   }
 

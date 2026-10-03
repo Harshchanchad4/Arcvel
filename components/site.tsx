@@ -1,4 +1,5 @@
 'use client'
+import { MotionConfig } from 'motion/react'
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
@@ -202,4 +203,6 @@ function ScrollReveal() {
   return null
 }
 
-export function SiteShell({ children }: { children: React.ReactNode }) { return <><Navbar /><ScrollReveal />{children}<Footer /></> }
+// reducedMotion="user" lets Motion honour the OS setting itself, so components never
+// branch on it during render (which caused SSR/client mismatches that left content hidden).
+export function SiteShell({ children }: { children: React.ReactNode }) { return <MotionConfig reducedMotion="user"><Navbar /><ScrollReveal />{children}<Footer /></MotionConfig> }

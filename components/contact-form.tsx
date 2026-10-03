@@ -36,7 +36,7 @@ export function ContactForm() {
       timeline: clean(str('timeline')),
       budget: budgetRaw === 'Custom range' ? str('budgetCustom') : clean(budgetRaw),
       referral: clean(str('referral')),
-      company_url: str('company_url'), // honeypot — must stay empty
+      _gotcha: str('_gotcha'), // honeypot — must stay empty
     }
 
     setLoading(true)
@@ -56,10 +56,12 @@ export function ContactForm() {
 
   return (
     <form className="contact-form" onSubmit={handleSubmit}>
-      {/* Honeypot: hidden from real users, tempting to bots. Leave it empty. */}
+      {/* Honeypot: hidden from real users, tempting to bots. Leave it empty.
+          The name must not resemble a real field (e.g. company_url), or browser
+          autofill fills it and real submissions get dropped as spam. */}
       <input
         type="text"
-        name="company_url"
+        name="_gotcha"
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"

@@ -40,14 +40,13 @@ const heroDoors = [
 ]
 
 export function HeroCopy() {
-  const reduce = useReducedMotion()
-  const variants = reduce ? undefined : item
+  const variants = item
   return (
     <motion.div
       className="hero-doors-wrap"
-      variants={reduce ? undefined : container}
-      initial={reduce ? false : 'hidden'}
-      animate={reduce ? undefined : 'show'}
+      variants={container}
+      initial={'hidden'}
+      animate={'show'}
     >
       <div className="hero-doors-copy">
         <motion.p className="eyebrow" variants={variants}><span className="pulse-dot" /> AI SOFTWARE DEVELOPMENT &amp; TECH RECRUITMENT</motion.p>
@@ -77,15 +76,14 @@ export function HeroCopy() {
 
 // Section 2 — Bottom CTA. Animates when scrolled into view.
 export function MotionCTA({ title = 'Have a problem worth solving?', copy = 'Let’s understand it, architect it, and ship the right solution.' }: { title?: string; copy?: string }) {
-  const reduce = useReducedMotion()
-  const variants = reduce ? undefined : item
+  const variants = item
   return (
     <section className="cta-section">
       <motion.div
         className="shell text-center"
-        variants={reduce ? undefined : container}
-        initial={reduce ? false : 'hidden'}
-        whileInView={reduce ? undefined : 'show'}
+        variants={container}
+        initial={'hidden'}
+        whileInView={'show'}
         viewport={{ once: true, amount: 0.3 }}
       >
         <motion.p className="eyebrow justify-center" variants={variants}>READY WHEN YOU ARE</motion.p>
@@ -110,7 +108,6 @@ type CardItem = { title: string; copy: string; href?: string; label?: string; ct
 const capCta = (it: CardItem) => it.cta ?? (it.href ? 'Explore capability' : 'Discuss this capability')
 
 export function CapabilityShowcase({ items }: { items: CardItem[] }) {
-  const reduce = useReducedMotion()
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const [compact, setCompact] = useState(false)
@@ -119,6 +116,7 @@ export function CapabilityShowcase({ items }: { items: CardItem[] }) {
   const total = String(count).padStart(2, '0')
   const href = item.href ?? '/contact'
   const cta = capCta(item)
+  const reduce = useReducedMotion()
 
   // Below the two-column breakpoint the showcase becomes a tap-to-expand
   // accordion; suppress auto-advance there so the layout doesn't shift under
@@ -142,8 +140,8 @@ export function CapabilityShowcase({ items }: { items: CardItem[] }) {
       className="cap-showcase"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      initial={reduce ? false : { opacity: 0, y: 24 }}
-      whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
     >
@@ -153,9 +151,7 @@ export function CapabilityShowcase({ items }: { items: CardItem[] }) {
           return (
             <li key={it.title}>
               <button type="button" className={`cap-showcase-tab${isActive ? ' is-active' : ''}`} onClick={() => setActive(i)}>
-                {isActive && (reduce
-                  ? <span className="cap-tab-bar" />
-                  : <motion.span layoutId="cap-active-bar" className="cap-tab-bar" transition={{ type: 'spring', stiffness: 420, damping: 38 }} />)}
+                {isActive && <motion.span layoutId="cap-active-bar" className="cap-tab-bar" transition={{ type: 'spring', stiffness: 420, damping: 38 }} />}
                 <span className="cap-tab-num">{String(i + 1).padStart(2, '0')}</span>
                 <span className="cap-tab-title">{it.title}</span>
                 <ChevronRight className="cap-tab-arrow size-4" />
@@ -182,9 +178,9 @@ export function CapabilityShowcase({ items }: { items: CardItem[] }) {
           <motion.div
             key={active}
             className="cap-feature-inner"
-            initial={reduce ? false : { opacity: 0, y: 22 }}
-            animate={reduce ? undefined : { opacity: 1, y: 0 }}
-            exit={reduce ? undefined : { opacity: 0, y: -16 }}
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="cap-feature-index">{String(active + 1).padStart(2, '0')}<i>/ {total}</i></span>
@@ -226,21 +222,20 @@ const stackTag: Variants = {
 }
 
 export function TechStack({ groups }: { groups: [string, string[]][] }) {
-  const reduce = useReducedMotion()
   return (
     <motion.div
       className="tech-grid mt-12"
-      variants={reduce ? undefined : stackContainer}
-      initial={reduce ? false : 'hidden'}
-      whileInView={reduce ? undefined : 'show'}
+      variants={stackContainer}
+      initial={'hidden'}
+      whileInView={'show'}
       viewport={{ once: true, amount: 0.15 }}
     >
       {groups.map(([group, items]) => (
-        <motion.div className="tech-group" key={group} variants={reduce ? undefined : stackGroup}>
-          <motion.p variants={reduce ? undefined : stackTag}>{group}</motion.p>
+        <motion.div className="tech-group" key={group} variants={stackGroup}>
+          <motion.p variants={stackTag}>{group}</motion.p>
           <div>
             {items.map(it => (
-              <motion.span key={it} variants={reduce ? undefined : stackTag}>{it}</motion.span>
+              <motion.span key={it} variants={stackTag}>{it}</motion.span>
             ))}
           </div>
         </motion.div>
@@ -255,15 +250,14 @@ export function TechStack({ groups }: { groups: [string, string[]][] }) {
 type ExpertiseItem = [string, string]
 
 export function ExpertiseCards({ items }: { items: ExpertiseItem[] }) {
-  const reduce = useReducedMotion()
   const [flipped, setFlipped] = useState<number[]>([])
   const toggle = (i: number) => setFlipped(f => (f.includes(i) ? f.filter(x => x !== i) : [...f, i]))
   return (
     <motion.div
       className="xp-grid mt-12"
-      variants={reduce ? undefined : container}
-      initial={reduce ? false : 'hidden'}
-      whileInView={reduce ? undefined : 'show'}
+      variants={container}
+      initial={'hidden'}
+      whileInView={'show'}
       viewport={{ once: true, amount: 0.15 }}
     >
       {items.map(([title, copy], i) => {
@@ -272,7 +266,7 @@ export function ExpertiseCards({ items }: { items: ExpertiseItem[] }) {
           <motion.button
             type="button"
             key={title}
-            variants={reduce ? undefined : item}
+            variants={item}
             aria-pressed={isFlipped}
             className={`xp-card${isFlipped ? ' is-flipped' : ''}`}
             onClick={() => toggle(i)}
@@ -307,15 +301,14 @@ const svcStats: [string, string][] = [
 ]
 
 export function ServicesHero() {
-  const reduce = useReducedMotion()
-  const v = reduce ? undefined : item
+  const v = item
   return (
     <section className="svc-hero shell">
       <motion.div
         className="svc-hero-copy"
-        variants={reduce ? undefined : container}
-        initial={reduce ? false : 'hidden'}
-        animate={reduce ? undefined : 'show'}
+        variants={container}
+        initial={'hidden'}
+        animate={'show'}
       >
         <motion.p className="eyebrow" variants={v}><span className="pulse-dot" /> ARCVEL AI SOLUTIONS</motion.p>
         <motion.h1 variants={v}>Software engineering &amp; AI development services built for real business problems.</motion.h1>
@@ -329,9 +322,9 @@ export function ServicesHero() {
 
       <motion.div
         className="svc-hero-panel"
-        variants={reduce ? undefined : container}
-        initial={reduce ? false : 'hidden'}
-        animate={reduce ? undefined : 'show'}
+        variants={container}
+        initial={'hidden'}
+        animate={'show'}
       >
         <span className="svc-panel-grid" aria-hidden="true" />
         <motion.p className="svc-panel-label" variants={v}>Capability coverage</motion.p>
@@ -354,19 +347,18 @@ export function ServicesHero() {
 const engageIcons = [Target, Users, UserPlus, Handshake]
 
 export function EngagementModels({ items }: { items: [string, string][] }) {
-  const reduce = useReducedMotion()
   return (
     <motion.div
       className="engage-grid mt-12"
-      variants={reduce ? undefined : container}
-      initial={reduce ? false : 'hidden'}
-      whileInView={reduce ? undefined : 'show'}
+      variants={container}
+      initial={'hidden'}
+      whileInView={'show'}
       viewport={{ once: true, amount: 0.2 }}
     >
       {items.map(([title, copy], i) => {
         const Icon = engageIcons[i % engageIcons.length]
         return (
-          <motion.article className="engage-card" key={title} variants={reduce ? undefined : item}>
+          <motion.article className="engage-card" key={title} variants={item}>
             <div className="engage-card-top">
               <span className="engage-icon"><Icon className="size-5" /></span>
               <span className="engage-num">{String(i + 1).padStart(2, '0')}</span>
@@ -394,15 +386,14 @@ export function SplitHero({ eyebrow, title, copy, primary, secondary, trust, chi
   trust?: string[]
   children?: ReactNode
 }) {
-  const reduce = useReducedMotion()
-  const v = reduce ? undefined : item
+  const v = item
   return (
     <section className="svc-hero shell">
       <motion.div
         className="svc-hero-copy"
-        variants={reduce ? undefined : container}
-        initial={reduce ? false : 'hidden'}
-        animate={reduce ? undefined : 'show'}
+        variants={container}
+        initial={'hidden'}
+        animate={'show'}
       >
         <motion.p className="eyebrow" variants={v}><span className="pulse-dot" /> {eyebrow}</motion.p>
         <motion.h1 variants={v}>{title}</motion.h1>
@@ -426,8 +417,8 @@ export function SplitHero({ eyebrow, title, copy, primary, secondary, trust, chi
       {children && (
         <motion.div
           className="svc-hero-panel"
-          initial={reduce ? false : { opacity: 0, y: 24 }}
-          animate={reduce ? undefined : { opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
         >
           <span className="svc-panel-grid" aria-hidden="true" />
@@ -443,7 +434,7 @@ export function SplitHero({ eyebrow, title, copy, primary, secondary, trust, chi
 // final value.
 function CountUp({ value, suffix, active }: { value: number; suffix?: string; active: boolean }) {
   const reduce = useReducedMotion()
-  const [n, setN] = useState(reduce ? value : 0)
+  const [n, setN] = useState(0)
   useEffect(() => {
     if (reduce) { setN(value); return }
     if (!active) return
@@ -467,13 +458,12 @@ function CountUp({ value, suffix, active }: { value: number; suffix?: string; ac
 type Metric = { value: number; suffix?: string; label: string }
 
 export function StatStrip({ items }: { items: Metric[] }) {
-  const reduce = useReducedMotion()
   const [active, setActive] = useState(false)
   return (
     <motion.div
       className="stat-strip"
-      initial={reduce ? false : { opacity: 0, y: 24 }}
-      whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       onViewportEnter={() => setActive(true)}
