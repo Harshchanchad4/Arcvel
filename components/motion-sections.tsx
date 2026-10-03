@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
-import { ArrowUpRight, ChevronRight, Check, Plus, Target, Users, UserPlus, Handshake } from 'lucide-react'
+import { ArrowUpRight, ChevronRight, Check, Code, Plus, Target, Users, UserPlus, Handshake } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react'
 
 // Shared entrance variants — a soft fade + slide-up with an eased curve.
@@ -17,25 +17,60 @@ const item: Variants = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
 }
 
-// Section 1 — Hero copy. Animates on mount (page load).
+// Section 1 — Hero with two equal paths: build software, or hire developers.
+const heroDoors = [
+  {
+    icon: Code,
+    eyebrow: 'BUILD WITH US',
+    title: 'AI & custom software development',
+    copy: 'AI agents, web platforms, mobile apps, and cloud infrastructure—designed, built, and shipped by a senior engineering team.',
+    points: ['AI & agentic automation', 'Web, SaaS & mobile apps', 'Cloud & DevOps'],
+    primary: { label: 'Start a project', href: '/contact' },
+    secondary: { label: 'Explore services', href: '/services' },
+  },
+  {
+    icon: Users,
+    eyebrow: 'HIRE DEVELOPERS',
+    title: 'Engineer-vetted developers for hire',
+    copy: 'Hire software, AI, and cloud developers who have passed identity, skills, interview, and reference checks—shortlisted in days.',
+    points: ['Direct hire & contract', 'Engineer-led vetting', 'Replacement guarantee'],
+    primary: { label: 'Request developers', href: '/contact' },
+    secondary: { label: 'How we vet', href: '/recruitment#verification' },
+  },
+]
+
 export function HeroCopy() {
   const reduce = useReducedMotion()
   const variants = reduce ? undefined : item
   return (
     <motion.div
-      className="hero-copy"
+      className="hero-doors-wrap"
       variants={reduce ? undefined : container}
       initial={reduce ? false : 'hidden'}
       animate={reduce ? undefined : 'show'}
     >
-      <motion.p className="eyebrow" variants={variants}><span className="pulse-dot" /> AI SOFTWARE DEVELOPMENT COMPANY</motion.p>
-      <motion.h1 variants={variants}>We Don&apos;t Just Write Code.<br /><span>We Ship Solutions.</span></motion.h1>
-      <motion.p className="hero-lede" variants={variants}>Arcvel is an AI software development company helping ambitious companies design, build, automate, and scale high-performance digital products—from custom web platforms and mobile applications to AI agents and intelligent automation.</motion.p>
-      <motion.div className="hero-cta-group mt-8 flex flex-wrap gap-3" variants={variants}>
-        <Link href="/contact" className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Schedule a Call <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>
-        <Link href="/services" className="button-secondary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Explore Services</Link>
-      </motion.div>
-      <motion.p className="hero-trust" variants={variants}><Check /> Senior engineering <span>•</span> Direct communication <span>•</span> Fast iteration <span>•</span> Global delivery</motion.p>
+      <div className="hero-doors-copy">
+        <motion.p className="eyebrow" variants={variants}><span className="pulse-dot" /> AI SOFTWARE DEVELOPMENT &amp; TECH RECRUITMENT</motion.p>
+        <motion.h1 variants={variants}>Build AI-powered software. <span>Hire developers you can trust.</span></motion.h1>
+        <motion.p className="hero-lede" variants={variants}>Arcvel is an AI software development company and engineer-led tech recruitment partner. Ship your next product with our senior team, or hire vetted developers for your own—both held to the same engineering standard.</motion.p>
+      </div>
+      <div className="hero-doors">
+        {heroDoors.map(({ icon: Icon, eyebrow, title, copy, points, primary, secondary }) => (
+          <motion.article className="hero-door" key={eyebrow} variants={variants}>
+            <div className="hero-door-head">
+              <span className="hero-door-icon"><Icon className="size-5" aria-hidden="true" /></span>
+              <p className="hero-door-eyebrow">{eyebrow}</p>
+            </div>
+            <h2>{title}</h2>
+            <p>{copy}</p>
+            <ul>{points.map(pt => <li key={pt}><Check aria-hidden="true" />{pt}</li>)}</ul>
+            <div className="hero-door-actions">
+              <Link href={primary.href} className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">{primary.label} <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>
+              <Link href={secondary.href} className="hero-door-link">{secondary.label} <ChevronRight className="size-4" aria-hidden="true" /></Link>
+            </div>
+          </motion.article>
+        ))}
+      </div>
     </motion.div>
   )
 }

@@ -3,7 +3,7 @@ import { SplitHero } from '@/components/motion-sections'
 import { processSteps } from '@/lib/site-data'
 import { pageMetadata } from '@/lib/metadata'
 
-export const metadata = pageMetadata('About Our Software Development Company', 'Arcvel is a B2B software development and AI automation company helping ambitious teams design, build, and scale digital products.', '/about')
+export const metadata = pageMetadata('About Us: AI Software & Tech Talent', 'Arcvel is a B2B software development and AI automation company helping ambitious teams design, build, and scale digital products.', '/about')
 
 export default function About() {
   return (

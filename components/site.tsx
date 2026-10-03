@@ -142,50 +142,61 @@ function ScrollReveal() {
   const pathname = usePathname()
 
   useEffect(() => {
-    const targets = Array.from(document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR))
-    if (targets.length === 0) return
+    const reveal = (el: Element) => el.classList.add('is-visible')
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      targets.forEach(el => el.classList.add('is-visible'))
+      document.querySelectorAll(REVEAL_SELECTOR).forEach(reveal)
       return
     }
-
-    const groups = new Map<Element | null, HTMLElement[]>()
-    targets.forEach(el => {
-      const parent = el.parentElement
-      const siblings = groups.get(parent) ?? []
-      siblings.push(el)
-      groups.set(parent, siblings)
-    })
-    groups.forEach(siblings => siblings.forEach((el, i) => {
-      el.style.setProperty('--reveal-delay', `${Math.min(i, 5) * 70}ms`)
-    }))
 
     const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible')
+          reveal(entry.target)
           obs.unobserve(entry.target)
         }
       })
     }, { threshold: 0.15, rootMargin: '0px 0px -80px 0px' })
 
-    targets.forEach(el => observer.observe(el))
+    // Stagger siblings, reveal anything already on screen, and observe the rest.
+    const track = (targets: HTMLElement[]) => {
+      const groups = new Map<Element | null, HTMLElement[]>()
+      targets.forEach(el => {
+        const siblings = groups.get(el.parentElement) ?? []
+        siblings.push(el)
+        groups.set(el.parentElement, siblings)
+      })
+      groups.forEach(siblings => siblings.forEach((el, i) => {
+        el.style.setProperty('--reveal-delay', `${Math.min(i, 5) * 70}ms`)
+      }))
+      const vh = window.innerHeight
+      targets.forEach(el => {
+        const r = el.getBoundingClientRect()
+        if (r.top < vh && r.bottom > 0) reveal(el)
+        else observer.observe(el)
+      })
+    }
 
-    // Belt-and-suspenders: reveal anything already within the viewport on mount
-    // (covers hash-jumps and above-the-fold content where the observer may not
-    // fire), and a final safety net so content can never stay stuck invisible.
-    const vh = window.innerHeight
-    targets.forEach(el => {
-      const r = el.getBoundingClientRect()
-      if (r.top < vh && r.bottom > 0) {
-        el.classList.add('is-visible')
-        observer.unobserve(el)
-      }
+    const initial = Array.from(document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR))
+    track(initial)
+
+    // Cards rendered after mount (client re-renders, Fast Refresh, lazy sections)
+    // would otherwise never be observed and stay stuck at opacity 0.
+    const mutations = new MutationObserver(records => {
+      const added: HTMLElement[] = []
+      records.forEach(r => r.addedNodes.forEach(node => {
+        if (!(node instanceof HTMLElement)) return
+        if (node.matches(REVEAL_SELECTOR) && !node.classList.contains('is-visible')) added.push(node)
+        node.querySelectorAll<HTMLElement>(REVEAL_SELECTOR).forEach(el => { if (!el.classList.contains('is-visible')) added.push(el) })
+      }))
+      if (added.length) track(added)
     })
-    const safety = window.setTimeout(() => targets.forEach(el => el.classList.add('is-visible')), 1200)
+    mutations.observe(document.body, { childList: true, subtree: true })
 
-    return () => { observer.disconnect(); clearTimeout(safety) }
+    // Final safety net so initial content can never stay invisible.
+    const safety = window.setTimeout(() => initial.forEach(reveal), 1200)
+
+    return () => { observer.disconnect(); mutations.disconnect(); clearTimeout(safety) }
   }, [pathname])
 
   return null

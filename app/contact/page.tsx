@@ -3,7 +3,7 @@ import { SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { pageMetadata } from '@/lib/metadata'
 
-export const metadata = pageMetadata('Contact Our Software Development Team', 'Contact Arcvel to start a technical conversation about the software, AI, or automation project you are building.', '/contact')
+export const metadata = pageMetadata('Contact Us: Start a Project or Hire Developers', 'Talk to Arcvel about building AI or custom software, or hiring engineer-vetted developers. A senior engineer replies with a clear next step.', '/contact')
 
 export default function Contact() {
   return (

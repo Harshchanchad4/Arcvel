@@ -9,12 +9,12 @@ const sora = Sora({ subsets: ['latin'], weight: ['400', '500', '600', '700'], va
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-inter', display: 'swap' })
 
 export const metadata: Metadata = {
-  title: 'Arcvel AI Solutions | AI Software Development Company',
-  description: 'Arcvel is an AI software development company helping ambitious companies design, build, automate, and scale high-performance digital products.',
+  title: { default: 'Arcvel | AI Software Development & Vetted Developers', template: '%s | Arcvel' },
+  description: 'Arcvel builds AI agents, custom software, mobile apps, and cloud platforms—and helps HR teams hire engineer-vetted developers, shortlisted in days.',
   metadataBase: new URL('https://arcvel.ai'),
-  alternates: { canonical: 'https://arcvel.ai' },
-  openGraph: { title: 'Arcvel AI Solutions | AI Software Development Company', description: 'Senior engineering for AI automation, software, mobile, and cloud DevOps.', type: 'website', url: 'https://arcvel.ai', siteName: 'Arcvel AI Solutions' },
-  twitter: { card: 'summary_large_image', title: 'Arcvel AI Solutions | AI Software Development Company', description: 'Senior engineering for AI automation, software, mobile, and cloud DevOps.' },
+  alternates: { canonical: '/' },
+  openGraph: { title: 'Arcvel | AI Software Development & Vetted Developers', description: 'Arcvel builds AI agents, custom software, mobile apps, and cloud platforms—and helps HR teams hire engineer-vetted developers, shortlisted in days.', type: 'website', url: 'https://arcvel.ai', siteName: 'Arcvel AI Solutions' },
+  twitter: { card: 'summary_large_image', title: 'Arcvel | AI Software Development & Vetted Developers', description: 'Arcvel builds AI agents, custom software, mobile apps, and cloud platforms—and helps HR teams hire engineer-vetted developers, shortlisted in days.' },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
@@ -22,7 +22,6 @@ export const metadata: Metadata = {
     ],
     apple: '/apple-icon.png',
   },
-  generator: 'Arcvel AI Solutions',
 }
 
 export const viewport: Viewport = {
@@ -40,7 +39,7 @@ const jsonLd = {
       name: 'Arcvel AI Solutions',
       url: 'https://arcvel.ai',
       logo: 'https://arcvel.ai/icon.svg',
-      description: 'Arcvel helps ambitious companies design, build, automate, and scale high-performance digital products with senior software engineering, AI automation, mobile, and cloud DevOps expertise.',
+      description: 'Arcvel is an AI software development company and engineer-led tech recruitment partner: senior teams build AI, web, mobile, and cloud products, and HR teams hire vetted developers.',
       email: 'hello@arcvel.ai',
       sameAs: [],
     },
@@ -59,8 +58,19 @@ const jsonLd = {
       url: 'https://arcvel.ai',
       priceRange: '$$',
       areaServed: 'Worldwide',
-      description: 'Senior engineering for AI & agentic automation, software engineering, mobile engineering, and cloud & DevOps.',
+      description: 'AI software development, custom software engineering, mobile app development, cloud & DevOps, and engineer-vetted developer recruitment.',
       parentOrganization: { '@id': 'https://arcvel.ai/#organization' },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Arcvel services',
+        itemListElement: [
+          ['AI Agent Development & Automation', '/solutions/ai-automation'],
+          ['Custom Software & Web App Development', '/solutions/software-engineering'],
+          ['Mobile App Development', '/solutions/mobile'],
+          ['Cloud & DevOps Services', '/solutions/cloud-devops'],
+          ['Hire Vetted Developers (Tech Recruitment & IT Staffing)', '/recruitment'],
+        ].map(([name, path]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, url: `https://arcvel.ai${path}` } })),
+      },
     },
   ],
 }

@@ -24,8 +24,8 @@ const data: Record<string, Solution> = {
     title: 'AI agents that understand, decide, and act.',
     copy: 'AI agents are our core specialty. We design and ship production-grade autonomous agents, multi-agent systems, copilots, and RAG pipelines on OpenAI, Anthropic, and open-source models—with evaluation, guardrails, and observability engineered in from day one.',
     eyebrow: 'AI AGENTS & AGENTIC AUTOMATION',
-    seoTitle: 'AI Agent Development & Agentic Automation Services',
-    seoDescription: 'Production-grade AI agents, multi-agent systems, RAG pipelines, LLM copilots, and MCP tool-use built on OpenAI, Anthropic, and open models—with evals, guardrails, and observability.',
+    seoTitle: 'AI Agent Development & Automation Services',
+    seoDescription: 'AI agent development: production-grade multi-agent systems, RAG pipelines, and LLM copilots on OpenAI, Anthropic, and open models—with evals and guardrails.',
     items: ['Autonomous AI agents', 'Multi-agent systems', 'RAG & retrieval pipelines', 'AI copilots & assistants', 'MCP & tool-use', 'Function calling', 'Workflow automation', 'Document intelligence', 'Voice & chat agents', 'Model fine-tuning', 'Evals & guardrails', 'Agent observability'],
     sections: [
       ['What we build', 'Autonomous and multi-agent systems, copilots, retrieval pipelines, tool-using agents, and document workflows—engineered to fit the way your team already works.'],
@@ -47,7 +47,7 @@ const data: Record<string, Solution> = {
     title: 'Software engineered for today—and designed for what’s next.',
     copy: 'Build durable digital products with a team that can think across product, frontend, backend, integrations, testing, and deployment.',
     eyebrow: 'SOFTWARE ENGINEERING',
-    seoTitle: 'Custom Software Engineering & Web Development Services',
+    seoTitle: 'Custom Software & Web App Development',
     seoDescription: 'SaaS platforms, web applications, APIs, and backend systems built with React, Next.js, TypeScript, Node.js, and Python by a senior engineering team.',
     items: ['SaaS platforms', 'Web applications', 'Backend systems', 'APIs', 'Enterprise systems', 'Third-party integrations', 'Modernization', 'Testing & DevOps'],
     sections: [
@@ -69,7 +69,7 @@ const data: Record<string, Solution> = {
     title: 'Mobile products people actually want to use.',
     copy: 'Create focused, reliable mobile experiences that connect cleanly to the systems behind them and stay maintainable as the product grows.',
     eyebrow: 'MOBILE ENGINEERING',
-    seoTitle: 'Mobile App Development Services (iOS, Android & Cross-Platform)',
+    seoTitle: 'Mobile App Development: iOS, Android & Flutter',
     seoDescription: 'React Native, Flutter, iOS, and Android app development with clean API integration, authentication, payments, and confident store deployment.',
     items: ['React Native', 'Flutter', 'iOS', 'Android', 'API integration', 'Authentication', 'Payments', 'Push notifications', 'Analytics', 'App deployment'],
     sections: [
@@ -91,8 +91,8 @@ const data: Record<string, Solution> = {
     title: 'Infrastructure that keeps your product moving.',
     copy: 'Bring engineering and infrastructure together with secure delivery pipelines, observable systems, and cloud architecture built around the product.',
     eyebrow: 'CLOUD & DEVOPS',
-    seoTitle: 'Cloud & DevOps Services (AWS, CI/CD & Infrastructure)',
-    seoDescription: 'Secure CI/CD pipelines, infrastructure automation, monitoring, and scalable AWS and Azure cloud architecture built around your product, with Terraform, Docker, and Kubernetes.',
+    seoTitle: 'Cloud & DevOps Services: AWS, CI/CD, Kubernetes',
+    seoDescription: 'Cloud and DevOps services: secure CI/CD pipelines, Terraform infrastructure, Kubernetes, monitoring, and scalable AWS and Azure architecture.',
     items: ['AWS', 'Azure', 'GCP', 'Docker', 'Kubernetes', 'Terraform', 'CI/CD', 'Infrastructure automation', 'Monitoring & observability', 'Security & compliance', 'Cost optimization', 'Zero-downtime deployment'],
     sections: [
       ['Delivery as a capability', 'Automated testing and deployment pipelines reduce the friction between a finished change and a useful release, so shipping becomes routine instead of risky.'],

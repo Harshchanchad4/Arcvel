@@ -7,8 +7,8 @@ import { careerFaqs, careerOpenings, careerProcess, careerValues } from '@/lib/s
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata = pageMetadata(
-  'Careers at Arcvel | Software, AI & Cloud Engineering Jobs',
-  'Join Arcvel, a senior-only software and AI engineering team. Remote-first roles across full-stack, AI/LLM, mobile, cloud, and design—real ownership, meaningful work, no bureaucracy.',
+  'Careers: Remote Software, AI & Cloud Jobs',
+  'Join a senior-only, remote-first engineering team. Full-stack, AI/LLM, mobile, cloud, and design roles with real ownership and no bureaucracy.',
   '/careers',
 )
 

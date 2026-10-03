@@ -3,7 +3,7 @@ import { CardGrid, CTA, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { industryLinks } from '@/lib/site-data'
 
-export const metadata = pageMetadata('Industries We Serve | Fintech, Healthcare, SaaS, E-commerce & More', 'Industry-focused software and AI development for fintech, healthcare, SaaS, e-commerce, logistics, and professional services—engineering adapted to the realities of your domain.', '/industries')
+export const metadata = pageMetadata('Industries: Fintech, Healthcare, SaaS & More', 'Software and AI development for fintech, healthcare, SaaS, e-commerce, logistics, and professional services—built around the realities of your domain.', '/industries')
 
 export default function Industries() {
   return (

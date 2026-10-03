@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Arcvel AI Solutions — AI, Software & Automation'
+export const alt = 'Arcvel — AI software development and engineer-vetted developers for hire'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 

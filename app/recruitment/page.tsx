@@ -7,8 +7,8 @@ import { industries, recruitmentFaqs, recruitmentModels, recruitmentProcess, rec
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata = pageMetadata(
-  'Hire Verified Developers',
-  'Arcvel Talent places senior software, AI, cloud, product, and leadership talent through permanent, contract, and contract-to-hire staffing—vetted by engineers.',
+  'Hire Vetted Developers | Tech Recruitment',
+  'Hire engineer-vetted software, AI, and cloud developers. Get a verified shortlist in days for direct-hire, contract, and contract-to-hire roles.',
   '/recruitment',
 )
 
@@ -47,39 +47,40 @@ export default function Recruitment() {
           <p className="svc-panel-flow">Calibrate <span>→</span> Source <span>→</span> Vet <span>→</span> Shortlist <span>→</span> Onboard</p>
         </SplitHero>
 
-        <VerificationSection />
-        <SampleShortlist />
-
-        <section id="staffing-models" className="section shell">
-          <SectionHeading eyebrow="STAFFING MODELS" title="Hire the way that fits the work—not the other way around." copy="Whether you need one specialist for a sprint or a permanent leader for the next stage, we match the engagement model to your risk, timeline, and budget." />
-          <div className="mt-12"><CardGrid items={recruitmentModels} /></div>
+        <section id="roles" className="section shell">
+          <SectionHeading eyebrow="ROLES WE PLACE" title="Deep coverage across the technical org." copy="We focus on technology talent—so our network runs deep in exactly the roles hard to fill through generalist recruiters." />
+          <div className="tech-grid mt-12">
+            {recruitmentRoles.map(([group, roles]) => (
+              <div className="tech-group" key={group}>
+                <p>{group}</p>
+                <div>{roles.map(role => <span key={role}>{role}</span>)}</div>
+              </div>
+            ))}
+          </div>
         </section>
 
-        <section id="roles" className="section approach-section">
+        <VerificationSection tinted />
+
+        <SampleShortlist tinted={false} />
+
+        <section id="hiring-process" className="section approach-section">
           <div className="shell">
-            <SectionHeading eyebrow="ROLES WE PLACE" title="Deep coverage across the technical org." copy="We focus on technology talent—so our network runs deep in exactly the roles hard to fill through generalist recruiters." />
-            <div className="tech-grid mt-12">
-              {recruitmentRoles.map(([group, roles]) => (
-                <div className="tech-group" key={group}>
-                  <p>{group}</p>
-                  <div>{roles.map(role => <span key={role}>{role}</span>)}</div>
-                </div>
+            <SectionHeading eyebrow="HOW WE HIRE" title="A hiring process built to surface signal, not volume." />
+            <div className="process-grid">
+              {recruitmentProcess.map(([number, title, copy]) => (
+                <article className="process-step" key={number}>
+                  <span className="process-number">{number}</span>
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="hiring-process" className="section shell">
-          <SectionHeading eyebrow="HOW WE HIRE" title="A hiring process built to surface signal, not volume." />
-          <div className="process-grid">
-            {recruitmentProcess.map(([number, title, copy]) => (
-              <article className="process-step" key={number}>
-                <span className="process-number">{number}</span>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-              </article>
-            ))}
-          </div>
+        <section id="staffing-models" className="section shell">
+          <SectionHeading eyebrow="STAFFING MODELS" title="Hire the way that fits the work—not the other way around." copy="Whether you need one specialist for a sprint or a permanent leader for the next stage, we match the engagement model to your risk, timeline, and budget." />
+          <div className="mt-12"><CardGrid items={recruitmentModels} /></div>
         </section>
 
         <section className="section approach-section">
