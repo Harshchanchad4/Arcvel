@@ -1,15 +1,8 @@
 import { CTA, SectionHeading, SiteShell } from '@/components/site'
-import { SplitHero, StatStrip } from '@/components/motion-sections'
+import { SplitHero } from '@/components/motion-sections'
 import { pageMetadata } from '@/lib/metadata'
 
-export const metadata = pageMetadata('Software Development Case Studies & Work', 'Examples of the AI, software, and mobile systems Arcvel builds for ambitious teams, with detailed case studies coming soon.', '/work')
-
-const workMetrics = [
-  { value: 6, label: 'Engineering disciplines in-house' },
-  { value: 50, suffix: '+', label: 'Technologies in the toolkit' },
-  { value: 5, label: 'Stages from idea to production' },
-  { value: 100, suffix: '%', label: 'Senior engineers on the work' },
-]
+export const metadata = pageMetadata('Software Development Case Studies & Work', 'The e-commerce, AI, SaaS, and mobile systems Arcvel builds for ambitious teams—the problems, the approach, and the stack behind each engagement.', '/work')
 
 // Projects rendered on the Work page. E-commerce is our specialty, so those
 // projects always render first — the sort below keeps them ahead regardless of
@@ -34,8 +27,8 @@ export default function Work() {
       <main>
         <SplitHero
           eyebrow="OUR WORK"
-          title="Serious software systems for ambitious teams."
-          copy="We are building a portfolio of software development case studies that show the problems, decisions, and outcomes behind the work. Until then, here are the kinds of engagements we support."
+          title="The software systems we build, and how we build them."
+          copy="The engagements we deliver most often—the problem, the approach, and the stack. Want to see work relevant to yours? Ask for a walkthrough on an intro call."
           primary={{ label: 'Start a Project', href: '/contact' }}
           secondary={{ label: 'See engagements', href: '#work' }}
           trust={['Senior engineers', 'Any stack', 'Idea → production']}
@@ -49,22 +42,17 @@ export default function Work() {
           </ul>
         </SplitHero>
 
-        <section className="section shell">
-          <StatStrip items={workMetrics} />
-        </section>
-
         <section id="work" className="section shell">
           <SectionHeading eyebrow="OUR SPECIALTY" title="E-commerce is where we do our deepest work." copy="Storefronts, checkout, and the operations behind them—engineered to convert and scale. Alongside commerce, we build AI, SaaS, and mobile systems for ambitious teams." />
           <div className="mt-12 grid gap-4 lg:grid-cols-3">
             {orderedProjects.map(({ title, category, problem, solution, technology }) => (
               <article className="case-card" key={title}>
-                <div className="case-visual"><span>CASE STUDY<br />COMING SOON</span></div>
+                <div className="case-visual"><span>TYPICAL ENGAGEMENT</span></div>
                 <p className="eyebrow">{category}</p>
                 <h3>{title}</h3>
                 <p><strong>Problem:</strong> {problem}</p>
                 <p><strong>Solution:</strong> {solution}</p>
                 <p><strong>Technology:</strong> {technology}</p>
-                <span className="status-label">Status: Case study coming soon</span>
               </article>
             ))}
           </div>

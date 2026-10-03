@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Fragment, useEffect, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowUpRight, ChevronRight, Check, Code, Plus, Target, Users, UserPlus, Handshake } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react'
 
@@ -16,6 +16,11 @@ const item: Variants = {
   hidden: { opacity: 0, y: 20 },
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
 }
+
+// Above-the-fold entrance. Heroes animate with a CSS keyframe (.enter) instead of
+// Motion so they are visible in the server-rendered HTML and never wait on
+// hydration to appear; --i staggers each element.
+const enter = (i: number) => ({ '--i': i } as CSSProperties)
 
 // Section 1 — Hero with two equal paths: build software, or hire developers.
 const heroDoors = [
@@ -40,22 +45,16 @@ const heroDoors = [
 ]
 
 export function HeroCopy() {
-  const variants = item
   return (
-    <motion.div
-      className="hero-doors-wrap"
-      variants={container}
-      initial={'hidden'}
-      animate={'show'}
-    >
+    <div className="hero-doors-wrap">
       <div className="hero-doors-copy">
-        <motion.p className="eyebrow" variants={variants}><span className="pulse-dot" /> AI SOFTWARE DEVELOPMENT &amp; TECH RECRUITMENT</motion.p>
-        <motion.h1 variants={variants}>Build AI-powered software. <span>Hire developers you can trust.</span></motion.h1>
-        <motion.p className="hero-lede" variants={variants}>Arcvel is an AI software development company and engineer-led tech recruitment partner. Ship your next product with our senior team, or hire vetted developers for your own—both held to the same engineering standard.</motion.p>
+        <p className="eyebrow enter" style={enter(0)}><span className="pulse-dot" /> AI SOFTWARE DEVELOPMENT &amp; TECH RECRUITMENT</p>
+        <h1 className="enter" style={enter(1)}>Build AI-powered software. <span>Hire developers you can trust.</span></h1>
+        <p className="hero-lede enter" style={enter(2)}>Arcvel is an AI software development company and engineer-led tech recruitment partner. Ship your next product with our senior team, or hire vetted developers for your own—both held to the same engineering standard.</p>
       </div>
       <div className="hero-doors">
-        {heroDoors.map(({ icon: Icon, eyebrow, title, copy, points, primary, secondary }) => (
-          <motion.article className="hero-door" key={eyebrow} variants={variants}>
+        {heroDoors.map(({ icon: Icon, eyebrow, title, copy, points, primary, secondary }, i) => (
+          <article className="hero-door enter" key={eyebrow} style={enter(3 + i)}>
             <div className="hero-door-head">
               <span className="hero-door-icon"><Icon className="size-5" aria-hidden="true" /></span>
               <p className="hero-door-eyebrow">{eyebrow}</p>
@@ -67,10 +66,10 @@ export function HeroCopy() {
               <Link href={primary.href} className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">{primary.label} <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>
               <Link href={secondary.href} className="hero-door-link">{secondary.label} <ChevronRight className="size-4" aria-hidden="true" /></Link>
             </div>
-          </motion.article>
+          </article>
         ))}
       </div>
-    </motion.div>
+    </div>
   )
 }
 
@@ -301,43 +300,32 @@ const svcStats: [string, string][] = [
 ]
 
 export function ServicesHero() {
-  const v = item
   return (
     <section className="svc-hero shell">
-      <motion.div
-        className="svc-hero-copy"
-        variants={container}
-        initial={'hidden'}
-        animate={'show'}
-      >
-        <motion.p className="eyebrow" variants={v}><span className="pulse-dot" /> ARCVEL AI SOLUTIONS</motion.p>
-        <motion.h1 variants={v}>Software engineering &amp; AI development services built for real business problems.</motion.h1>
-        <motion.p className="page-lede" variants={v}>Arcvel provides end-to-end AI development, software engineering, mobile, and cloud DevOps services for teams that need clarity, speed, and ownership from idea through production.</motion.p>
-        <motion.div className="svc-hero-cta" variants={v}>
+      <div className="svc-hero-copy">
+        <p className="eyebrow enter" style={enter(0)}><span className="pulse-dot" /> ARCVEL AI SOLUTIONS</p>
+        <h1 className="enter" style={enter(1)}>Software engineering &amp; AI development services built for real business problems.</h1>
+        <p className="page-lede enter" style={enter(2)}>Arcvel provides end-to-end AI development, software engineering, mobile, and cloud DevOps services for teams that need clarity, speed, and ownership from idea through production.</p>
+        <div className="svc-hero-cta enter" style={enter(3)}>
           <Link href="/contact" className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Start a Project <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>
           <Link href="#capabilities" className="button-secondary inline-flex min-h-12 items-center rounded-sm px-5 py-3">View Capabilities</Link>
-        </motion.div>
-        <motion.p className="hero-trust" variants={v}><Check /> End-to-end delivery <span>•</span> Senior engineers <span>•</span> Any stack <span>•</span> Production-ready</motion.p>
-      </motion.div>
+        </div>
+        <p className="hero-trust enter" style={enter(4)}><Check /> End-to-end delivery <span>•</span> Senior engineers <span>•</span> Any stack <span>•</span> Production-ready</p>
+      </div>
 
-      <motion.div
-        className="svc-hero-panel"
-        variants={container}
-        initial={'hidden'}
-        animate={'show'}
-      >
+      <div className="svc-hero-panel enter" style={enter(2)}>
         <span className="svc-panel-grid" aria-hidden="true" />
-        <motion.p className="svc-panel-label" variants={v}>Capability coverage</motion.p>
+        <p className="svc-panel-label">Capability coverage</p>
         <div className="svc-stats">
           {svcStats.map(([value, label]) => (
-            <motion.div className="svc-stat" key={label} variants={v}>
+            <div className="svc-stat" key={label}>
               <strong>{value}</strong>
               <span>{label}</span>
-            </motion.div>
+            </div>
           ))}
         </div>
-        <motion.p className="svc-panel-flow" variants={v}>Discover <span>→</span> Architect <span>→</span> Build <span>→</span> Ship <span>→</span> Scale</motion.p>
-      </motion.div>
+        <p className="svc-panel-flow">Discover <span>→</span> Architect <span>→</span> Build <span>→</span> Ship <span>→</span> Scale</p>
+      </div>
     </section>
   )
 }
@@ -386,44 +374,33 @@ export function SplitHero({ eyebrow, title, copy, primary, secondary, trust, chi
   trust?: string[]
   children?: ReactNode
 }) {
-  const v = item
   return (
     <section className="svc-hero shell">
-      <motion.div
-        className="svc-hero-copy"
-        variants={container}
-        initial={'hidden'}
-        animate={'show'}
-      >
-        <motion.p className="eyebrow" variants={v}><span className="pulse-dot" /> {eyebrow}</motion.p>
-        <motion.h1 variants={v}>{title}</motion.h1>
-        <motion.p className="page-lede" variants={v}>{copy}</motion.p>
+      <div className="svc-hero-copy">
+        <p className="eyebrow enter" style={enter(0)}><span className="pulse-dot" /> {eyebrow}</p>
+        <h1 className="enter" style={enter(1)}>{title}</h1>
+        <p className="page-lede enter" style={enter(2)}>{copy}</p>
         {(primary || secondary) && (
-          <motion.div className="svc-hero-cta" variants={v}>
+          <div className="svc-hero-cta enter" style={enter(3)}>
             {primary && <Link href={primary.href} className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">{primary.label} <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>}
             {secondary && <Link href={secondary.href} className="button-secondary inline-flex min-h-12 items-center rounded-sm px-5 py-3">{secondary.label}</Link>}
-          </motion.div>
+          </div>
         )}
         {trust && trust.length > 0 && (
-          <motion.p className="hero-trust" variants={v}>
+          <p className="hero-trust enter" style={enter(4)}>
             <Check />
             {trust.map((t, i) => (
               <Fragment key={t}>{i > 0 && <span>•</span>} {t} </Fragment>
             ))}
-          </motion.p>
+          </p>
         )}
-      </motion.div>
+      </div>
 
       {children && (
-        <motion.div
-          className="svc-hero-panel"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-        >
+        <div className="svc-hero-panel enter" style={enter(2)}>
           <span className="svc-panel-grid" aria-hidden="true" />
           {children}
-        </motion.div>
+        </div>
       )}
     </section>
   )

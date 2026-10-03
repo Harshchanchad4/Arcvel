@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ArrowUpRight, Award, Compass, GraduationCap, MessageSquare, Radar, Rocket } from 'lucide-react'
 import { CTA, SectionHeading, SiteShell } from '@/components/site'
-import { SplitHero, StatStrip } from '@/components/motion-sections'
+import { SplitHero } from '@/components/motion-sections'
 import { Faq } from '@/components/faq'
 import { careerFaqs, careerOpenings, careerProcess, careerValues } from '@/lib/site-data'
 import { pageMetadata } from '@/lib/metadata'
@@ -13,13 +13,6 @@ export const metadata = pageMetadata(
 )
 
 const valueIcons = [Award, Compass, MessageSquare, Rocket, Radar, GraduationCap]
-
-const cultureMetrics = [
-  { value: 100, suffix: '%', label: 'Senior engineers on the team' },
-  { value: 6, label: 'Disciplines under one roof' },
-  { value: 100, suffix: '%', label: 'Remote-first, async-friendly' },
-  { value: 0, label: 'Layers between you and the work' },
-]
 
 const applyHref = (role: string) =>
   `mailto:careers@arcvel.ai?subject=${encodeURIComponent(`Application: ${role}`)}`
@@ -51,10 +44,6 @@ export default function Careers() {
           </div>
           <p className="svc-panel-flow">Apply <span>→</span> Intro <span>→</span> Deep-dive <span>→</span> Fit <span>→</span> Offer</p>
         </SplitHero>
-
-        <section className="section shell">
-          <StatStrip items={cultureMetrics} />
-        </section>
 
         <section id="why-arcvel" className="section shell">
           <SectionHeading eyebrow="WHY ARCVEL" title="A place built for engineers who want to do their best work." copy="We keep the team senior, the structure flat, and the work meaningful—so the people who build here can focus on craft and outcomes, not process." />
