@@ -81,11 +81,11 @@ export function ContactForm() {
         <label><span className="field-label">Company <span className="form-optional">optional</span></span><input name="company" autoComplete="organization" /></label>
         <label><span className="field-label">Company Website <span className="form-optional">optional</span></span><input type="url" name="website" placeholder="https://" autoComplete="url" /></label>
       </div>
-      <label><span className="field-label">Project Type</span><select name="type"><option>Choose one</option><option>AI &amp; automation</option><option>Software engineering</option><option>Mobile</option><option>Cloud &amp; DevOps</option></select></label>
+      <label><span className="field-label">Project Type</span><select name="type"><option>Choose one</option><option>D2C / e-commerce brand</option><option>Hire developers</option><option>AI &amp; automation</option><option>Software engineering</option><option>Mobile</option><option>Cloud &amp; DevOps</option></select></label>
       <fieldset className="form-fieldset">
         <span className="form-field-label">What do you need help with? <span className="form-optional">(select any)</span></span>
         <div className="form-checks">
-          {['AI & automation', 'Software engineering', 'Mobile', 'Cloud & DevOps', 'Data & analytics', 'Recruitment / talent'].map(s => (
+          {['Shopify / storefront', 'Conversion & retention', 'Hire developers', 'AI & automation', 'Software engineering', 'Mobile', 'Cloud & DevOps', 'Data & analytics'].map(s => (
             <label className="form-check" key={s}><input type="checkbox" name="services" value={s} /><span>{s}</span></label>
           ))}
         </div>

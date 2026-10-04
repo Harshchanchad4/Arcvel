@@ -3,7 +3,7 @@ import { CardGrid, CTA, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { industryLinks } from '@/lib/site-data'
 
-export const metadata = pageMetadata('Industries: Fintech, Healthcare, SaaS & More', 'Software and AI development for fintech, healthcare, SaaS, e-commerce, logistics, and professional services—built around the realities of your domain.', '/industries')
+export const metadata = pageMetadata('Industries: D2C Brands, Fintech, Healthcare & More', 'D2C and e-commerce brands are our focus. We also build software and AI for fintech, healthcare, SaaS, logistics, and professional services—around the realities of each domain.', '/industries')
 
 export default function Industries() {
   return (
@@ -12,7 +12,7 @@ export default function Industries() {
         <SplitHero
           eyebrow="INDUSTRIES & DOMAINS"
           title="Software and AI expertise, adapted to the industries we know best."
-          copy="We do not treat every project the same. Fintech lives and dies on compliance and correctness; healthcare on privacy; e-commerce on conversion and scale. We bring domain-aware engineering to the industries where we have the deepest experience."
+          copy="D2C brands are our primary focus—conversion, retention, and sale-day scale are where we do our deepest work. We bring the same domain-aware engineering to fintech compliance, healthcare privacy, and the other industries we know well."
           primary={{ label: 'Discuss your domain', href: '/contact' }}
           secondary={{ label: 'Explore industries', href: '#industries' }}
           trust={['Domain-aware engineering', 'Senior team', 'Compliance-conscious']}
@@ -26,7 +26,7 @@ export default function Industries() {
         </SplitHero>
 
         <section id="industries" className="section shell">
-          <SectionHeading eyebrow="WHERE WE GO DEEP" title="Six industries. One senior team that understands each of them." copy="These are the domains where we have shipped the most work—so we start with the constraints that actually matter to your business, not a blank slate." />
+          <SectionHeading eyebrow="WHERE WE GO DEEP" title="D2C first. Five more industries we know deeply." copy="These are the domains where we have shipped the most work—so we start with the constraints that actually matter to your business, not a blank slate." />
           <div className="mt-12"><CardGrid items={industryLinks.map(i => ({ title: i.title, copy: i.copy, href: i.href, label: 'INDUSTRY', cta: 'Explore industry' }))} /></div>
         </section>
 

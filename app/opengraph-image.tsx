@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Arcvel — AI software development and engineer-vetted developers for hire'
+export const alt = 'Arcvel — software development, D2C commerce, and engineer-vetted developers for hire'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -50,7 +50,7 @@ export default async function Image() {
             position: 'relative',
           }}
         >
-          AI · SOFTWARE · AUTOMATION
+          SOFTWARE · D2C · HIRE DEVELOPERS
         </div>
         <div
           style={{

@@ -28,8 +28,8 @@ const heroDoors = [
     icon: Code,
     eyebrow: 'BUILD WITH US',
     title: 'AI & custom software development',
-    copy: 'AI agents, web platforms, mobile apps, and cloud infrastructure—designed, built, and shipped by a senior engineering team.',
-    points: ['AI & agentic automation', 'Web, SaaS & mobile apps', 'Cloud & DevOps'],
+    copy: 'Storefronts and growth systems for D2C brands, plus AI agents, web platforms, mobile apps, and cloud—built and shipped by a senior engineering team.',
+    points: ['D2C & e-commerce builds', 'AI & agentic automation', 'Web, mobile & cloud'],
     primary: { label: 'Start a project', href: '/contact' },
     secondary: { label: 'Explore services', href: '/services' },
   },
@@ -50,7 +50,7 @@ export function HeroCopy() {
       <div className="hero-doors-copy">
         <p className="eyebrow enter" style={enter(0)}><span className="pulse-dot" /> AI SOFTWARE DEVELOPMENT &amp; TECH RECRUITMENT</p>
         <h1 className="enter" style={enter(1)}>Build AI-powered software. <span>Hire developers you can trust.</span></h1>
-        <p className="hero-lede enter" style={enter(2)}>Arcvel is an AI software development company and engineer-led tech recruitment partner. Ship your next product with our senior team, or hire vetted developers for your own—both held to the same engineering standard.</p>
+        <p className="hero-lede enter" style={enter(2)}>Arcvel is a software development company with a specialty in D2C brands, and an engineer-led hiring partner for HR teams. Ship your next product with our senior team, or hire vetted developers for your own.</p>
       </div>
       <div className="hero-doors">
         {heroDoors.map(({ icon: Icon, eyebrow, title, copy, points, primary, secondary }, i) => (

@@ -9,12 +9,12 @@ const sora = Sora({ subsets: ['latin'], weight: ['400', '500', '600', '700'], va
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-inter', display: 'swap' })
 
 export const metadata: Metadata = {
-  title: { default: 'Arcvel | AI Software Development & Vetted Developers', template: '%s | Arcvel' },
-  description: 'Arcvel builds AI agents, custom software, mobile apps, and cloud platforms—and helps HR teams hire engineer-vetted developers, shortlisted in days.',
+  title: { default: 'Arcvel | Software Development & Vetted Developers', template: '%s | Arcvel' },
+  description: 'Arcvel builds custom software, AI, and D2C commerce platforms—and helps HR teams hire engineer-vetted developers, shortlisted in days.',
   metadataBase: new URL('https://arcvel.ai'),
   alternates: { canonical: '/' },
-  openGraph: { title: 'Arcvel | AI Software Development & Vetted Developers', description: 'Arcvel builds AI agents, custom software, mobile apps, and cloud platforms—and helps HR teams hire engineer-vetted developers, shortlisted in days.', type: 'website', url: 'https://arcvel.ai', siteName: 'Arcvel AI Solutions' },
-  twitter: { card: 'summary_large_image', title: 'Arcvel | AI Software Development & Vetted Developers', description: 'Arcvel builds AI agents, custom software, mobile apps, and cloud platforms—and helps HR teams hire engineer-vetted developers, shortlisted in days.' },
+  openGraph: { title: 'Arcvel | Software Development & Vetted Developers', description: 'Arcvel builds custom software, AI, and D2C commerce platforms—and helps HR teams hire engineer-vetted developers, shortlisted in days.', type: 'website', url: 'https://arcvel.ai', siteName: 'Arcvel AI Solutions' },
+  twitter: { card: 'summary_large_image', title: 'Arcvel | Software Development & Vetted Developers', description: 'Arcvel builds custom software, AI, and D2C commerce platforms—and helps HR teams hire engineer-vetted developers, shortlisted in days.' },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
@@ -39,7 +39,7 @@ const jsonLd = {
       name: 'Arcvel AI Solutions',
       url: 'https://arcvel.ai',
       logo: 'https://arcvel.ai/icon.svg',
-      description: 'Arcvel is an AI software development company and engineer-led tech recruitment partner: senior teams build AI, web, mobile, and cloud products, and HR teams hire vetted developers.',
+      description: 'Arcvel is a software development company specialising in D2C brands, and an engineer-led developer hiring partner for HR teams.',
       email: 'business@arcvel.tech',
       sameAs: [],
     },
@@ -58,17 +58,18 @@ const jsonLd = {
       url: 'https://arcvel.ai',
       priceRange: '$$',
       areaServed: 'Worldwide',
-      description: 'AI software development, custom software engineering, mobile app development, cloud & DevOps, and engineer-vetted developer recruitment.',
+      description: 'D2C and Shopify development, engineer-vetted developer hiring, AI development, custom software engineering, mobile apps, and cloud & DevOps.',
       parentOrganization: { '@id': 'https://arcvel.ai/#organization' },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Arcvel services',
         itemListElement: [
+          ['D2C Brand & Shopify Development', '/d2c'],
+          ['Hire Vetted Developers (Tech Recruitment & IT Staffing)', '/recruitment'],
           ['AI Agent Development & Automation', '/solutions/ai-automation'],
           ['Custom Software & Web App Development', '/solutions/software-engineering'],
           ['Mobile App Development', '/solutions/mobile'],
           ['Cloud & DevOps Services', '/solutions/cloud-devops'],
-          ['Hire Vetted Developers (Tech Recruitment & IT Staffing)', '/recruitment'],
         ].map(([name, path]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, url: `https://arcvel.ai${path}` } })),
       },
     },

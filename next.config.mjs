@@ -20,6 +20,7 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/approach', destination: '/about#method', permanent: true },
+      { source: '/industries/ecommerce', destination: '/d2c', permanent: true },
     ]
   },
 }

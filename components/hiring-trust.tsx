@@ -15,6 +15,15 @@ export function VerificationSection({ tinted = false }: { tinted?: boolean }) {
             <div><h3>{title}</h3><p>{copy}</p></div>
           </article>
         ))}
+        {/* The outcome of the five checks — completes the grid without inventing a sixth check. */}
+        <article className="verify-item verify-outcome">
+          <span className="verify-num"><BadgeCheck className="size-4" aria-hidden="true" /></span>
+          <div>
+            <h3>Your verified shortlist</h3>
+            <p>Only candidates who pass all five checks reach you—each with a written report your team can read in minutes.</p>
+            <Link href="/recruitment#shortlist" className="card-link mt-3!">See what you receive <ArrowUpRight className="size-4" /></Link>
+          </div>
+        </article>
       </div>
       </div>
     </section>

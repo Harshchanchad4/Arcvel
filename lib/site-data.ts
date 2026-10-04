@@ -69,10 +69,10 @@ export const pillars: Pillar[] = [
 ]
 
 export const industries: [string, string][] = [
+  ['D2C & Consumer Brands', 'Storefronts, retention, and growth tooling for brands selling direct to customers.'],
   ['SaaS & Startups', 'Product platforms and MVPs built to launch fast and scale cleanly.'],
   ['Fintech', 'Secure, compliant financial products, dashboards, and integrations.'],
   ['Healthcare & Health Tech', 'Reliable systems that respect data privacy and clinical workflows.'],
-  ['E-commerce & Retail', 'Storefronts, checkout, and backend systems built for conversion.'],
   ['Logistics & Operations', 'Automation and internal tools that remove operational friction.'],
   ['Professional Services', 'Client portals, workflow automation, and AI copilots for expert teams.'],
 ]
@@ -80,10 +80,10 @@ export const industries: [string, string][] = [
 /* ── Industries & Domains ──────────────────────────────────────────────── */
 
 export const industryLinks = [
+  { title: 'D2C & E-commerce Brands', href: '/d2c', copy: 'Shopify and headless storefronts, conversion, retention, and AI built for direct-to-consumer growth.' },
   { title: 'Fintech & Financial Services', href: '/industries/fintech', copy: 'Secure, compliant payment platforms, trading tools, dashboards, and financial integrations.' },
   { title: 'Healthcare & Health Tech', href: '/industries/healthcare', copy: 'HIPAA-aware systems, patient platforms, and clinical workflows built on privacy by design.' },
   { title: 'SaaS & Startups', href: '/industries/saas-startups', copy: 'Multi-tenant product platforms and MVPs built to launch fast and scale cleanly.' },
-  { title: 'E-commerce & Retail', href: '/industries/ecommerce', copy: 'Storefronts, checkout, and backend systems engineered for conversion and scale.' },
   { title: 'Logistics & Supply Chain', href: '/industries/logistics', copy: 'Tracking, routing, and automation that removes operational friction end to end.' },
   { title: 'Professional Services', href: '/industries/professional-services', copy: 'Client portals, workflow automation, and AI copilots for expert-led teams.' },
 ]
@@ -172,29 +172,6 @@ export const industryData: Record<string, Industry> = {
       ['Can you work with our existing product or take it over from another team?', 'Yes. We regularly inherit existing SaaS codebases—auditing the architecture first, then extending it or planning a staged improvement rather than a risky full rebuild.'],
     ],
   },
-  ecommerce: {
-    title: 'E-commerce and retail systems engineered for conversion and scale.',
-    copy: 'We build storefronts, checkout flows, and the backend systems behind them—inventory, orders, payments, and integrations—engineered for fast pages, high conversion, and the traffic spikes that come with a successful campaign.',
-    eyebrow: 'E-COMMERCE & RETAIL',
-    seoTitle: 'E-commerce Development & Headless Commerce',
-    seoDescription: 'E-commerce development: high-converting storefronts, custom checkout, headless commerce, inventory and order systems, and payment integrations.',
-    items: ['Custom storefronts', 'Headless commerce', 'Checkout optimization', 'Payment integrations', 'Inventory management', 'Order management', 'Shopify & platform builds', 'Product search', 'Subscriptions & recurring', 'ERP / POS integration', 'Performance & Core Web Vitals', 'Personalization'],
-    sections: [
-      ['What we build', 'High-converting storefronts, custom and headless checkout, and the inventory, order, payment, and fulfillment systems behind them—connected to the platforms and marketplaces you already sell on.'],
-      ['Engineered for conversion', 'Fast pages, strong Core Web Vitals, and friction-free checkout, because in commerce, performance and conversion are the same conversation.'],
-      ['Ready for the spike', 'Architecture that stays fast and correct through a launch, a sale, or a seasonal peak—so a successful campaign doesn’t take the store down.'],
-      ['Connected operations', 'Clean integrations with payments, ERP, POS, and fulfillment so inventory, orders, and finance stay in sync instead of drifting apart.'],
-    ],
-    outcomesTitle: 'What you get from an e-commerce engagement.',
-    outcomesCopy: 'A store that loads fast, converts, and stays correct when traffic and orders spike.',
-    outcomes: ['A storefront tuned for Core Web Vitals and real-world conversion', 'A checkout flow engineered to reduce friction and abandonment', 'Inventory, order, and payment systems that stay consistent under load', 'Integrations with your ERP, POS, and fulfillment so operations stay in sync', 'Architecture that survives launch-day and seasonal traffic spikes', 'A maintainable codebase you or another team can keep extending'],
-    faqs: [
-      ['Do you build on Shopify, or custom, or headless?', 'All three. We build on Shopify and similar platforms, custom storefronts, and headless commerce—recommending the approach that fits your catalog, customization needs, and scale rather than defaulting to one.'],
-      ['Can you improve our store’s speed and conversion?', 'Yes. We optimize Core Web Vitals, page performance, and checkout friction—the factors most directly tied to conversion—starting from a measured audit rather than guesswork.'],
-      ['Will the store stay up during a big sale or launch?', 'That’s a core design goal. We architect for peak traffic with caching, scalable infrastructure, and load testing so campaigns don’t take the store down.'],
-      ['Can you integrate our store with our ERP, POS, or fulfillment systems?', 'Yes. We build integrations that keep inventory, orders, payments, and finance in sync across your commerce platform, ERP, POS, and fulfillment providers.'],
-    ],
-  },
   logistics: {
     title: 'Logistics and supply-chain software that removes operational friction.',
     copy: 'We build the tracking, routing, and automation systems that keep operations moving—real-time visibility, dispatch and fleet tools, warehouse and inventory systems, and the integrations that connect a fragmented supply chain into one clear picture.',
@@ -244,10 +221,11 @@ export const industryData: Record<string, Industry> = {
 }
 
 export const siteOverview = [
+  { label: 'D2C BRANDS', title: 'Our focus: brands that sell direct.', copy: 'Storefronts, conversion, retention, and AI for D2C brands that want to own their growth.', href: '/d2c', cta: 'See D2C' },
   { label: 'SOLUTIONS', title: 'Technology matched to the problem, not the trend.', copy: 'How we pick the right architecture—AI, software, mobile, or cloud—based on the outcome you actually need.', href: '/solutions', cta: 'See solutions' },
   { label: 'SERVICES', title: 'The full engineering menu, end to end.', copy: 'Every service we offer, from AI agents to backend systems to DevOps, laid out in one place.', href: '/services', cta: 'See services' },
   { label: 'APPROACH', title: 'A delivery process built to stay honest.', copy: 'The five stages we run every engagement through, and how we keep communication clear along the way.', href: '/about#method', cta: 'See our approach' },
-  { label: 'WORK', title: 'The kinds of problems we take on.', copy: 'The e-commerce, AI, SaaS, and mobile engagements we deliver, and the stack behind each one.', href: '/work', cta: 'See our work' },
+  { label: 'WORK', title: 'The kinds of problems we take on.', copy: 'The D2C, AI, SaaS, and mobile engagements we deliver, and the stack behind each one.', href: '/work', cta: 'See our work' },
   { label: 'RECRUITMENT', title: 'Need to grow your own team instead?', copy: 'How we help you hire vetted software, AI, and cloud talent—permanent, contract, or contract-to-hire.', href: '/recruitment', cta: 'See recruitment' },
   { label: 'ABOUT', title: 'Who is actually behind the work.', copy: 'The team, the standards, and the reasoning behind how Arcvel operates as a partner.', href: '/about', cta: 'See about us' },
 ]
@@ -261,6 +239,88 @@ export const serviceFaqs: [string, string][] = [
   ['Do you work with fixed-scope projects or long-term teams?', 'Both. We support fixed-scope projects, dedicated engineering teams, staff augmentation, and long-term partnerships depending on what your product needs.'],
   ['Can you modernize or maintain an existing system instead of building from scratch?', 'Yes. Technology modernization, maintenance, and scaling existing systems are core parts of our software engineering services.'],
   ['Do you build AI agents and automation on top of tools we already use?', 'Yes. We build AI agents, RAG systems, and workflow automation that integrate with your existing stack rather than replacing it.'],
+]
+
+/* ── D2C brands (primary focus) ────────────────────────────────────────── */
+
+export const d2cPillars: Pillar[] = [
+  {
+    tab: 'Storefront',
+    eyebrow: 'SHOPIFY & HEADLESS STOREFRONTS',
+    title: 'A storefront that loads fast and sells.',
+    copy: 'Shopify, Shopify Plus, Fynd, and custom headless builds—themes, sections, apps, and extensions shaped around your brand, not a template everyone else is using.',
+    points: ['Shopify & Shopify Plus builds', 'Fynd themes & extensions', 'Headless (Hydrogen / Next.js)', 'Platform migrations', 'Core Web Vitals tuning'],
+    href: '/d2c#storefront',
+  },
+  {
+    tab: 'Conversion',
+    eyebrow: 'CONVERSION & CHECKOUT',
+    title: 'More of your paid traffic turned into orders.',
+    copy: 'We find and fix what leaks revenue—slow PDPs, clumsy carts, checkout friction, weak search—and measure every change against real conversion, not opinion.',
+    points: ['PDP, cart & checkout optimisation', 'COD → prepaid & RTO reduction', 'Search, filtering & merchandising', 'A/B testing & analytics setup', 'Page speed audits'],
+    href: '/d2c#conversion',
+  },
+  {
+    tab: 'Retention',
+    eyebrow: 'RETENTION & LIFETIME VALUE',
+    title: 'Customers who come back without another ad.',
+    copy: 'Subscriptions, loyalty, reviews, and lifecycle messaging wired to clean customer data—so repeat revenue grows instead of CAC.',
+    points: ['Subscriptions & replenishment', 'Loyalty, rewards & referrals', 'Email, SMS & WhatsApp automation', 'Reviews & UGC', 'Customer data & segmentation'],
+    href: '/d2c#retention',
+  },
+  {
+    tab: 'AI for Commerce',
+    eyebrow: 'AI FOR D2C',
+    title: 'AI that sells, supports, and saves your team hours.',
+    copy: 'Shopping assistants, support agents that resolve WISMO and returns, product-content generation, and personalised recommendations—built on your catalogue and policies, with guardrails.',
+    points: ['AI shopping assistants', 'Support agents (WISMO, returns)', 'Product copy & catalogue enrichment', 'Personalised recommendations', 'Demand & inventory forecasting'],
+    href: '/d2c#ai',
+  },
+  {
+    tab: 'Operations',
+    eyebrow: 'OPERATIONS & INTEGRATIONS',
+    title: 'Orders, inventory, and data that stay in sync.',
+    copy: 'Connect store, marketplaces, ERP, warehouse, shipping, and finance so stock is right, orders flow, and dashboards tell the truth.',
+    points: ['ERP, WMS & 3PL integrations', 'Marketplace & quick-commerce sync', 'Shipping & returns automation', 'Unified sales dashboards', 'Custom internal tools'],
+    href: '/d2c#operations',
+  },
+]
+
+// The commerce platforms we specialise in — shown on the home page and /d2c.
+export const d2cPlatforms = [
+  { label: 'SHOPIFY & SHOPIFY PLUS', title: 'Shopify', copy: 'Custom themes and sections, Shopify apps, checkout extensibility, Shopify Functions, and Plus migrations—built for speed and conversion.', href: '/d2c#platforms', cta: 'Shopify expertise' },
+  { label: 'FYND PLATFORM', title: 'Fynd', copy: 'FDK React themes, Fynd extensions, Storefront GraphQL, and omnichannel setups that connect your store, marketplaces, and stores in one system.', href: '/d2c#platforms', cta: 'Fynd expertise' },
+  { label: 'CUSTOM & HEADLESS', title: 'Custom commerce', copy: 'Headless storefronts on Next.js or Hydrogen, custom checkout and OMS, and integrations built when an off-the-shelf theme can no longer keep up.', href: '/d2c#platforms', cta: 'Custom builds' },
+]
+
+// D2C vocabulary, grouped — proof we speak the language, not just the stack.
+export const d2cFluency: [string, string[]][] = [
+  ['Platforms', ['Shopify', 'Shopify Plus', 'Fynd Platform', 'FDK themes & extensions', 'Hydrogen', 'Next.js headless']],
+  ['Metrics we move', ['Conversion rate', 'AOV', 'CAC', 'LTV', 'Repeat rate', 'RTO %', 'Core Web Vitals']],
+  ['Storefront & checkout', ['PDP & PLP', 'Cart & checkout', 'COD → prepaid', 'Bundles & upsells', 'Search & filters', 'One-click checkout']],
+  ['Retention', ['Subscriptions', 'Loyalty & rewards', 'Reviews & UGC', 'Email, SMS & WhatsApp', 'Segmentation', 'Win-back flows']],
+  ['Operations', ['OMS', 'WMS & 3PL', 'ERP sync', 'Marketplaces', 'Shipping aggregators', 'Returns & exchanges']],
+]
+
+export const d2cTerms = ['Conversion rate', 'AOV', 'CAC', 'LTV', 'RTO', 'COD → prepaid', 'PDP & PLP', 'Checkout', 'Subscriptions', 'OMS & 3PL', 'Core Web Vitals']
+
+export const d2cProblems: [string, string][] = [
+  ['Rising CAC, flat conversion', 'Paid traffic gets more expensive every quarter. A faster store and a smoother checkout make every rupee and dollar of ad spend work harder.'],
+  ['A store that slows down the brand', 'Theme limits, app bloat, and slow pages hold back launches and campaigns. We rebuild or go headless where it pays off—and only there.'],
+  ['One-time buyers', 'Most D2C revenue should come from repeat customers. We build the subscription, loyalty, and lifecycle systems that make that happen.'],
+  ['Operations held together by spreadsheets', 'Inventory drift between store, marketplaces, and warehouse costs orders and margin. We connect the systems so they agree.'],
+  ['Sale-day outages', 'A big drop or festive sale should be your best day, not your worst. We load-test and architect for the spike before it arrives.'],
+  ['Support that does not scale', '“Where is my order?” tickets swamp small teams. AI support agents resolve the routine ones and hand off the rest with context.'],
+]
+
+export const d2cFaqs: [string, string][] = [
+  ['Which commerce platforms do you work with?', 'Shopify and Shopify Plus, Fynd, and fully custom or headless builds on Next.js or Hydrogen. We recommend the platform that fits your catalogue, channels, and growth stage—and go custom only when the business case is clear.'],
+  ['Do you build on Fynd?', 'Yes. We build FDK React themes, Fynd extensions, and Storefront GraphQL integrations, and set up Fynd for omnichannel brands selling across their own store, marketplaces, and physical stores.'],
+  ['We already have a store. Can you improve it rather than rebuild?', 'Yes, and that is usually where we start: a performance and conversion audit, then a prioritised list of fixes ranked by expected revenue impact. Rebuilds are a last resort, not a default.'],
+  ['Can you help with retention, not just the website?', 'Yes. We build and integrate subscriptions, loyalty, reviews, and email/SMS/WhatsApp automation, and connect them to clean customer data so lifecycle campaigns actually target the right people.'],
+  ['What does AI look like for a D2C brand?', 'Practical things: a shopping assistant that answers product questions, a support agent that resolves order-status and returns tickets, catalogue and product-copy generation, and personalised recommendations—each grounded in your own catalogue and policies.'],
+  ['Will our store survive a big sale or product drop?', 'That is a core design goal. We load-test before major campaigns, tune caching and checkout, and make sure inventory and order systems stay correct under peak traffic.'],
+  ['Can you also give us developers to work inside our team?', 'Yes. Through our hiring side we place engineer-vetted Shopify, frontend, and full-stack developers on direct-hire or contract—useful when you want an in-house team after we have built the foundation.'],
 ]
 
 /* ── Recruitment / Talent ──────────────────────────────────────────────── */
@@ -326,7 +386,7 @@ export const recruitmentFaqs: [string, string][] = [
   ['What is the difference between contract, contract-to-hire, and direct hire?', 'Contract staffing brings in specialists for a defined period while we act as the employer of record. Contract-to-hire lets you evaluate someone on real work before converting them to a full-time employee. Direct hire places a permanent employee on your team from day one.'],
   ['Do you handle payroll, benefits, and compliance for contractors?', 'Yes. For contract and contract-to-hire engagements we assume full responsibility for payroll, benefits, employer taxes, insurance, and compliance—removing the administrative burden and liability from your team.'],
   ['Do you offer a placement guarantee?', 'Yes. Direct-hire placements include a replacement guarantee period—if a hire does not work out within that window, we find a replacement at no additional fee.'],
-  ['Which roles and industries do you cover?', 'We specialize in technology talent across engineering, AI and data, cloud and DevOps, product, design, QA, and engineering leadership—serving SaaS, fintech, healthcare, e-commerce, logistics, and professional services teams.'],
+  ['Which roles and industries do you cover?', 'We specialize in technology talent across engineering, AI and data, cloud and DevOps, product, design, QA, and engineering leadership—with deep experience placing developers into D2C and e-commerce brands, alongside SaaS, fintech, healthcare, logistics, and professional services teams.'],
   ['How do your fees work?', 'Direct hire is a success-based fee owed only when you make a hire. Contract and contract-to-hire are billed at a transparent hourly or monthly rate that includes payroll and compliance. We confirm terms before any work begins.'],
 ]
 

@@ -3,7 +3,7 @@ import { SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { pageMetadata } from '@/lib/metadata'
 
-export const metadata = pageMetadata('Contact Us: Start a Project or Hire Developers', 'Talk to Arcvel about building AI or custom software, or hiring engineer-vetted developers. A senior engineer replies with a clear next step.', '/contact')
+export const metadata = pageMetadata('Contact Us: D2C Store Audit, Hire Developers & Projects', 'Talk to Arcvel about growing your D2C brand, hiring engineer-vetted developers, or building AI and custom software. A senior engineer replies with a clear next step.', '/contact')
 
 export default function Contact() {
   return (
@@ -11,8 +11,8 @@ export default function Contact() {
       <main>
         <SplitHero
           eyebrow="CONTACT ARCVEL"
-          title="Let's talk about the software you're building."
-          copy="Tell us what you're trying to build, automate, improve, or solve. We'll come prepared to discuss the technical path forward."
+          title="Let's talk about what you're building—or who you're hiring."
+          copy="Tell us the problem you're solving or the role you need to fill. Running a D2C brand? Include your store URL. We'll come prepared with the path forward."
           primary={{ label: 'Start the conversation', href: '#project-inquiry' }}
           secondary={{ label: 'Email us directly', href: 'mailto:business@arcvel.tech?subject=Project%20Inquiry' }}
           trust={['Reply within 1 business day', 'Senior engineers', 'No obligation']}
