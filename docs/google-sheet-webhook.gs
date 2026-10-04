@@ -16,10 +16,13 @@
  *  5. Put that URL in .env.local as SHEET_WEBHOOK_URL, then restart `next dev`.
  *
  * Each submission is appended as one row to a "Leads" tab (created on first run,
- * with a header row). Newest submissions land at the bottom.
+ * with a header row). Newest submissions land at the bottom. It also emails an
+ * alert to NOTIFY_TO from this Google account (Gmail quota: ~100 emails/day).
+ * The first deploy after adding email asks you to authorize sending mail.
  */
 
 var SECRET = '' // must match SHEET_WEBHOOK_TOKEN in .env.local (empty = no check)
+var NOTIFY_TO = 'chanchadharsh4@gmail.com' // where lead alerts are emailed (empty = no email)
 
 var HEADERS = ['Timestamp', 'Name', 'Email', 'Phone', 'Role', 'Company', 'Website', 'Project type', 'Services', 'Timeline', 'Budget', 'Referral', 'Problem']
 
@@ -56,12 +59,47 @@ function doPost(e) {
       data.referral || '',
       data.problem || '',
     ])
-    return json({ ok: true })
+    // The row is the record; a failed alert email must not fail the submission.
+    var mailed = false
+    try {
+      mailed = sendAlert(data)
+    } catch (err) {
+      console.error('Alert email failed', err)
+    }
+    return json({ ok: true, mailed: mailed })
   } catch (err) {
     return json({ ok: false, error: String(err) })
   } finally {
     lock.releaseLock()
   }
+}
+
+var FIELDS = [['Name', 'name'], ['Email', 'email'], ['Phone', 'phone'], ['Role', 'role'], ['Company', 'company'], ['Website', 'website'], ['Project type', 'type'], ['Needs', 'services'], ['Timeline', 'timeline'], ['Budget', 'budget'], ['Heard via', 'referral']]
+
+function sendAlert(data) {
+  if (!NOTIFY_TO) return false
+  var rows = FIELDS.map(function (f) {
+    return '<tr><td style="padding:6px 16px 6px 0;color:#8d9aaa;font:14px/1.5 sans-serif;vertical-align:top">' + esc(f[0]) + '</td><td style="padding:6px 0;color:#0b0f14;font:14px/1.5 sans-serif">' + esc(data[f[1]] || '—') + '</td></tr>'
+  }).join('')
+  var html = '<div style="max-width:560px"><h2 style="font:600 18px sans-serif;color:#0b0f14">New project brief</h2><table style="border-collapse:collapse;margin:12px 0">' + rows + '</table><p style="color:#8d9aaa;font:14px sans-serif;margin:16px 0 4px">What they\'re trying to solve</p><p style="color:#0b0f14;font:14px/1.7 sans-serif;white-space:pre-wrap">' + esc(data.problem || '') + '</p></div>'
+  var text = FIELDS.map(function (f) { return f[0] + ': ' + (data[f[1]] || '—') }).join('\n') + '\n\nProblem:\n' + (data.problem || '')
+  // The recipient is fixed; the visitor's address only goes in replyTo, so the
+  // form can never be used to send mail to anyone else.
+  MailApp.sendEmail({
+    to: NOTIFY_TO,
+    replyTo: data.email || undefined,
+    name: 'Arcvel Leads',
+    subject: 'New project brief — ' + (data.name || 'Unknown'),
+    htmlBody: html,
+    body: text,
+  })
+  return true
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  })
 }
 
 function json(obj) {
