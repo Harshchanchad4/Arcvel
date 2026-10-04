@@ -64,6 +64,8 @@ export function ContactForm() {
         name="_gotcha"
         tabIndex={-1}
         autoComplete="off"
+        // Browsers never autofill read-only inputs (Chrome ignores autoComplete="off").
+        readOnly
         aria-hidden="true"
         style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
       />
