@@ -110,11 +110,7 @@ export async function POST(request: Request) {
   // Honeypot: real users never see or fill the `_gotcha` field. If it has a
   // value, it's a bot — pretend success so the bot gets no signal, but do nothing.
   // Logged so a misfiring honeypot (e.g. browser autofill) is visible, not silent.
-  // Autofill can still copy a real value (e.g. the visitor's email) into it, so a
-  // value that matches another field is treated as autofill, not a bot.
-  const gotcha = get('_gotcha')
-  const autofilled = gotcha && Object.entries(data).some(([k, v]) => k !== '_gotcha' && typeof v === 'string' && v.trim() === gotcha)
-  if (gotcha && !autofilled) {
+  if (get('_gotcha')) {
     console.warn('Contact form: submission dropped by honeypot', { email: get('email') ? '[provided]' : '[none]' })
     return Response.json({ ok: true })
   }
