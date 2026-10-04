@@ -2,7 +2,7 @@
  * Arcvel contact-form → Google Sheet webhook.
  *
  * Setup:
- *  1. Create a new Google Sheet (in the chanchadharsh4@gmail.com account).
+ *  1. Create a new Google Sheet (in the Google account for business@arcvel.tech).
  *  2. Extensions → Apps Script. Delete the sample code, paste ALL of this file.
  *  3. (Optional but recommended) set a shared secret: replace the empty string
  *     in SECRET below with any random string, and put the SAME value in
@@ -22,7 +22,7 @@
  */
 
 var SECRET = '' // must match SHEET_WEBHOOK_TOKEN in .env.local (empty = no check)
-var NOTIFY_TO = 'chanchadharsh4@gmail.com' // where lead alerts are emailed (empty = no email)
+var NOTIFY_TO = 'business@arcvel.tech' // where lead alerts are emailed (empty = no email)
 
 var HEADERS = ['Timestamp', 'Name', 'Email', 'Phone', 'Role', 'Company', 'Website', 'Project type', 'Services', 'Timeline', 'Budget', 'Referral', 'Problem']
 

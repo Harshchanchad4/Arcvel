@@ -15,7 +15,7 @@ export const metadata = pageMetadata(
 const valueIcons = [Award, Compass, MessageSquare, Rocket, Radar, GraduationCap]
 
 const applyHref = (role: string) =>
-  `mailto:careers@arcvel.ai?subject=${encodeURIComponent(`Application: ${role}`)}`
+  `mailto:business@arcvel.tech?subject=${encodeURIComponent(`Application: ${role}`)}`
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
@@ -32,7 +32,7 @@ export default function Careers() {
           title="Build a career doing work that actually matters."
           copy="Arcvel is a senior-only software and AI engineering team. We take on serious problems for ambitious companies—and we hire people who want real ownership, direct communication, and the freedom to do their best work."
           primary={{ label: 'See open roles', href: '#open-roles' }}
-          secondary={{ label: 'Open application', href: 'mailto:careers@arcvel.ai?subject=Open%20Application' }}
+          secondary={{ label: 'Open application', href: 'mailto:business@arcvel.tech?subject=Open%20Application' }}
           trust={['Remote-first', 'Senior-only team', 'Real ownership']}
         >
           <p className="svc-panel-label">Life at Arcvel</p>
@@ -87,7 +87,7 @@ export default function Careers() {
                 <span className="roles-empty-badge">No open roles right now</span>
                 <h3>We're not actively hiring—but we're always talking to great people.</h3>
                 <p>When a role opens up, it starts here. In the meantime, send us an open application telling us what you do and the problems you want to work on. If there's a fit, we'll reach out.</p>
-                <a href="mailto:careers@arcvel.ai?subject=Open%20Application" className="button-primary mt-2 inline-flex min-h-12 items-center rounded-sm px-5 py-3">Send an open application <ArrowUpRight className="ml-2 size-4 shrink-0" /></a>
+                <a href="mailto:business@arcvel.tech?subject=Open%20Application" className="button-primary mt-2 inline-flex min-h-12 items-center rounded-sm px-5 py-3">Send an open application <ArrowUpRight className="ml-2 size-4 shrink-0" /></a>
               </div>
             )}
           </div>

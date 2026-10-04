@@ -40,7 +40,7 @@ const jsonLd = {
       url: 'https://arcvel.ai',
       logo: 'https://arcvel.ai/icon.svg',
       description: 'Arcvel is an AI software development company and engineer-led tech recruitment partner: senior teams build AI, web, mobile, and cloud products, and HR teams hire vetted developers.',
-      email: 'hello@arcvel.ai',
+      email: 'business@arcvel.tech',
       sameAs: [],
     },
     {

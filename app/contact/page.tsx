@@ -14,7 +14,7 @@ export default function Contact() {
           title="Let's talk about the software you're building."
           copy="Tell us what you're trying to build, automate, improve, or solve. We'll come prepared to discuss the technical path forward."
           primary={{ label: 'Start the conversation', href: '#project-inquiry' }}
-          secondary={{ label: 'Email us directly', href: 'mailto:hello@arcvel.ai?subject=Project%20Inquiry' }}
+          secondary={{ label: 'Email us directly', href: 'mailto:business@arcvel.tech?subject=Project%20Inquiry' }}
           trust={['Reply within 1 business day', 'Senior engineers', 'No obligation']}
         >
           <p className="svc-panel-label">What happens next</p>
