@@ -36,9 +36,14 @@ function isRateLimited(ip: string): boolean {
   return false
 }
 
+// Cloudflare sets cf-connecting-ip itself and overwrites any client-sent value,
+// so it can't be spoofed. x-forwarded-for is client-controlled (Cloudflare only
+// appends to it), so it's a fallback for local dev only.
 function clientIp(request: Request): string {
+  const cf = request.headers.get('cf-connecting-ip')
+  if (cf) return cf.trim()
   const fwd = request.headers.get('x-forwarded-for')
-  if (fwd) return fwd.split(',')[0].trim()
+  if (fwd) return fwd.split(',').pop()!.trim()
   return request.headers.get('x-real-ip') || 'unknown'
 }
 
@@ -97,7 +102,9 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Invalid request.' }, { status: 400 })
   }
 
-  const get = (k: string) => (typeof data[k] === 'string' ? (data[k] as string).trim() : '')
+  // Every field is capped so one request can't push a huge payload into the
+  // sheet and alert email. `problem` is free text, so it gets more room.
+  const get = (k: string, max = 300) => (typeof data[k] === 'string' ? (data[k] as string).trim().slice(0, max) : '')
 
   // Honeypot: real users never see or fill the `_gotcha` field. If it has a
   // value, it's a bot — pretend success so the bot gets no signal, but do nothing.
@@ -123,7 +130,7 @@ export async function POST(request: Request) {
     services: get('services'),
     timeline: get('timeline'),
     budget: get('budget'),
-    problem: get('problem'),
+    problem: get('problem', 5000),
     referral: get('referral'),
   }
   if (!brief.name || !brief.email || !brief.problem) {
