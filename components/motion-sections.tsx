@@ -22,24 +22,25 @@ const item: Variants = {
 // hydration to appear; --i staggers each element.
 const enter = (i: number) => ({ '--i': i } as CSSProperties)
 
-// Section 1 — Hero with two equal paths: build software, or hire developers.
+// Section 1 — Hero with two paths: a custom project with us, or our engineers
+// embedded in your team.
 const heroDoors = [
   {
     icon: Code,
-    eyebrow: 'BUILD WITH US',
-    title: 'AI & custom software development',
-    copy: 'Storefronts and growth systems for D2C brands, plus AI agents, web platforms, mobile apps, and cloud—built and shipped by a senior engineering team.',
-    points: ['D2C & e-commerce builds', 'AI & agentic automation', 'Web, mobile & cloud'],
+    eyebrow: 'CUSTOM DEVELOPMENT',
+    title: 'Build a custom project with us',
+    copy: 'D2C storefronts on Shopify, Fynd, or headless, plus AI agents, web platforms, and cloud—scoped, built, and shipped end to end by our own senior team.',
+    points: ['D2C & e-commerce builds', 'AI agents & automation', 'Web, mobile & cloud'],
     primary: { label: 'Start a project', href: '/contact' },
     secondary: { label: 'Explore services', href: '/services' },
   },
   {
     icon: Users,
-    eyebrow: 'HIRE DEVELOPERS',
-    title: 'Engineer-vetted developers for hire',
-    copy: 'Hire software, AI, and cloud developers who have passed identity, skills, interview, and reference checks—shortlisted in days.',
-    points: ['Direct hire & contract', 'Engineer-led vetting', 'Replacement guarantee'],
-    primary: { label: 'Request developers', href: '/contact' },
+    eyebrow: 'DEDICATED ENGINEERS',
+    title: 'Add our engineers to your team',
+    copy: 'Add experienced, AI-native engineers to your product team—working in your tools and your process, with hours that overlap yours, for as long as you need them.',
+    points: ['Dedicated, long-term engineers', 'Engineer-vetted', 'Replacement guarantee'],
+    primary: { label: 'Request engineers', href: '/contact' },
     secondary: { label: 'How we vet', href: '/recruitment#verification' },
   },
 ]
@@ -48,9 +49,9 @@ export function HeroCopy() {
   return (
     <div className="hero-doors-wrap">
       <div className="hero-doors-copy">
-        <p className="eyebrow enter" style={enter(0)}><span className="pulse-dot" /> AI SOFTWARE DEVELOPMENT &amp; TECH RECRUITMENT</p>
-        <h1 className="enter" style={enter(1)}>Build AI-powered software. <span>Hire developers you can trust.</span></h1>
-        <p className="hero-lede enter" style={enter(2)}>Arcvel is a software development company with a specialty in D2C brands, and an engineer-led hiring partner for HR teams. Ship your next product with our senior team, or hire vetted developers for your own.</p>
+        <p className="eyebrow enter" style={enter(0)}><span className="pulse-dot" /> AI-NATIVE ENGINEERING COMPANY</p>
+        <h1 className="enter" style={enter(1)}>Custom software, built AI-native. <span>Engineers who join your team.</span></h1>
+        <p className="hero-lede enter" style={enter(2)}>Arcvel is an AI-native engineering company with deep D2C experience. Bring us a custom project to build end to end—or bring our engineers into your team, wherever in the world you work.</p>
       </div>
       <div className="hero-doors">
         {heroDoors.map(({ icon: Icon, eyebrow, title, copy, points, primary, secondary }, i) => (

@@ -4,7 +4,7 @@ import { processSteps } from '@/lib/site-data'
 import { pageMetadata } from '@/lib/metadata'
 import { images } from '@/lib/images'
 
-export const metadata = pageMetadata('About Us: AI Software & Tech Talent', 'Arcvel is a B2B software development and AI automation company helping ambitious teams design, build, and scale digital products.', '/about')
+export const metadata = pageMetadata('About Us: AI-Native Engineering Company', 'Arcvel is an AI-native engineering company with deep D2C experience—building custom software and embedding engineers in product teams worldwide.', '/about')
 
 export default function About() {
   return (
@@ -12,8 +12,8 @@ export default function About() {
       <main>
         <SplitHero
           eyebrow="ABOUT ARCVEL"
-          title="A software development company built to move your business forward."
-          copy="Arcvel is a B2B software engineering and AI automation company helping ambitious teams design, build, automate, and scale digital products."
+          title="An AI-native engineering company, built for custom work."
+          copy="Arcvel is a team of AI-native engineers with deep D2C experience. We take on custom software projects end to end—and our engineers also join product teams at companies around the world."
           primary={{ label: 'Start a Project', href: '/contact' }}
           secondary={{ label: 'See our method', href: '#method' }}
           trust={['Senior-only team', 'Direct communication', 'Full ownership']}
@@ -28,7 +28,7 @@ export default function About() {
         </SplitHero>
 
         <section id="who-we-are" className="section shell">
-          <SectionHeading eyebrow="WHO WE ARE" title="A senior software engineering team for meaningful technical work." copy="Arcvel is a collective of senior engineers spanning frontend, backend, mobile, AI, data, and DevOps—working with startups, growing companies, founders, and operations leaders who need custom software and AI agents to create momentum, not more complexity." />
+          <SectionHeading eyebrow="WHO WE ARE" title="Senior engineers who work AI-native." copy="Our engineers span frontend, backend, mobile, AI, data, and DevOps—and use AI throughout the work to research, prototype, review, and test faster, without giving up engineering judgment. D2C commerce is where we go deepest; custom builds are what we love most." />
           <PhotoBand image={images.teamPlanning} className="mt-12" />
         </section>
 

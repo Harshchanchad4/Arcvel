@@ -7,8 +7,8 @@ import { pageMetadata } from '@/lib/metadata'
 import { images } from '@/lib/images'
 
 export const metadata = pageMetadata(
-  'Hire Vetted Developers | Tech Recruitment',
-  'Hire engineer-vetted software, AI, and cloud developers. Get a verified shortlist in days for direct-hire, contract, and contract-to-hire roles.',
+  'Hire Dedicated AI-Native Developers',
+  'Add vetted, AI-native software, AI, and cloud engineers to your team—with D2C experience, hours that overlap yours, and a shortlist in days.',
   '/recruitment',
 )
 
@@ -24,9 +24,9 @@ export default function Recruitment() {
       <main>
         <SplitHero
           eyebrow="HIRE DEVELOPERS"
-          title="Hire developers you can trust—verified by engineers before you meet them."
-          copy="Built for HR and hiring teams. Every candidate on your shortlist has passed identity, skills, live-interview, and reference checks—and comes with a report you can read in minutes."
-          primary={{ label: 'Request developers', href: '/contact' }}
+          title="Add AI-native engineers to your team—vetted before you meet them."
+          copy="For product teams around the world that need experienced developers. Our engineers join your team, work in your tools and process, and bring hands-on AI and D2C experience from day one."
+          primary={{ label: 'Request engineers', href: '/contact' }}
           secondary={{ label: 'See how we verify', href: '#verification' }}
           trust={['Engineer-verified', 'Reference-checked', 'Replacement guarantee']}
         >
@@ -34,7 +34,7 @@ export default function Recruitment() {
           <div className="svc-stats">
             <div className="svc-stat"><strong>2–4</strong><span>Weeks to fill a role</span></div>
             <div className="svc-stat"><strong>Days</strong><span>To a curated shortlist</span></div>
-            <div className="svc-stat"><strong>EOR</strong><span>Payroll &amp; compliance handled</span></div>
+            <div className="svc-stat"><strong>Global</strong><span>Hours that overlap yours</span></div>
             <div className="svc-stat"><strong>Backed</strong><span>Replacement guarantee</span></div>
           </div>
           <p className="svc-panel-flow">Calibrate <span>→</span> Source <span>→</span> Vet <span>→</span> Shortlist <span>→</span> Onboard</p>

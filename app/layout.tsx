@@ -9,12 +9,12 @@ const sora = Sora({ subsets: ['latin'], weight: ['400', '500', '600', '700'], va
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-inter', display: 'swap' })
 
 export const metadata: Metadata = {
-  title: { default: 'Arcvel | Software Development & Vetted Developers', template: '%s | Arcvel' },
-  description: 'Arcvel builds custom software, AI, and D2C commerce platforms—and helps HR teams hire engineer-vetted developers, shortlisted in days.',
+  title: { default: 'Arcvel | AI-Native Software Engineering & Dedicated Developers', template: '%s | Arcvel' },
+  description: 'Arcvel is an AI-native engineering company with deep D2C commerce experience. We build custom software and AI systems, and our engineers join product teams at companies worldwide.',
   metadataBase: new URL('https://arcvel.ai'),
   alternates: { canonical: '/' },
-  openGraph: { title: 'Arcvel | Software Development & Vetted Developers', description: 'Arcvel builds custom software, AI, and D2C commerce platforms—and helps HR teams hire engineer-vetted developers, shortlisted in days.', type: 'website', url: 'https://arcvel.ai', siteName: 'Arcvel AI Solutions' },
-  twitter: { card: 'summary_large_image', title: 'Arcvel | Software Development & Vetted Developers', description: 'Arcvel builds custom software, AI, and D2C commerce platforms—and helps HR teams hire engineer-vetted developers, shortlisted in days.' },
+  openGraph: { title: 'Arcvel | AI-Native Software Engineering & Dedicated Developers', description: 'Arcvel is an AI-native engineering company with deep D2C commerce experience. We build custom software and AI systems, and our engineers join product teams at companies worldwide.', type: 'website', url: 'https://arcvel.ai', siteName: 'Arcvel AI Solutions' },
+  twitter: { card: 'summary_large_image', title: 'Arcvel | AI-Native Software Engineering & Dedicated Developers', description: 'Arcvel is an AI-native engineering company with deep D2C commerce experience. We build custom software and AI systems, and our engineers join product teams at companies worldwide.' },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
@@ -39,7 +39,7 @@ const jsonLd = {
       name: 'Arcvel AI Solutions',
       url: 'https://arcvel.ai',
       logo: 'https://arcvel.ai/icon.svg',
-      description: 'Arcvel is a software development company specialising in D2C brands, and an engineer-led developer hiring partner for HR teams.',
+      description: 'Arcvel is an AI-native engineering company specialising in D2C commerce and custom software, with engineers who embed in product teams worldwide.',
       email: 'business@arcvel.tech',
       sameAs: [],
     },
@@ -58,14 +58,14 @@ const jsonLd = {
       url: 'https://arcvel.ai',
       priceRange: '$$',
       areaServed: 'Worldwide',
-      description: 'D2C and Shopify development, engineer-vetted developer hiring, AI development, custom software engineering, mobile apps, and cloud & DevOps.',
+      description: 'AI-native custom software development, D2C and Shopify development, AI agents, dedicated developers for global teams, mobile apps, and cloud & DevOps.',
       parentOrganization: { '@id': 'https://arcvel.ai/#organization' },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Arcvel services',
         itemListElement: [
           ['D2C Brand & Shopify Development', '/d2c'],
-          ['Hire Vetted Developers (Tech Recruitment & IT Staffing)', '/recruitment'],
+          ['Dedicated AI-Native Developers', '/recruitment'],
           ['AI Agent Development & Automation', '/solutions/ai-automation'],
           ['Custom Software & Web App Development', '/solutions/software-engineering'],
           ['Mobile App Development', '/solutions/mobile'],
