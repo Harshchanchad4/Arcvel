@@ -24,3 +24,13 @@ export const industryImages: Record<string, SiteImage> = {
   '/industries/logistics': unsplashImg('industry-logistics', 'Aerial view of a container port with cranes and stacked shipping containers', 'photo-1494412574643-ff11b0a5c1c3'),
   '/industries/professional-services': unsplashImg('industry-professional-services', 'Professional reviewing and signing a document', 'photo-1450101499163-c8848c66ca85'),
 }
+
+// One photograph per project card on /work, keyed by project title.
+export const workImages: Record<string, SiteImage> = {
+  'Shopify Store for a Clothing Brand': unsplashImg('work-apparel', 'Rack of folded-sleeve t-shirts in assorted colours', 'photo-1489987707025-afc232f7ea0f'),
+  'Headless Shopify + Strapi for a Skincare Brand': unsplashImg('work-skincare', 'Unlabelled serum dropper bottle on a wooden tray beside eucalyptus', 'photo-1617897903246-719242758050'),
+  'Retail Operations Integration': unsplashImg('work-retail-ops', 'Warehouse aisle with stocked shelving on both sides', 'photo-1553413077-190dd305871c'),
+  'AI Operations Platform': unsplashImg('work-ai', 'Abstract 3D render of connected glass nodes', 'photo-1655720828018-edd2daec9349'),
+  'Scalable SaaS Platform': unsplashImg('work-saas', 'Analytics dashboard with usage charts on a laptop', 'photo-1551288049-bebda4e38f71'),
+  'Ordering Platform for a Multi-Restaurant Chain': unsplashImg('work-restaurant', 'Delivery rider on a scooter carrying a food box through city traffic at night', 'photo-1617347454431-f49d7ff5c3b1'),
+}
