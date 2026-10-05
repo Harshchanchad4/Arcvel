@@ -1,10 +1,11 @@
 import Link from 'next/link'
 import { ArrowUpRight, Check } from 'lucide-react'
-import { CTA, SectionHeading, SiteShell } from '@/components/site'
+import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { Faq } from '@/components/faq'
 import { pageMetadata } from '@/lib/metadata'
 import { industryData } from '@/lib/site-data'
+import { industryImages } from '@/lib/images'
 
 export async function generateStaticParams() {
   return Object.keys(industryData).map(slug => ({ slug }))
@@ -62,6 +63,7 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
           </ul>
         </SplitHero>
         <section id="build" className="section shell">
+          {industryImages[`/industries/${slug}`] && <PhotoBand image={industryImages[`/industries/${slug}`]} caption={item.eyebrow} className="mb-20" />}
           <SectionHeading eyebrow="WHAT WE BUILD" title="Solutions tuned to your domain." />
           <div className="tag-list large-tags mt-10">{item.items.map(i => <span key={i}>{i}</span>)}</div>
           <div className="detail-sections mt-20">

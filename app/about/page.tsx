@@ -1,7 +1,8 @@
-import { CTA, SectionHeading, SiteShell } from '@/components/site'
+import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { processSteps } from '@/lib/site-data'
 import { pageMetadata } from '@/lib/metadata'
+import { images } from '@/lib/images'
 
 export const metadata = pageMetadata('About Us: AI Software & Tech Talent', 'Arcvel is a B2B software development and AI automation company helping ambitious teams design, build, and scale digital products.', '/about')
 
@@ -42,6 +43,7 @@ export default function About() {
         </section>
 
         <section id="values" className="section shell">
+          <PhotoBand image={images.teamPlanning} caption="Senior engineers · Direct communication · Full ownership" className="mb-20" />
           <SectionHeading eyebrow="WHAT WE BELIEVE" title="The values behind every software project we deliver." />
           <div className="mt-12 grid gap-4 md:grid-cols-3">
             {[['Ownership', 'We take responsibility for outcomes.'], ['Clarity', 'We communicate directly and honestly.'], ['Speed', 'We keep feedback loops short.'], ['Craft', 'We care about engineering quality.'], ['Practical Innovation', 'We use new technology when it creates real value.'], ['Client Success', 'The outcome matters more than the code.']].map(([title, copy]) => (

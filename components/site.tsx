@@ -1,11 +1,13 @@
 'use client'
 import { MotionConfig } from 'motion/react'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, ChevronDown, ChevronRight, Menu, X, Sparkles, Code2, Smartphone, Cloud, Landmark, HeartPulse, Layers, ShoppingCart, Truck, Briefcase, type LucideIcon } from 'lucide-react'
 import { solutionLinks, industryLinks } from '@/lib/site-data'
+import type { SiteImage } from '@/lib/images'
 
 // Icon per dropdown destination — keyed by href so Solutions and Industries both resolve.
 const navIcons: Record<string, LucideIcon> = {
@@ -133,7 +135,11 @@ export function PageHero({ eyebrow='ARCVEL AI SOLUTIONS', title, copy, children 
 
 export function CTA({ title='Have a problem worth solving?', copy='Let’s understand it, architect it, and ship the right solution.' }: { title?: string; copy?: string }) { return <section className="cta-section"><div className="shell text-center"><p className="eyebrow justify-center">READY WHEN YOU ARE</p><h2>{title}</h2><p>{copy}</p><div className="mt-8 flex justify-center"><Link href="/contact" className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Start a Conversation <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link></div><p className="cta-reassure">You&apos;ll talk to senior engineers, not account managers. No pressure, no obligation.</p></div></section> }
 
-export function CardGrid({ items }: { items: { title: string; copy: string; href?: string; label?: string; cta?: string }[] }) { return <div className="grid gap-4 md:grid-cols-2">{items.map((item, i) => <article className="capability-card" key={item.title}><div className="capability-head"><p className="eyebrow">{item.label || 'ENGINEERING CAPABILITY'}</p><span className="capability-number">{String(i + 1).padStart(2, '0')}</span></div><h3>{item.title}</h3><p className="card-copy">{item.copy}</p>{item.href && <Link href={item.href} className="card-link">{item.cta || 'Explore capability'} <ChevronRight className="size-4" /></Link>}</article>)}</div> }
+// Wide photograph with a soft brand-tinted fade at the bottom and an optional
+// caption — used to give text-heavy pages a real visual anchor.
+export function PhotoBand({ image, caption, className = '' }: { image: SiteImage; caption?: string; className?: string }) { return <figure className={`photo-band ${className}`}><Image src={image.src} alt={image.alt} fill sizes="(max-width: 1200px) 100vw, 1160px" className="photo-band-img" />{caption && <figcaption>{caption}</figcaption>}</figure> }
+
+export function CardGrid({ items }: { items: { title: string; copy: string; href?: string; label?: string; cta?: string; image?: SiteImage }[] }) { return <div className="grid gap-4 md:grid-cols-2">{items.map((item, i) => <article className="capability-card" key={item.title}>{item.image && <span className="card-media"><Image src={item.image.src} alt={item.image.alt} fill sizes="(max-width: 768px) 100vw, 560px" /></span>}<div className="capability-head"><p className="eyebrow">{item.label || 'ENGINEERING CAPABILITY'}</p><span className="capability-number">{String(i + 1).padStart(2, '0')}</span></div><h3>{item.title}</h3><p className="card-copy">{item.copy}</p>{item.href && <Link href={item.href} className="card-link">{item.cta || 'Explore capability'} <ChevronRight className="size-4" /></Link>}</article>)}</div> }
 
 // Note: .faq-item is intentionally excluded — the Faq component manages its own
 // reveal in React state so open/close re-renders don't wipe an imperatively-added class.

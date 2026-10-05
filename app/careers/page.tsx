@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, Award, Compass, GraduationCap, MessageSquare, Radar, Rocket } from 'lucide-react'
 import { CTA, SectionHeading, SiteShell } from '@/components/site'
@@ -5,6 +6,7 @@ import { SplitHero } from '@/components/motion-sections'
 import { Faq } from '@/components/faq'
 import { careerFaqs, careerOpenings, careerProcess, careerValues } from '@/lib/site-data'
 import { pageMetadata } from '@/lib/metadata'
+import { images } from '@/lib/images'
 
 export const metadata = pageMetadata(
   'Careers: Remote Software, AI & Cloud Jobs',
@@ -47,19 +49,22 @@ export default function Careers() {
 
         <section id="why-arcvel" className="section shell">
           <SectionHeading eyebrow="WHY ARCVEL" title="A place built for engineers who want to do their best work." copy="We keep the team senior, the structure flat, and the work meaningful—so the people who build here can focus on craft and outcomes, not process." />
-          <div className="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-2">
-            {careerValues.map(([title, copy], i) => {
-              const Icon = valueIcons[i % valueIcons.length]
-              return (
-                <article className="why-item" key={title}>
-                  <Icon className="size-5 text-accent" aria-hidden="true" />
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{copy}</p>
-                  </div>
-                </article>
-              )
-            })}
+          <div className="why-layout">
+            <figure className="photo-band photo-band-tall"><Image src={images.teamCafe.src} alt={images.teamCafe.alt} fill sizes="(max-width: 1024px) 100vw, 480px" className="photo-band-img" /></figure>
+            <div className="grid content-center gap-x-8 gap-y-10 sm:grid-cols-2">
+              {careerValues.map(([title, copy], i) => {
+                const Icon = valueIcons[i % valueIcons.length]
+                return (
+                  <article className="why-item" key={title}>
+                    <Icon className="size-5 text-accent" aria-hidden="true" />
+                    <div>
+                      <h3>{title}</h3>
+                      <p>{copy}</p>
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
           </div>
         </section>
 

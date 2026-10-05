@@ -1,10 +1,11 @@
 import Link from 'next/link'
 import { ArrowUpRight, Check } from 'lucide-react'
-import { CTA, SectionHeading, SiteShell } from '@/components/site'
+import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { HireDevelopersBand } from '@/components/hiring-trust'
 import { Faq } from '@/components/faq'
 import { pageMetadata } from '@/lib/metadata'
+import { industryImages } from '@/lib/images'
 import { d2cFaqs, d2cFluency, d2cPillars, d2cPlatforms, d2cProblems } from '@/lib/site-data'
 
 export const metadata = pageMetadata(
@@ -72,6 +73,7 @@ export default function D2C() {
         </section>
 
         <section id="platforms" className="section shell">
+          <PhotoBand image={industryImages['/d2c']} caption="D2C & e-commerce brands" className="mb-20" />
           <SectionHeading eyebrow="PLATFORMS" title="Shopify, Fynd, or custom—we build on whichever fits your brand." copy="We are fluent in the platforms most D2C brands run on, so the recommendation follows your catalogue, channels, and growth stage rather than our habits." />
           <div className="mt-12 grid gap-4 lg:grid-cols-3">
             {d2cPlatforms.map(p => (

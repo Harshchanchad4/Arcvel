@@ -1,10 +1,11 @@
 import { BadgeCheck, Gauge, ShieldCheck, UserCheck } from 'lucide-react'
-import { CTA, CardGrid, SectionHeading, SiteShell } from '@/components/site'
+import { CTA, CardGrid, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { Faq } from '@/components/faq'
 import { SampleShortlist, VerificationSection } from '@/components/hiring-trust'
 import { industries, recruitmentFaqs, recruitmentModels, recruitmentProcess, recruitmentRoles } from '@/lib/site-data'
 import { pageMetadata } from '@/lib/metadata'
+import { images } from '@/lib/images'
 
 export const metadata = pageMetadata(
   'Hire Vetted Developers | Tech Recruitment',
@@ -48,6 +49,7 @@ export default function Recruitment() {
         </SplitHero>
 
         <section id="roles" className="section shell">
+          <PhotoBand image={images.engineersPairing} caption="Vetted by engineers, not keyword filters" className="mb-20" />
           <SectionHeading eyebrow="ROLES WE PLACE" title="Deep coverage across the technical org." copy="We focus on technology talent—so our network runs deep in exactly the roles hard to fill through generalist recruiters." />
           <div className="tech-grid mt-12">
             {recruitmentRoles.map(([group, roles]) => (
