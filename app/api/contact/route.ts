@@ -3,6 +3,16 @@
 // Sheet (record) and emails an alert from the owner's Gmail (instant notice).
 // Everything goes over plain HTTPS fetch, so it runs on Cloudflare Workers,
 // which can't reliably hold the SMTP connection Nodemailer needs.
+//
+// The visitor never waits on the webhook: a brief is validated synchronously
+// (so bad input still gets a real error), the response goes out at once, and
+// the sheet write runs afterwards via `after()` — on Cloudflare that is the
+// Worker's waitUntil, which keeps the invocation alive for up to 30s after the
+// response. Apps Script cold starts can take several seconds, which is why
+// this isn't done inline.
+import { after } from 'next/server'
+
+export const dynamic = 'force-dynamic'
 
 // Read per request, not at module load: on Cloudflare Workers, env vars are
 // bound to process.env when the request arrives.
@@ -63,10 +73,19 @@ type Brief = {
 }
 
 // Appends one row to the Google Sheet (and triggers the alert email) through
-// its Apps Script web app.
-async function appendToSheet(b: Brief): Promise<boolean> {
-  // Apps Script web apps occasionally fail on a cold start, so retry once.
-  return (await postToSheet(b)) || postToSheet(b)
+// its Apps Script web app. Runs after the response, so it can afford to retry:
+// Apps Script web apps occasionally fail on a cold start. The backoff keeps
+// all attempts well inside the 30s waitUntil budget.
+const RETRY_DELAYS_MS = [0, 2000, 5000]
+
+async function appendToSheet(b: Brief): Promise<void> {
+  for (const delay of RETRY_DELAYS_MS) {
+    if (delay) await new Promise(r => setTimeout(r, delay))
+    if (await postToSheet(b)) return
+  }
+  // Every attempt failed. The visitor has already been told it was sent, so
+  // log the whole brief: this is the only place the lead can be recovered from.
+  console.error('LEAD NOT SAVED — recover from this log', JSON.stringify(b))
 }
 
 async function postToSheet(b: Brief): Promise<boolean> {
@@ -76,6 +95,8 @@ async function postToSheet(b: Brief): Promise<boolean> {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...b, token }),
+      // 3 × 7s attempts + 7s of backoff = 28s, inside the 30s waitUntil budget.
+      signal: AbortSignal.timeout(7000),
     })
     const out = await res.json().catch(() => ({}))
     if (!res.ok || out.ok === false) {
@@ -145,9 +166,12 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Please enter a valid email address.' }, { status: 400 })
   }
 
-  if (!(await appendToSheet(brief))) {
-    return Response.json({ error: 'Could not send your message. Please email us directly.' }, { status: 502 })
-  }
-
+  after(() => appendToSheet(brief))
   return Response.json({ ok: true })
+}
+
+// Warm-up ping. The form calls this as soon as a visitor starts filling it in,
+// so the Worker is already running by the time they press submit.
+export function GET() {
+  return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } })
 }

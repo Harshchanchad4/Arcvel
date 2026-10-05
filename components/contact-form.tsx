@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
@@ -8,11 +8,20 @@ export function ContactForm() {
   const [budget, setBudget] = useState('Choose one')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const warmed = useRef(false)
+
+  // Wake the API Worker as soon as someone starts the form, so a cold start is
+  // paid while they type rather than after they press submit.
+  function warmUp() {
+    if (warmed.current) return
+    warmed.current = true
+    fetch('/api/contact', { method: 'GET', cache: 'no-store' }).catch(() => {})
+  }
 
   if (sent) return (
     <div className="success-card">
       <h2>Thanks—we have your brief.</h2>
-      <p>We&apos;ll review the context and follow up with the next useful step.</p>
+      <p>We&apos;ll review the context and follow up within one business day. Not heard back? Email <a href="mailto:business@arcvel.tech">business@arcvel.tech</a>.</p>
     </div>
   )
 
@@ -41,21 +50,32 @@ export function ContactForm() {
 
     setLoading(true)
     try {
-      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      // The server validates, replies at once, and saves the brief in the
+      // background. The short minimum keeps the "Sending…" state from flashing.
+      const [res] = await Promise.all([
+        fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }),
+        new Promise(r => setTimeout(r, 900)),
+      ])
       if (!res.ok) {
+        // Validation, rate-limit, and config errors carry a message meant for
+        // the visitor; anything else (e.g. an HTML error page) falls back.
         const d = await res.json().catch(() => ({}))
-        throw new Error(d.error || 'Something went wrong. Please try again.')
+        setError(typeof d.error === 'string' ? d.error : 'Something went wrong. Please try again.')
+        return
       }
       setSent(true)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+    } catch {
+      // fetch only throws when the request never completed (offline, dropped
+      // connection). The browser's own message ("Failed to fetch") means
+      // nothing to a visitor. Their answers stay in the form, so they can retry.
+      setError('We couldn’t reach our server. Check your connection and try again—your answers are still here.')
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit}>
+    <form className="contact-form" onSubmit={handleSubmit} onFocus={warmUp}>
       {/* Honeypot: hidden from real users, tempting to bots. Leave it empty.
           The name must not resemble a real field (e.g. company_url), or browser
           autofill fills it and real submissions get dropped as spam. */}
@@ -90,7 +110,7 @@ export function ContactForm() {
           ))}
         </div>
       </fieldset>
-      <label><span className="field-label">What are you trying to solve?</span><textarea required name="problem" rows={6} placeholder="Describe the problem, what you've tried, and what a good outcome looks like." /></label>
+      <label><span className="field-label">What are you trying to solve?</span><textarea required name="problem" rows={6} maxLength={5000} placeholder="Describe the problem, what you've tried, and what a good outcome looks like." /></label>
       <div className="form-row">
         <label><span className="field-label">Expected Timeline</span><select name="timeline"><option>Choose one</option><option>Exploring</option><option>Next 1–3 months</option><option>Immediate</option></select></label>
         <label><span className="field-label">Budget Range</span>

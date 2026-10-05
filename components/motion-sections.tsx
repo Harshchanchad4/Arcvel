@@ -50,7 +50,7 @@ export function HeroCopy() {
     <div className="hero-doors-wrap">
       <div className="hero-doors-copy">
         <p className="eyebrow enter" style={enter(0)}><span className="pulse-dot" /> AI-NATIVE ENGINEERING COMPANY</p>
-        <h1 className="enter" style={enter(1)}>Custom software, built AI-native. <span>Engineers who join your team.</span></h1>
+        <h1 className="enter" style={enter(1)}><span>Custom software, built AI-native.</span> <span>Engineers who join your team.</span></h1>
         <p className="hero-lede enter" style={enter(2)}>Arcvel is an AI-native engineering company with deep D2C experience. Bring us a custom project to build end to end—or bring our engineers into your team, wherever in the world you work.</p>
       </div>
       <div className="hero-doors">
