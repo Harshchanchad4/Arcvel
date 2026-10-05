@@ -2,7 +2,7 @@ import { pageMetadata } from '@/lib/metadata'
 import { CTA, SectionHeading, SiteShell } from '@/components/site'
 import { CapabilityShowcase, TechStack, ServicesHero, EngagementModels } from '@/components/motion-sections'
 import { Faq } from '@/components/faq'
-import { serviceLinks, techGroups, serviceFaqs, processSteps } from '@/lib/site-data'
+import { serviceLinks, techGroups, serviceFaqs } from '@/lib/site-data'
 
 export const metadata = pageMetadata('Software Engineering & AI Development Services', 'End-to-end AI development, software engineering, mobile app development, and cloud DevOps services for ambitious teams.', '/services')
 
@@ -37,29 +37,16 @@ export default function Services() {
           </div>
         </section>
 
-        <section id="process" className="section shell">
-          <SectionHeading eyebrow="HOW WE DELIVER" title="A process built to think clearly and ship quickly." copy="Every engagement moves through the same clear path—so you always know where things stand and what happens next." action={{ label: 'How we work', href: '/about#method' }} />
-          <div className="process-grid">
-            {processSteps.map(([number, title, copy]) => (
-              <article className="process-step" key={number}>
-                <span className="process-number">{number}</span>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-              </article>
-            ))}
-          </div>
+        <section id="engagement" className="section shell">
+          <SectionHeading eyebrow="HOW WE ENGAGE" title="Flexible engagement models, consistent ownership." copy="However we plug into your team, the standard stays the same—senior engineers who own the outcome end to end." action={{ label: "Tell us what you're building", href: '/contact' }} />
+          <EngagementModels items={engagementModels} />
         </section>
 
-        <section id="engagement" className="section approach-section">
+        <section id="faq" className="section approach-section">
           <div className="shell">
-            <SectionHeading eyebrow="HOW WE ENGAGE" title="Flexible engagement models, consistent ownership." copy="However we plug into your team, the standard stays the same—senior engineers who own the outcome end to end." action={{ label: "Tell us what you're building", href: '/contact' }} />
-            <EngagementModels items={engagementModels} />
+            <SectionHeading eyebrow="FAQ" title="Common questions about working with a software development company." />
+            <Faq items={serviceFaqs} />
           </div>
-        </section>
-
-        <section id="faq" className="section shell">
-          <SectionHeading eyebrow="FAQ" title="Common questions about working with a software development company." />
-          <Faq items={serviceFaqs} />
         </section>
 
         <CTA />

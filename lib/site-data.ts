@@ -20,17 +20,6 @@ export const techGroups: [string, string[]][] = [
   ['Cloud & DevOps', ['AWS', 'GCP', 'Azure', 'Docker', 'Kubernetes', 'Terraform', 'CI/CD', 'Vercel']],
 ]
 
-export const marqueeTech = ['TypeScript', 'Python', 'Go', 'Rust', 'React', 'Next.js', 'Node.js', 'FastAPI', 'React Native', 'Flutter', 'LangChain', 'OpenAI', 'Anthropic', 'MCP', 'PyTorch', 'PostgreSQL', 'Kafka', 'Snowflake', 'AWS', 'GCP', 'Kubernetes', 'Terraform']
-
-export const expertise: [string, string][] = [
-  ['Full-stack product engineering', 'From pixel-perfect frontends to resilient backends—one senior team owning the whole stack.'],
-  ['AI agents & LLM systems', 'Autonomous agents, multi-agent orchestration, RAG, and copilots built on OpenAI, Anthropic, and open models.'],
-  ['Any language, any framework', 'TypeScript, Python, Go, Rust, Java, and more—we pick the right tool for the problem, not the trend.'],
-  ['Data & infrastructure', 'Pipelines, warehouses, streaming, and cloud architecture that scale with your product.'],
-  ['DevOps & platform engineering', 'CI/CD, Kubernetes, IaC, and observability so shipping stays fast and safe.'],
-  ['Systems & performance', 'Low-latency services, high-throughput APIs, and architectures tuned for real-world load.'],
-]
-
 export type Pillar = { tab: string; eyebrow: string; title: string; copy: string; points: string[]; href: string }
 
 export const pillars: Pillar[] = [
@@ -66,15 +55,6 @@ export const pillars: Pillar[] = [
     points: ['AWS & Azure architecture', 'CI/CD pipelines', 'Infrastructure automation', 'Monitoring & observability', 'Security & scaling'],
     href: '/solutions/cloud-devops',
   },
-]
-
-export const industries: [string, string][] = [
-  ['D2C & Consumer Brands', 'Storefronts, retention, and growth tooling for brands selling direct to customers.'],
-  ['SaaS & Startups', 'Product platforms and MVPs built to launch fast and scale cleanly.'],
-  ['Fintech', 'Secure, compliant financial products, dashboards, and integrations.'],
-  ['Healthcare & Health Tech', 'Reliable systems that respect data privacy and clinical workflows.'],
-  ['Logistics & Operations', 'Automation and internal tools that remove operational friction.'],
-  ['Professional Services', 'Client portals, workflow automation, and AI copilots for expert teams.'],
 ]
 
 /* ── Industries & Domains ──────────────────────────────────────────────── */
@@ -302,8 +282,6 @@ export const d2cFluency: [string, string[]][] = [
   ['Operations', ['OMS', 'WMS & 3PL', 'ERP sync', 'Marketplaces', 'Shipping aggregators', 'Returns & exchanges']],
 ]
 
-export const d2cTerms = ['Conversion rate', 'AOV', 'CAC', 'LTV', 'RTO', 'COD → prepaid', 'PDP & PLP', 'Checkout', 'Subscriptions', 'OMS & 3PL', 'Core Web Vitals']
-
 export const d2cProblems: [string, string][] = [
   ['Rising CAC, flat conversion', 'Paid traffic gets more expensive every quarter. A faster store and a smoother checkout make every rupee and dollar of ad spend work harder.'],
   ['A store that slows down the brand', 'Theme limits, app bloat, and slow pages hold back launches and campaigns. We rebuild or go headless where it pays off—and only there.'],
@@ -339,14 +317,6 @@ export const recruitmentRoles: [string, string[]][] = [
   ['Product & Design', ['Product Managers', 'Product Designers', 'UX Researchers', 'Delivery Leads', 'Scrum Masters', 'BAs']],
   ['Engineering Leadership', ['CTO & VP Engineering', 'Engineering Managers', 'Directors', 'Heads of Product', 'Architects', 'Fractional CTOs']],
   ['QA & Support', ['QA Automation', 'SDET', 'Manual QA', 'Release Engineers', 'Support Engineers', 'DevRel']],
-]
-
-export const recruitmentProcess = [
-  ['01', 'Intake & Calibration', 'We align on the role, must-have skills, seniority, budget, and success profile before sourcing begins.'],
-  ['02', 'Targeted Sourcing', 'We tap a pre-vetted network and active outreach to reach candidates who fit—not just those who apply.'],
-  ['03', 'Technical Vetting', 'Every candidate clears an engineering-led screen, skills assessment, and reference checks before you see them.'],
-  ['04', 'Curated Shortlist', 'You receive a short, high-signal shortlist—often within days—not a stack of unqualified resumes.'],
-  ['05', 'Offer & Onboard', 'We manage interviews, salary negotiation, offer coordination, and onboarding—backed by a replacement guarantee.'],
 ]
 
 /* ── Careers ────────────────────────────────────────────────────────────── */

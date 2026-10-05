@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
-import { ArrowUpRight, ChevronRight, Check, Code, Plus, Target, Users, UserPlus, Handshake } from 'lucide-react'
+import { ArrowUpRight, ChevronRight, Check, Code, Target, Users, UserPlus, Handshake } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react'
 
 // Shared entrance variants — a soft fade + slide-up with an eased curve.
@@ -239,52 +239,6 @@ export function TechStack({ groups }: { groups: [string, string[]][] }) {
           </div>
         </motion.div>
       ))}
-    </motion.div>
-  )
-}
-
-// Expertise grid of 3D flip cards. The front shows the title; clicking the card
-// flips it in 3D to reveal the description on the back. Fixed height means no
-// layout shift, and cards stagger in on scroll. Tap again (or another card) to flip back.
-type ExpertiseItem = [string, string]
-
-export function ExpertiseCards({ items }: { items: ExpertiseItem[] }) {
-  const [flipped, setFlipped] = useState<number[]>([])
-  const toggle = (i: number) => setFlipped(f => (f.includes(i) ? f.filter(x => x !== i) : [...f, i]))
-  return (
-    <motion.div
-      className="xp-grid mt-12"
-      variants={container}
-      initial={'hidden'}
-      whileInView={'show'}
-      viewport={{ once: true, amount: 0.15 }}
-    >
-      {items.map(([title, copy], i) => {
-        const isFlipped = flipped.includes(i)
-        return (
-          <motion.button
-            type="button"
-            key={title}
-            variants={item}
-            aria-pressed={isFlipped}
-            className={`xp-card${isFlipped ? ' is-flipped' : ''}`}
-            onClick={() => toggle(i)}
-          >
-            <span className="xp-card-inner">
-              <span className="xp-face xp-front">
-                <span className="xp-index">{String(i + 1).padStart(2, '0')}</span>
-                <span className="xp-title">{title}</span>
-                <span className="xp-hint">Read more <Plus className="size-3.5" /></span>
-              </span>
-              <span className="xp-face xp-back">
-                <span className="xp-back-label">{title}</span>
-                <span className="xp-back-copy">{copy}</span>
-                <span className="xp-hint">Flip back <ChevronRight className="size-3.5 -rotate-180" /></span>
-              </span>
-            </span>
-          </motion.button>
-        )
-      })}
     </motion.div>
   )
 }

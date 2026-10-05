@@ -161,16 +161,11 @@ export default async function SolutionDetail({ params }: { params: Promise<{ slu
           secondary={{ label: 'See what we build', href: '#capabilities' }}
         >
           <p className="svc-panel-label">In this capability</p>
-          <ul className="svc-panel-list">
-            {item.sections.map(([sectionTitle], i) => (
-              <li key={sectionTitle}><span className="svc-panel-idx">{String(i + 1).padStart(2, '0')}</span> {sectionTitle}</li>
-            ))}
-          </ul>
+          <div className="tag-list">{item.items.map(i => <span key={i}>{i}</span>)}</div>
         </SplitHero>
         <section id="capabilities" className="section shell">
           <SectionHeading eyebrow="CAPABILITIES" title="A practical toolkit for the work ahead." />
-          <div className="tag-list large-tags mt-10">{item.items.map(i => <span key={i}>{i}</span>)}</div>
-          <div className="detail-sections mt-20">
+          <div className="detail-sections mt-12">
             {item.sections.map(([title, copy]) => (
               <article key={title}>
                 <p className="eyebrow">{title}</p>

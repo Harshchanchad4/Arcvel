@@ -2,7 +2,6 @@ import Link from 'next/link'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
-import { HireDevelopersBand } from '@/components/hiring-trust'
 import { Faq } from '@/components/faq'
 import { pageMetadata } from '@/lib/metadata'
 import { industryImages } from '@/lib/images'
@@ -119,11 +118,11 @@ export default function D2C() {
           </div>
         </section>
 
-        <HireDevelopersBand />
-
-        <section id="faq" className="section shell">
-          <SectionHeading eyebrow="FAQ" title="Questions D2C founders ask us." />
-          <Faq items={d2cFaqs} />
+        <section id="faq" className="section approach-section">
+          <div className="shell">
+            <SectionHeading eyebrow="FAQ" title="Questions D2C founders ask us." />
+            <Faq items={d2cFaqs} />
+          </div>
         </section>
 
         <CTA title="Running a D2C brand?" copy="Share your store URL. We'll come back with the three changes we'd make first—and what each is likely worth." />

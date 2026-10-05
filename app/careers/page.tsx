@@ -37,14 +37,12 @@ export default function Careers() {
           secondary={{ label: 'Open application', href: 'mailto:business@arcvel.tech?subject=Open%20Application' }}
           trust={['Remote-first', 'Senior-only team', 'Real ownership']}
         >
-          <p className="svc-panel-label">Life at Arcvel</p>
-          <div className="svc-stats">
-            <div className="svc-stat"><strong>Remote</strong><span>Work from anywhere</span></div>
-            <div className="svc-stat"><strong>Senior</strong><span>No junior bench</span></div>
-            <div className="svc-stat"><strong>Async</strong><span>Focus over meetings</span></div>
-            <div className="svc-stat"><strong>Ownership</strong><span>Problems, not tickets</span></div>
-          </div>
-          <p className="svc-panel-flow">Apply <span>→</span> Intro <span>→</span> Deep-dive <span>→</span> Fit <span>→</span> Offer</p>
+          <p className="svc-panel-label">Disciplines we hire for</p>
+          <ul className="svc-panel-list">
+            {['Frontend engineering', 'Backend & APIs', 'Mobile', 'AI & machine learning', 'Data engineering', 'Cloud & DevOps'].map((d, i) => (
+              <li key={d}><span className="svc-panel-idx">{String(i + 1).padStart(2, '0')}</span> {d}</li>
+            ))}
+          </ul>
         </SplitHero>
 
         <section id="why-arcvel" className="section shell">

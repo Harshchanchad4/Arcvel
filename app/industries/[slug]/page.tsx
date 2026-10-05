@@ -56,17 +56,12 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
           secondary={{ label: 'What we build', href: '#build' }}
         >
           <p className="svc-panel-label">What we build</p>
-          <ul className="svc-panel-list">
-            {item.sections.map(([sectionTitle], i) => (
-              <li key={sectionTitle}><span className="svc-panel-idx">{String(i + 1).padStart(2, '0')}</span> {sectionTitle}</li>
-            ))}
-          </ul>
+          <div className="tag-list">{item.items.map(i => <span key={i}>{i}</span>)}</div>
         </SplitHero>
         <section id="build" className="section shell">
           {industryImages[`/industries/${slug}`] && <PhotoBand image={industryImages[`/industries/${slug}`]} caption={item.eyebrow} className="mb-20" />}
           <SectionHeading eyebrow="WHAT WE BUILD" title="Solutions tuned to your domain." />
-          <div className="tag-list large-tags mt-10">{item.items.map(i => <span key={i}>{i}</span>)}</div>
-          <div className="detail-sections mt-20">
+          <div className="detail-sections mt-12">
             {item.sections.map(([title, copy]) => (
               <article key={title}>
                 <p className="eyebrow">{title}</p>

@@ -7,7 +7,6 @@ export type SiteImage = { src: string; alt: string; source: string }
 const unsplash = (id: string) => `https://unsplash.com/photos/${id}`
 
 export const images = {
-  teamCollab: { src: '/images/team-collab.webp', alt: 'Engineering team working together on laptops around a table', source: unsplash('photo-1522071820081-009f0129c71c') },
   teamPlanning: { src: '/images/team-planning.webp', alt: 'Team planning a project with sticky notes on a wall', source: unsplash('photo-1552664730-d307ca884978') },
   teamCafe: { src: '/images/team-cafe.webp', alt: 'Small team collaborating on laptops in a relaxed workspace', source: unsplash('photo-1521737604893-d14cc237f11d') },
   engineersPairing: { src: '/images/engineers-pairing.webp', alt: 'Two developers reviewing code together at a monitor', source: unsplash('photo-1531482615713-2afd69097998') },
