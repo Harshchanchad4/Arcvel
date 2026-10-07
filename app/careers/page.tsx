@@ -9,15 +9,12 @@ import { pageMetadata } from '@/lib/metadata'
 import { images } from '@/lib/images'
 
 export const metadata = pageMetadata(
-  'Careers: Remote Software, AI & Cloud Jobs',
-  'Join a senior-only, remote-first engineering team. Full-stack, AI/LLM, mobile, cloud, and design roles with real ownership and no bureaucracy.',
+  'Careers: Remote Software & AI Engineering Jobs',
+  'Join a remote-first engineering team. Now hiring a Senior Software Engineer, Forward Deployed Engineer, and Software Engineer—real ownership, no bureaucracy.',
   '/careers',
 )
 
 const valueIcons = [Award, Compass, MessageSquare, Rocket, Radar, GraduationCap]
-
-const applyHref = (role: string) =>
-  `mailto:business@arcvel.tech?subject=${encodeURIComponent(`Application: ${role}`)}`
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
@@ -31,22 +28,62 @@ export default function Careers() {
       <main>
         <SplitHero
           eyebrow="CAREERS AT ARCVEL"
-          title="Build a career doing work that actually matters."
-          copy="Arcvel is a senior-only software and AI engineering team. We take on serious problems for ambitious companies—and we hire people who want real ownership, direct communication, and the freedom to do their best work."
+          title="Engineer real products for real clients—and own what you ship."
+          copy="Arcvel is a remote-first software and AI engineering team. We build production systems for ambitious companies, and we hire engineers who want real ownership, direct communication, and senior people to learn from."
           primary={{ label: 'See open roles', href: '#open-roles' }}
-          secondary={{ label: 'Open application', href: 'mailto:business@arcvel.tech?subject=Open%20Application' }}
-          trust={['Remote-first', 'Senior-only team', 'Real ownership']}
+          secondary={{ label: 'General application', href: '/careers/apply' }}
+          trust={['Remote-first', 'Real ownership', 'Senior mentorship']}
         >
-          <p className="svc-panel-label">Disciplines we hire for</p>
+          <p className="svc-panel-label">Now hiring · {careerOpenings.length} open roles</p>
           <ul className="svc-panel-list">
-            {['Frontend engineering', 'Backend & APIs', 'Mobile', 'AI & machine learning', 'Data engineering', 'Cloud & DevOps'].map((d, i) => (
-              <li key={d}><span className="svc-panel-idx">{String(i + 1).padStart(2, '0')}</span> {d}</li>
+            {careerOpenings.map((job, i) => (
+              <li key={job.slug}>
+                <Link href={`/careers/${job.slug}`} className="hiring-panel-link">
+                  <span className="svc-panel-idx">{String(i + 1).padStart(2, '0')}</span> {job.role}
+                  <span className="hiring-panel-meta">{job.experience}</span>
+                </Link>
+              </li>
             ))}
           </ul>
+          <p className="svc-panel-flow">Full-time <span>·</span> Remote <span>·</span> Apply online</p>
         </SplitHero>
 
+        <section id="open-roles" className="section approach-section">
+          <div className="shell">
+            <SectionHeading eyebrow="OPEN ROLES" title="Roles we're hiring for right now." copy="All roles are full-time and remote. Open a role to read the full description and apply—it takes about five minutes." />
+            {careerOpenings.length > 0 ? (
+              <div className="role-list mt-12">
+                {careerOpenings.map(job => (
+                  <Link href={`/careers/${job.slug}`} className="role-card" key={job.slug}>
+                    <div className="role-card-main">
+                      <div className="role-card-meta">
+                        <span className="role-card-team">{job.team}</span>
+                        <span className="role-card-tags"><span>{job.type}</span><span>{job.location}</span><span>{job.experience}</span></span>
+                      </div>
+                      <h3>{job.role}</h3>
+                      <p>{job.summary}</p>
+                    </div>
+                    <span className="role-card-cta">View &amp; apply <ArrowUpRight className="size-4" /></span>
+                  </Link>
+                ))}
+                <div className="role-open-app">
+                  <p><strong>Don&apos;t see your role?</strong> Send a general application—we&apos;re always glad to hear from strong engineers and AI specialists.</p>
+                  <Link href="/careers/apply" className="card-link">General application <ArrowUpRight className="size-4" /></Link>
+                </div>
+              </div>
+            ) : (
+              <div className="roles-empty mt-12">
+                <span className="roles-empty-badge">No open roles right now</span>
+                <h3>We&apos;re not actively hiring—but we&apos;re always talking to great people.</h3>
+                <p>When a role opens up, it starts here. In the meantime, send us a general application telling us what you do and the problems you want to work on. If there&apos;s a fit, we&apos;ll reach out.</p>
+                <Link href="/careers/apply" className="button-primary mt-2 inline-flex min-h-12 items-center rounded-sm px-5 py-3">Send a general application <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>
+              </div>
+            )}
+          </div>
+        </section>
+
         <section id="why-arcvel" className="section shell">
-          <SectionHeading eyebrow="WHY ARCVEL" title="A place built for engineers who want to do their best work." copy="We keep the team senior, the structure flat, and the work meaningful—so the people who build here can focus on craft and outcomes, not process." />
+          <SectionHeading eyebrow="WHY ARCVEL" title="A place built for engineers who want to do their best work." copy="We keep the structure flat and the work meaningful—so the people who build here can focus on craft and outcomes, not process." />
           <div className="why-layout">
             <figure className="photo-band photo-band-tall"><Image src={images.teamCafe.src} alt={images.teamCafe.alt} fill sizes="(max-width: 1024px) 100vw, 480px" className="photo-band-img" /></figure>
             <div className="grid content-center gap-x-8 gap-y-10 sm:grid-cols-2">
@@ -66,57 +103,32 @@ export default function Careers() {
           </div>
         </section>
 
-        <section id="open-roles" className="section approach-section">
+        <section className="section approach-section">
           <div className="shell">
-            <SectionHeading eyebrow="OPEN ROLES" title="Roles we're hiring for right now." copy="We don't have any open positions at the moment—but we're always glad to hear from strong engineers, designers, and AI specialists." />
-            {careerOpenings.length > 0 ? (
-              <div className="mt-12 grid gap-4">
-                {careerOpenings.map(([role, team, type, location, copy]) => (
-                  <article className="role-card" key={role}>
-                    <div className="role-card-main">
-                      <div className="role-card-meta">
-                        <span className="role-card-team">{team}</span>
-                        <span className="role-card-tags"><span>{type}</span><span>{location}</span></span>
-                      </div>
-                      <h3>{role}</h3>
-                      <p>{copy}</p>
-                    </div>
-                    <a href={applyHref(role)} className="card-link role-card-apply">Apply now <ArrowUpRight className="size-4" /></a>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <div className="roles-empty mt-12">
-                <span className="roles-empty-badge">No open roles right now</span>
-                <h3>We're not actively hiring—but we're always talking to great people.</h3>
-                <p>When a role opens up, it starts here. In the meantime, send us an open application telling us what you do and the problems you want to work on. If there's a fit, we'll reach out.</p>
-                <a href="mailto:business@arcvel.tech?subject=Open%20Application" className="button-primary mt-2 inline-flex min-h-12 items-center rounded-sm px-5 py-3">Send an open application <ArrowUpRight className="ml-2 size-4 shrink-0" /></a>
-              </div>
-            )}
+            <SectionHeading eyebrow="HOW WE HIRE" title="A hiring process built to respect your time." copy="No trick puzzles, no endless rounds. A practical conversation about the work you'd actually do—usually wrapped up in a couple of weeks." />
+            <div className="process-grid">
+              {careerProcess.map(([number, title, copy]) => (
+                <article className="process-step" key={number}>
+                  <span className="process-number">{number}</span>
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="section shell">
-          <SectionHeading eyebrow="HOW WE HIRE" title="A hiring process built to respect your time." copy="No trick puzzles, no endless rounds. A practical conversation about the work you'd actually do—usually wrapped up in a couple of weeks." />
-          <div className="process-grid">
-            {careerProcess.map(([number, title, copy]) => (
-              <article className="process-step" key={number}>
-                <span className="process-number">{number}</span>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-              </article>
-            ))}
-          </div>
+        <section id="faq" className="section shell">
+          <SectionHeading eyebrow="FAQ" title="Common questions about working at Arcvel." />
+          <Faq items={careerFaqs} />
         </section>
 
-        <section id="faq" className="section approach-section">
-          <div className="shell">
-            <SectionHeading eyebrow="FAQ" title="Common questions about working at Arcvel." />
-            <Faq items={careerFaqs} />
-          </div>
-        </section>
-
-        <CTA title="Want to build with us?" copy="Send your CV and a short note on the problems you want to work on. Every application is read by an engineer." />
+        <CTA
+          title="Want to build with us?"
+          copy="Pick an open role, or send a general application and tell us the problems you want to work on."
+          action={{ label: 'Apply now', href: '/careers/apply' }}
+          note="Every application is read by an engineer, and you hear back from us either way."
+        />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       </main>
     </SiteShell>

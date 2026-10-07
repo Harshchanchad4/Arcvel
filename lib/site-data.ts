@@ -322,7 +322,7 @@ export const recruitmentRoles: [string, string[]][] = [
 /* ── Careers ────────────────────────────────────────────────────────────── */
 
 export const careerValues: [string, string][] = [
-  ['Senior-only team', 'You work alongside experienced engineers, not a junior bench. Every project is staffed with specialists who own their craft.'],
+  ['Senior engineers to learn from', 'Every project is led by experienced engineers who own their craft—so you get real code review, real mentorship, and high standards from day one.'],
   ['Real ownership', 'You own problems end to end—from the first conversation to production—rather than picking up tickets someone else scoped.'],
   ['Direct communication', 'No layers of account managers or status theatre. You talk to the people doing the work and to the clients you build for.'],
   ['Meaningful work', 'We take on serious software and AI problems for ambitious teams, so the work you ship actually matters to a business.'],
@@ -330,11 +330,112 @@ export const careerValues: [string, string][] = [
   ['Growth without bureaucracy', 'A dedicated learning budget, exposure to modern AI and infra, and a flat structure where good ideas win regardless of title.'],
 ]
 
-// [role, team, type, location, copy]
-export const careerOpenings: [string, string, string, string, string][] = []
+export type CareerOpening = {
+  slug: string
+  role: string
+  team: string
+  type: string
+  location: string
+  experience: string
+  posted: string
+  summary: string
+  stack: string[]
+  responsibilities: string[]
+  requirements: string[]
+  niceToHave: string[]
+}
+
+export const careerOpenings: CareerOpening[] = [
+  {
+    slug: 'senior-software-engineer',
+    role: 'Senior Software Engineer',
+    team: 'Engineering',
+    type: 'Full-time',
+    location: 'Remote',
+    experience: '5+ years',
+    posted: '2026-10-07',
+    stack: ['TypeScript', 'React / Next.js', 'Node · Python · Go', 'PostgreSQL', 'AWS / GCP', 'LLM integrations'],
+    summary: 'Lead the design and delivery of production systems for ambitious clients—owning architecture, code quality, and outcomes from the first conversation to launch.',
+    responsibilities: [
+      'Own features and services end to end: scoping, architecture, implementation, and production rollout.',
+      'Make pragmatic technical decisions across the stack and document the trade-offs clearly.',
+      'Build with AI-assisted workflows and integrate LLM capabilities where they genuinely add value.',
+      'Raise the bar through thoughtful code reviews, pairing, and mentoring other engineers.',
+      'Work directly with client stakeholders to turn ambiguous goals into shipped software.',
+    ],
+    requirements: [
+      '5+ years building and shipping production software, with real ownership of systems in the wild.',
+      'Deep experience with TypeScript and React/Next.js, plus a backend in Node, Python, or Go.',
+      'Solid grasp of system design, relational databases, APIs, and cloud infrastructure (AWS or GCP).',
+      'Clear written communication and comfort working async across time zones.',
+    ],
+    niceToHave: [
+      'Experience shipping LLM-powered features or agentic workflows.',
+      'Background in D2C, e-commerce, or high-traffic consumer products.',
+      'Hands-on Kubernetes, Terraform, or CI/CD pipeline ownership.',
+    ],
+  },
+  {
+    slug: 'forward-deployed-engineer',
+    role: 'Forward Deployed Engineer',
+    team: 'AI & Client Delivery',
+    type: 'Full-time',
+    location: 'Remote',
+    experience: '3+ years',
+    posted: '2026-10-07',
+    stack: ['Python', 'TypeScript', 'OpenAI · Anthropic', 'RAG & evals', 'Agents & tool use', 'Client systems & APIs'],
+    summary: 'Embed with client teams to understand their real problems, then design and ship AI-powered solutions in their environment—part engineer, part technical consultant.',
+    responsibilities: [
+      'Embed with client teams to map workflows, data, and constraints—and find where AI creates real leverage.',
+      'Rapidly prototype, then harden, LLM applications, agents, and integrations inside client systems.',
+      'Own deployments in customer environments: data pipelines, evaluations, security reviews, and rollout.',
+      'Translate between business stakeholders and engineering, keeping scope sharp and outcomes measurable.',
+      'Feed field learnings back into our internal tooling, playbooks, and reusable components.',
+    ],
+    requirements: [
+      '3+ years of software engineering experience, ideally in client-facing or startup environments.',
+      'Strong Python and/or TypeScript, with hands-on experience building on OpenAI, Anthropic, or open models.',
+      'Practical knowledge of RAG, tool use, evaluations, and integrating with third-party APIs and data sources.',
+      'Confident communicator who can run a workshop, write a crisp proposal, and debug production the same week.',
+    ],
+    niceToHave: [
+      'Prior experience as a solutions engineer, consultant, or founding engineer.',
+      'Familiarity with enterprise constraints: SSO, data residency, compliance, and security reviews.',
+      'Willingness to occasionally travel for on-site client kickoffs.',
+    ],
+  },
+  {
+    slug: 'software-engineer',
+    role: 'Software Engineer',
+    team: 'Engineering',
+    type: 'Full-time',
+    location: 'Remote',
+    experience: '2+ years',
+    posted: '2026-10-07',
+    stack: ['TypeScript', 'React / Next.js', 'Node or Python', 'SQL', 'REST / GraphQL', 'Git & CI'],
+    summary: 'Ship high-quality product features across the stack alongside senior engineers—with real ownership from week one and a clear path to growing your scope.',
+    responsibilities: [
+      'Build and ship features across frontend, backend, and integrations for client products.',
+      'Write clean, tested, maintainable code and participate actively in code reviews.',
+      'Use AI-assisted development tools to move fast without sacrificing quality.',
+      'Collaborate closely with senior engineers and designers, taking on more ownership as you grow.',
+    ],
+    requirements: [
+      '2+ years of professional software engineering experience.',
+      'Solid fundamentals in TypeScript/JavaScript and React, plus experience with at least one backend language.',
+      'Comfort working with REST or GraphQL APIs, SQL databases, and Git-based workflows.',
+      'A bias for action, curiosity, and clear written communication.',
+    ],
+    niceToHave: [
+      'Experience with Next.js, Node, or Python services in production.',
+      'Side projects or open-source work involving LLMs or AI tooling.',
+      'Exposure to mobile development (React Native) or cloud platforms.',
+    ],
+  },
+]
 
 export const careerProcess = [
-  ['01', 'Application', 'Send your CV or profile and a short note on the kind of problems you want to work on. Every application is read by an engineer.'],
+  ['01', 'Application', 'Apply for a role with your CV and a short note on why it fits you. Every application is read by an engineer, and you hear back from us either way.'],
   ['02', 'Intro Conversation', 'A relaxed call to understand your experience, what you are looking for, and whether the work and team are a genuine fit.'],
   ['03', 'Technical Deep-Dive', 'A practical, real-world technical conversation or exercise—no trick puzzles, just the kind of work you would actually do here.'],
   ['04', 'Team & Values Fit', 'A conversation about how you work, communicate, and collaborate, so both sides know the day-to-day will click.'],
@@ -343,10 +444,10 @@ export const careerProcess = [
 
 export const careerFaqs: [string, string][] = [
   ['Do you hire fully remote?', 'Yes. We are remote-first and async-friendly. Most of the team works fully remotely across time zones—we optimize for focus and written clarity rather than presence.'],
-  ['Do you hire junior engineers?', 'Our client work is staffed senior-only, so most open roles ask for solid experience. We do occasionally open focused positions for exceptional early-career engineers—if that is you, apply and tell us why.'],
+  ['Do you hire early-career engineers?', 'Our Software Engineer role is open to engineers with 2+ years of professional experience, working alongside and mentored by our senior team. We don’t currently run an internship or graduate program.'],
   ['What does your interview process look like?', 'A short intro conversation, a practical technical deep-dive based on real work (no trick puzzles), and a team-fit conversation—then an offer. The whole process is usually wrapped up in a couple of weeks.'],
   ['What is the tech stack I would work with?', 'It varies by project, but commonly TypeScript, React/Next.js, Node, Python, and Go, with AI work on OpenAI, Anthropic, and open models, and cloud on AWS, GCP, and Kubernetes. We pick the right tool for the problem.'],
-  ['I don’t see a role that fits. Can I still apply?', 'Absolutely. We are always interested in talking to strong engineers, designers, and AI specialists. Send us an open application and tell us what you want to work on—we will reach out if there is a fit.'],
+  ['I don’t see a role that fits. Can I still apply?', 'Absolutely. We are always interested in talking to strong engineers, designers, and AI specialists. Send a general application and tell us what you want to work on—we will reach out if there is a fit.'],
   ['Do you offer contract or freelance work?', 'Yes. Alongside full-time roles we work with contract and freelance specialists for specific projects. Mention your preferred engagement type when you apply.'],
 ]
 

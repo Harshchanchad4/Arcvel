@@ -11,6 +11,7 @@
 // response. Apps Script cold starts can take several seconds, which is why
 // this isn't done inline.
 import { after } from 'next/server'
+import { EMAIL_RE, clientIp, createRateLimiter, isHoneypotHit } from '@/lib/form-guard'
 
 export const dynamic = 'force-dynamic'
 
@@ -21,41 +22,7 @@ const sheetConfig = () => ({
   token: process.env.SHEET_WEBHOOK_TOKEN || '',
 })
 
-// --- Abuse protection ---------------------------------------------------------
-// Server-side rate limit: at most RATE_MAX submissions per IP in RATE_WINDOW_MS.
-// In-memory, so it resets on redeploy/cold start and is per-instance (fine for a
-// low-traffic contact form). For a hard guarantee across serverless instances,
-// swap `hits` for a shared store like Upstash Redis.
-const RATE_MAX = 5
-const RATE_WINDOW_MS = 10 * 60 * 1000 // 10 minutes
-const hits = new Map<string, number[]>()
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now()
-  const recent = (hits.get(ip) || []).filter(t => now - t < RATE_WINDOW_MS)
-  if (recent.length >= RATE_MAX) {
-    hits.set(ip, recent)
-    return true
-  }
-  recent.push(now)
-  hits.set(ip, recent)
-  // Opportunistic cleanup so the map can't grow unbounded across many IPs.
-  if (hits.size > 5000) {
-    for (const [k, v] of hits) if (v.every(t => now - t >= RATE_WINDOW_MS)) hits.delete(k)
-  }
-  return false
-}
-
-// Cloudflare sets cf-connecting-ip itself and overwrites any client-sent value,
-// so it can't be spoofed. x-forwarded-for is client-controlled (Cloudflare only
-// appends to it), so it's a fallback for local dev only.
-function clientIp(request: Request): string {
-  const cf = request.headers.get('cf-connecting-ip')
-  if (cf) return cf.trim()
-  const fwd = request.headers.get('x-forwarded-for')
-  if (fwd) return fwd.split(',').pop()!.trim()
-  return request.headers.get('x-real-ip') || 'unknown'
-}
+const isRateLimited = createRateLimiter(5, 10 * 60 * 1000) // 5 per IP per 10 minutes
 
 type Brief = {
   name: string
@@ -133,9 +100,8 @@ export async function POST(request: Request) {
   // Logged so a misfiring honeypot (e.g. browser autofill) is visible, not silent.
   // Autofill can still copy a real value (e.g. the visitor's email) into it, so a
   // value that matches another field is treated as autofill, not a bot.
-  const gotcha = get('_gotcha')
-  const autofilled = gotcha && Object.entries(data).some(([k, v]) => k !== '_gotcha' && typeof v === 'string' && v.trim() === gotcha)
-  if (gotcha && !autofilled) {
+  const others = Object.entries(data).flatMap(([k, v]) => (k !== '_gotcha' && typeof v === 'string' ? [v] : []))
+  if (isHoneypotHit(get('_gotcha'), others)) {
     console.warn('Contact form: submission dropped by honeypot', { email: get('email') ? '[provided]' : '[none]' })
     return Response.json({ ok: true })
   }
@@ -162,7 +128,7 @@ export async function POST(request: Request) {
   if (!brief.name || !brief.email || !brief.problem) {
     return Response.json({ error: 'Name, email, and project details are required.' }, { status: 400 })
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(brief.email)) {
+  if (!EMAIL_RE.test(brief.email)) {
     return Response.json({ error: 'Please enter a valid email address.' }, { status: 400 })
   }
 
