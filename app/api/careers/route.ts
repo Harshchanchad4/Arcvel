@@ -73,7 +73,7 @@ async function postToSheet(app: Application, cv: Cv): Promise<boolean> {
       signal: AbortSignal.timeout(12000),
     })
     const out = await res.json().catch(() => ({}))
-    if (!res.ok || out.ok === false) {
+    if (!res.ok || out.ok !== true) {
       console.error('Sheet webhook error (application)', res.status, out)
       return false
     }
