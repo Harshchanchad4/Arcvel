@@ -7,10 +7,10 @@
 // The form is multipart (it carries a file). The applicant gets an answer as
 // soon as the input is validated; the upload to Apps Script runs afterwards via
 // `after()` (Cloudflare's waitUntil, up to 30s), so they never wait on it.
+import { Buffer } from 'node:buffer'
 import { after } from 'next/server'
 import { EMAIL_RE, clientIp, createRateLimiter, isHoneypotHit } from '@/lib/form-guard'
-import { CV_MAX_MB, GENERAL_APPLICATION } from '@/lib/careers-config'
-import { careerOpenings } from '@/lib/site-data'
+import { CV_MAX_MB } from '@/lib/careers-config'
 
 export const dynamic = 'force-dynamic'
 
@@ -29,8 +29,6 @@ const CV_TYPES: Record<string, string> = {
   doc: 'application/msword',
   docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 }
-
-const ROLES = new Set([...careerOpenings.map(job => job.role), GENERAL_APPLICATION])
 
 type Application = {
   role: string
@@ -85,14 +83,6 @@ async function postToSheet(app: Application, cv: Cv): Promise<boolean> {
   }
 }
 
-// btoa needs a binary string; building it in chunks avoids blowing the
-// argument limit of String.fromCharCode on multi-megabyte files.
-function toBase64(bytes: Uint8Array): string {
-  let bin = ''
-  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
-  return btoa(bin)
-}
-
 export async function POST(request: Request) {
   if (!sheetConfig().url) {
     return Response.json({ error: 'Could not send your application. Please email it to business@arcvel.tech.' }, { status: 500 })
@@ -133,7 +123,9 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Too many applications from this connection. Please try again later.' }, { status: 429 })
   }
 
-  if (!ROLES.has(app.role)) {
+  // Open roles come from the Roles sheet at build time, so the Worker doesn't
+  // hold the list; any short role name is accepted and recorded as sent.
+  if (!app.role || app.role.length > 120) {
     return Response.json({ error: 'Please choose the role you are applying for.' }, { status: 400 })
   }
   if (!app.name || !app.email || !app.note) {
@@ -160,7 +152,9 @@ export async function POST(request: Request) {
     // Keep the extension but drop anything path-like from the visitor's filename.
     name: `${app.name.replace(/[^\w\- ]+/g, '').trim() || 'Applicant'} - ${app.role} - CV.${ext}`,
     type: CV_TYPES[ext],
-    data: toBase64(new Uint8Array(await file.arrayBuffer())),
+    // Buffer's base64 encoder is native, so even a 5 MB CV stays well inside
+    // the Workers CPU budget (a JS btoa loop over the bytes would not).
+    data: Buffer.from(await file.arrayBuffer()).toString('base64'),
   }
 
   after(() => sendToSheet(app, cv))

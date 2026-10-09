@@ -1,0 +1,57 @@
+// Open roles for the careers pages. They're maintained in the "Roles" tab of
+// the Arcvel Careers Google Sheet and read through its Apps Script web app
+// (docs/careers-sheet-webhook.gs) — at build time only: every careers page is
+// prerendered, so a sheet edit goes live when the site is rebuilt (the sheet's
+// "Arcvel → Publish careers to website" menu triggers that rebuild).
+//
+// If the sheet can't be read (no URL configured, Google down, bad response),
+// the build falls back to `careerOpenings` in site-data, so it never fails or
+// ships an empty careers page by accident.
+import { careerOpenings as fallbackOpenings, type CareerOpening } from '@/lib/site-data'
+
+const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== ''
+const isList = (v: unknown): v is string[] => Array.isArray(v) && v.every(isText)
+
+function isOpening(v: unknown): v is CareerOpening {
+  if (!v || typeof v !== 'object') return false
+  const r = v as Record<string, unknown>
+  return (['slug', 'role', 'team', 'type', 'location', 'experience', 'posted', 'summary'] as const).every(k => isText(r[k]))
+    && /^[a-z0-9-]+$/.test(r.slug as string)
+    && (['stack', 'responsibilities', 'requirements', 'niceToHave'] as const).every(k => isList(r[k]))
+}
+
+async function loadOpenings(): Promise<CareerOpening[]> {
+  const url = process.env.CAREERS_SHEET_WEBHOOK_URL
+  if (!url) {
+    console.warn('[careers] CAREERS_SHEET_WEBHOOK_URL not set; using the roles in lib/site-data.ts')
+    return fallbackOpenings
+  }
+  try {
+    const res = await fetch(`${url}?action=roles`, { cache: 'force-cache', signal: AbortSignal.timeout(20000) })
+    const body = await res.text()
+    let data
+    try {
+      data = JSON.parse(body)
+    } catch {
+      // Apps Script answers with an HTML page when the deployed version has no
+      // doGet (the roles feed) or the web app isn't public.
+      throw new Error(`not JSON (HTTP ${res.status}) — redeploy docs/careers-sheet-webhook.gs as a new version`)
+    }
+    if (!res.ok || data?.ok !== true || !Array.isArray(data.roles)) throw new Error(`unexpected response (HTTP ${res.status}): ${JSON.stringify(data).slice(0, 200)}`)
+    const roles = (data.roles as unknown[]).filter(isOpening)
+    if (roles.length !== data.roles.length) console.warn(`[careers] ignored ${data.roles.length - roles.length} malformed role(s) from the sheet`)
+    if (Array.isArray(data.skipped) && data.skipped.length) console.warn('[careers] rows skipped in the sheet:', data.skipped)
+    console.log(`[careers] ${roles.length} open role(s) from the Roles sheet`)
+    return roles
+  } catch (err) {
+    console.warn(`[careers] could not read the Roles sheet; using the roles in lib/site-data.ts. ${err instanceof Error ? err.message : err}`)
+    return fallbackOpenings
+  }
+}
+
+// One fetch per build process, shared by every page that lists roles.
+let openings: Promise<CareerOpening[]> | undefined
+export function getCareerOpenings(): Promise<CareerOpening[]> {
+  return (openings ??= loadOpenings())
+}
+

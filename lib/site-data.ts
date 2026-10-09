@@ -345,6 +345,8 @@ export type CareerOpening = {
   niceToHave: string[]
 }
 
+// Fallback only: the live roles come from the Roles tab of the Arcvel Careers
+// sheet (see lib/careers.ts). These are used when the sheet can't be read.
 export const careerOpenings: CareerOpening[] = [
   {
     slug: 'senior-software-engineer',

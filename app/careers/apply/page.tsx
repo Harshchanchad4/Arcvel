@@ -1,7 +1,7 @@
 import { SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { ApplicationForm } from '@/components/application-form'
-import { careerOpenings } from '@/lib/site-data'
+import { getCareerOpenings } from '@/lib/careers'
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata = pageMetadata(
@@ -10,7 +10,8 @@ export const metadata = pageMetadata(
   '/careers/apply',
 )
 
-export default function CareersApply() {
+export default async function CareersApply() {
+  const careerOpenings = await getCareerOpenings()
   return (
     <SiteShell>
       <main>
