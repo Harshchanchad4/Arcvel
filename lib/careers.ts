@@ -55,3 +55,11 @@ export function getCareerOpenings(): Promise<CareerOpening[]> {
   return (openings ??= loadOpenings())
 }
 
+// Short public reference for a role (e.g. "ARC-4821"), shown on cards and the
+// role page. Derived from the slug so it stays the same across rebuilds and
+// doesn't change when roles are reordered in the sheet.
+export function jobCode(slug: string): string {
+  let h = 0
+  for (const c of slug) h = (h * 31 + c.charCodeAt(0)) >>> 0
+  return `ARC-${1000 + (h % 9000)}`
+}

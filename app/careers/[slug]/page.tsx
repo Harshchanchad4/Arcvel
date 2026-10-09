@@ -1,31 +1,44 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Briefcase, Check, Clock, Layers, MapPin } from 'lucide-react'
 import { SectionHeading, SiteShell } from '@/components/site'
-import { SplitHero } from '@/components/motion-sections'
 import { ApplicationForm } from '@/components/application-form'
-import { careerOpenings, careerProcess } from '@/lib/site-data'
+import { CareersClosing } from '@/components/careers-closing'
+import { JobCard } from '@/components/job-card'
+import { careerProcess } from '@/lib/site-data'
+import { getCareerOpenings, jobCode } from '@/lib/careers'
 import { pageMetadata } from '@/lib/metadata'
 
-const findJob = (slug: string) => careerOpenings.find(job => job.slug === slug)
+const findJob = async (slug: string) => (await getCareerOpenings()).find(job => job.slug === slug)
+
+// Only roles open at build time get a page; anything else is a 404 rather than
+// a runtime render (pages are served prebuilt from Workers static assets).
+export const dynamicParams = false
 
 export async function generateStaticParams() {
-  return careerOpenings.map(job => ({ slug: job.slug }))
+  return (await getCareerOpenings()).map(job => ({ slug: job.slug }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const job = findJob(slug)
+  const job = await findJob(slug)
   if (!job) return pageMetadata('Careers', 'Open roles at Arcvel.', '/careers')
   return pageMetadata(`${job.role} (${job.location}) — Careers`, job.summary, `/careers/${job.slug}`)
 }
 
 export default async function CareerRole({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const job = findJob(slug)
+  const job = await findJob(slug)
   if (!job) notFound()
 
-  const otherRoles = careerOpenings.filter(other => other.slug !== job.slug)
+  const openings = await getCareerOpenings()
+  const code = jobCode(job.slug)
+  const posted = new Date(job.posted).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+  const similarRoles = openings
+    .map((other, index) => ({ other, index }))
+    .filter(({ other }) => other.slug !== job.slug)
+    .slice(0, 3)
+  const facts = [['Team', job.team], ['Location', job.location], ['Type', job.type], ['Experience', job.experience], ['Posted', posted]]
 
   const jobPostingJsonLd = {
     '@context': 'https://schema.org',
@@ -42,38 +55,74 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
   return (
     <SiteShell>
       <main>
-        <SplitHero
-          eyebrow={`CAREERS · ${job.team.toUpperCase()}`}
-          title={job.role}
-          copy={job.summary}
-          primary={{ label: 'Apply for this role', href: '#apply' }}
-          secondary={{ label: 'All open roles', href: '/careers#open-roles' }}
-          trust={[job.type, job.location, job.experience]}
-        >
-          <p className="svc-panel-label">Role at a glance</p>
-          <dl className="role-facts">
-            {[['Team', job.team], ['Type', job.type], ['Location', job.location], ['Experience', job.experience]].map(([label, value]) => (
-              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-            ))}
-          </dl>
-          <p className="svc-panel-label mt-6">You'll work with</p>
-          <div className="tag-list">{job.stack.map(s => <span key={s}>{s}</span>)}</div>
-        </SplitHero>
-
-        <section className="section shell">
-          <SectionHeading eyebrow="THE ROLE" title="What the work looks like." copy="Here's what you'd own, what we look for, and what would give you a head start. If you match most of it, apply—nobody matches every line." />
-          <div className="role-detail-grid">
-            {([
-              ["What you'll do", job.responsibilities],
-              ["What we're looking for", job.requirements],
-              ['Nice to have', job.niceToHave],
-            ] as const).map(([heading, items]) => (
-              <article className="role-detail-block" key={heading}>
-                <h3>{heading}</h3>
-                <ul>{items.map(item => <li key={item}><Check className="size-4 shrink-0" aria-hidden="true" /> {item}</li>)}</ul>
-              </article>
-            ))}
+        <section className="careers-hero job-hero">
+          <span className="careers-watermark" aria-hidden="true">arcvel</span>
+          <div className="shell">
+            <Link href="/careers#open-roles" className="job-back"><ArrowLeft className="size-4" aria-hidden="true" /> All open roles</Link>
+            <p className="careers-kicker">OPEN ROLE <span>/</span> <em>{code}</em></p>
+            <h1>{job.role}</h1>
+            <ul className="job-chips">
+              <li><MapPin className="size-4" aria-hidden="true" />{job.location}</li>
+              <li><Briefcase className="size-4" aria-hidden="true" />{job.type}</li>
+              <li><Layers className="size-4" aria-hidden="true" />{job.team}</li>
+              <li><Clock className="size-4" aria-hidden="true" />{job.experience}</li>
+            </ul>
+            <p className="careers-lede">{job.summary}</p>
+            <div className="careers-hero-actions">
+              <a href="#apply" className="button-primary inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3">Apply for this role <ArrowUpRight className="size-4" /></a>
+              <Link href="/careers#open-roles" className="careers-ghost-link">See other roles <ArrowUpRight className="size-4" /></Link>
+            </div>
           </div>
+        </section>
+
+        <section className="shell job-body">
+          <div className="job-main">
+            <article className="job-panel">
+              <h2 className="job-panel-title">About the role</h2>
+              <p className="job-panel-lede">{job.summary}</p>
+              <p className="job-panel-note">Here&apos;s what you&apos;d own, what we look for, and what would give you a head start. If you match most of it, apply—nobody matches every line.</p>
+            </article>
+
+            <article className="job-panel">
+              <h2 className="job-panel-title">What you&apos;ll do</h2>
+              <ol className="job-numbered">
+                {job.responsibilities.map((item, i) => (
+                  <li key={item}><span>{String(i + 1).padStart(2, '0')}</span><p>{item}</p></li>
+                ))}
+              </ol>
+            </article>
+
+            <article className="job-panel">
+              <h2 className="job-panel-title">What we&apos;re looking for</h2>
+              <ul className="job-bullets">{job.requirements.map(item => <li key={item}>{item}</li>)}</ul>
+            </article>
+
+            <article className="job-panel">
+              <h2 className="job-panel-title">Nice to have</h2>
+              <ul className="job-bullets">{job.niceToHave.map(item => <li key={item}>{item}</li>)}</ul>
+            </article>
+
+            <article className="job-panel">
+              <h2 className="job-panel-title">You&apos;ll work with</h2>
+              <div className="job-stack">{job.stack.map(s => <span key={s}>{s}</span>)}</div>
+            </article>
+          </div>
+
+          <aside className="job-snapshot" aria-label="Role snapshot">
+            <p className="job-snapshot-label">Role snapshot <span>{code}</span></p>
+            <h2>{job.role}</h2>
+            <dl>
+              {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+            </dl>
+            <a href="#apply" className="button-primary flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3">Apply for this role <ArrowUpRight className="size-4" /></a>
+            <Link href="/careers#open-roles" className="job-snapshot-secondary">See other roles</Link>
+            <ul className="job-snapshot-points">
+              <li><Check className="size-4" aria-hidden="true" /> Takes about five minutes</li>
+              <li><Check className="size-4" aria-hidden="true" /> Read by an engineer</li>
+              <li><Check className="size-4" aria-hidden="true" /> A reply either way</li>
+            </ul>
+            <p className="job-snapshot-help">Questions about the role? <Link href="/contact">Get in touch</Link></p>
+          </aside>
         </section>
 
         <section className="section approach-section">
@@ -94,7 +143,7 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
         <section id="apply" className="section shell apply-section">
           <div className="mx-auto max-w-3xl">
             <div className="text-center">
-              <p className="eyebrow justify-center">APPLY</p>
+              <p className="eyebrow justify-center">APPLY · {code}</p>
               <h2 className="mt-4 text-balance text-[clamp(1.5rem,2.4vw,2.1rem)] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground">Apply for {job.role}.</h2>
               <p className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground">Takes about five minutes. Attach your CV and tell us briefly why this role fits—an engineer reads every application.</p>
             </div>
@@ -102,23 +151,18 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
           </div>
         </section>
 
-        {otherRoles.length > 0 && (
+        {similarRoles.length > 0 && (
           <section className="section shell pt-0">
-            <p className="eyebrow">OTHER OPEN ROLES</p>
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
-              {otherRoles.map(other => (
-                <Link href={`/careers/${other.slug}`} className="role-link-card" key={other.slug}>
-                  <span className="role-card-team">{other.team}</span>
-                  <h3>{other.role}</h3>
-                  <span className="role-card-tags"><span>{other.location}</span><span>{other.experience}</span></span>
-                  <ArrowUpRight className="role-link-arrow size-5" aria-hidden="true" />
-                </Link>
+            <SectionHeading eyebrow="SIMILAR ROLES" title="Other roles you might like." action={{ label: 'All open roles', href: '/careers#open-roles' }} />
+            <div className="job-grid">
+              {similarRoles.map(({ other, index }) => (
+                <JobCard key={other.slug} index={index} job={{ slug: other.slug, code: jobCode(other.slug), role: other.role, team: other.team, type: other.type, location: other.location, experience: other.experience, summary: other.summary }} />
               ))}
             </div>
-            <Link href="/careers" className="card-link mt-8"><ArrowLeft className="size-4" /> Back to careers</Link>
           </section>
         )}
 
+        <CareersClosing title="Ready to apply?" copy={`Apply for ${job.role} in about five minutes, or browse the other roles we're hiring for.`} applyHref="#apply" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingJsonLd) }} />
       </main>
     </SiteShell>
