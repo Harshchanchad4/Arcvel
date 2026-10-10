@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, ChevronDown, ChevronRight, Menu, X, Sparkles, Code2, Smartphone, Cloud, Landmark, HeartPulse, Layers, ShoppingCart, Truck, Briefcase, type LucideIcon } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, Menu, X, Sparkles, Code2, Smartphone, Cloud, Landmark, HeartPulse, Layers, ShoppingCart, Truck, Briefcase, type LucideIcon } from 'lucide-react'
 import { solutionLinks, industryLinks } from '@/lib/site-data'
 import type { SiteImage } from '@/lib/images'
 
@@ -140,7 +140,17 @@ export function CTA({ title='Tell us what you’re working on.', copy='A few lin
 // caption — used to give text-heavy pages a real visual anchor.
 export function PhotoBand({ image, caption, className = '' }: { image: SiteImage; caption?: string; className?: string }) { return <figure className={`photo-band ${className}`}><Image src={image.src} alt={image.alt} fill sizes="(max-width: 1200px) 100vw, 1160px" className="photo-band-img" />{caption && <figcaption>{caption}</figcaption>}</figure> }
 
-export function CardGrid({ items }: { items: { title: string; copy: string; href?: string; label?: string; cta?: string; image?: SiteImage }[] }) { return <div className="grid gap-4 md:grid-cols-2">{items.map((item, i) => <article className="capability-card" key={item.title}>{item.image && <span className="card-media"><Image src={item.image.src} alt={item.image.alt} fill sizes="(max-width: 768px) 100vw, 560px" /></span>}<div className="capability-head"><p className="eyebrow">{item.label || 'ENGINEERING CAPABILITY'}</p><span className="capability-number">{String(i + 1).padStart(2, '0')}</span></div><h3>{item.title}</h3><p className="card-copy">{item.copy}</p>{item.href && <Link href={item.href} className="card-link">{item.cta || 'Explore capability'} <ChevronRight className="size-4" /></Link>}</article>)}</div> }
+// A grid of cards. With a link, the whole card is clickable; three across when
+// there are enough items to fill the rows.
+export function CardGrid({ items }: { items: { title: string; copy: string; href?: string; label?: string; cta?: string; image?: SiteImage }[] }) {
+  const cols = items.length % 3 === 0 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2'
+  return <div className={`grid gap-5 ${cols}`}>{items.map(item => {
+    const body = <>{item.image && <span className="card-media"><Image src={item.image.src} alt={item.image.alt} fill sizes="(max-width: 768px) 100vw, 420px" /></span>}<h3>{item.title}</h3><p className="card-copy">{item.copy}</p>{item.href && <span className="card-link">{item.cta || 'Learn more'} <ArrowRight className="size-4" /></span>}</>
+    return item.href
+      ? <Link href={item.href} className="capability-card is-link" key={item.title}>{body}</Link>
+      : <article className="capability-card" key={item.title}>{body}</article>
+  })}</div>
+}
 
 // Note: .faq-item is intentionally excluded — the Faq component manages its own
 // reveal in React state so open/close re-renders don't wipe an imperatively-added class.

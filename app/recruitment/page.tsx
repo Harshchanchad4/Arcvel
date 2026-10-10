@@ -29,16 +29,7 @@ export default function Recruitment() {
           primary={{ label: 'Request engineers', href: '/contact' }}
           secondary={{ label: 'See how we verify', href: '#verification' }}
           trust={['Engineer-verified', 'Reference-checked', 'Replacement guarantee']}
-        >
-          <p className="svc-panel-label">Talent snapshot</p>
-          <div className="svc-stats">
-            <div className="svc-stat"><strong>2–4</strong><span>Weeks to fill a role</span></div>
-            <div className="svc-stat"><strong>Days</strong><span>To a curated shortlist</span></div>
-            <div className="svc-stat"><strong>Global</strong><span>Hours that overlap yours</span></div>
-            <div className="svc-stat"><strong>Backed</strong><span>Replacement guarantee</span></div>
-          </div>
-          <p className="svc-panel-flow">Calibrate <span>→</span> Source <span>→</span> Vet <span>→</span> Shortlist <span>→</span> Onboard</p>
-        </SplitHero>
+        />
 
         <section id="roles" className="section shell">
           <PhotoBand image={images.engineersPairing} caption="Vetted by engineers, not keyword filters" className="mb-20" />

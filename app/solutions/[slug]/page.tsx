@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowUpRight, Check } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import { CTA, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { Faq } from '@/components/faq'
@@ -21,8 +21,8 @@ type Solution = {
 
 const data: Record<string, Solution> = {
   'ai-automation': {
-    title: 'AI agents that understand, decide, and act.',
-    copy: 'AI agents are our core specialty. We design and ship production-grade autonomous agents, multi-agent systems, copilots, and RAG pipelines on OpenAI, Anthropic, and open-source models—with evaluation, guardrails, and observability engineered in from day one.',
+    title: 'AI agent development for real business workflows.',
+    copy: 'We build AI agents, copilots, and retrieval (RAG) systems on OpenAI, Anthropic, and open-source models. Each one ships with evals, guardrails, and logging, so you can trust it in production, not just in a demo.',
     eyebrow: 'AI AGENTS & AGENTIC AUTOMATION',
     seoTitle: 'AI Agent Development & Automation Services',
     seoDescription: 'AI agent development: production-grade multi-agent systems, RAG pipelines, and LLM copilots on OpenAI, Anthropic, and open models—with evals and guardrails.',
@@ -34,7 +34,7 @@ const data: Record<string, Solution> = {
       ['Reliability & safety', 'Every agent ships with evaluation suites, guardrails, permission boundaries, and observability—so you can trust what it does in production, not just in a demo.'],
     ],
     outcomesTitle: 'What you get from an AI agent engagement.',
-    outcomesCopy: 'A production system, not a proof of concept—scoped around the workflow you actually need automated.',
+    outcomesCopy: 'A production system, not a proof of concept, scoped around the workflow you actually need automated.',
     outcomes: ['A scoped agent architecture mapped to a real workflow, not a generic chatbot', 'Production deployment with logging, guardrails, and permission boundaries', 'An evaluation suite so you can measure accuracy and regressions over time', 'Human-in-the-loop controls for anything that shouldn’t run fully autonomous', 'Documentation your team can use to extend or hand off the system', 'A clear view of model, hosting, and inference cost before you commit'],
     faqs: [
       ['How is this different from just calling the OpenAI or Anthropic API?', 'Calling a model API is the easy part. The work is in retrieval quality, tool-use design, memory, evaluation, guardrails, and the orchestration that turns a single prompt into a reliable multi-step agent your team can trust in production.'],
@@ -44,8 +44,8 @@ const data: Record<string, Solution> = {
     ],
   },
   'software-engineering': {
-    title: 'Software engineered for today—and designed for what’s next.',
-    copy: 'Build durable digital products with a team that can think across product, frontend, backend, integrations, testing, and deployment.',
+    title: 'Custom software and API development that holds up as you grow.',
+    copy: 'SaaS platforms, portals, internal tools, and the APIs behind them. One senior team covers product, frontend, backend, integrations, testing, and deployment.',
     eyebrow: 'SOFTWARE ENGINEERING',
     seoTitle: 'Custom Software & Web App Development',
     seoDescription: 'SaaS platforms, web applications, APIs, and backend systems built with React, Next.js, TypeScript, Node.js, and Python by a senior engineering team.',
@@ -66,8 +66,8 @@ const data: Record<string, Solution> = {
     ],
   },
   mobile: {
-    title: 'Mobile products people actually want to use.',
-    copy: 'Create focused, reliable mobile experiences that connect cleanly to the systems behind them and stay maintainable as the product grows.',
+    title: 'iOS and Android app development, from first build to the app stores.',
+    copy: 'Cross-platform or native mobile apps, connected cleanly to your APIs, sign-in, and payments, and built so they stay easy to change as the product grows.',
     eyebrow: 'MOBILE ENGINEERING',
     seoTitle: 'Mobile App Development: iOS, Android & Flutter',
     seoDescription: 'React Native, Flutter, iOS, and Android app development with clean API integration, authentication, payments, and confident store deployment.',
@@ -78,7 +78,7 @@ const data: Record<string, Solution> = {
       ['Release with confidence', 'Testing, observability, and store deployment are part of shipping—not an afterthought.'],
     ],
     outcomesTitle: 'What you get from a mobile engagement.',
-    outcomesCopy: 'A shipped app in the store—backed by the APIs, auth, and payments it actually depends on.',
+    outcomesCopy: 'A shipped app in the store, backed by the APIs, sign-in, and payments it depends on.',
     outcomes: ['A native-feeling app built in React Native, Flutter, or fully native where it matters', 'Authentication, payments, and push notifications wired to real providers, not stubs', 'API and backend integration handled as part of the same engagement', 'App Store and Google Play submission managed end-to-end', 'Crash reporting and analytics in place before launch, not after an incident', 'A maintenance plan so OS updates don’t quietly break the app'],
     faqs: [
       ['Should we build native or cross-platform?', 'React Native or Flutter cover most product needs with one codebase across iOS and Android. We move to native only when a feature genuinely requires it—we’ll tell you plainly if that’s your situation instead of defaulting to it.'],
@@ -88,8 +88,8 @@ const data: Record<string, Solution> = {
     ],
   },
   'cloud-devops': {
-    title: 'Infrastructure that keeps your product moving.',
-    copy: 'Bring engineering and infrastructure together with secure delivery pipelines, observable systems, and cloud architecture built around the product.',
+    title: 'Cloud and DevOps services that make shipping safe and routine.',
+    copy: 'Cloud architecture on AWS, GCP, or Azure, deployment pipelines, and monitoring, built around your product so releases are quick, safe, and repeatable.',
     eyebrow: 'CLOUD & DEVOPS',
     seoTitle: 'Cloud & DevOps Services: AWS, CI/CD, Kubernetes',
     seoDescription: 'Cloud and DevOps services: secure CI/CD pipelines, Terraform infrastructure, Kubernetes, monitoring, and scalable AWS and Azure architecture.',
@@ -164,23 +164,19 @@ export default async function SolutionDetail({ params }: { params: Promise<{ slu
           <div className="tag-list">{item.items.map(i => <span key={i}>{i}</span>)}</div>
         </SplitHero>
         <section id="capabilities" className="section shell">
-          <SectionHeading eyebrow="CAPABILITIES" title="A practical toolkit for the work ahead." />
-          <div className="detail-sections mt-12">
+          <SectionHeading title="What we build and how" />
+          <div className="home-services home-services-2">
             {item.sections.map(([title, copy]) => (
-              <article key={title}>
-                <p className="eyebrow">{title}</p>
-                <p>{copy}</p>
-              </article>
+              <div className="home-service reveal" key={title}><h3>{title}</h3><p>{copy}</p></div>
             ))}
           </div>
         </section>
         <section className="section approach-section">
           <div className="shell pillars-panel">
             <div className="pillars-panel-main">
-              <p className="eyebrow">WHAT YOU GET</p>
-              <h3>{item.outcomesTitle}</h3>
+              <h2 className="solution-outcomes-title">{item.outcomesTitle}</h2>
               <p className="pillars-copy">{item.outcomesCopy}</p>
-              <Link href="/contact" className="card-link">Talk to an engineer <ArrowUpRight className="size-4" /></Link>
+              <Link href="/contact" className="home-text-link">Talk to an engineer <ArrowRight className="size-4" /></Link>
             </div>
             <ul className="pillars-points">
               {item.outcomes.map(pt => (
@@ -190,10 +186,10 @@ export default async function SolutionDetail({ params }: { params: Promise<{ slu
           </div>
         </section>
         <section className="section shell">
-          <SectionHeading eyebrow="COMMON QUESTIONS" title={`Questions about ${item.eyebrow.toLowerCase()}.`} />
+          <SectionHeading title="Common questions" />
           <Faq items={item.faqs} />
         </section>
-        <CTA title="Ready to explore the opportunity?" copy="Bring us the problem. We will help you find the right technical path." />
+        <CTA />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       </main>

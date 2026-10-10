@@ -21,15 +21,7 @@ export default function Work() {
           copy="Selected client projects—the problem, the approach, and the stack. Want to see work relevant to yours? Ask for a walkthrough on an intro call."
           primary={{ label: 'Start a Project', href: '/contact' }}
           secondary={{ label: 'See engagements', href: '#work' }}
-        >
-          <p className="svc-panel-label">Where our clients work</p>
-          <ul className="svc-panel-list">
-            <li><span className="svc-panel-idx">01</span> D2C &amp; e-commerce brands</li>
-            <li><span className="svc-panel-idx">02</span> AI &amp; agentic automation</li>
-            <li><span className="svc-panel-idx">03</span> SaaS &amp; platform builds</li>
-            <li><span className="svc-panel-idx">04</span> Restaurants &amp; food delivery</li>
-          </ul>
-        </SplitHero>
+        />
 
         <section id="work" className="section shell">
           <SectionHeading eyebrow="OUR SPECIALTY" title="D2C brands are where we do our deepest work." copy="Storefronts, checkout, retention, and the operations behind them—engineered to convert and scale. Alongside commerce, we build AI, SaaS, and restaurant ordering systems for ambitious teams." />

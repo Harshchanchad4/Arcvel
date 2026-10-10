@@ -195,7 +195,7 @@ export function SplitHero({ eyebrow, title, copy, primary, secondary, trust, wat
   children?: ReactNode
 }) {
   return (
-    <section className="svc-hero shell">
+    <section className={`svc-hero shell${children ? '' : ' svc-hero-single'}`}>
       {watermark && <Watermark />}
       <div className="svc-hero-copy">
         <p className="eyebrow enter" style={enter(0)}><span className="pulse-dot" /> {eyebrow}</p>

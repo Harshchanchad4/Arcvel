@@ -1,52 +1,65 @@
 import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
-import { processSteps } from '@/lib/site-data'
 import { pageMetadata } from '@/lib/metadata'
 import { images } from '@/lib/images'
 
-export const metadata = pageMetadata('About Us: AI-Native Engineering Company', 'Arcvel is an AI-native engineering company with deep D2C experience—building custom software and embedding engineers in product teams worldwide.', '/about')
+export const metadata = pageMetadata('About Arcvel: Senior Software & AI Engineering Team', 'Arcvel is a senior engineering team building Shopify storefronts, AI agents, and web platforms for D2C brands and product companies, as projects or as engineers who join your team.', '/about')
+
+// How every engagement runs, from first call to after launch.
+const method = [
+  { title: 'Understand', copy: 'We start with the business problem and the numbers it affects, not the tech stack.' },
+  { title: 'Plan', copy: 'You get the architecture, team, timeline, and cost range in writing.' },
+  { title: 'Build', copy: 'Short cycles with working software you can try, demoed every week or two.' },
+  { title: 'Ship', copy: 'Tested, documented, deployed, and handed over so your team can run it.' },
+  { title: 'Improve', copy: 'After launch we measure real usage and fix what matters most next.' },
+]
+
+const standards = [
+  ['Clear milestones', 'You always know what ships next and when.'],
+  ['Direct line to engineers', 'You talk to the people writing the code, not a go-between.'],
+  ['Risks raised early', 'We flag technical risks before they affect your timeline.'],
+  ['Regular demos', 'Working software you can click through, not slide decks.'],
+  ['Decisions in writing', 'Key technical choices are documented so nothing gets lost.'],
+  ['Honest progress', 'Updates say what is done, what is late, and why.'],
+]
 
 export default function About() {
   return (
     <SiteShell>
       <main>
-        <SplitHero watermark
+        <SplitHero
           eyebrow="ABOUT ARCVEL"
-          title="An AI-native engineering company, built for custom work."
-          copy="Arcvel is a team of AI-native engineers with deep D2C experience. We take on custom software projects end to end—and our engineers also join product teams at companies around the world."
-          primary={{ label: 'Start a Project', href: '/contact' }}
-          secondary={{ label: 'See our method', href: '#method' }}
-        >
-          <p className="svc-panel-label">Arcvel at a glance</p>
-          <div className="svc-stats">
-            <div className="svc-stat"><strong>6</strong><span>Disciplines under one roof</span></div>
-            <div className="svc-stat"><strong>0</strong><span>Junior bench</span></div>
-            <div className="svc-stat"><strong>Global</strong><span>US &amp; EU-friendly hours</span></div>
-            <div className="svc-stat"><strong>Day 1</strong><span>Ownership</span></div>
-          </div>
-        </SplitHero>
+          title="A senior engineering team for D2C brands and product companies."
+          copy="Arcvel builds Shopify storefronts, AI agents, and web platforms. Clients hand us whole projects, or add our engineers to their own teams. Either way, the people doing the work are senior and use AI tools throughout."
+          primary={{ label: 'Start a project', href: '/contact' }}
+          secondary={{ label: 'How we work', href: '#method' }}
+        />
 
         <section id="who-we-are" className="section shell">
-          <SectionHeading eyebrow="WHO WE ARE" title="Senior engineers who work AI-native." copy="Our engineers span frontend, backend, mobile, AI, data, and DevOps—and use AI throughout the work to research, prototype, review, and test faster, without giving up engineering judgment. D2C commerce is where we go deepest; custom builds are what we love most." />
+          <SectionHeading title="Who we are" copy="Our engineers cover frontend, backend, mobile, AI, data, and DevOps. We use AI to research, prototype, review, and test faster, and keep engineering judgment with people. E-commerce is where we go deepest." />
           <PhotoBand image={images.teamPlanning} className="mt-12" />
         </section>
 
-        <section id="method" className="section approach-section">
+        <section id="method" className="section home-process">
           <div className="shell">
-            <SectionHeading eyebrow="THE ARCVEL METHOD" title="Five stages of software delivery. One accountable team." />
-            <div className="detail-sections process-detail mt-12">
-              {processSteps.map(([n, title, copy]) => (
-                <article key={n}><span className="process-number">{n}</span><div><h3>{title}</h3><p>{copy}</p></div></article>
+            <SectionHeading title="How we work" copy="The same five steps on every project, whether it is a storefront, an AI agent, or a platform rebuild." />
+            <ol className="home-steps home-steps-5">
+              {method.map((st, i) => (
+                <li key={st.title} className="reveal">
+                  <span className="home-step-num">{i + 1}</span>
+                  <h3>{st.title}</h3>
+                  <p>{st.copy}</p>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
         <section id="communication" className="section shell">
-          <SectionHeading eyebrow="OUR COMMUNICATION STANDARD" title="No surprises. No black boxes." copy="Clear, consistent communication is part of how we deliver software—so you always know where your project stands." />
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {[['Clear milestones', 'Defined project milestones so you always know what ships next.'], ['Direct communication', 'Talk directly to the engineers building your software.'], ['Proactive risk reporting', 'We flag technical risks early, before they affect your timeline.'], ['Regular demos', 'See working software in regular demos, not just status updates.'], ['Written decisions', 'Key technical decisions documented in writing for full traceability.'], ['Transparent progress', 'Track real progress with honest, visible project updates.']].map(([title, copy]) => (
-              <article className="profile-card" key={title}><h3>{title}</h3><p>{copy}</p></article>
+          <SectionHeading title="How we keep you informed" copy="Good engineering is only half the job. The other half is never leaving you guessing." />
+          <div className="home-services">
+            {standards.map(([title, copy]) => (
+              <div className="home-service reveal" key={title}><h3>{title}</h3><p>{copy}</p></div>
             ))}
           </div>
         </section>

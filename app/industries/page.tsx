@@ -11,26 +11,19 @@ export default function Industries() {
     <SiteShell>
       <main>
         <SplitHero
-          eyebrow="INDUSTRIES & DOMAINS"
-          title="Software and AI expertise, adapted to the industries we know best."
-          copy="D2C brands are our primary focus—conversion, retention, and sale-day scale are where we do our deepest work. We bring the same domain-aware engineering to fintech compliance, healthcare privacy, and the other industries we know well."
-          primary={{ label: 'Discuss your domain', href: '/contact' }}
-          secondary={{ label: 'Explore industries', href: '#industries' }}
-        >
-          <p className="svc-panel-label">Where we go deep</p>
-          <ul className="svc-panel-list">
-            {industryLinks.map((ind, i) => (
-              <li key={ind.href}><span className="svc-panel-idx">{String(i + 1).padStart(2, '0')}</span> {ind.title}</li>
-            ))}
-          </ul>
-        </SplitHero>
+          eyebrow="INDUSTRIES"
+          title="Software and AI development for the industries we know."
+          copy="Most of our work is with D2C and e-commerce brands. We also build for fintech, healthcare, SaaS, logistics, and professional services, and we start from the rules and constraints each one brings."
+          primary={{ label: 'Discuss your project', href: '/contact' }}
+          secondary={{ label: 'See industries', href: '#industries' }}
+        />
 
         <section id="industries" className="section shell">
-          <SectionHeading eyebrow="WHERE WE GO DEEP" title="D2C first. Five more industries we know deeply." copy="These are the domains where we have shipped the most work—so we start with the constraints that actually matter to your business, not a blank slate." />
-          <div className="mt-12"><CardGrid items={industryLinks.map(i => ({ title: i.title, copy: i.copy, href: i.href, label: 'INDUSTRY', cta: 'Explore industry', image: industryImages[i.href] }))} /></div>
+          <SectionHeading title="Industries we work in" copy="Pick yours to see what we build there, the problems we solve, and how we handle its rules." />
+          <div className="mt-12"><CardGrid items={industryLinks.map(i => ({ title: i.title, copy: i.copy, href: i.href, cta: 'Explore industry', image: industryImages[i.href] }))} /></div>
         </section>
 
-        <CTA title="Work in an industry we should know?" copy="Tell us about your domain. We'll bring engineering that already understands its constraints." />
+        <CTA title="Work in a different industry?" copy="Tell us about your domain and its rules. We will tell you honestly how well we know it." />
       </main>
     </SiteShell>
   )
