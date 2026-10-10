@@ -33,7 +33,7 @@ export const navItems: { label: string; href: string; children?: { title: string
 ]
 
 // Wordmark: "arcvel" with an accelerating, upward curve ending in a dot.
-export function Logo() { return <Link href="/" className="logo-wordmark" aria-label="Arcvel home"><svg className="logo-svg" viewBox="0 0 420 160" aria-hidden="true"><text x="0" y="112" textLength="300" lengthAdjust="spacingAndGlyphs" className="arc-mark-text">arcvel</text><path d="M4 140 Q 340 140 396 26" fill="none" strokeWidth="10" strokeLinecap="round" className="arc-mark-curve" /><circle cx="396" cy="26" r="14" className="arc-mark-dot" /></svg></Link> }
+export function Logo() { return <Link href="/" className="logo-wordmark" aria-label="Arcvel home"><svg className="logo-svg" viewBox="0 0 362 140" aria-hidden="true"><text x="0" y="104" textLength="300" lengthAdjust="spacingAndGlyphs" className="arc-mark-text">arcvel</text><path d="M8 124 Q 306 126 352 54" fill="none" strokeWidth="5" strokeLinecap="round" className="arc-mark-curve" /><circle cx="352" cy="54" r="7" className="arc-mark-dot" /></svg></Link> }
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
