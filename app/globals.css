@@ -516,8 +516,8 @@ a:hover { color: var(--accent); }
 
 /* Wordmark logo: "arcvel" with an upward curve and dot (components/site.tsx) */
 .arc-mark-text { font-family: var(--font-bricolage), var(--font-heading); font-size: 112px; font-weight: 800; fill: #e8ecf3; }
-.arc-mark-curve { stroke: #2f5fe0; }
-.arc-mark-dot { fill: #2f5fe0; transition: transform .35s cubic-bezier(.16,1,.3,1); transform-origin: 352px 54px; transform-box: view-box; }
+.arc-mark-curve { stroke: #4f7cff; }
+.arc-mark-dot { fill: #4f7cff; transition: transform .35s cubic-bezier(.16,1,.3,1); transform-origin: 352px 54px; transform-box: view-box; }
 .logo-wordmark { display: inline-flex; align-items: center; }
 .logo-svg { display: block; width: auto; height: 40px; overflow: visible; }
 .logo-wordmark:hover .arc-mark-dot { transform: translate(4px, -5px); }
@@ -526,5 +526,5 @@ a:hover { color: var(--accent); }
 .svc-hero, .page-hero { position: relative; isolation: isolate; }
 .brand-watermark { position: absolute; right: 0; top: 104px; z-index: -1; font-family: var(--font-heading); font-size: clamp(7rem, 17vw, 15.5rem); font-weight: 800; line-height: .9; letter-spacing: -.06em; color: rgba(106,155,255,.05); pointer-events: none; user-select: none; }
 .careers-hero .brand-watermark { right: max(24px, calc((100vw - 1260px) / 2)); }
-.hero-doors-section .brand-watermark { right: 50%; transform: translateX(50%); top: auto; bottom: -24px; font-size: clamp(8rem, 24vw, 22rem); color: rgba(106,155,255,.035); }
-@media (max-width: 640px) { .brand-watermark { top: 88px; right: -8px; font-size: 6.5rem; } .logo-svg { height: 34px; } .hero-doors-section .brand-watermark { top: auto; bottom: 0; } }
+.hero-doors-section .brand-watermark { right: 50%; transform: translateX(50%); top: 40px; font-size: clamp(8rem, 22vw, 20rem); color: rgba(106,155,255,.06); }
+@media (max-width: 640px) { .brand-watermark { top: 88px; right: -8px; font-size: 6.5rem; } .logo-svg { height: 34px; } .hero-doors-section .brand-watermark { top: 64px; } }
