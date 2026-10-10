@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
-import { ArrowUpRight, ChevronRight, Check, Code, Target, Users, UserPlus, Handshake } from 'lucide-react'
+import { ArrowUpRight, ChevronRight, Check, Target, Users, UserPlus, Handshake } from 'lucide-react'
 import { Watermark } from '@/components/watermark'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react'
 
@@ -22,83 +22,6 @@ const item: Variants = {
 // Motion so they are visible in the server-rendered HTML and never wait on
 // hydration to appear; --i staggers each element.
 const enter = (i: number) => ({ '--i': i } as CSSProperties)
-
-// Section 1 — Hero with two paths: a custom project with us, or our engineers
-// embedded in your team.
-const heroDoors = [
-  {
-    icon: Code,
-    eyebrow: 'CUSTOM DEVELOPMENT',
-    title: 'Build a custom project with us',
-    copy: 'D2C storefronts on Shopify, Fynd, or headless, plus AI agents, web platforms, and cloud—scoped, built, and shipped end to end by our own senior team.',
-    points: ['D2C & e-commerce builds', 'AI agents & automation', 'Web, mobile & cloud'],
-    primary: { label: 'Start a project', href: '/contact' },
-    secondary: { label: 'Explore services', href: '/services' },
-  },
-  {
-    icon: Users,
-    eyebrow: 'DEDICATED ENGINEERS',
-    title: 'Add our engineers to your team',
-    copy: 'Add experienced, AI-native engineers to your product team—working in your tools and your process, with hours that overlap yours, for as long as you need them.',
-    points: ['Dedicated, long-term engineers', 'Engineer-vetted', 'Replacement guarantee'],
-    primary: { label: 'Request engineers', href: '/contact' },
-    secondary: { label: 'How we vet', href: '/recruitment#verification' },
-  },
-]
-
-export function HeroCopy() {
-  return (
-    <div className="hero-doors-wrap">
-      <div className="hero-doors-copy">
-        <p className="eyebrow enter" style={enter(0)}><span className="pulse-dot" /> AI-NATIVE ENGINEERING COMPANY</p>
-        <h1 className="enter" style={enter(1)}><span>Custom software, built AI-native.</span> <span>Engineers who join your team.</span></h1>
-        <p className="hero-lede enter" style={enter(2)}>Arcvel is an AI-native engineering company with deep D2C experience. Bring us a custom project to build end to end—or bring our engineers into your team, wherever in the world you work.</p>
-      </div>
-      <div className="hero-doors">
-        {heroDoors.map(({ icon: Icon, eyebrow, title, copy, points, primary, secondary }, i) => (
-          <article className="hero-door enter" key={eyebrow} style={enter(3 + i)}>
-            <div className="hero-door-head">
-              <span className="hero-door-icon"><Icon className="size-5" aria-hidden="true" /></span>
-              <p className="hero-door-eyebrow">{eyebrow}</p>
-            </div>
-            <h2>{title}</h2>
-            <p>{copy}</p>
-            <ul>{points.map(pt => <li key={pt}><Check aria-hidden="true" />{pt}</li>)}</ul>
-            <div className="hero-door-actions">
-              <Link href={primary.href} className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">{primary.label} <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>
-              <Link href={secondary.href} className="hero-door-link">{secondary.label} <ChevronRight className="size-4" aria-hidden="true" /></Link>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-// Section 2 — Bottom CTA. Animates when scrolled into view.
-export function MotionCTA({ title = 'Have a problem worth solving?', copy = 'Let’s understand it, architect it, and ship the right solution.' }: { title?: string; copy?: string }) {
-  const variants = item
-  return (
-    <section className="cta-section">
-      <Watermark />
-      <motion.div
-        className="shell text-center"
-        variants={container}
-        initial={'hidden'}
-        whileInView={'show'}
-        viewport={{ once: true, amount: 0.3 }}
-      >
-        <motion.p className="eyebrow justify-center" variants={variants}>READY WHEN YOU ARE</motion.p>
-        <motion.h2 variants={variants}>{title}</motion.h2>
-        <motion.p variants={variants}>{copy}</motion.p>
-        <motion.div className="mt-8 flex justify-center" variants={variants}>
-          <Link href="/contact" className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Start a Conversation <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>
-        </motion.div>
-        <motion.p className="cta-reassure" variants={variants}>You&apos;ll talk to senior engineers, not account managers. No pressure, no obligation.</motion.p>
-      </motion.div>
-    </section>
-  )
-}
 
 // A featured capability showcase. One large panel presents the active
 // capability (big index, title, detail, CTA) and crossfades via AnimatePresence

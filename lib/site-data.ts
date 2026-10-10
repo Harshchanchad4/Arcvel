@@ -26,16 +26,16 @@ export const pillars: Pillar[] = [
   {
     tab: 'AI Agents',
     eyebrow: 'AI AGENTS & AGENTIC AUTOMATION',
-    title: 'AI agents that understand, decide, and act.',
-    copy: 'AI agents are our specialty. We build production-grade autonomous agents, multi-agent systems, copilots, and RAG on OpenAI, Anthropic, and open models—with evals, guardrails, and observability built in.',
+    title: 'AI agents that do real work, with a person in control.',
+    copy: 'Agents, copilots, and retrieval (RAG) systems on OpenAI, Anthropic, and open models, built to run in production. Every one ships with evals, guardrails, and logging so you can see what it did and why.',
     points: ['Autonomous & multi-agent systems', 'RAG & retrieval pipelines', 'Copilots & tool-use (MCP)', 'Workflow & process automation', 'Evals, guardrails & observability'],
     href: '/solutions/ai-automation',
   },
   {
     tab: 'Software Engineering',
     eyebrow: 'SOFTWARE ENGINEERING',
-    title: 'Custom software built to launch fast and scale cleanly.',
-    copy: 'From SaaS platforms to internal tools, we ship durable web applications, APIs, and backends with a senior team that thinks across product, frontend, backend, and deployment.',
+    title: 'Web software that holds up as you grow.',
+    copy: 'SaaS platforms, internal tools, APIs, and backends. The same engineers handle product, frontend, backend, and deployment, so nothing gets lost between teams.',
     points: ['SaaS platforms & web apps', 'APIs & backend systems', 'Third-party integrations', 'Enterprise systems', 'Modernization & refactoring'],
     href: '/solutions/software-engineering',
   },
@@ -43,7 +43,7 @@ export const pillars: Pillar[] = [
     tab: 'Mobile Engineering',
     eyebrow: 'MOBILE ENGINEERING',
     title: 'Mobile apps people actually want to use.',
-    copy: 'We build focused, reliable iOS and Android apps—cross-platform or native—connected cleanly to the APIs, auth, and payments behind them, and shipped with confidence.',
+    copy: 'iOS and Android apps, cross-platform or native, connected to the APIs, sign-in, and payments behind them, and taken all the way through app store release.',
     points: ['React Native & Flutter', 'Native iOS & Android', 'API integration & auth', 'Payments & notifications', 'App store deployment'],
     href: '/solutions/mobile',
   },
@@ -51,7 +51,7 @@ export const pillars: Pillar[] = [
     tab: 'Cloud & DevOps',
     eyebrow: 'CLOUD & DEVOPS',
     title: 'Infrastructure that keeps your product moving.',
-    copy: 'Secure delivery pipelines, observable systems, and cloud architecture built around the product—so shipping a change is fast, safe, and repeatable.',
+    copy: 'Cloud setup, deployment pipelines, and monitoring built around your product, so shipping a change is quick, safe, and repeatable.',
     points: ['AWS & Azure architecture', 'CI/CD pipelines', 'Infrastructure automation', 'Monitoring & observability', 'Security & scaling'],
     href: '/solutions/cloud-devops',
   },
@@ -268,7 +268,7 @@ export const d2cPillars: Pillar[] = [
 
 // The commerce platforms we specialise in — shown on the home page and /d2c.
 export const d2cPlatforms = [
-  { label: 'SHOPIFY & SHOPIFY PLUS', title: 'Shopify', copy: 'Custom themes and sections, Shopify apps, checkout extensibility, Shopify Functions, and Plus migrations—built for speed and conversion.', href: '/d2c#platforms', cta: 'Shopify expertise' },
+  { label: 'SHOPIFY & SHOPIFY PLUS', title: 'Shopify', copy: 'Custom themes and sections, Shopify apps, checkout extensions, Shopify Functions, and Plus migrations, built to load fast and convert.', href: '/d2c#platforms', cta: 'Shopify expertise' },
   { label: 'FYND PLATFORM', title: 'Fynd', copy: 'FDK React themes, Fynd extensions, Storefront GraphQL, and omnichannel setups that connect your store, marketplaces, and stores in one system.', href: '/d2c#platforms', cta: 'Fynd expertise' },
   { label: 'CUSTOM & HEADLESS', title: 'Custom commerce', copy: 'Headless storefronts on Next.js or Hydrogen, custom checkout and OMS, and integrations built when an off-the-shelf theme can no longer keep up.', href: '/d2c#platforms', cta: 'Custom builds' },
 ]

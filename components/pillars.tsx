@@ -18,7 +18,6 @@ export function Pillars({ items }: { items: Pillar[] }) {
             className={`pillars-tab ${active === i ? 'is-active' : ''}`}
             onClick={() => setActive(i)}
           >
-            <span className="pillars-tab-num">{String(i + 1).padStart(2, '0')}</span>
             <span>{p.tab}</span>
           </button>
         ))}
@@ -27,7 +26,6 @@ export function Pillars({ items }: { items: Pillar[] }) {
         {items.map((p, i) => (
           <div key={p.tab} role="tabpanel" className="pillars-panel" hidden={active !== i}>
             <div className="pillars-panel-main">
-              <p className="eyebrow">{p.eyebrow}</p>
               <h3>{p.title}</h3>
               <p className="pillars-copy">{p.copy}</p>
               <Link href={p.href} className="card-link">Explore {p.tab} <ArrowUpRight className="size-4" /></Link>

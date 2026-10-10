@@ -1,0 +1,68 @@
+// Client projects, shown on the Work page and (a few) on the homepage. All
+// entries are client work; client names stay private.
+export type Project = {
+  title: string
+  category: string
+  sector: string
+  problem: string
+  solution: string
+  highlights?: string[]
+  technology: string
+}
+
+export const projects: Project[] = [
+  {
+    title: 'Shopify Store for a Clothing Brand',
+    category: 'D2C',
+    sector: 'Apparel · Shopify',
+    problem: 'A slow theme and unclear sizing across a large catalogue.',
+    solution: 'A custom Shopify theme built for fit, speed, and easy merchandising.',
+    highlights: ['Colour swatches and size guides', 'Faster mobile pages and quicker checkout', 'Sections the team edits without a developer'],
+    technology: 'Shopify · Liquid · JavaScript',
+  },
+  {
+    title: 'Headless Shopify + Strapi for a Skincare Brand',
+    category: 'D2C',
+    sector: 'Skincare · Headless',
+    problem: 'A theme that couldn’t carry ingredient and routine content.',
+    solution: 'A Next.js storefront: Shopify for commerce, Strapi for content.',
+    highlights: ['Ingredient and routine pages in Strapi', 'Bundles and cross-sells to lift order value', 'Fast, statically generated pages'],
+    technology: 'Next.js · Shopify · Strapi',
+  },
+  {
+    title: 'Retail Operations Integration',
+    category: 'D2C',
+    sector: 'Omnichannel retail',
+    problem: 'Stock and orders drifting across store, ERP, and POS.',
+    solution: 'Near real-time sync with one source of truth per record.',
+    highlights: ['Inventory and order sync', 'Alerts for failed syncs', 'Reconciliation reports'],
+    technology: 'Node.js · Webhooks · PostgreSQL · AWS',
+  },
+  {
+    title: 'AI Operations Platform',
+    category: 'AI & Automation',
+    sector: 'Operations · AI agents',
+    problem: 'Ops teams losing hours to repetitive triage, data entry, and follow-ups.',
+    solution: 'AI agents that handle the routine steps and hand edge cases to a person.',
+    highlights: ['Email and document intake with data extraction', 'Agents that act through your existing tools', 'Human review for higher-risk actions'],
+    technology: 'LLMs · RAG · Python · APIs',
+  },
+  {
+    title: 'Scalable SaaS Platform',
+    category: 'SaaS',
+    sector: 'B2B SaaS',
+    problem: 'An early codebase straining under new customers and features.',
+    solution: 'A multi-tenant architecture that scales with every new account.',
+    highlights: ['Tenant isolation, roles, and SSO', 'Billing and an admin console', 'CI/CD with automated tests'],
+    technology: 'React · TypeScript · Node.js · PostgreSQL',
+  },
+  {
+    title: 'Ordering Platform for a Multi-Restaurant Chain',
+    category: 'Food & Hospitality',
+    sector: 'Restaurants · Food delivery',
+    problem: 'Delivery-app orders on separate tablets, with menus out of sync across outlets.',
+    solution: 'One ordering platform that brings every channel into a single kitchen flow.',
+    highlights: ['Food delivery platform orders merged into one queue', 'Central menu, pricing, and stock per outlet', 'Sales and order reporting by outlet'],
+    technology: 'Next.js · Node.js · PostgreSQL · Webhooks',
+  },
+]
