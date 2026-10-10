@@ -79,7 +79,6 @@ export type Industry = {
   outcomesTitle: string
   outcomesCopy: string
   outcomes: string[]
-  faqs: [string, string][]
 }
 
 export const industryData: Record<string, Industry> = {
@@ -99,12 +98,6 @@ export const industryData: Record<string, Industry> = {
     outcomesTitle: 'What you get from a fintech engagement.',
     outcomesCopy: 'A financial system you can defend in a security review and an audit—not just demo to investors.',
     outcomes: ['An architecture designed around correctness, idempotency, and auditability of every transaction', 'Security controls and access boundaries mapped to PCI-DSS and your regulatory scope', 'Clean integrations with payment, banking, and KYC/AML providers, with reconciliation built in', 'Fraud and risk tooling with explainable, human-reviewable decisions', 'Complete audit logging so compliance and disputes are traceable end to end', 'Documentation your compliance, security, and finance teams can actually rely on'],
-    faqs: [
-      ['Do you have experience with financial compliance and regulations?', 'Yes. We build to PCI-DSS-aware standards and design around KYC/AML, SOC 2, and audit requirements. We are engineers, not your compliance authority, so we work alongside your legal and compliance teams—but security, access control, and audit logging are engineered in from the start.'],
-      ['Which payment and banking providers do you integrate with?', 'Commonly Stripe, Plaid, and major card, ACH, core-banking, and open-banking APIs. We handle reconciliation, idempotency, and failure recovery so money movement stays correct even when a provider or network call fails.'],
-      ['How do you keep financial data and transactions secure?', 'Encryption in transit and at rest, least-privilege access, secrets management, tokenization of sensitive data, and complete audit trails—reviewed against your regulatory scope rather than a generic checklist.'],
-      ['Can you build fraud detection or AI features for a financial product?', 'Yes. We build fraud and risk models, document intelligence, and financial copilots with guardrails, explainability, and human-in-the-loop review, so automated decisions remain defensible and auditable.'],
-    ],
   },
   healthcare: {
     title: 'Healthcare software that respects patients, privacy, and clinical reality.',
@@ -122,12 +115,6 @@ export const industryData: Record<string, Industry> = {
     outcomesTitle: 'What you get from a healthcare engagement.',
     outcomesCopy: 'A health product that clears a privacy review and fits the way care is actually delivered.',
     outcomes: ['HIPAA-aware architecture with encryption, access control, and full audit logging', 'EHR/EMR interoperability via HL7 and FHIR, not a walled-off data silo', 'Workflows designed around real clinical and patient behavior, validated early', 'A reliability and data-integrity plan for systems people depend on', 'Clear separation and handling of PHI across every environment', 'Documentation your compliance and clinical stakeholders can review with confidence'],
-    faqs: [
-      ['Do you build HIPAA-compliant software?', 'We build HIPAA-aware systems—encryption, access control, audit logging, and data minimization engineered in from the start. Compliance is organizational as well as technical, so we work with your compliance team and can operate under a BAA, while owning the architecture and safeguards on the engineering side.'],
-      ['Can you integrate with our EHR or EMR system?', 'Yes. We work with HL7 and FHIR and integrate with major EHR/EMR platforms so your product can exchange clinical data securely rather than living in isolation.'],
-      ['How do you protect patient health information (PHI)?', 'PHI is encrypted in transit and at rest, access is least-privilege and logged, environments are separated, and we minimize where sensitive data flows—so protection is structural rather than dependent on policy alone.'],
-      ['Can you build telehealth or remote patient monitoring features?', 'Yes. We build telehealth, scheduling, intake, and remote-monitoring platforms, including the secure video, messaging, and device-data pipelines behind them.'],
-    ],
   },
   'saas-startups': {
     title: 'SaaS platforms and MVPs built to launch fast and scale cleanly.',
@@ -145,12 +132,6 @@ export const industryData: Record<string, Industry> = {
     outcomesTitle: 'What you get from a SaaS engagement.',
     outcomesCopy: 'A product you can sell and keep building on—not a demo that collapses under the first ten paying customers.',
     outcomes: ['A launched MVP scoped around what actually validates the business', 'Multi-tenant architecture with clean data isolation between customers', 'Subscription billing, authentication, and access control wired to real providers', 'An admin and analytics layer so you can see what users actually do', 'A codebase clean enough to raise on and hire into, not rewrite', 'A clear path to scale infrastructure as paying customers grow'],
-    faqs: [
-      ['Can you build an MVP quickly without creating technical debt?', 'Yes. We scope to the smallest product that validates the business and ship it fast, while keeping the architecture clean enough to extend—so speed early doesn’t force a rewrite later.'],
-      ['Do you handle subscription billing and payments?', 'Yes. We integrate Stripe and similar providers for subscriptions, usage-based billing, and metering, including the plan, trial, and upgrade logic behind them.'],
-      ['How do you build multi-tenant SaaS architecture?', 'We design tenant isolation, role-based access, and data separation from the start, choosing the right multi-tenancy model for your security needs and scale rather than defaulting to one pattern.'],
-      ['Can you work with our existing product or take it over from another team?', 'Yes. We regularly inherit existing SaaS codebases—auditing the architecture first, then extending it or planning a staged improvement rather than a risky full rebuild.'],
-    ],
   },
   logistics: {
     title: 'Logistics and supply-chain software that removes operational friction.',
@@ -168,12 +149,6 @@ export const industryData: Record<string, Industry> = {
     outcomesTitle: 'What you get from a logistics engagement.',
     outcomesCopy: 'One live, accurate view of your operation—and automation that gives your team hours back.',
     outcomes: ['Real-time visibility into shipments, inventory, and assets in one place', 'Route, dispatch, or warehouse optimization tuned to your actual constraints', 'Automation of the repetitive coordination work that eats operational time', 'Integrations across carriers, telematics, ERP, and existing systems', 'Reliable field-facing tools for drivers and warehouse staff', 'Operations dashboards that turn raw activity into decisions'],
-    faqs: [
-      ['Can you build real-time tracking and visibility?', 'Yes. We build real-time tracking for shipments, vehicles, and inventory using telematics, GPS, and IoT data, surfaced through dashboards and predictive ETAs your team can act on.'],
-      ['Do you integrate with carriers, ERP, or existing logistics systems?', 'Yes. We connect carrier APIs, telematics providers, ERP, WMS, and legacy systems so data flows into one picture instead of living in disconnected tools.'],
-      ['Can you optimize routing or dispatch?', 'Yes. We build route and dispatch optimization tuned to your real constraints—capacity, time windows, cost, and service levels—rather than a generic solver.'],
-      ['Will field tools work with poor or no connectivity?', 'We design driver and warehouse tools to tolerate spotty connectivity, syncing reliably when a connection returns so field work isn’t blocked by dead zones.'],
-    ],
   },
   'professional-services': {
     title: 'Software and AI copilots for expert-led professional teams.',
@@ -191,12 +166,6 @@ export const industryData: Record<string, Industry> = {
     outcomesTitle: 'What you get from a professional-services engagement.',
     outcomesCopy: 'Systems that let your best people do more of what only they can do.',
     outcomes: ['A client portal that makes the engagement feel organized and premium', 'Automation of the document-heavy, repetitive work that consumes billable hours', 'AI copilots grounded in your own knowledge, with human-in-the-loop review', 'Practice, billing, and reporting tools tailored to how your firm operates', 'Integrations with the CRM, e-signature, and tools you already use', 'A system your team adopts because it removes friction, not adds it'],
-    faqs: [
-      ['Can you build AI copilots trained on our firm’s documents and knowledge?', 'Yes. We build RAG-based copilots grounded in your own documents, precedents, and processes—with guardrails and human review—so responses reflect your firm’s knowledge rather than generic model output.'],
-      ['What kinds of work can you automate for a professional-services firm?', 'Typically the repetitive, document-heavy work: intake, drafting, review, data extraction, reporting, and status updates—freeing senior people for judgment-driven work.'],
-      ['Can you build a client portal that integrates with our existing tools?', 'Yes. We build client portals and workflows that integrate with your CRM, billing, e-signature, and document systems so clients and staff work in one coherent place.'],
-      ['How do you keep confidential client data secure?', 'Access is least-privilege and logged, sensitive data is encrypted and minimized, and AI features are scoped so confidential material isn’t exposed—reviewed against your confidentiality obligations.'],
-    ],
   },
 }
 
@@ -211,14 +180,11 @@ export const siteOverview = [
 ]
 
 export const serviceFaqs: [string, string][] = [
-  ['What does a software development company like Arcvel actually do?', 'We design, build, and scale custom software—web platforms, mobile apps, AI agents, data pipelines, and cloud infrastructure—for startups and growing companies that need a senior engineering partner.'],
   ['What technologies and programming languages do you work with?', 'A broad, modern stack: TypeScript, JavaScript, Python, Go, Rust, Java, Kotlin, and Swift, with frameworks like React, Next.js, Node.js, Django, and FastAPI. We choose the right tool for the problem rather than forcing a single stack.'],
-  ['Do you specialize in AI agents and LLM applications?', 'Yes—AI agents are a core specialty. We build autonomous agents, multi-agent systems, RAG pipelines, copilots, and tool-using agents on OpenAI, Anthropic, and open-source models, with evaluation, guardrails, and observability built in.'],
   ['How large is your engineering team, and how do you staff projects?', 'We are a collective of senior engineers across frontend, backend, mobile, AI, data, and DevOps. We staff each project with the specific specialists it needs—no junior bench, no unnecessary layers.'],
   ['How does an engagement with your team start?', 'With a short technical conversation to understand the problem, followed by a scoped proposal covering architecture, timeline, and cost before any work begins.'],
   ['Do you work with fixed-scope projects or long-term teams?', 'Both. We support fixed-scope projects, dedicated engineering teams, staff augmentation, and long-term partnerships depending on what your product needs.'],
   ['Can you modernize or maintain an existing system instead of building from scratch?', 'Yes. Technology modernization, maintenance, and scaling existing systems are core parts of our software engineering services.'],
-  ['Do you build AI agents and automation on top of tools we already use?', 'Yes. We build AI agents, RAG systems, and workflow automation that integrate with your existing stack rather than replacing it.'],
 ]
 
 /* ── D2C brands (primary focus) ────────────────────────────────────────── */
@@ -296,9 +262,7 @@ export const d2cFaqs: [string, string][] = [
   ['Do you build on Fynd?', 'Yes. We build FDK React themes, Fynd extensions, and Storefront GraphQL integrations, and set up Fynd for omnichannel brands selling across their own store, marketplaces, and physical stores.'],
   ['We already have a store. Can you improve it rather than rebuild?', 'Yes, and that is usually where we start: a performance and conversion audit, then a prioritised list of fixes ranked by expected revenue impact. Rebuilds are a last resort, not a default.'],
   ['Can you help with retention, not just the website?', 'Yes. We build and integrate subscriptions, loyalty, reviews, and email/SMS/WhatsApp automation, and connect them to clean customer data so lifecycle campaigns actually target the right people.'],
-  ['What does AI look like for a D2C brand?', 'Practical things: a shopping assistant that answers product questions, a support agent that resolves order-status and returns tickets, catalogue and product-copy generation, and personalised recommendations—each grounded in your own catalogue and policies.'],
   ['Will our store survive a big sale or product drop?', 'That is a core design goal. We load-test before major campaigns, tune caching and checkout, and make sure inventory and order systems stay correct under peak traffic.'],
-  ['Can you also give us developers to work inside our team?', 'Yes. Through our hiring side we place engineer-vetted Shopify, frontend, and full-stack developers on direct-hire or contract—useful when you want an in-house team after we have built the foundation.'],
 ]
 
 /* ── Recruitment / Talent ──────────────────────────────────────────────── */
@@ -450,16 +414,13 @@ export const careerFaqs: [string, string][] = [
   ['What does your interview process look like?', 'A short intro conversation, a practical technical deep-dive based on real work (no trick puzzles), and a team-fit conversation—then an offer. The whole process is usually wrapped up in a couple of weeks.'],
   ['What is the tech stack I would work with?', 'It varies by project, but commonly TypeScript, React/Next.js, Node, Python, and Go, with AI work on OpenAI, Anthropic, and open models, and cloud on AWS, GCP, and Kubernetes. We pick the right tool for the problem.'],
   ['I don’t see a role that fits. Can I still apply?', 'Absolutely. We are always interested in talking to strong engineers, designers, and AI specialists. Send a general application and tell us what you want to work on—we will reach out if there is a fit.'],
-  ['Do you offer contract or freelance work?', 'Yes. Alongside full-time roles we work with contract and freelance specialists for specific projects. Mention your preferred engagement type when you apply.'],
 ]
 
 export const recruitmentFaqs: [string, string][] = [
   ['How quickly can you present candidates?', 'For most roles we deliver a curated shortlist within days, and typically fill positions within 2–4 weeks depending on seniority and specialization.'],
   ['How do you vet candidates before presenting them?', 'Every candidate completes an engineering-led screen: a recruiter interview, technical skills assessment, and reference checks. Because our screening is run by engineers, you only meet people who can actually do the work.'],
   ['What is the difference between contract, contract-to-hire, and direct hire?', 'Contract staffing brings in specialists for a defined period while we act as the employer of record. Contract-to-hire lets you evaluate someone on real work before converting them to a full-time employee. Direct hire places a permanent employee on your team from day one.'],
-  ['Do you handle payroll, benefits, and compliance for contractors?', 'Yes. For contract and contract-to-hire engagements we assume full responsibility for payroll, benefits, employer taxes, insurance, and compliance—removing the administrative burden and liability from your team.'],
   ['Do you offer a placement guarantee?', 'Yes. Direct-hire placements include a replacement guarantee period—if a hire does not work out within that window, we find a replacement at no additional fee.'],
-  ['Which roles and industries do you cover?', 'We specialize in technology talent across engineering, AI and data, cloud and DevOps, product, design, QA, and engineering leadership—with deep experience placing developers into D2C and e-commerce brands, alongside SaaS, fintech, healthcare, logistics, and professional services teams.'],
   ['How do your fees work?', 'Direct hire is a success-based fee owed only when you make a hire. Contract and contract-to-hire are billed at a transparent hourly or monthly rate that includes payroll and compliance. We confirm terms before any work begins.'],
 ]
 
