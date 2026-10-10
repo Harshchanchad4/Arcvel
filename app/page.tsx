@@ -2,8 +2,6 @@ import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { SectionHeading, SiteShell } from '@/components/site'
 import { Watermark } from '@/components/watermark'
-import { Faq } from '@/components/faq'
-import { serviceFaqs } from '@/lib/site-data'
 import { projects } from '@/lib/work'
 
 const CONTACT_EMAIL = 'business@arcvel.tech'
@@ -23,14 +21,18 @@ const featured = ['Headless Shopify + Strapi for a Skincare Brand', 'AI Operatio
   .map(title => projects.find(p => p.title === title))
   .filter(p => p !== undefined)
 
+// Why clients pick us, kept to three concrete points.
+const reasons = [
+  { title: 'Senior engineers only', copy: 'Everyone on your project has shipped production systems. No juniors learning on your budget, and no account managers in between.' },
+  { title: 'AI in how we build', copy: 'We use AI tools across design, code, and testing, so routine work moves faster and senior time goes to the hard problems.' },
+  { title: 'We know D2C', copy: 'Most of our work is e-commerce. We already know Shopify, Fynd, checkout, and the numbers D2C teams watch every week.' },
+]
+
 const steps = [
   { title: 'Talk to an engineer', copy: 'Tell us what you need. We ask questions and tell you honestly if we are the right fit.' },
   { title: 'Get a written plan', copy: 'Scope, team, timeline, and a cost range, in writing, before you commit to anything.' },
   { title: 'Start building', copy: 'Work starts in short cycles. You see working software every week or two.' },
 ]
-
-// Questions people ask before a first call, reused from the services FAQ.
-const homeFaqs = [3, 4, 5, 6].map(i => serviceFaqs[i])
 
 const enter = (i: number) => ({ '--i': i } as React.CSSProperties)
 
@@ -78,6 +80,18 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="section shell">
+          <SectionHeading title="Why Arcvel" action={{ label: 'About us', href: '/about' }} />
+          <div className="home-reasons">
+            {reasons.map(r => (
+              <div className="home-reason reveal" key={r.title}>
+                <h3>{r.title}</h3>
+                <p>{r.copy}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section className="section home-process">
           <div className="shell">
             <SectionHeading title="How it works" />
@@ -91,11 +105,6 @@ export default function Home() {
               ))}
             </ol>
           </div>
-        </section>
-
-        <section className="section shell">
-          <SectionHeading title="Common questions" action={{ label: 'More questions', href: '/services#faq' }} />
-          <Faq items={homeFaqs} />
         </section>
 
         <section className="home-contact">
