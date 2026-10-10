@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { SectionHeading, SiteShell } from '@/components/site'
-import { Watermark } from '@/components/watermark'
 import { projects } from '@/lib/work'
 
 const CONTACT_EMAIL = 'business@arcvel.tech'
@@ -108,7 +107,6 @@ export default function Home() {
         </section>
 
         <section className="home-contact">
-          <Watermark />
           <div className="shell home-contact-inner reveal">
             <div>
               <h2>Tell us what you&apos;re working on.</h2>
