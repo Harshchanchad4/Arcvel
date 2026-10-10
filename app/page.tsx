@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { SectionHeading, SiteShell } from '@/components/site'
 import { Watermark } from '@/components/watermark'
+import { Faq } from '@/components/faq'
+import { serviceFaqs } from '@/lib/site-data'
 import { projects } from '@/lib/work'
 
 const CONTACT_EMAIL = 'business@arcvel.tech'
@@ -26,6 +28,9 @@ const steps = [
   { title: 'Get a written plan', copy: 'Scope, team, timeline, and a cost range, in writing, before you commit to anything.' },
   { title: 'Start building', copy: 'Work starts in short cycles. You see working software every week or two.' },
 ]
+
+// Questions people ask before a first call, reused from the services FAQ.
+const homeFaqs = [3, 4, 5, 6].map(i => serviceFaqs[i])
 
 const enter = (i: number) => ({ '--i': i } as React.CSSProperties)
 
@@ -86,6 +91,11 @@ export default function Home() {
               ))}
             </ol>
           </div>
+        </section>
+
+        <section className="section shell">
+          <SectionHeading title="Common questions" action={{ label: 'More questions', href: '/services#faq' }} />
+          <Faq items={homeFaqs} />
         </section>
 
         <section className="home-contact">
