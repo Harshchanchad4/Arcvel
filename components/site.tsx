@@ -144,7 +144,7 @@ export function CardGrid({ items }: { items: { title: string; copy: string; href
 
 // Note: .faq-item is intentionally excluded — the Faq component manages its own
 // reveal in React state so open/close re-renders don't wipe an imperatively-added class.
-const REVEAL_SELECTOR = '.capability-card, .profile-card, .case-card, .booking-card, .why-item, .trust-item, .process-step, .tech-group, .overlap-banner, .role-card'
+const REVEAL_SELECTOR = '.reveal, .capability-card, .profile-card, .case-card, .booking-card, .why-item, .trust-item, .process-step, .tech-group, .overlap-banner, .role-card'
 
 function ScrollReveal() {
   const pathname = usePathname()
