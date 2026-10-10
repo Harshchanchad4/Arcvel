@@ -1,14 +1,13 @@
-import { CTA, CardGrid, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
+import { CTA, CardGrid, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { Faq } from '@/components/faq'
 import { SampleShortlist, VerificationSection } from '@/components/hiring-trust'
 import { recruitmentFaqs, recruitmentModels, recruitmentRoles } from '@/lib/site-data'
 import { pageMetadata } from '@/lib/metadata'
-import { images } from '@/lib/images'
 
 export const metadata = pageMetadata(
-  'Hire Dedicated AI-Native Developers',
-  'Add vetted, AI-native software, AI, and cloud engineers to your team—with D2C experience, hours that overlap yours, and a shortlist in days.',
+  'Hire Dedicated Developers & AI Engineers',
+  'Hire vetted software, AI, and cloud engineers who join your team, work in your tools, and keep hours that overlap yours. Shortlists in days.',
   '/recruitment',
 )
 
@@ -24,16 +23,15 @@ export default function Recruitment() {
       <main>
         <SplitHero
           eyebrow="HIRE DEVELOPERS"
-          title="Add AI-native engineers to your team—vetted before you meet them."
-          copy="For product teams around the world that need experienced developers. Our engineers join your team, work in your tools and process, and bring hands-on AI and D2C experience from day one."
+          title="Hire dedicated developers, vetted by engineers before you meet them."
+          copy="Experienced software, AI, and cloud engineers who join your team, work in your tools and process, and keep hours that overlap with yours."
           primary={{ label: 'Request engineers', href: '/contact' }}
           secondary={{ label: 'See how we verify', href: '#verification' }}
           trust={['Engineer-verified', 'Reference-checked', 'Replacement guarantee']}
         />
 
         <section id="roles" className="section shell">
-          <PhotoBand image={images.engineersPairing} caption="Vetted by engineers, not keyword filters" className="mb-20" />
-          <SectionHeading eyebrow="ROLES WE PLACE" title="Deep coverage across the technical org." copy="We focus on technology talent—so our network runs deep in exactly the roles hard to fill through generalist recruiters." />
+          <SectionHeading title="Roles we hire for" copy="We only hire technical talent, so we go deep on the roles generalist recruiters struggle to fill." />
           <div className="tech-grid mt-12">
             {recruitmentRoles.map(([group, roles]) => (
               <div className="tech-group" key={group}>
@@ -50,17 +48,17 @@ export default function Recruitment() {
 
         <section id="staffing-models" className="section approach-section">
           <div className="shell">
-            <SectionHeading eyebrow="STAFFING MODELS" title="Hire the way that fits the work—not the other way around." copy="Whether you need one specialist for a sprint or a permanent leader for the next stage, we match the engagement model to your risk, timeline, and budget." />
+            <SectionHeading title="Ways to hire" copy="One specialist for a sprint or a permanent lead for the next stage. Pick the model that fits your timeline and budget." />
             <div className="mt-12"><CardGrid items={recruitmentModels} /></div>
           </div>
         </section>
 
         <section id="faq" className="section shell">
-          <SectionHeading eyebrow="FAQ" title="Common questions about hiring through Arcvel Talent." />
+          <SectionHeading title="Common questions about hiring" />
           <Faq items={recruitmentFaqs} />
         </section>
 
-        <CTA title="Have a role worth filling?" copy="Tell us who you need. We'll come back with a calibrated plan and a curated shortlist." />
+        <CTA title="Tell us who you need to hire." copy="Share the role and the skills that matter. We will come back with a shortlist of vetted engineers." />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       </main>
     </SiteShell>

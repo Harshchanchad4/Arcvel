@@ -1,14 +1,13 @@
 import Link from 'next/link'
-import { ArrowUpRight, Check } from 'lucide-react'
-import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
+import { ArrowRight, Check } from 'lucide-react'
+import { CTA, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { Faq } from '@/components/faq'
 import { pageMetadata } from '@/lib/metadata'
-import { industryImages } from '@/lib/images'
 import { d2cFaqs, d2cFluency, d2cPillars, d2cPlatforms, d2cProblems } from '@/lib/site-data'
 
 export const metadata = pageMetadata(
-  'Shopify & D2C Brand Development Agency',
+  'Shopify & D2C E-commerce Development Agency',
   'D2C commerce specialists: Shopify, Shopify Plus, Fynd, and custom headless storefronts, conversion and checkout optimisation, retention and subscriptions, and AI for commerce.',
   '/d2c',
 )
@@ -40,91 +39,75 @@ export default function D2C() {
     <SiteShell>
       <main>
         <SplitHero
-          eyebrow="FOR D2C BRANDS"
-          title="The tech partner for D2C brands that want to own their growth."
-          copy="Shopify, Fynd, and custom commerce are our home ground. We build and scale the storefronts, checkout, retention, and AI systems behind direct-to-consumer brands—so more traffic converts, more customers come back, and the store holds up on sale day."
+          eyebrow="D2C & E-COMMERCE"
+          title="Shopify and e-commerce development for D2C brands."
+          copy="Shopify, Fynd, and custom headless commerce are our home ground. We build the storefront, checkout, retention, and AI systems behind D2C brands, so more traffic converts, more customers come back, and the store holds up on sale day."
           primary={{ label: 'Get a free store audit', href: '/contact' }}
-          secondary={{ label: 'What we build', href: '#storefront' }}
-        >
-          <p className="svc-panel-label">What we do for D2C brands</p>
-          <ul className="svc-panel-list">
-            {d2cPillars.map((p, i) => (
-              <li key={p.tab}><span className="svc-panel-idx">{String(i + 1).padStart(2, '0')}</span> {p.tab}</li>
-            ))}
-          </ul>
-          <p className="svc-panel-flow">Audit <span>→</span> Prioritise <span>→</span> Build <span>→</span> Measure <span>→</span> Scale</p>
-        </SplitHero>
+          secondary={{ label: 'What we build', href: '#build' }}
+        />
 
-        <section className="section approach-section">
+        <section className="section home-process">
           <div className="shell">
-            <SectionHeading eyebrow="SOUND FAMILIAR?" title="The problems that stall D2C growth—and the ones we fix." copy="Every D2C brand hits the same walls as it scales. We start with the one costing you the most revenue." />
-            <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {d2cProblems.map(([title, copy], i) => (
-                <article className="profile-card" key={title}>
-                  <span className="industry-number">{String(i + 1).padStart(2, '0')}</span>
-                  <h3>{title}</h3>
-                  <p>{copy}</p>
-                </article>
+            <SectionHeading title="Problems we fix for D2C brands" copy="Every brand hits the same walls as it grows. We start with the one costing you the most revenue." />
+            <div className="home-services">
+              {d2cProblems.map(([title, copy]) => (
+                <div className="home-service reveal" key={title}><h3>{title}</h3><p>{copy}</p></div>
               ))}
             </div>
           </div>
         </section>
 
         <section id="platforms" className="section shell">
-          <PhotoBand image={industryImages['/d2c']} caption="D2C & e-commerce brands" className="mb-20" />
-          <SectionHeading eyebrow="PLATFORMS" title="Shopify, Fynd, or custom—we build on whichever fits your brand." copy="We are fluent in the platforms most D2C brands run on, so the recommendation follows your catalogue, channels, and growth stage rather than our habits." />
-          <div className="mt-12 grid gap-4 lg:grid-cols-3">
+          <SectionHeading title="Shopify, Fynd, or custom" copy="We recommend the platform that fits your catalogue, channels, and stage, not the one we happen to prefer." />
+          <div className="home-cases">
             {d2cPlatforms.map(p => (
-              <article className="capability-card" key={p.title}>
-                <p className="eyebrow">{p.label}</p>
+              <article className="home-case reveal" key={p.title}>
                 <h3>{p.title}</h3>
-                <p className="card-copy">{p.copy}</p>
+                <p className="home-case-copy">{p.copy}</p>
               </article>
             ))}
           </div>
         </section>
 
-        {d2cPillars.map((p, i) => {
-          const id = p.href.split('#')[1]
-          return (
-            <section id={id} key={p.tab} className={i % 2 ? 'section' : 'section approach-section'}>
-              <div className="shell pillars-panel">
-                <div className="pillars-panel-main">
-                  <p className="eyebrow">{String(i + 1).padStart(2, '0')} · {p.eyebrow}</p>
-                  <h3>{p.title}</h3>
-                  <p className="pillars-copy">{p.copy}</p>
-                  <Link href="/contact" className="card-link">Talk to us about {p.tab.toLowerCase()} <ArrowUpRight className="size-4" /></Link>
+        <section id="build" className="section shell">
+          <SectionHeading title="What we build for D2C brands" />
+          <div className="solution-rows">
+            {d2cPillars.map(p => (
+              <article id={p.href.split('#')[1]} className="solution-row reveal" key={p.tab}>
+                <div>
+                  <h2>{p.tab}</h2>
+                  <p className="solution-row-title">{p.title}</p>
+                  <p>{p.copy}</p>
+                  <Link href="/contact" className="home-text-link">Talk to us about {p.tab.toLowerCase()} <ArrowRight className="size-4" /></Link>
                 </div>
-                <ul className="pillars-points">
-                  {p.points.map(pt => (
-                    <li key={pt}><Check className="size-4 shrink-0" aria-hidden="true" /> {pt}</li>
-                  ))}
+                <ul>
+                  {p.points.map(pt => <li key={pt}><Check className="size-4 shrink-0" aria-hidden="true" />{pt}</li>)}
                 </ul>
-              </div>
-            </section>
-          )
-        })}
-
-        <section className="section shell">
-          <SectionHeading eyebrow="WE SPEAK D2C" title="Fluent in the platforms, metrics, and flows that run a D2C brand." copy="You won't need to explain RTO, AOV, or why COD-to-prepaid matters. We start from the numbers your brand is measured on." />
-          <div className="tech-grid mt-12">
-            {d2cFluency.map(([group, terms]) => (
-              <div className="tech-group" key={group}>
-                <p>{group}</p>
-                <div>{terms.map(t => <span key={t}>{t}</span>)}</div>
-              </div>
+              </article>
             ))}
           </div>
         </section>
 
-        <section id="faq" className="section approach-section">
+        <section className="section home-process">
           <div className="shell">
-            <SectionHeading eyebrow="FAQ" title="Questions D2C founders ask us." />
-            <Faq items={d2cFaqs} />
+            <SectionHeading title="We speak D2C" copy="You won't need to explain RTO, AOV, or why COD-to-prepaid matters. We start from the numbers your brand is measured on." />
+            <div className="tech-grid mt-12">
+              {d2cFluency.map(([group, terms]) => (
+                <div className="tech-group" key={group}>
+                  <p>{group}</p>
+                  <div>{terms.map(t => <span key={t}>{t}</span>)}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
-        <CTA title="Running a D2C brand?" copy="Share your store URL. We'll come back with the three changes we'd make first—and what each is likely worth." />
+        <section id="faq" className="section shell">
+          <SectionHeading title="Questions D2C founders ask us" />
+          <Faq items={d2cFaqs} />
+        </section>
+
+        <CTA title="Running a D2C brand?" copy="Share your store URL. We'll come back with the three changes we would make first, and what each is likely worth." />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       </main>
