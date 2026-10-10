@@ -22,17 +22,21 @@ export default function Solutions() {
         <section id="solutions" className="section shell">
           <SectionHeading title="Solution areas" />
           <div className="solution-rows">
-            {pillars.map(p => (
+            {pillars.map((p, i) => (
               <article className="solution-row reveal" key={p.tab}>
-                <div>
+                <span className="solution-row-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <div className="solution-row-main">
                   <h2>{p.tab}</h2>
                   <p className="solution-row-title">{p.title}</p>
                   <p>{p.copy}</p>
                   <Link href={p.href} className="home-text-link">Explore {p.tab} <ArrowRight className="size-4" /></Link>
                 </div>
-                <ul>
-                  {p.points.map(pt => <li key={pt}><Check className="size-4 shrink-0" aria-hidden="true" />{pt}</li>)}
-                </ul>
+                <div className="solution-row-panel">
+                  <p className="solution-row-label">What we build</p>
+                  <ul>
+                    {p.points.map(pt => <li key={pt}><Check className="size-4 shrink-0" aria-hidden="true" />{pt}</li>)}
+                  </ul>
+                </div>
               </article>
             ))}
           </div>

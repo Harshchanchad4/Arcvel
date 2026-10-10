@@ -1,8 +1,7 @@
 import Link from 'next/link'
-import { ArrowUpRight, Check } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
-import { Faq } from '@/components/faq'
 import { pageMetadata } from '@/lib/metadata'
 import { industryData } from '@/lib/site-data'
 import { industryImages } from '@/lib/images'
@@ -36,15 +35,6 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
       itemListElement: item.items.map(i => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: i } })),
     },
   }
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: item.faqs.map(([question, answer]) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: { '@type': 'Answer', text: answer },
-    })),
-  }
   return (
     <SiteShell>
       <main>
@@ -59,24 +49,20 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
           <div className="tag-list">{item.items.map(i => <span key={i}>{i}</span>)}</div>
         </SplitHero>
         <section id="build" className="section shell">
-          {industryImages[`/industries/${slug}`] && <PhotoBand image={industryImages[`/industries/${slug}`]} caption={item.eyebrow} className="mb-20" />}
-          <SectionHeading eyebrow="WHAT WE BUILD" title="Solutions tuned to your domain." />
-          <div className="detail-sections mt-12">
+          {industryImages[`/industries/${slug}`] && <PhotoBand image={industryImages[`/industries/${slug}`]} className="mb-16" />}
+          <SectionHeading title="Our approach" />
+          <div className="home-services home-services-2">
             {item.sections.map(([title, copy]) => (
-              <article key={title}>
-                <p className="eyebrow">{title}</p>
-                <p>{copy}</p>
-              </article>
+              <div className="home-service reveal" key={title}><h3>{title}</h3><p>{copy}</p></div>
             ))}
           </div>
         </section>
         <section className="section approach-section">
           <div className="shell pillars-panel">
             <div className="pillars-panel-main">
-              <p className="eyebrow">WHAT YOU GET</p>
-              <h3>{item.outcomesTitle}</h3>
+              <h2 className="solution-outcomes-title">{item.outcomesTitle}</h2>
               <p className="pillars-copy">{item.outcomesCopy}</p>
-              <Link href="/contact" className="card-link">Talk to an engineer <ArrowUpRight className="size-4" /></Link>
+              <Link href="/contact" className="home-text-link">Talk to an engineer <ArrowRight className="size-4" /></Link>
             </div>
             <ul className="pillars-points">
               {item.outcomes.map(pt => (
@@ -85,13 +71,8 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
             </ul>
           </div>
         </section>
-        <section className="section shell">
-          <SectionHeading eyebrow="COMMON QUESTIONS" title={`Questions about building for ${item.eyebrow.toLowerCase()}.`} />
-          <Faq items={item.faqs} />
-        </section>
         <CTA title="Building in this industry?" copy="Bring us the problem. We will bring engineering that already understands your domain." />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       </main>
     </SiteShell>
   )

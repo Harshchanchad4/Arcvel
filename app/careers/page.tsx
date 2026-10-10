@@ -2,7 +2,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { SectionHeading, SiteShell } from '@/components/site'
-import { Watermark } from '@/components/watermark'
 import { RoleBrowser } from '@/components/role-browser'
 import { CareersClosing } from '@/components/careers-closing'
 import { Faq } from '@/components/faq'
@@ -33,7 +32,6 @@ export default async function Careers() {
     <SiteShell>
       <main>
         <section className="careers-hero">
-          <Watermark />
           <div className="shell">
             <p className="careers-kicker">CAREERS <span>/</span> <em>JOIN ARCVEL</em></p>
             <h1>Find your next role.</h1>

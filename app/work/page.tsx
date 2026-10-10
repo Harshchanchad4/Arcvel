@@ -17,19 +17,19 @@ export default function Work() {
       <main>
         <SplitHero
           eyebrow="OUR WORK"
-          title="The software systems we build, and how we build them."
-          copy="Selected client projects—the problem, the approach, and the stack. Want to see work relevant to yours? Ask for a walkthrough on an intro call."
-          primary={{ label: 'Start a Project', href: '/contact' }}
-          secondary={{ label: 'See engagements', href: '#work' }}
+          title="Client work: storefronts, AI agents, and platforms."
+          copy="Selected projects with the problem, what we built, and the stack. Client names stay private; ask on a call and we will walk you through the ones closest to your work."
+          primary={{ label: 'Start a project', href: '/contact' }}
+          secondary={{ label: 'See projects', href: '#work' }}
         />
 
         <section id="work" className="section shell">
-          <SectionHeading eyebrow="OUR SPECIALTY" title="D2C brands are where we do our deepest work." copy="Storefronts, checkout, retention, and the operations behind them—engineered to convert and scale. Alongside commerce, we build AI, SaaS, and restaurant ordering systems for ambitious teams." />
+          <SectionHeading title="Projects" copy="D2C and e-commerce first, then AI, SaaS, and restaurant ordering systems." />
           <div className="mt-12 grid gap-4 lg:grid-cols-3">
             {orderedProjects.map(({ title, category, sector, problem, solution, highlights, technology }) => (
               <article className="case-card" key={title}>
-                <div className="case-visual has-photo"><Image src={workImages[title].src} alt={workImages[title].alt} fill sizes="(max-width: 1024px) 100vw, 380px" /><span>CLIENT PROJECT</span><strong>{sector}</strong></div>
-                <p className="eyebrow">{category}</p>
+                <div className="case-visual has-photo"><Image src={workImages[title].src} alt={workImages[title].alt} fill sizes="(max-width: 1024px) 100vw, 380px" /><strong>{sector}</strong></div>
+                <p className="case-category">{category}</p>
                 <h3>{title}</h3>
                 <p><strong>Problem:</strong> {problem}</p>
                 <p><strong>Solution:</strong> {solution}</p>
