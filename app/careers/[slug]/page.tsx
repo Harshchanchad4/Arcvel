@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowUpRight, Briefcase, Check, Clock, Layers, MapPin } from 'lucide-react'
 import { SectionHeading, SiteShell } from '@/components/site'
+import { Watermark } from '@/components/watermark'
 import { ApplicationForm } from '@/components/application-form'
 import { CareersClosing } from '@/components/careers-closing'
 import { JobCard } from '@/components/job-card'
@@ -56,7 +57,7 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
     <SiteShell>
       <main>
         <section className="careers-hero job-hero">
-          <span className="careers-watermark" aria-hidden="true">arcvel</span>
+          <Watermark />
           <div className="shell">
             <Link href="/careers#open-roles" className="job-back"><ArrowLeft className="size-4" aria-hidden="true" /> All open roles</Link>
             <p className="careers-kicker">OPEN ROLE <span>/</span> <em>{code}</em></p>

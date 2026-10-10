@@ -2,10 +2,11 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
-import { Inter, Sora } from 'next/font/google'
+import { Bricolage_Grotesque, Inter, Sora } from 'next/font/google'
 import './globals.css'
 
 const sora = Sora({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-sora', display: 'swap' })
+const bricolage = Bricolage_Grotesque({ subsets: ['latin'], weight: ['800'], variable: '--font-bricolage', display: 'swap' })
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-inter', display: 'swap' })
 
 export const metadata: Metadata = {
@@ -77,7 +78,7 @@ const jsonLd = {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`bg-background ${GeistSans.variable} ${GeistMono.variable} ${sora.variable} ${inter.variable}`}><head>
+  return <html lang="en" className={`bg-background ${GeistSans.variable} ${GeistMono.variable} ${sora.variable} ${inter.variable} ${bricolage.variable}`}><head>
     {/* Without JS, scroll-reveal and Motion entrances never run — show everything instead of leaving it at opacity 0. */}
     <noscript><style>{'[style*="opacity:0"],[style*="opacity: 0"],.capability-card,.profile-card,.case-card,.booking-card,.why-item,.trust-item,.process-step,.tech-group,.overlap-banner,.role-card,.faq-item{opacity:1!important;transform:none!important}'}</style></noscript>
   </head><body className="antialiased">

@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowUpRight, ChevronRight, Check, Code, Target, Users, UserPlus, Handshake } from 'lucide-react'
+import { Watermark } from '@/components/watermark'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react'
 
 // Shared entrance variants — a soft fade + slide-up with an eased curve.
@@ -320,17 +321,20 @@ export function EngagementModels({ items }: { items: [string, string][] }) {
 // of them leave the right half of the hero empty.
 type HeroCta = { label: string; href: string }
 
-export function SplitHero({ eyebrow, title, copy, primary, secondary, trust, children }: {
+export function SplitHero({ eyebrow, title, copy, primary, secondary, trust, watermark = false, children }: {
   eyebrow: string
   title: string
   copy: string
   primary?: HeroCta
   secondary?: HeroCta
   trust?: string[]
+  /** Show the faint "arcvel" wordmark behind the hero — reserved for a few pages. */
+  watermark?: boolean
   children?: ReactNode
 }) {
   return (
     <section className="svc-hero shell">
+      {watermark && <Watermark />}
       <div className="svc-hero-copy">
         <p className="eyebrow enter" style={enter(0)}><span className="pulse-dot" /> {eyebrow}</p>
         <h1 className="enter" style={enter(1)}>{title}</h1>

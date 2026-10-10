@@ -10,7 +10,7 @@ export default function About() {
   return (
     <SiteShell>
       <main>
-        <SplitHero
+        <SplitHero watermark
           eyebrow="ABOUT ARCVEL"
           title="An AI-native engineering company, built for custom work."
           copy="Arcvel is a team of AI-native engineers with deep D2C experience. We take on custom software projects end to end—and our engineers also join product teams at companies around the world."

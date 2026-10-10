@@ -32,7 +32,8 @@ export const navItems: { label: string; href: string; children?: { title: string
   { label: 'About', href: '/about' },
 ]
 
-export function Logo() { return <Link href="/" className="flex items-center gap-3" aria-label="Arcvel home"><svg className="logo-mark" width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="av-logo-g" x1="0" y1="32" x2="32" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#2C5FD6" /><stop offset="1" stopColor="#6A9BFF" /></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="8.5" fill="#0d1219" stroke="url(#av-logo-g)" strokeOpacity="0.4" /><path d="M8 23 L16 8 L24 23 M11.5 18 H20.5" fill="none" stroke="url(#av-logo-g)" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /><circle cx="16" cy="8" r="2" fill="url(#av-logo-g)" /><circle cx="8" cy="23" r="2" fill="url(#av-logo-g)" /><circle cx="24" cy="23" r="2" fill="url(#av-logo-g)" /></svg><span className="font-heading text-[19px] font-bold tracking-[-0.03em] text-foreground">Arcvel</span></Link> }
+// Wordmark: "arcvel" with an accelerating, upward curve ending in a dot.
+export function Logo() { return <Link href="/" className="logo-wordmark" aria-label="Arcvel home"><svg className="logo-svg" viewBox="0 0 420 160" aria-hidden="true"><text x="0" y="112" textLength="300" lengthAdjust="spacingAndGlyphs" className="arc-mark-text">arcvel</text><path d="M4 140 Q 340 140 396 26" fill="none" strokeWidth="10" strokeLinecap="round" className="arc-mark-curve" /><circle cx="396" cy="26" r="14" className="arc-mark-dot" /></svg></Link> }
 
 export function Navbar() {
   const [open, setOpen] = useState(false)
