@@ -80,6 +80,7 @@ export function MotionCTA({ title = 'Have a problem worth solving?', copy = 'Let
   const variants = item
   return (
     <section className="cta-section">
+      <Watermark />
       <motion.div
         className="shell text-center"
         variants={container}
