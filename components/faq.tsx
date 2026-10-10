@@ -43,7 +43,6 @@ export function Faq({ items }: { items: [string, string][] }) {
               aria-expanded={isOpen}
               onClick={() => setOpen(isOpen ? null : i)}
             >
-              <span className="faq-num">{String(i + 1).padStart(2, '0')}</span>
               <span className="faq-q-text">{question}</span>
               <span className="faq-icon-ring" aria-hidden="true"><ChevronDown className="faq-icon" /></span>
             </button>

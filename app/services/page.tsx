@@ -26,25 +26,25 @@ export default function Services() {
         <ServicesHero />
 
         <section id="capabilities" className="section shell">
-          <SectionHeading eyebrow="WHAT WE DO" title="A senior software engineering partner for the work that matters." copy="Pick a capability to see how we approach it—or let it cycle through everything we build." />
+          <SectionHeading eyebrow="WHAT WE DO" title="What we build" copy="Pick an area to see what it covers." />
           <CapabilityShowcase items={serviceLinks} />
         </section>
 
         <section id="technology" className="section approach-section">
           <div className="shell">
-            <SectionHeading eyebrow="TECHNOLOGY" title="Deep expertise across the full modern stack." copy="Our team spans every layer of modern software—languages, frameworks, AI, data, and infrastructure. We choose technology based on the problem, not the trend." />
+            <SectionHeading eyebrow="TECHNOLOGY" title="Tools we use" copy="We pick the stack that fits the problem and your team, not the one that is in fashion." />
             <TechStack groups={techGroups} />
           </div>
         </section>
 
         <section id="engagement" className="section shell">
-          <SectionHeading eyebrow="HOW WE ENGAGE" title="Flexible engagement models, consistent ownership." copy="However we plug into your team, the standard stays the same—senior engineers who own the outcome end to end." action={{ label: "Tell us what you're building", href: '/contact' }} />
+          <SectionHeading eyebrow="HOW WE ENGAGE" title="Ways to work with us" copy="Pick the setup that fits. The engineers are the same either way." action={{ label: "Tell us what you're building", href: '/contact' }} />
           <EngagementModels items={engagementModels} />
         </section>
 
         <section id="faq" className="section approach-section">
           <div className="shell">
-            <SectionHeading eyebrow="FAQ" title="Common questions about working with a software development company." />
+            <SectionHeading eyebrow="FAQ" title="Common questions" />
             <Faq items={serviceFaqs} />
           </div>
         </section>

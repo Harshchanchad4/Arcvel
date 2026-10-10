@@ -16,7 +16,6 @@ export default function Industries() {
           copy="D2C brands are our primary focus—conversion, retention, and sale-day scale are where we do our deepest work. We bring the same domain-aware engineering to fintech compliance, healthcare privacy, and the other industries we know well."
           primary={{ label: 'Discuss your domain', href: '/contact' }}
           secondary={{ label: 'Explore industries', href: '#industries' }}
-          trust={['Domain-aware engineering', 'Senior team', 'Compliance-conscious']}
         >
           <p className="svc-panel-label">Where we go deep</p>
           <ul className="svc-panel-list">

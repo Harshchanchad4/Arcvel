@@ -21,7 +21,6 @@ export default function Work() {
           copy="Selected client projects—the problem, the approach, and the stack. Want to see work relevant to yours? Ask for a walkthrough on an intro call."
           primary={{ label: 'Start a Project', href: '/contact' }}
           secondary={{ label: 'See engagements', href: '#work' }}
-          trust={['Senior engineers', 'Any stack', 'Idea → production']}
         >
           <p className="svc-panel-label">Where our clients work</p>
           <ul className="svc-panel-list">

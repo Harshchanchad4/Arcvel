@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
-import { ArrowUpRight, ChevronRight, Check, Target, Users, UserPlus, Handshake } from 'lucide-react'
+import { ArrowUpRight, ChevronRight, Check } from 'lucide-react'
 import { Watermark } from '@/components/watermark'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react'
 
@@ -23,48 +23,22 @@ const item: Variants = {
 // hydration to appear; --i staggers each element.
 const enter = (i: number) => ({ '--i': i } as CSSProperties)
 
-// A featured capability showcase. One large panel presents the active
-// capability (big index, title, detail, CTA) and crossfades via AnimatePresence
-// when the selection changes; a list on the right navigates between them with an
-// accent indicator that slides (layoutId). It auto-advances and pauses on hover.
-const AUTO_MS = 5200
+// A capability showcase: a list of capabilities on one side and the selected
+// one in a larger panel that crossfades (AnimatePresence) on change. Below the
+// two-column breakpoint the list becomes a tap-to-expand accordion.
 type CardItem = { title: string; copy: string; href?: string; label?: string; cta?: string; points?: string[] }
 
 const capCta = (it: CardItem) => it.cta ?? (it.href ? 'Explore capability' : 'Discuss this capability')
 
 export function CapabilityShowcase({ items }: { items: CardItem[] }) {
   const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const [compact, setCompact] = useState(false)
-  const count = items.length
   const item = items[active]
-  const total = String(count).padStart(2, '0')
   const href = item.href ?? '/contact'
   const cta = capCta(item)
-  const reduce = useReducedMotion()
-
-  // Below the two-column breakpoint the showcase becomes a tap-to-expand
-  // accordion; suppress auto-advance there so the layout doesn't shift under
-  // the reader (there's no hover to pause it on touch).
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 860px)')
-    const sync = () => setCompact(mq.matches)
-    sync()
-    mq.addEventListener('change', sync)
-    return () => mq.removeEventListener('change', sync)
-  }, [])
-
-  useEffect(() => {
-    if (paused || reduce || compact || count < 2) return
-    const id = setInterval(() => setActive(i => (i + 1) % count), AUTO_MS)
-    return () => clearInterval(id)
-  }, [paused, reduce, compact, count])
 
   return (
     <motion.div
       className="cap-showcase"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
@@ -77,13 +51,11 @@ export function CapabilityShowcase({ items }: { items: CardItem[] }) {
             <li key={it.title}>
               <button type="button" className={`cap-showcase-tab${isActive ? ' is-active' : ''}`} onClick={() => setActive(i)}>
                 {isActive && <motion.span layoutId="cap-active-bar" className="cap-tab-bar" transition={{ type: 'spring', stiffness: 420, damping: 38 }} />}
-                <span className="cap-tab-num">{String(i + 1).padStart(2, '0')}</span>
                 <span className="cap-tab-title">{it.title}</span>
                 <ChevronRight className="cap-tab-arrow size-4" />
               </button>
               <div className="cap-tab-panel" data-open={isActive}>
                 <div className="cap-tab-panel-inner">
-                  <p className="eyebrow">{it.label || 'ENGINEERING CAPABILITY'}</p>
                   <p className="cap-feature-copy">{it.copy}</p>
                   {it.points && (
                     <ul className="cap-feature-points">
@@ -108,8 +80,6 @@ export function CapabilityShowcase({ items }: { items: CardItem[] }) {
             exit={{ opacity: 0, y: -16 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span className="cap-feature-index">{String(active + 1).padStart(2, '0')}<i>/ {total}</i></span>
-            <p className="eyebrow">{item.label || 'ENGINEERING CAPABILITY'}</p>
             <h3>{item.title}</h3>
             <p className="cap-feature-copy">{item.copy}</p>
             {item.points && (
@@ -169,51 +139,24 @@ export function TechStack({ groups }: { groups: [string, string[]][] }) {
   )
 }
 
-// Services page hero. A two-column layout: animated copy + CTAs on the left,
-// a stat panel summarizing capability coverage on the right — mirroring the
-// homepage hero's balance so the page no longer leaves the right half empty.
-const svcStats: [string, string][] = [
-  ['9', 'Core capabilities'],
-  ['50+', 'Technologies'],
-  ['6', 'Industries served'],
-  ['E2E', 'Idea → production'],
-]
-
+// Services page hero.
 export function ServicesHero() {
   return (
-    <section className="svc-hero shell">
+    <section className="svc-hero svc-hero-single shell">
       <div className="svc-hero-copy">
-        <p className="eyebrow enter" style={enter(0)}><span className="pulse-dot" /> ARCVEL AI SOLUTIONS</p>
-        <h1 className="enter" style={enter(1)}>Software engineering &amp; AI development services built for real business problems.</h1>
-        <p className="page-lede enter" style={enter(2)}>Arcvel provides end-to-end AI development, software engineering, mobile, and cloud DevOps services for teams that need clarity, speed, and ownership from idea through production.</p>
+        <p className="eyebrow enter" style={enter(0)}>SERVICES</p>
+        <h1 className="enter" style={enter(1)}>Software and AI engineering, from first build to long-term support.</h1>
+        <p className="page-lede enter" style={enter(2)}>We build web platforms, AI agents, mobile apps, and the cloud they run on. One senior team owns the work from the first plan to production.</p>
         <div className="svc-hero-cta enter" style={enter(3)}>
-          <Link href="/contact" className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Start a Project <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>
-          <Link href="#capabilities" className="button-secondary inline-flex min-h-12 items-center rounded-sm px-5 py-3">View Capabilities</Link>
+          <Link href="/contact" className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Start a project <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>
+          <Link href="#capabilities" className="button-secondary inline-flex min-h-12 items-center rounded-sm px-5 py-3">See what we build</Link>
         </div>
-        <p className="hero-trust enter" style={enter(4)}><Check /> End-to-end delivery <span>•</span> Senior engineers <span>•</span> Any stack <span>•</span> Production-ready</p>
-      </div>
-
-      <div className="svc-hero-panel enter" style={enter(2)}>
-        <span className="svc-panel-grid" aria-hidden="true" />
-        <p className="svc-panel-label">Capability coverage</p>
-        <div className="svc-stats">
-          {svcStats.map(([value, label]) => (
-            <div className="svc-stat" key={label}>
-              <strong>{value}</strong>
-              <span>{label}</span>
-            </div>
-          ))}
-        </div>
-        <p className="svc-panel-flow">Discover <span>→</span> Architect <span>→</span> Build <span>→</span> Ship <span>→</span> Scale</p>
       </div>
     </section>
   )
 }
 
-// Engagement models. Numbered, iconed cards that stagger in on scroll and lift
-// on hover — a more tactile treatment than the previous flat cards.
-const engageIcons = [Target, Users, UserPlus, Handshake]
-
+// Engagement models: simple cards that stagger in on scroll.
 export function EngagementModels({ items }: { items: [string, string][] }) {
   return (
     <motion.div
@@ -223,14 +166,9 @@ export function EngagementModels({ items }: { items: [string, string][] }) {
       whileInView={'show'}
       viewport={{ once: true, amount: 0.2 }}
     >
-      {items.map(([title, copy], i) => {
-        const Icon = engageIcons[i % engageIcons.length]
+      {items.map(([title, copy]) => {
         return (
           <motion.article className="engage-card" key={title} variants={item}>
-            <div className="engage-card-top">
-              <span className="engage-icon"><Icon className="size-5" /></span>
-              <span className="engage-num">{String(i + 1).padStart(2, '0')}</span>
-            </div>
             <h3>{title}</h3>
             <p>{copy}</p>
           </motion.article>

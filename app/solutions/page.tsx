@@ -15,7 +15,6 @@ export default function Solutions() {
           copy="We do not force clients into a stack or a trend. We start with the outcome, then choose the strategy, architecture, and engineering path that makes sense—across AI, software, mobile, and cloud."
           primary={{ label: 'Start a Project', href: '/contact' }}
           secondary={{ label: 'View solution areas', href: '#solutions' }}
-          trust={['Outcome-first', 'No stack lock-in', 'Senior ownership']}
         >
           <p className="svc-panel-label">How we work</p>
           <div className="svc-stats">

@@ -45,7 +45,6 @@ export default function D2C() {
           copy="Shopify, Fynd, and custom commerce are our home ground. We build and scale the storefronts, checkout, retention, and AI systems behind direct-to-consumer brands—so more traffic converts, more customers come back, and the store holds up on sale day."
           primary={{ label: 'Get a free store audit', href: '/contact' }}
           secondary={{ label: 'What we build', href: '#storefront' }}
-          trust={['Shopify', 'Fynd', 'Custom & headless']}
         >
           <p className="svc-panel-label">What we do for D2C brands</p>
           <ul className="svc-panel-list">

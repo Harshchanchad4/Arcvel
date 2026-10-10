@@ -16,7 +16,6 @@ export default function About() {
           copy="Arcvel is a team of AI-native engineers with deep D2C experience. We take on custom software projects end to end—and our engineers also join product teams at companies around the world."
           primary={{ label: 'Start a Project', href: '/contact' }}
           secondary={{ label: 'See our method', href: '#method' }}
-          trust={['Senior-only team', 'Direct communication', 'Full ownership']}
         >
           <p className="svc-panel-label">Arcvel at a glance</p>
           <div className="svc-stats">
