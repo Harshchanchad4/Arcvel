@@ -1,27 +1,31 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { SectionHeading, SiteShell } from '@/components/site'
-import { Pillars } from '@/components/pillars'
 import { Watermark } from '@/components/watermark'
-import { pillars } from '@/lib/site-data'
 import { projects } from '@/lib/work'
-import { workImages } from '@/lib/images'
 
 const CONTACT_EMAIL = 'business@arcvel.tech'
 
-// How a project runs, start to finish.
-const steps = [
-  { title: 'Intro call', copy: 'You tell us the problem. We say so if we are not the right fit.' },
-  { title: 'Written plan', copy: 'Scope, team, and a cost range in writing, before you commit.' },
-  { title: 'Short build cycles', copy: 'Working software every week or two, not status reports.' },
-  { title: 'Launch and hand over', copy: 'Tests, docs, and monitoring, so your team can run it.' },
+// What we do, one tile per service line.
+const services = [
+  { title: 'Shopify & D2C commerce', copy: 'Themes, apps, checkout, and headless storefronts on Shopify, Fynd, or custom.', href: '/d2c' },
+  { title: 'AI agents & automation', copy: 'Agents and copilots that do routine work, with a person in control.', href: '/solutions/ai-automation' },
+  { title: 'Web software & APIs', copy: 'SaaS platforms, internal tools, and the backends behind them.', href: '/solutions/software-engineering' },
+  { title: 'Mobile apps', copy: 'iOS and Android apps, cross-platform or native, through to release.', href: '/solutions/mobile' },
+  { title: 'Cloud & DevOps', copy: 'Infrastructure, deploy pipelines, and monitoring that keep you shipping.', href: '/solutions/cloud-devops' },
+  { title: 'Dedicated engineers', copy: 'Vetted engineers who join your team, tools, and working hours.', href: '/recruitment' },
 ]
 
 // A few projects from /work, picked to show the range: commerce, AI, and ops.
 const featured = ['Headless Shopify + Strapi for a Skincare Brand', 'AI Operations Platform', 'Retail Operations Integration']
   .map(title => projects.find(p => p.title === title))
   .filter(p => p !== undefined)
+
+const steps = [
+  { title: 'Talk to an engineer', copy: 'Tell us what you need. We ask questions and tell you honestly if we are the right fit.' },
+  { title: 'Get a written plan', copy: 'Scope, team, timeline, and a cost range, in writing, before you commit to anything.' },
+  { title: 'Start building', copy: 'Work starts in short cycles. You see working software every week or two.' },
+]
 
 const enter = (i: number) => ({ '--i': i } as React.CSSProperties)
 
@@ -30,9 +34,9 @@ export default function Home() {
     <SiteShell>
       <main>
         <section className="home-hero shell">
-          <h1 className="enter" style={enter(0)}>Senior engineers for D2C brands and product teams.</h1>
+          <h1 className="enter" style={enter(0)}>The engineering partner for D2C brands and product teams.</h1>
           <p className="home-hero-lede enter" style={enter(1)}>
-            We build Shopify and headless storefronts, AI agents, and web platforms. Hand us a project, or add our engineers to your team.
+            We design, build, and run Shopify storefronts, AI agents, and web platforms. Hand us a project, or add our engineers to your team.
           </p>
           <div className="home-hero-actions enter" style={enter(2)}>
             <Link href="/contact" className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Start a project <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>
@@ -40,23 +44,38 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="shell home-work-section">
-          <SectionHeading title="Recent work" action={{ label: 'All projects', href: '/work' }} />
-          <div className="home-work">
-            {featured.map(p => (
-              <Link href="/work" className="home-work-card reveal" key={p.title}>
-                <div className="home-work-img"><Image src={workImages[p.title].src} alt={workImages[p.title].alt} fill sizes="(max-width: 1000px) 100vw, 400px" /></div>
-                <p className="home-work-sector">{p.sector}</p>
-                <h3>{p.title} <ArrowUpRight className="home-work-arrow size-4" aria-hidden="true" /></h3>
-                <p>{p.solution}</p>
+        <section className="section shell home-services-section">
+          <SectionHeading title="What we do" action={{ label: 'All services', href: '/services' }} />
+          <div className="home-services">
+            {services.map(s => (
+              <Link href={s.href} className="home-service reveal" key={s.title}>
+                <h3>{s.title} <ArrowUpRight className="home-service-arrow size-4" aria-hidden="true" /></h3>
+                <p>{s.copy}</p>
               </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="section shell">
+          <SectionHeading title="Selected work" copy="Client names stay private. We are happy to walk you through any of these on a call." action={{ label: 'All projects', href: '/work' }} />
+          <div className="home-cases">
+            {featured.map(p => (
+              <article className="home-case reveal" key={p.title}>
+                <p className="home-case-sector">{p.sector}</p>
+                <h3>{p.title}</h3>
+                <dl>
+                  <div><dt>Problem</dt><dd>{p.problem}</dd></div>
+                  <div><dt>What we built</dt><dd>{p.solution}</dd></div>
+                </dl>
+                <p className="home-case-tech">{p.technology}</p>
+              </article>
             ))}
           </div>
         </section>
 
         <section className="section home-process">
           <div className="shell">
-            <SectionHeading title="How a project runs" />
+            <SectionHeading title="How it works" />
             <ol className="home-steps">
               {steps.map((st, i) => (
                 <li key={st.title} className="reveal">
@@ -67,11 +86,6 @@ export default function Home() {
               ))}
             </ol>
           </div>
-        </section>
-
-        <section className="section shell">
-          <SectionHeading title="What we build" action={{ label: 'All services', href: '/services' }} />
-          <Pillars items={pillars} />
         </section>
 
         <section className="home-contact">
