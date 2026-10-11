@@ -49,8 +49,8 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
     datePosted: job.posted,
     employmentType: 'FULL_TIME',
     jobLocationType: 'TELECOMMUTE',
-    hiringOrganization: { '@type': 'Organization', name: 'Arcvel AI Solutions', sameAs: 'https://arcvel.ai' },
-    url: `https://arcvel.ai/careers/${job.slug}`,
+    hiringOrganization: { '@type': 'Organization', name: 'Arcvel AI Solutions', sameAs: 'https://arcvel.tech' },
+    url: `https://arcvel.tech/careers/${job.slug}`,
   }
 
   return (

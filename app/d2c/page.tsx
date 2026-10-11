@@ -18,9 +18,9 @@ const serviceJsonLd = {
   name: 'D2C Brand Technology & Shopify Development',
   description: 'Shopify and headless storefronts, conversion optimisation, retention systems, operations integrations, and AI for direct-to-consumer brands.',
   serviceType: 'E-commerce development',
-  provider: { '@type': 'Organization', name: 'Arcvel AI Solutions', url: 'https://arcvel.ai' },
+  provider: { '@type': 'Organization', name: 'Arcvel AI Solutions', url: 'https://arcvel.tech' },
   areaServed: 'Worldwide',
-  url: 'https://arcvel.ai/d2c',
+  url: 'https://arcvel.tech/d2c',
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'D2C services',

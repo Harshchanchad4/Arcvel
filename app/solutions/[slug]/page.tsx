@@ -106,9 +106,9 @@ export default async function SolutionDetail({ params }: { params: Promise<{ slu
     name: item.seoTitle,
     description: item.seoDescription,
     serviceType: item.seoTitle,
-    provider: { '@type': 'Organization', name: 'Arcvel AI Solutions', url: 'https://arcvel.ai' },
+    provider: { '@type': 'Organization', name: 'Arcvel AI Solutions', url: 'https://arcvel.tech' },
     areaServed: 'Worldwide',
-    url: `https://arcvel.ai/solutions/${slug}`,
+    url: `https://arcvel.tech/solutions/${slug}`,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: item.seoTitle,
