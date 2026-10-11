@@ -116,15 +116,15 @@ export function ContactForm() {
         <label><span className="field-label">Budget Range</span>
           <select name="budget" value={budget} onChange={e => setBudget(e.target.value)}>
             <option>Choose one</option>
-            <option>$1k–$5k (≈ ₹88K–₹4.4L)</option>
-            <option>$5k–$10k (≈ ₹4.4L–₹8.8L)</option>
-            <option>$10k–$25k (≈ ₹8.8L–₹22L)</option>
+            <option>$1k–$5k</option>
+            <option>$5k–$10k</option>
+            <option>$10k–$25k</option>
             <option>Custom range</option>
           </select>
         </label>
       </div>
       {budget === 'Custom range' && (
-        <label><span className="field-label">Your budget range</span><input required name="budgetCustom" placeholder="e.g. $30k–$50k, or ₹25L–₹40L" /></label>
+        <label><span className="field-label">Your budget range</span><input required name="budgetCustom" placeholder="e.g. $30k–$50k" /></label>
       )}
       <label><span className="field-label">How did you hear about us? <span className="form-optional">optional</span></span>
         <select name="referral">
