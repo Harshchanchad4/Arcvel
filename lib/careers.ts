@@ -21,33 +21,48 @@ function isOpening(v: unknown): v is CareerOpening {
     && (['stack', 'responsibilities', 'requirements', 'niceToHave'] as const).every(k => isList(r[k]))
 }
 
+// Apps Script can take 20-30s to answer when it hasn't run for a while (a
+// cold start), so the build retries before giving up.
+const ATTEMPTS = 3
+const ATTEMPT_TIMEOUT_MS = 45000
+const RETRY_DELAY_MS = 5000
+
 async function loadOpenings(): Promise<CareerOpening[]> {
   const url = process.env.CAREERS_SHEET_WEBHOOK_URL
   if (!url) {
     console.warn('[careers] CAREERS_SHEET_WEBHOOK_URL not set; showing no open roles')
     return []
   }
-  try {
-    const res = await fetch(`${url}?action=roles`, { cache: 'force-cache', signal: AbortSignal.timeout(20000) })
-    const body = await res.text()
-    let data
+  let lastError: unknown
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+    if (attempt > 1) await new Promise(r => setTimeout(r, RETRY_DELAY_MS))
     try {
-      data = JSON.parse(body)
-    } catch {
-      // Apps Script answers with an HTML page when the deployed version has no
-      // doGet (the roles feed) or the web app isn't public.
-      throw new Error(`not JSON (HTTP ${res.status}) — redeploy docs/careers-sheet-webhook.gs as a new version`)
+      return await fetchRoles(url)
+    } catch (err) {
+      lastError = err
+      console.warn(`[careers] attempt ${attempt}/${ATTEMPTS} to read the Roles sheet failed: ${err instanceof Error ? err.message : err}`)
     }
-    if (!res.ok || data?.ok !== true || !Array.isArray(data.roles)) throw new Error(`unexpected response (HTTP ${res.status}): ${JSON.stringify(data).slice(0, 200)}`)
-    const roles = (data.roles as unknown[]).filter(isOpening)
-    if (roles.length !== data.roles.length) console.warn(`[careers] ignored ${data.roles.length - roles.length} malformed role(s) from the sheet`)
-    if (Array.isArray(data.skipped) && data.skipped.length) console.warn('[careers] rows skipped in the sheet:', data.skipped)
-    console.log(`[careers] ${roles.length} open role(s) from the Roles sheet`)
-    return roles
-  } catch (err) {
-    throw new Error(`[careers] could not read the Roles sheet: ${err instanceof Error ? err.message : err}`)
   }
+  throw new Error(`[careers] could not read the Roles sheet: ${lastError instanceof Error ? lastError.message : lastError}`)
+}
 
+async function fetchRoles(url: string): Promise<CareerOpening[]> {
+  const res = await fetch(`${url}?action=roles`, { cache: 'force-cache', signal: AbortSignal.timeout(ATTEMPT_TIMEOUT_MS) })
+  const body = await res.text()
+  let data
+  try {
+    data = JSON.parse(body)
+  } catch {
+    // Apps Script answers with an HTML page when the deployed version has no
+    // doGet (the roles feed) or the web app isn't public.
+    throw new Error(`not JSON (HTTP ${res.status}) — redeploy docs/careers-sheet-webhook.gs as a new version`)
+  }
+  if (!res.ok || data?.ok !== true || !Array.isArray(data.roles)) throw new Error(`unexpected response (HTTP ${res.status}): ${JSON.stringify(data).slice(0, 200)}`)
+  const roles = (data.roles as unknown[]).filter(isOpening)
+  if (roles.length !== data.roles.length) console.warn(`[careers] ignored ${data.roles.length - roles.length} malformed role(s) from the sheet`)
+  if (Array.isArray(data.skipped) && data.skipped.length) console.warn('[careers] rows skipped in the sheet:', data.skipped)
+  console.log(`[careers] ${roles.length} open role(s) from the Roles sheet`)
+  return roles
 }
 
 // One fetch per build process, shared by every page that lists roles.
