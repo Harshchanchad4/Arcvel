@@ -25,6 +25,7 @@ export default async function CareersApply() {
         >
           <p className="svc-panel-label">Open roles</p>
           <ul className="svc-panel-list">
+            {careerOpenings.length === 0 && <li>No open roles right now. Send a general application below.</li>}
             {careerOpenings.map((job, i) => (
               <li key={job.slug}>
                 <a href={`/careers/${job.slug}`} className="hiring-panel-link">

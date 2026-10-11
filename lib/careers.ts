@@ -4,10 +4,11 @@
 // prerendered, so a sheet edit goes live when the site is rebuilt (the sheet's
 // "Arcvel → Publish careers to website" menu triggers that rebuild).
 //
-// If the sheet can't be read (no URL configured, Google down, bad response),
-// the build falls back to `careerOpenings` in site-data, so it never fails or
-// ships an empty careers page by accident.
-import { careerOpenings as fallbackOpenings, type CareerOpening } from '@/lib/site-data'
+// With no URL configured (e.g. local dev without .env.local) the site shows no
+// open roles. If a URL is configured but the sheet can't be read, the build
+// fails instead, so a Google hiccup never publishes an empty careers page: the
+// previous deploy stays live and the next publish retries.
+import type { CareerOpening } from '@/lib/site-data'
 
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== ''
 const isList = (v: unknown): v is string[] => Array.isArray(v) && v.every(isText)
@@ -23,8 +24,8 @@ function isOpening(v: unknown): v is CareerOpening {
 async function loadOpenings(): Promise<CareerOpening[]> {
   const url = process.env.CAREERS_SHEET_WEBHOOK_URL
   if (!url) {
-    console.warn('[careers] CAREERS_SHEET_WEBHOOK_URL not set; using the roles in lib/site-data.ts')
-    return fallbackOpenings
+    console.warn('[careers] CAREERS_SHEET_WEBHOOK_URL not set; showing no open roles')
+    return []
   }
   try {
     const res = await fetch(`${url}?action=roles`, { cache: 'force-cache', signal: AbortSignal.timeout(20000) })
@@ -44,9 +45,9 @@ async function loadOpenings(): Promise<CareerOpening[]> {
     console.log(`[careers] ${roles.length} open role(s) from the Roles sheet`)
     return roles
   } catch (err) {
-    console.warn(`[careers] could not read the Roles sheet; using the roles in lib/site-data.ts. ${err instanceof Error ? err.message : err}`)
-    return fallbackOpenings
+    throw new Error(`[careers] could not read the Roles sheet: ${err instanceof Error ? err.message : err}`)
   }
+
 }
 
 // One fetch per build process, shared by every page that lists roles.

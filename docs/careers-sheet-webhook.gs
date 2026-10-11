@@ -34,9 +34,8 @@
  * live only after the site is rebuilt — that's what the Publish button does.
  *
  *  1. Reload the spreadsheet: an "Arcvel" menu appears.
- *  2. The Roles tab is created automatically, filled with the roles the site
- *     shows today, the first time the site reads it (or run Arcvel → Set up
- *     Roles tab to create it right away).
+ *  2. The Roles tab (empty, with headers) is created automatically the first
+ *     time the site reads it, or run Arcvel → Set up Roles tab to create it now.
  *  3. Create a Cloudflare deploy hook: Workers & Pages → arcvel → Settings →
  *     Builds → Deploy Hooks → branch "main" → Create, and copy the URL.
  *     Here: Project Settings (gear) → Script Properties → Add property
@@ -154,13 +153,6 @@ function sendAlert(data, cvBlob, cvUrl) {
 
 var ROLE_HEADERS = ['Status', 'Slug', 'Role', 'Team', 'Type', 'Location', 'Experience', 'Posted', 'Summary', 'Stack', 'Responsibilities', 'Requirements', 'Nice to have']
 
-// The roles the site showed when this script was written; used once by
-// "Set up Roles tab" so you start from real content instead of a blank sheet.
-var SEED_ROLES = [
-  ["Open", "senior-software-engineer", "Senior Software Engineer", "Engineering", "Full-time", "Remote", "5+ years", "2026-10-07", "Lead the design and delivery of production systems for ambitious clients—owning architecture, code quality, and outcomes from the first conversation to launch.", "TypeScript\nReact / Next.js\nNode · Python · Go\nPostgreSQL\nAWS / GCP\nLLM integrations", "Own features and services end to end: scoping, architecture, implementation, and production rollout.\nMake pragmatic technical decisions across the stack and document the trade-offs clearly.\nBuild with AI-assisted workflows and integrate LLM capabilities where they genuinely add value.\nRaise the bar through thoughtful code reviews, pairing, and mentoring other engineers.\nWork directly with client stakeholders to turn ambiguous goals into shipped software.", "5+ years building and shipping production software, with real ownership of systems in the wild.\nDeep experience with TypeScript and React/Next.js, plus a backend in Node, Python, or Go.\nSolid grasp of system design, relational databases, APIs, and cloud infrastructure (AWS or GCP).\nClear written communication and comfort working async across time zones.", "Experience shipping LLM-powered features or agentic workflows.\nBackground in D2C, e-commerce, or high-traffic consumer products.\nHands-on Kubernetes, Terraform, or CI/CD pipeline ownership."],
-  ["Open", "forward-deployed-engineer", "Forward Deployed Engineer", "AI & Client Delivery", "Full-time", "Remote", "3+ years", "2026-10-07", "Embed with client teams to understand their real problems, then design and ship AI-powered solutions in their environment—part engineer, part technical consultant.", "Python\nTypeScript\nOpenAI · Anthropic\nRAG & evals\nAgents & tool use\nClient systems & APIs", "Embed with client teams to map workflows, data, and constraints—and find where AI creates real leverage.\nRapidly prototype, then harden, LLM applications, agents, and integrations inside client systems.\nOwn deployments in customer environments: data pipelines, evaluations, security reviews, and rollout.\nTranslate between business stakeholders and engineering, keeping scope sharp and outcomes measurable.\nFeed field learnings back into our internal tooling, playbooks, and reusable components.", "3+ years of software engineering experience, ideally in client-facing or startup environments.\nStrong Python and/or TypeScript, with hands-on experience building on OpenAI, Anthropic, or open models.\nPractical knowledge of RAG, tool use, evaluations, and integrating with third-party APIs and data sources.\nConfident communicator who can run a workshop, write a crisp proposal, and debug production the same week.", "Prior experience as a solutions engineer, consultant, or founding engineer.\nFamiliarity with enterprise constraints: SSO, data residency, compliance, and security reviews.\nWillingness to occasionally travel for on-site client kickoffs."],
-  ["Open", "software-engineer", "Software Engineer", "Engineering", "Full-time", "Remote", "2+ years", "2026-10-07", "Ship high-quality product features across the stack alongside senior engineers—with real ownership from week one and a clear path to growing your scope.", "TypeScript\nReact / Next.js\nNode or Python\nSQL\nREST / GraphQL\nGit & CI", "Build and ship features across frontend, backend, and integrations for client products.\nWrite clean, tested, maintainable code and participate actively in code reviews.\nUse AI-assisted development tools to move fast without sacrificing quality.\nCollaborate closely with senior engineers and designers, taking on more ownership as you grow.", "2+ years of professional software engineering experience.\nSolid fundamentals in TypeScript/JavaScript and React, plus experience with at least one backend language.\nComfort working with REST or GraphQL APIs, SQL databases, and Git-based workflows.\nA bias for action, curiosity, and clear written communication.", "Experience with Next.js, Node, or Python services in production.\nSide projects or open-source work involving LLMs or AI tooling.\nExposure to mobile development (React Native) or cloud platforms."],
-]
 
 // GET ?action=roles → { ok: true, roles: [...] } with the Open roles, in sheet
 // order. Roles are public page content, so this needs no token.
@@ -247,10 +239,10 @@ function setupRolesTab() {
     return
   }
   createRolesTab(ss)
-  ui.alert('Roles tab created with the roles the site shows today. Edit them, then use Arcvel → Publish careers to website.')
+  ui.alert('Roles tab created. Add a row per role, then use Arcvel → Publish careers to website.')
 }
 
-// Builds the Roles tab, seeded with SEED_ROLES. Used by the menu item and by
+// Builds an empty Roles tab (headers, formatting, Status dropdown). Used by the menu item and by
 // readRoles() when the tab doesn't exist yet.
 function createRolesTab(ss) {
   var sheet = ss.insertSheet('Roles', 0)
@@ -259,7 +251,6 @@ function createRolesTab(ss) {
   // Plain text (set before writing) keeps dates like 2026-10-07 from being
   // turned into Sheets dates and reformatted.
   sheet.getRange(2, 1, sheet.getMaxRows() - 1, ROLE_HEADERS.length).setNumberFormat('@').setWrap(true).setVerticalAlignment('top')
-  sheet.getRange(2, 1, SEED_ROLES.length, ROLE_HEADERS.length).setValues(SEED_ROLES)
   sheet.getRange(2, 1, sheet.getMaxRows() - 1, 1).setDataValidation(
     SpreadsheetApp.newDataValidation().requireValueInList(['Open', 'Closed'], true).build()
   )
