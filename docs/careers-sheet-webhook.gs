@@ -34,8 +34,9 @@
  * live only after the site is rebuilt — that's what the Publish button does.
  *
  *  1. Reload the spreadsheet: an "Arcvel" menu appears.
- *  2. Arcvel → Set up Roles tab (once). It creates the tab, filled with the
- *     roles the site shows today.
+ *  2. The Roles tab is created automatically, filled with the roles the site
+ *     shows today, the first time the site reads it (or run Arcvel → Set up
+ *     Roles tab to create it right away).
  *  3. Create a Cloudflare deploy hook: Workers & Pages → arcvel → Settings →
  *     Builds → Deploy Hooks → branch "main" → Create, and copy the URL.
  *     Here: Project Settings (gear) → Script Properties → Add property
@@ -178,8 +179,10 @@ function doGet(e) {
 // Reads the Roles tab. Rows that aren't Open are ignored; Open rows missing a
 // required field are skipped and reported, so one bad row never breaks a build.
 function readRoles() {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Roles')
-  if (!sheet) throw new Error('No "Roles" tab — run Arcvel → Set up Roles tab')
+  var ss = SpreadsheetApp.getActiveSpreadsheet()
+  // First read on a fresh sheet: create the tab with the starter roles, so the
+  // site never needs someone to run the menu item before it can publish.
+  var sheet = ss.getSheetByName('Roles') || createRolesTab(ss)
   var values = sheet.getDataRange().getDisplayValues()
   var header = values.shift().map(function (h) { return String(h).trim().toLowerCase() })
   var col = function (name) { return header.indexOf(name.toLowerCase()) }
@@ -243,6 +246,13 @@ function setupRolesTab() {
     ui.alert('A "Roles" tab already exists. Rename or delete it first if you want to start over.')
     return
   }
+  createRolesTab(ss)
+  ui.alert('Roles tab created with the roles the site shows today. Edit them, then use Arcvel → Publish careers to website.')
+}
+
+// Builds the Roles tab, seeded with SEED_ROLES. Used by the menu item and by
+// readRoles() when the tab doesn't exist yet.
+function createRolesTab(ss) {
   var sheet = ss.insertSheet('Roles', 0)
   sheet.getRange(1, 1, 1, ROLE_HEADERS.length).setValues([ROLE_HEADERS]).setFontWeight('bold')
   sheet.setFrozenRows(1)
@@ -255,7 +265,8 @@ function setupRolesTab() {
   )
   sheet.setColumnWidths(1, 8, 130)
   sheet.setColumnWidths(9, 5, 320)
-  ui.alert('Roles tab created with the roles the site shows today. Edit them, then use Arcvel → Publish careers to website.')
+  SpreadsheetApp.flush()
+  return sheet
 }
 
 function checkRoles() {
