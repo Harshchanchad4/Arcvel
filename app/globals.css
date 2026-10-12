@@ -25,7 +25,7 @@
   --color-destructive: var(--destructive);
   --font-sans: var(--font-geist-sans), var(--font-inter), 'Geist Fallback';
   --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
-  --font-heading: var(--font-bricolage), var(--font-geist-sans), 'Geist Fallback';
+  --font-heading: var(--font-geist-sans), 'Geist Fallback';
 }
 
 :root { color-scheme: dark; --background: #12161d; --foreground: #f4f7fb; --card: #191f29; --card-foreground: #f4f7fb; --popover: #191f29; --popover-foreground: #f4f7fb; --primary: #f4f7fb; --primary-foreground: #080b10; --secondary: #121922; --secondary-foreground: #f4f7fb; --muted: #121922; --muted-foreground: #8d9aaa; --accent: #2f6bed; --accent-foreground: #f4f7fb; --border: rgba(155, 182, 208, .14); --input: rgba(155, 182, 208, .18); --ring: #2f6bed; --destructive: #ef6a6a; --radius: .25rem; --accent-blue: #2c5fd6; --accent-cyan: #6a9bff; --glow: none; --glow-soft: none; }
@@ -676,19 +676,27 @@ a:hover { color: var(--foreground); }
 .careers-closing-card::before, .careers-closing-card::after { content: none; }
 .process-number { color: var(--foreground); }
 
-/* Work page: text-led project rows (no stock imagery). Outcome on the left, detail on the right. */
+/* Work page: one project per row, photo alternating sides (thoughtbot / Netguru pattern). */
 .work-list { display: grid; margin-top: 48px; border-top: 1px solid var(--border); }
-.work-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; padding-block: 52px; border-bottom: 1px solid var(--border); }
+.work-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; padding-block: 56px; border-bottom: 1px solid var(--border); }
+.work-row:nth-child(even) .work-media { order: 2; }
+.work-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; background: var(--card); }
+.work-media img { object-fit: cover; filter: saturate(.85); transition: transform .8s cubic-bezier(.16,1,.3,1); }
+.work-row:hover .work-media img { transform: scale(1.03); }
 .work-meta { color: var(--muted-foreground); font-size: .82rem; }
-.work-head h3 { margin-top: 10px; font-size: clamp(1.4rem, 2vw, 1.75rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.2; }
-.work-result { margin-top: 16px; color: #dce4ee; font-size: 1.08rem; line-height: 1.6; }
-.work-details { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.work-body h3 { margin-top: 10px; font-size: clamp(1.4rem, 2vw, 1.75rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.2; }
+.work-result { margin-top: 14px; color: #dce4ee; font-size: 1.05rem; line-height: 1.6; }
+.work-details { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
 .work-details dt { color: var(--foreground); font-size: .85rem; font-weight: 600; }
 .work-details dd { margin-top: 6px; color: var(--muted-foreground); font-size: .92rem; line-height: 1.6; }
 .work-details ul { display: grid; gap: 4px; margin-top: 10px; }
 .work-details li { position: relative; padding-left: 14px; color: var(--muted-foreground); font-size: .88rem; line-height: 1.5; }
 .work-details li::before { content: ''; position: absolute; left: 0; top: .62em; width: 5px; height: 1px; background: var(--muted-foreground); }
-.work-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 28px; }
+.work-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 24px; }
 .work-stack li { padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; color: #b6c2ce; font-size: .78rem; }
-@media (max-width: 900px) { .work-row { grid-template-columns: 1fr; gap: 28px; padding-block: 40px; } }
+@media (max-width: 900px) {
+  .work-row { grid-template-columns: 1fr; gap: 28px; padding-block: 40px; }
+  .work-row:nth-child(even) .work-media { order: 0; }
+  .work-media { aspect-ratio: 16 / 9; }
+}
 @media (max-width: 560px) { .work-details { grid-template-columns: 1fr; gap: 20px; } }

@@ -26,3 +26,15 @@ export const industryImages: Record<string, SiteImage> = {
 }
 
 // One photograph per project card on /work, keyed by project title.
+
+// One photograph per project on /work, keyed by project title. They show the
+// setting each system runs in (a shopper, a stockroom, a kitchen counter), not
+// the client's own screens, which stay private.
+export const workImages: Record<string, SiteImage> = {
+  'Shopify Store for a Clothing Brand': unsplashImg('work-apparel', 'Shopper browsing a fashion store on a smartphone', 'photo-1768987439370-bd60d3d0b28b'),
+  'Headless Shopify + Strapi for a Skincare Brand': unsplashImg('work-skincare', 'Hand holding a serum dropper bottle', 'photo-1620916297397-a4a5402a3c6c'),
+  'Retail Operations Integration': unsplashImg('work-retail-ops', 'Store staff checking stock on a tablet', 'photo-1648824572347-517357c9c44e'),
+  'AI Operations Platform': unsplashImg('work-ai', 'Operations team working at their desks', 'photo-1551434678-e076c223a692'),
+  'Scalable SaaS Platform': unsplashImg('work-saas', 'Close-up of a product analytics dashboard', 'photo-1686061594225-3e92c0cd51b0'),
+  'Ordering Platform for a Multi-Restaurant Chain': unsplashImg('work-restaurant', 'Restaurant counter with a point-of-sale terminal', 'photo-1556745750-68295fefafc5'),
+}
