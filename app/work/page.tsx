@@ -1,8 +1,6 @@
-import Image from 'next/image'
 import { CTA, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { pageMetadata } from '@/lib/metadata'
-import { workImages } from '@/lib/images'
 import { projects } from '@/lib/work'
 
 export const metadata = pageMetadata('Software Development Case Studies & Work', 'The D2C, AI, SaaS, and mobile systems Arcvel builds for ambitious teams—the problems, the approach, and the stack behind each engagement.', '/work')
@@ -27,11 +25,12 @@ export default function Work() {
           <div className="work-list">
             {orderedProjects.map(({ title, category, sector, problem, solution, result, highlights, technology }) => (
               <article className="work-row reveal" key={title}>
-                <div className="work-media"><Image src={workImages[title].src} alt={workImages[title].alt} fill sizes="(max-width: 900px) 100vw, 560px" /></div>
-                <div className="work-body">
+                <div className="work-head">
                   <p className="work-meta">{category} · {sector}</p>
                   <h3>{title}</h3>
                   <p className="work-result">{result}</p>
+                </div>
+                <div className="work-body">
                   <dl className="work-details">
                     <div><dt>The challenge</dt><dd>{problem}</dd></div>
                     <div>
