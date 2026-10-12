@@ -72,6 +72,7 @@ export default function Home() {
                 <dl>
                   <div><dt>Problem</dt><dd>{p.problem}</dd></div>
                   <div><dt>What we built</dt><dd>{p.solution}</dd></div>
+                  <div><dt>Result</dt><dd>{p.result}</dd></div>
                 </dl>
                 <p className="home-case-tech">{p.technology}</p>
               </article>

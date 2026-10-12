@@ -26,13 +26,14 @@ export default function Work() {
         <section id="work" className="section shell">
           <SectionHeading title="Projects" copy="D2C and e-commerce first, then AI, SaaS, and restaurant ordering systems." />
           <div className="mt-12 grid gap-4 lg:grid-cols-3">
-            {orderedProjects.map(({ title, category, sector, problem, solution, highlights, technology }) => (
+            {orderedProjects.map(({ title, category, sector, problem, solution, result, highlights, technology }) => (
               <article className="case-card" key={title}>
                 <div className="case-visual has-photo"><Image src={workImages[title].src} alt={workImages[title].alt} fill sizes="(max-width: 1024px) 100vw, 380px" /><strong>{sector}</strong></div>
                 <p className="case-category">{category}</p>
                 <h3>{title}</h3>
                 <p><strong>Problem:</strong> {problem}</p>
                 <p><strong>Solution:</strong> {solution}</p>
+                <p className="case-result"><strong>Result:</strong> {result}</p>
                 {highlights && (
                   <ul className="case-highlights">
                     {highlights.map(h => <li key={h}><Check className="size-4 shrink-0" aria-hidden="true" />{h}</li>)}
