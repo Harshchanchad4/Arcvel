@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import { Check } from 'lucide-react'
 import { CTA, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { pageMetadata } from '@/lib/metadata'
@@ -18,28 +17,31 @@ export default function Work() {
         <SplitHero
           eyebrow="OUR WORK"
           title="Client work: storefronts, AI agents, and platforms."
-          copy="Selected projects with the problem, what we built, and the stack. Client names stay private; ask on a call and we will walk you through the ones closest to your work."
+          copy="Selected projects: the outcome, the challenge, and what we built. Client names stay private; ask on a call and we will walk you through the ones closest to your work."
           primary={{ label: 'Start a project', href: '/contact' }}
           secondary={{ label: 'See projects', href: '#work' }}
         />
 
         <section id="work" className="section shell">
           <SectionHeading title="Projects" copy="D2C and e-commerce first, then AI, SaaS, and restaurant ordering systems." />
-          <div className="mt-12 grid gap-4 lg:grid-cols-3">
+          <div className="work-list">
             {orderedProjects.map(({ title, category, sector, problem, solution, result, highlights, technology }) => (
-              <article className="case-card" key={title}>
-                <div className="case-visual has-photo"><Image src={workImages[title].src} alt={workImages[title].alt} fill sizes="(max-width: 1024px) 100vw, 380px" /><strong>{sector}</strong></div>
-                <p className="case-category">{category}</p>
-                <h3>{title}</h3>
-                <p><strong>Problem:</strong> {problem}</p>
-                <p><strong>Solution:</strong> {solution}</p>
-                <p className="case-result"><strong>Result:</strong> {result}</p>
-                {highlights && (
-                  <ul className="case-highlights">
-                    {highlights.map(h => <li key={h}><Check className="size-4 shrink-0" aria-hidden="true" />{h}</li>)}
-                  </ul>
-                )}
-                <p className="case-tech"><strong>Technology:</strong> {technology}</p>
+              <article className="work-row reveal" key={title}>
+                <div className="work-media"><Image src={workImages[title].src} alt={workImages[title].alt} fill sizes="(max-width: 900px) 100vw, 560px" /></div>
+                <div className="work-body">
+                  <p className="work-meta">{category} · {sector}</p>
+                  <h3>{title}</h3>
+                  <p className="work-result">{result}</p>
+                  <dl className="work-details">
+                    <div><dt>The challenge</dt><dd>{problem}</dd></div>
+                    <div>
+                      <dt>What we built</dt>
+                      <dd>{solution}</dd>
+                      {highlights && <ul>{highlights.map(h => <li key={h}>{h}</li>)}</ul>}
+                    </div>
+                  </dl>
+                  <ul className="work-stack" aria-label="Technology">{technology.split(' · ').map(t => <li key={t}>{t}</li>)}</ul>
+                </div>
               </article>
             ))}
           </div>

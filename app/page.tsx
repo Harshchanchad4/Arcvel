@@ -69,11 +69,7 @@ export default function Home() {
               <article className="home-case reveal" key={p.title}>
                 <p className="home-case-sector">{p.sector}</p>
                 <h3>{p.title}</h3>
-                <dl>
-                  <div><dt>Problem</dt><dd>{p.problem}</dd></div>
-                  <div><dt>What we built</dt><dd>{p.solution}</dd></div>
-                  <div><dt>Result</dt><dd>{p.result}</dd></div>
-                </dl>
+                <p className="home-case-copy">{p.result}</p>
                 <p className="home-case-tech">{p.technology}</p>
               </article>
             ))}
