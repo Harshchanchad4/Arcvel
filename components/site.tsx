@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, Menu, X, Sparkles, Code2, Smartphone, Cloud, Landmark, HeartPulse, Layers, ShoppingCart, Truck, Briefcase, type LucideIcon } from 'lucide-react'
+import { ChevronDown, ChevronRight, Menu, X, Sparkles, Code2, Smartphone, Cloud, Landmark, HeartPulse, Layers, ShoppingCart, Truck, Briefcase, type LucideIcon } from 'lucide-react'
 import { solutionLinks, industryLinks } from '@/lib/site-data'
 import type { SiteImage } from '@/lib/images'
 
@@ -65,11 +65,11 @@ export function Navbar() {
           <div className="nav-dropdown-grid">{children.map(c => { const Icon = navIcons[c.href] ?? ChevronRight; return (
             <Link key={c.href} href={c.href} className="nav-dropdown-item"><span className="nav-dropdown-icon"><Icon className="size-[18px]" aria-hidden="true" /></span><span className="nav-dropdown-text"><span>{c.title}</span><small>{c.copy}</small></span></Link>
           )})}</div>
-          <Link href="/contact" className="nav-dropdown-cta"><span className="nav-dropdown-cta-eyebrow">DON&apos;T SEE YOURS?</span><strong>Tell us what you&apos;re building.</strong><p>Share the problem and we&apos;ll map the right approach.</p><span className="card-link mt-0!">Get in touch <ArrowUpRight className="size-4" /></span></Link>
-          <div className="nav-dropdown-foot"><span>Not sure where you fit? We&apos;ll help you scope it.</span><Link href={href} className="card-link mt-0!">View all {label.toLowerCase()} <ArrowUpRight className="size-4" /></Link></div>
+          <Link href="/contact" className="nav-dropdown-cta"><strong>Tell us what you&apos;re building.</strong><p>Share the problem and we&apos;ll map the right approach.</p><span className="card-link mt-0!">Get in touch</span></Link>
+          <div className="nav-dropdown-foot"><span>Not sure where you fit? We&apos;ll help you scope it.</span><Link href={href} className="card-link mt-0!">View all {label.toLowerCase()}</Link></div>
         </div></div>
       </div>
-    ) : <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={isActive(href) ? 'nav-link-active' : ''}>{label}</Link>)}</nav><div className="hidden lg:block"><Link href="/contact" className="button-primary inline-flex min-h-10 items-center rounded-sm px-4 py-2 text-sm">Let&apos;s Talk <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link></div><button className="inline-flex size-10 shrink-0 items-center justify-center rounded-sm border border-border lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button></div>
+    ) : <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={isActive(href) ? 'nav-link-active' : ''}>{label}</Link>)}</nav><div className="hidden lg:block"><Link href="/contact" className="button-primary inline-flex min-h-10 items-center rounded-sm px-4 py-2 text-sm">Let&apos;s Talk</Link></div><button className="inline-flex size-10 shrink-0 items-center justify-center rounded-sm border border-border lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button></div>
     {open && <nav className="mobile-menu shell border-t border-border lg:hidden" aria-label="Mobile primary">
       <ul className="mobile-nav-list">{navItems.map(({ label, href, children }, i) => {
         const num = String(i + 1).padStart(2, '0')
@@ -102,7 +102,7 @@ export function Navbar() {
           </li>
         )
       })}</ul>
-      <Link href="/contact" onClick={() => setOpen(false)} className="button-primary mobile-nav-cta inline-flex min-h-12 items-center justify-center rounded-sm px-4 py-2 text-sm" style={{ animationDelay: `${navItems.length * 45}ms` }}>Let&apos;s Talk <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>
+      <Link href="/contact" onClick={() => setOpen(false)} className="button-primary mobile-nav-cta inline-flex min-h-12 items-center justify-center rounded-sm px-4 py-2 text-sm" style={{ animationDelay: `${navItems.length * 45}ms` }}>Let&apos;s Talk</Link>
     </nav>}
   </header>
 }
@@ -117,8 +117,8 @@ function FooterAccordion({ title, links }: { title: string; links: [string, stri
       </button>
       <div className="footer-accordion-panel" style={{ gridTemplateRows: open ? '1fr' : '0fr' }}>
         <div className="footer-accordion-inner">{links.map(([l, h]) => /^(mailto:|https?:|#)/.test(h)
-          ? <a key={h} href={h} className="footer-link" {...(h === '#' ? { onClick: (e: React.MouseEvent) => e.preventDefault(), 'aria-label': `${l} placeholder` } : {})}><span>{l}</span><ArrowUpRight aria-hidden="true" /></a>
-          : <Link key={h} href={h} className="footer-link"><span>{l}</span><ArrowUpRight aria-hidden="true" /></Link>)}</div>
+          ? <a key={h} href={h} className="footer-link" {...(h === '#' ? { onClick: (e: React.MouseEvent) => e.preventDefault(), 'aria-label': `${l} placeholder` } : {})}><span>{l}</span></a>
+          : <Link key={h} href={h} className="footer-link"><span>{l}</span></Link>)}</div>
       </div>
     </div>
   )
@@ -126,15 +126,15 @@ function FooterAccordion({ title, links }: { title: string; links: [string, stri
 
 export function Footer() { return <footer className="footer"><div className="shell"><div className="footer-grid grid gap-10 border-b border-border pb-10 md:grid-cols-[1.5fr_repeat(3,1fr)]"><div className="footer-brand"><Logo /><p className="mt-4 max-w-xs text-sm text-muted-foreground">Engineering for D2C brands and product teams: storefronts, AI agents, and web platforms.</p></div><FooterAccordion title="Company" links={[['About', '/about'], ['How We Work', '/about#method'], ['Hire Developers', '/recruitment'], ['Careers', '/careers'], ['Work', '/work'], ['Contact', '/contact']]} /><FooterAccordion title="Solutions" links={[['D2C Brands', '/d2c'], ['AI & Automation', '/solutions/ai-automation'], ['Software Engineering', '/solutions/software-engineering'], ['Mobile', '/solutions/mobile'], ['Cloud & DevOps', '/solutions/cloud-devops']]} /><FooterAccordion title="Connect" links={[['business@arcvel.tech', 'mailto:business@arcvel.tech'], ['Start a project', '/contact']]} /></div><div className="flex flex-col items-center gap-3 pt-6 text-center text-xs text-muted-foreground md:flex-row md:items-center md:justify-between md:text-left"><span>© 2026 Arcvel AI Solutions. All rights reserved.</span><span className="flex gap-5"><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Service</Link></span></div></div></footer> }
 
-export function SectionHeading({ eyebrow, title, copy, action }: { eyebrow?: string; title: string; copy?: string; action?: { label: string; href: string } }) {
-  const heading = <div className="max-w-3xl">{eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}<h2 className="text-balance text-[clamp(1.7rem,2.6vw,2.5rem)] font-semibold leading-[1.22] tracking-[-0.045em] text-foreground">{title}</h2>{copy && <p className="mt-5 max-w-2xl text-pretty text-base leading-7 text-muted-foreground">{copy}</p>}</div>
-  if (!action) return heading
-  return <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-8">{heading}<Link href={action.href} className="card-link mt-0! shrink-0 whitespace-nowrap">{action.label} <ArrowUpRight className="size-4" /></Link></div>
+// Section title with its intro beside it. `eyebrow` is accepted for older call
+// sites but no longer rendered: the heading carries the meaning on its own.
+export function SectionHeading({ title, copy, action }: { eyebrow?: string; title: string; copy?: string; action?: { label: string; href: string } }) {
+  return <div className={`sec-head${copy || action ? '' : ' sec-head-solo'}`}><h2>{title}</h2>{(copy || action) && <div>{copy && <p>{copy}</p>}{action && <Link href={action.href} className="sec-head-link">{action.label}</Link>}</div>}</div>
 }
 
-export function PageHero({ eyebrow='ARCVEL AI SOLUTIONS', title, copy, children }: { eyebrow?: string; title: string; copy: string; children?: React.ReactNode }) { return <section className="page-hero shell"><p className="eyebrow"><span className="pulse-dot" />{eyebrow}</p><h1 className="text-balance">{title}</h1><p className="page-lede">{copy}</p>{children}</section> }
+export function PageHero({ title, copy, children }: { eyebrow?: string; title: string; copy: string; children?: React.ReactNode }) { return <section className="page-hero shell"><h1 className="text-balance enter">{title}</h1><p className="page-lede">{copy}</p>{children}</section> }
 
-export function CTA({ title='Tell us what you’re working on.', copy='A few lines is enough. You’ll hear back from an engineer, not a salesperson.', action={ label: 'Start a conversation', href: '/contact' } }: { title?: string; copy?: string; action?: { label: string; href: string }; note?: string }) { return <section className="home-contact"><div className="shell home-contact-inner reveal"><div><h2>{title}</h2><p>{copy}</p></div><div className="home-contact-actions"><Link href={action.href} className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">{action.label} <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link><a href="mailto:business@arcvel.tech" className="home-text-link">business@arcvel.tech</a></div></div></section> }
+export function CTA({ title='Tell us what you’re working on.', copy='A few lines is enough. You’ll hear back from an engineer, not a salesperson.', action={ label: 'Start a conversation', href: '/contact' } }: { title?: string; copy?: string; action?: { label: string; href: string }; note?: string }) { return <section className="home-contact"><div className="shell home-contact-inner reveal"><div><h2>{title}</h2><p>{copy}</p></div><div className="home-contact-actions"><Link href={action.href} className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">{action.label}</Link><a href="mailto:business@arcvel.tech" className="home-text-link">business@arcvel.tech</a></div></div></section> }
 
 // Wide photograph with a soft brand-tinted fade at the bottom and an optional
 // caption — used to give text-heavy pages a real visual anchor.
@@ -145,7 +145,7 @@ export function PhotoBand({ image, caption, className = '' }: { image: SiteImage
 export function CardGrid({ items }: { items: { title: string; copy: string; href?: string; label?: string; cta?: string; image?: SiteImage }[] }) {
   const cols = items.length % 3 === 0 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2'
   return <div className={`grid gap-5 ${cols}`}>{items.map(item => {
-    const body = <>{item.image && <span className="card-media"><Image src={item.image.src} alt={item.image.alt} fill sizes="(max-width: 768px) 100vw, 420px" /></span>}<h3>{item.title}</h3><p className="card-copy">{item.copy}</p>{item.href && <span className="card-link">{item.cta || 'Learn more'} <ArrowRight className="size-4" /></span>}</>
+    const body = <>{item.image && <span className="card-media"><Image src={item.image.src} alt={item.image.alt} fill sizes="(max-width: 768px) 100vw, 420px" /></span>}<h3>{item.title}</h3><p className="card-copy">{item.copy}</p>{item.href && <span className="card-link">{item.cta || 'Learn more'}</span>}</>
     return item.href
       ? <Link href={item.href} className="capability-card is-link" key={item.title}>{body}</Link>
       : <article className="capability-card" key={item.title}>{body}</article>

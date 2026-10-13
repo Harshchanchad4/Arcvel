@@ -1,4 +1,5 @@
 import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
+import { HomeSteps } from '@/components/home-steps'
 import { SplitHero } from '@/components/motion-sections'
 import { pageMetadata } from '@/lib/metadata'
 import { images } from '@/lib/images'
@@ -43,15 +44,7 @@ export default function About() {
         <section id="method" className="section home-process">
           <div className="shell">
             <SectionHeading title="How we work" copy="The same five steps on every project, whether it is a storefront, an AI agent, or a platform rebuild." />
-            <ol className="home-steps home-steps-5">
-              {method.map((st, i) => (
-                <li key={st.title} className="reveal">
-                  <span className="home-step-num">{i + 1}</span>
-                  <h3>{st.title}</h3>
-                  <p>{st.copy}</p>
-                </li>
-              ))}
-            </ol>
+            <HomeSteps steps={method} />
           </div>
         </section>
 

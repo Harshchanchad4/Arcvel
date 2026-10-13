@@ -1,5 +1,5 @@
 import { CTA, CardGrid, SectionHeading, SiteShell } from '@/components/site'
-import { SplitHero } from '@/components/motion-sections'
+import { SplitHero, TechStack } from '@/components/motion-sections'
 import { Faq } from '@/components/faq'
 import { SampleShortlist, VerificationSection } from '@/components/hiring-trust'
 import { recruitmentFaqs, recruitmentModels, recruitmentRoles } from '@/lib/site-data'
@@ -32,14 +32,7 @@ export default function Recruitment() {
 
         <section id="roles" className="section shell">
           <SectionHeading title="Roles we hire for" copy="We only hire technical talent, so we go deep on the roles generalist recruiters struggle to fill." />
-          <div className="tech-grid mt-12">
-            {recruitmentRoles.map(([group, roles]) => (
-              <div className="tech-group" key={group}>
-                <p>{group}</p>
-                <div>{roles.map(role => <span key={role}>{role}</span>)}</div>
-              </div>
-            ))}
-          </div>
+          <TechStack groups={recruitmentRoles} allLabel="All roles" />
         </section>
 
         <VerificationSection tinted />

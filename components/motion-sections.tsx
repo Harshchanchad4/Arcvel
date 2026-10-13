@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
-import { ArrowUpRight, ChevronRight, Check } from 'lucide-react'
+import { ChevronRight, Check } from 'lucide-react'
 import { Watermark } from '@/components/watermark'
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react'
 
@@ -62,7 +62,7 @@ export function CapabilityShowcase({ items }: { items: CardItem[] }) {
                       {it.points.map(point => <li key={point}><Check className="size-4" /><span>{point}</span></li>)}
                     </ul>
                   )}
-                  <Link href={it.href ?? '/contact'} className="card-link">{capCta(it)} <ArrowUpRight className="size-4" /></Link>
+                  <Link href={it.href ?? '/contact'} className="card-link">{capCta(it)}</Link>
                 </div>
               </div>
             </li>
@@ -90,7 +90,7 @@ export function CapabilityShowcase({ items }: { items: CardItem[] }) {
               </ul>
             )}
             <Link href={href} className="card-link">
-              {cta} <ArrowUpRight className="size-4" />
+              {cta}
             </Link>
           </motion.div>
         </AnimatePresence>
@@ -99,43 +99,40 @@ export function CapabilityShowcase({ items }: { items: CardItem[] }) {
   )
 }
 
-// Technology stack grid. Groups stagger in on scroll and each tag staggers in
-// after its group heading; tags lift and glow on hover for a tactile feel.
-const stackContainer: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1 } },
-}
+// Technology stack as one wall of names. Pointing at a category previews its
+// tools and clicking pins it; the others dim instead of disappearing, so the
+// layout never jumps.
+export function TechStack({ groups, allLabel = 'Everything' }: { groups: [string, string[]][]; allLabel?: string }) {
+  const [pinned, setPinned] = useState<string | null>(null)
+  const [preview, setPreview] = useState<string | null>(null)
+  const active = preview ?? pinned
+  const filters: (string | null)[] = [null, ...groups.map(([g]) => g)]
 
-const stackGroup: Variants = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1], staggerChildren: 0.03, delayChildren: 0.08 } },
-}
-
-const stackTag: Variants = {
-  hidden: { opacity: 0, y: 8, scale: 0.96 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } },
-}
-
-export function TechStack({ groups }: { groups: [string, string[]][] }) {
   return (
-    <motion.div
-      className="tech-grid mt-12"
-      variants={stackContainer}
-      initial={'hidden'}
-      whileInView={'show'}
-      viewport={{ once: true, amount: 0.15 }}
-    >
-      {groups.map(([group, items]) => (
-        <motion.div className="tech-group" key={group} variants={stackGroup}>
-          <motion.p variants={stackTag}>{group}</motion.p>
-          <div>
-            {items.map(it => (
-              <motion.span key={it} variants={stackTag}>{it}</motion.span>
-            ))}
-          </div>
-        </motion.div>
-      ))}
-    </motion.div>
+    <div className="stack">
+      <div className="stack-filters" role="group" aria-label="Filter by category" onMouseLeave={() => setPreview(null)}>
+        {filters.map(f => (
+          <button
+            type="button"
+            key={f ?? 'all'}
+            aria-pressed={pinned === f}
+            className={active === f ? 'is-active' : ''}
+            onMouseEnter={() => setPreview(f)}
+            onFocus={() => setPreview(f)}
+            onBlur={() => setPreview(null)}
+            onClick={() => setPinned(f)}
+          >
+            {f ?? allLabel}
+            <span>{f ? groups.find(([g]) => g === f)![1].length : groups.reduce((n, [, items]) => n + items.length, 0)}</span>
+          </button>
+        ))}
+      </div>
+      <ul className="stack-wall" data-filtered={active !== null}>
+        {groups.flatMap(([group, items]) => items.map(it => (
+          <li key={`${group}-${it}`} className={active === group ? 'is-on' : ''}>{it}</li>
+        )))}
+      </ul>
+    </div>
   )
 }
 
@@ -144,11 +141,10 @@ export function ServicesHero() {
   return (
     <section className="svc-hero svc-hero-single shell">
       <div className="svc-hero-copy">
-        <p className="eyebrow enter" style={enter(0)}>SERVICES</p>
         <h1 className="enter" style={enter(1)}>Software and AI engineering, from first build to long-term support.</h1>
         <p className="page-lede enter" style={enter(2)}>We build web platforms, AI agents, mobile apps, and the cloud they run on. One senior team owns the work from the first plan to production.</p>
         <div className="svc-hero-cta enter" style={enter(3)}>
-          <Link href="/contact" className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Start a project <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>
+          <Link href="/contact" className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Start a project</Link>
           <Link href="#capabilities" className="button-secondary inline-flex min-h-12 items-center rounded-sm px-5 py-3">See what we build</Link>
         </div>
       </div>
@@ -183,8 +179,9 @@ export function EngagementModels({ items }: { items: [string, string][] }) {
 // of them leave the right half of the hero empty.
 type HeroCta = { label: string; href: string }
 
-export function SplitHero({ eyebrow, title, copy, primary, secondary, trust, watermark = false, children }: {
-  eyebrow: string
+export function SplitHero({ title, copy, primary, secondary, trust, watermark = false, children }: {
+  /** Accepted for older call sites; no longer rendered. */
+  eyebrow?: string
   title: string
   copy: string
   primary?: HeroCta
@@ -198,12 +195,11 @@ export function SplitHero({ eyebrow, title, copy, primary, secondary, trust, wat
     <section className={`svc-hero shell${children ? '' : ' svc-hero-single'}`}>
       {watermark && <Watermark />}
       <div className="svc-hero-copy">
-        <p className="eyebrow enter" style={enter(0)}><span className="pulse-dot" /> {eyebrow}</p>
         <h1 className="enter" style={enter(1)}>{title}</h1>
         <p className="page-lede enter" style={enter(2)}>{copy}</p>
         {(primary || secondary) && (
           <div className="svc-hero-cta enter" style={enter(3)}>
-            {primary && <Link href={primary.href} className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">{primary.label} <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>}
+            {primary && <Link href={primary.href} className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">{primary.label}</Link>}
             {secondary && <Link href={secondary.href} className="button-secondary inline-flex min-h-12 items-center rounded-sm px-5 py-3">{secondary.label}</Link>}
           </div>
         )}
@@ -219,7 +215,6 @@ export function SplitHero({ eyebrow, title, copy, primary, secondary, trust, wat
 
       {children && (
         <div className="svc-hero-panel enter" style={enter(2)}>
-          <span className="svc-panel-grid" aria-hidden="true" />
           {children}
         </div>
       )}

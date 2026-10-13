@@ -40,7 +40,6 @@ export default async function CareersApply() {
         <section id="apply" className="section shell apply-section">
           <div className="mx-auto max-w-3xl">
             <div className="text-center">
-              <p className="eyebrow justify-center">APPLICATION</p>
               <h2 className="mt-4 text-balance text-[clamp(1.5rem,2.4vw,2.1rem)] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground">Tell us about yourself.</h2>
               <p className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground">Takes about five minutes. Everything marked optional can be skipped.</p>
             </div>

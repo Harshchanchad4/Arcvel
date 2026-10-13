@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowUpRight, Briefcase, Check, Clock, Layers, MapPin } from 'lucide-react'
+import { ArrowLeft, Briefcase, Check, Clock, Layers, MapPin } from 'lucide-react'
 import { SectionHeading, SiteShell } from '@/components/site'
 import { Watermark } from '@/components/watermark'
 import { ApplicationForm } from '@/components/application-form'
@@ -70,8 +70,8 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
             </ul>
             <p className="careers-lede">{job.summary}</p>
             <div className="careers-hero-actions">
-              <a href="#apply" className="button-primary inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3">Apply for this role <ArrowUpRight className="size-4" /></a>
-              <Link href="/careers#open-roles" className="careers-ghost-link">See other roles <ArrowUpRight className="size-4" /></Link>
+              <a href="#apply" className="button-primary inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3">Apply for this role</a>
+              <Link href="/careers#open-roles" className="careers-ghost-link">See other roles</Link>
             </div>
           </div>
         </section>
@@ -115,7 +115,7 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
             <dl>
               {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
             </dl>
-            <a href="#apply" className="button-primary flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3">Apply for this role <ArrowUpRight className="size-4" /></a>
+            <a href="#apply" className="button-primary flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3">Apply for this role</a>
             <Link href="/careers#open-roles" className="job-snapshot-secondary">See other roles</Link>
             <ul className="job-snapshot-points">
               <li><Check className="size-4" aria-hidden="true" /> Takes about five minutes</li>
@@ -144,7 +144,7 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
         <section id="apply" className="section shell apply-section">
           <div className="mx-auto max-w-3xl">
             <div className="text-center">
-              <p className="eyebrow justify-center">APPLY · {code}</p>
+              <p className="apply-code">Role {code}</p>
               <h2 className="mt-4 text-balance text-[clamp(1.5rem,2.4vw,2.1rem)] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground">Apply for {job.role}.</h2>
               <p className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground">Takes about five minutes. Attach your CV and tell us briefly why this role fits—an engineer reads every application.</p>
             </div>

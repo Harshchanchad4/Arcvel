@@ -1,7 +1,7 @@
 import Link from 'next/link'
-import { ArrowRight, Check } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { CTA, SectionHeading, SiteShell } from '@/components/site'
-import { SplitHero } from '@/components/motion-sections'
+import { SplitHero, TechStack } from '@/components/motion-sections'
 import { Faq } from '@/components/faq'
 import { pageMetadata } from '@/lib/metadata'
 import { d2cFaqs, d2cFluency, d2cPillars, d2cPlatforms, d2cProblems } from '@/lib/site-data'
@@ -79,7 +79,7 @@ export default function D2C() {
                   <h2>{p.tab}</h2>
                   <p className="solution-row-title">{p.title}</p>
                   <p>{p.copy}</p>
-                  <Link href="/contact" className="home-text-link">Talk to us about {p.tab.toLowerCase()} <ArrowRight className="size-4" /></Link>
+                  <Link href="/contact" className="home-text-link">Talk to us about {p.tab.toLowerCase()}</Link>
                 </div>
                 <div className="solution-row-panel">
                   <p className="solution-row-label">What we build</p>
@@ -95,14 +95,7 @@ export default function D2C() {
         <section className="section home-process">
           <div className="shell">
             <SectionHeading title="We speak D2C" copy="You won't need to explain RTO, AOV, or why COD-to-prepaid matters. We start from the numbers your brand is measured on." />
-            <div className="tech-grid mt-12">
-              {d2cFluency.map(([group, terms]) => (
-                <div className="tech-group" key={group}>
-                  <p>{group}</p>
-                  <div>{terms.map(t => <span key={t}>{t}</span>)}</div>
-                </div>
-              ))}
-            </div>
+            <TechStack groups={d2cFluency} allLabel="All terms" />
           </div>
         </section>
 

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, Check } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { pageMetadata } from '@/lib/metadata'
 import { CTA, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
@@ -29,7 +29,7 @@ export default function Solutions() {
                   <h2>{p.tab}</h2>
                   <p className="solution-row-title">{p.title}</p>
                   <p>{p.copy}</p>
-                  <Link href={p.href} className="home-text-link">Explore {p.tab} <ArrowRight className="size-4" /></Link>
+                  <Link href={p.href} className="home-text-link">Explore {p.tab}</Link>
                 </div>
                 <div className="solution-row-panel">
                   <p className="solution-row-label">What we build</p>

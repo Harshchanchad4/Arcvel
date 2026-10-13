@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowDown} from 'lucide-react'
 import { SectionHeading, SiteShell } from '@/components/site'
 import { RoleBrowser } from '@/components/role-browser'
 import { CareersClosing } from '@/components/careers-closing'
@@ -42,7 +42,7 @@ export default async function Careers() {
             </p>
             <div className="careers-hero-actions">
               <a href={jobs.length ? '#open-roles' : '/careers/apply'} className="button-primary inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3">
-                {jobs.length ? <>See open roles <ArrowDown className="size-4" /></> : <>Send a general application <ArrowUpRight className="size-4" /></>}
+                {jobs.length ? <>See open roles <ArrowDown className="size-4" /></> : <>Send a general application</>}
               </a>
               <a href="#life" className="careers-ghost-link">How we work <ArrowDown className="size-4" /></a>
             </div>
@@ -63,7 +63,7 @@ export default async function Careers() {
                 <RoleBrowser jobs={jobs} />
                 <div className="role-open-app mt-6">
                   <p><strong>Don&apos;t see your role?</strong> Send a general application—we&apos;re always glad to hear from strong engineers and AI specialists.</p>
-                  <Link href="/careers/apply" className="card-link">General application <ArrowUpRight className="size-4" /></Link>
+                  <Link href="/careers/apply" className="card-link">General application</Link>
                 </div>
               </>
             ) : (
@@ -71,7 +71,7 @@ export default async function Careers() {
                 <span className="roles-empty-badge">No open roles right now</span>
                 <h3>We&apos;re not actively hiring—but we&apos;re always talking to great people.</h3>
                 <p>When a role opens up, it starts here. In the meantime, send us a general application telling us what you do and the problems you want to work on. If there&apos;s a fit, we&apos;ll reach out.</p>
-                <Link href="/careers/apply" className="button-primary mt-2 inline-flex min-h-12 items-center rounded-sm px-5 py-3">Send a general application <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>
+                <Link href="/careers/apply" className="button-primary mt-2 inline-flex min-h-12 items-center rounded-sm px-5 py-3">Send a general application</Link>
               </div>
             )}
           </div>
