@@ -1,5 +1,5 @@
 'use client'
-import { MotionConfig } from 'motion/react'
+import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 
 import Image from 'next/image'
 import Link from 'next/link'
@@ -42,6 +42,9 @@ export function Navbar() {
   const pathname = usePathname()
   const isActive = (href: string) => pathname === href || pathname?.startsWith(href + '/')
 
+  // Close the mobile menu whenever the route changes (back/forward included).
+  useEffect(() => { setOpen(false) }, [pathname])
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
     onScroll()
@@ -69,8 +72,8 @@ export function Navbar() {
           <div className="nav-dropdown-foot"><span>Not sure where you fit? We&apos;ll help you scope it.</span><Link href={href} className="card-link mt-0!">View all {label.toLowerCase()}</Link></div>
         </div></div>
       </div>
-    ) : <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={isActive(href) ? 'nav-link-active' : ''}>{label}</Link>)}</nav><div className="hidden lg:block"><Link href="/contact" className="button-primary inline-flex min-h-10 items-center rounded-sm px-4 py-2 text-sm">Let&apos;s Talk</Link></div><button className="menu-toggle inline-flex size-10 shrink-0 items-center justify-center rounded-sm border border-border lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button></div>
-    {open && <nav className="mobile-menu shell border-t border-border lg:hidden" aria-label="Mobile primary">
+    ) : <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={isActive(href) ? 'nav-link-active' : ''}>{label}</Link>)}</nav><div className="hidden lg:block"><Link href="/contact" className="button-primary inline-flex min-h-10 items-center rounded-sm px-4 py-2 text-sm">Let&apos;s Talk</Link></div><button className="menu-toggle inline-flex size-10 shrink-0 items-center justify-center rounded-sm border border-border lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}><AnimatePresence mode="wait" initial={false}><motion.span key={open ? 'x' : 'm'} className="grid place-items-center" initial={{ opacity: 0, rotate: -45 }} animate={{ opacity: 1, rotate: 0 }} exit={{ opacity: 0, rotate: 45 }} transition={{ duration: 0.16 }}>{open ? <X /> : <Menu />}</motion.span></AnimatePresence></button></div>
+    <AnimatePresence>{open && <motion.nav key="mobile-menu" className="mobile-menu border-t border-border lg:hidden" aria-label="Mobile primary" initial={{ clipPath: 'inset(0 0 100% 0)', opacity: 0.6 }} animate={{ clipPath: 'inset(0 0 0% 0)', opacity: 1 }} exit={{ clipPath: 'inset(0 0 100% 0)', opacity: 0 }} transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}>
       <ul className="mobile-nav-list">{navItems.map(({ label, href, children }, i) => {
         const rowActive = isActive(href)
         if (!children) return (
@@ -102,7 +105,7 @@ export function Navbar() {
         )
       })}</ul>
       <Link href="/contact" onClick={() => setOpen(false)} className="button-primary mobile-nav-cta inline-flex min-h-12 items-center justify-center rounded-sm px-4 py-2 text-sm" style={{ animationDelay: `${navItems.length * 45}ms` }}>Let&apos;s Talk</Link>
-    </nav>}
+    </motion.nav>}</AnimatePresence>
   </header>
 }
 
