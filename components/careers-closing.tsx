@@ -23,13 +23,13 @@ export function CareersClosing({ title, copy, applyHref = '/careers/apply' }: { 
               <Link href="/careers#open-roles" className="careers-ghost-link">See open roles</Link>
             </div>
           </div>
-          <ol className="careers-closing-points">
+          <ul className="careers-closing-points">
             {reassurances.map(([title, copy]) => (
               <li key={title}>
                 <div><h3>{title}</h3><p>{copy}</p></div>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </div>
     </section>

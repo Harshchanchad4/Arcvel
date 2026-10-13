@@ -492,9 +492,11 @@ html { scrollbar-color: #b4b2ac var(--background); }
 .careers-closing-card { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; padding: clamp(32px, 5vw, 64px); border: 1px solid rgba(47,95,208,0.25); border-radius: 20px; background: rgba(234,232,228,0.6); }
 .careers-closing-card h2 { margin-top: 16px; font-size: clamp(1.9rem, 3.4vw, 3rem); font-weight: 600; line-height: 1.1; letter-spacing: -.045em; }
 .careers-closing-copy { max-width: 46ch; margin-top: 16px; color: var(--muted-foreground); line-height: 1.7; }
-.careers-closing-points { display: grid; align-content: center; gap: 22px; }
-.careers-closing-points li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; }
-.careers-closing-points li > span { color: var(--accent-cyan); font-family: var(--font-mono); font-size: .85rem; padding-top: 2px; }
+.careers-closing-points { display: grid; align-content: center; }
+.careers-closing-points li { padding-block: 18px; }
+.careers-closing-points li + li { border-top: 1px solid var(--border); }
+.careers-closing-points li:first-child { padding-top: 0; }
+.careers-closing-points li:last-child { padding-bottom: 0; }
 .careers-closing-points h3 { font-size: 1rem; font-weight: 600; }
 .careers-closing-points p { margin-top: 4px; color: var(--muted-foreground); font-size: .9rem; line-height: 1.6; }
 
