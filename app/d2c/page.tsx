@@ -74,7 +74,6 @@ export default function D2C() {
           <div className="solution-rows">
             {d2cPillars.map((p, i) => (
               <article id={p.href.split('#')[1]} className="solution-row reveal" key={p.tab}>
-                <span className="solution-row-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <div className="solution-row-main">
                   <h2>{p.tab}</h2>
                   <p className="solution-row-title">{p.title}</p>

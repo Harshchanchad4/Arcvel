@@ -1004,3 +1004,26 @@ a:hover { color: var(--foreground); }
   .hst { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .home-service { transition: none; } .home-service:hover { padding-left: 0; } }
+
+/* Hero headlines get a wide measure so titles sit on two or three lines rather
+   than stacking narrow; heroes without a side panel use the full column. */
+.svc-hero-single { grid-template-columns: minmax(0, 1fr); }
+.page-hero h1, .svc-hero-single .svc-hero-copy h1, .careers-hero h1 { max-width: 24ch; }
+.svc-hero:not(.svc-hero-single) .svc-hero-copy h1 { max-width: none; font-size: clamp(2.2rem, 3.6vw, 3.3rem); }
+.page-lede, .svc-hero-copy .page-lede { max-width: 62ch; }
+
+/* Small labels: sentence case in the body face rather than tracked capitals or
+   monospace, matching the rest of the site. */
+.hero-trust, .svc-panel-label, .svc-panel-flow, .svc-panel-idx, .role-card-team, .role-facts dt, .role-detail-block h3, .careers-stats dt, .role-filter-label, .role-browser-bar, .job-card-team, .job-card-code, .job-chips li, .job-panel-title, .job-stack span, .job-snapshot-label { font-family: var(--font-sans); text-transform: none; letter-spacing: 0; }
+.careers-stats dt, .svc-panel-label, .job-snapshot-label, .role-filter-label, .role-facts dt { color: var(--muted-foreground); font-size: .9rem; font-weight: 400; }
+.role-card-team, .job-card-team, .job-chips li { font-size: .82rem; font-weight: 500; }
+.careers-ghost-link { min-height: 52px; padding-inline: 24px; border: 1px solid var(--border); border-radius: 6px; background: none; color: var(--foreground); transition: border-color .2s ease; }
+.careers-ghost-link:hover { border-color: var(--foreground); color: var(--foreground); }
+.page-hero h1, .svc-hero-single .svc-hero-copy h1, .careers-hero h1 { max-width: 28ch; }
+
+/* Section headings sit side by side only when there is room for both a full
+   title and a readable intro; in narrow columns they stack on their own. */
+.sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 64px; }
+.sec-head > h2 { flex: 1 1 460px; max-width: 22ch; }
+.sec-head > div { flex: 0 1 44ch; min-width: min(100%, 36ch); }
+.sec-head-solo > h2 { max-width: 28ch; }

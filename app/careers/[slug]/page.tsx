@@ -7,6 +7,7 @@ import { ApplicationForm } from '@/components/application-form'
 import { CareersClosing } from '@/components/careers-closing'
 import { JobCard } from '@/components/job-card'
 import { careerProcess } from '@/lib/site-data'
+import { HomeSteps } from '@/components/home-steps'
 import { getCareerOpenings, jobCode } from '@/lib/careers'
 import { pageMetadata } from '@/lib/metadata'
 
@@ -60,7 +61,6 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
           <Watermark />
           <div className="shell">
             <Link href="/careers#open-roles" className="job-back"><ArrowLeft className="size-4" aria-hidden="true" /> All open roles</Link>
-            <p className="careers-kicker">OPEN ROLE <span>/</span> <em>{code}</em></p>
             <h1>{job.role}</h1>
             <ul className="job-chips">
               <li><MapPin className="size-4" aria-hidden="true" />{job.location}</li>
@@ -70,7 +70,7 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
             </ul>
             <p className="careers-lede">{job.summary}</p>
             <div className="careers-hero-actions">
-              <a href="#apply" className="button-primary inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3">Apply for this role</a>
+              <a href="#apply" className="button-primary inline-flex min-h-12 items-center gap-2 rounded-sm px-6 py-3">Apply for this role</a>
               <Link href="/careers#open-roles" className="careers-ghost-link">See other roles</Link>
             </div>
           </div>
@@ -88,7 +88,7 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
               <h2 className="job-panel-title">What you&apos;ll do</h2>
               <ol className="job-numbered">
                 {job.responsibilities.map((item, i) => (
-                  <li key={item}><span>{String(i + 1).padStart(2, '0')}</span><p>{item}</p></li>
+                  <li key={item}><p>{item}</p></li>
                 ))}
               </ol>
             </article>
@@ -115,7 +115,7 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
             <dl>
               {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
             </dl>
-            <a href="#apply" className="button-primary flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3">Apply for this role</a>
+            <a href="#apply" className="button-primary flex min-h-12 items-center justify-center gap-2 rounded-sm px-6 py-3">Apply for this role</a>
             <Link href="/careers#open-roles" className="job-snapshot-secondary">See other roles</Link>
             <ul className="job-snapshot-points">
               <li><Check className="size-4" aria-hidden="true" /> Takes about five minutes</li>
@@ -129,15 +129,7 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
         <section className="section approach-section">
           <div className="shell">
             <SectionHeading eyebrow="HOW WE HIRE" title="What happens after you apply." copy="No trick puzzles, no endless rounds. Usually wrapped up in a couple of weeks." />
-            <div className="process-grid">
-              {careerProcess.map(([number, title, copy]) => (
-                <article className="process-step" key={number}>
-                  <span className="process-number">{number}</span>
-                  <h3>{title}</h3>
-                  <p>{copy}</p>
-                </article>
-              ))}
-            </div>
+            <HomeSteps steps={careerProcess.map(([, title, copy]) => ({ title, copy }))} />
           </div>
         </section>
 

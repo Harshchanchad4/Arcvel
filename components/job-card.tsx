@@ -16,7 +16,6 @@ export type JobCardData = {
 export function JobCard({ job, index }: { job: JobCardData; index: number }) {
   return (
     <Link href={`/careers/${job.slug}`} className="job-card">
-      <span className="job-card-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
       <div className="job-card-top">
         <span className="job-card-team">{job.team}</span>
         <span className="job-card-code">{job.code}</span>

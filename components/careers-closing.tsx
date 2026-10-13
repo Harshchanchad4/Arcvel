@@ -18,15 +18,14 @@ export function CareersClosing({ title, copy, applyHref = '/careers/apply' }: { 
             <div className="careers-hero-actions">
               {applyHref.startsWith('#')
                 // A plain <a>: next/link ignores a click on a same-page hash it has already navigated to.
-                ? <a href={applyHref} className="button-primary inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3">Apply now</a>
-                : <Link href={applyHref} className="button-primary inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3">Apply now</Link>}
+                ? <a href={applyHref} className="button-primary inline-flex min-h-12 items-center gap-2 rounded-sm px-6 py-3">Apply now</a>
+                : <Link href={applyHref} className="button-primary inline-flex min-h-12 items-center gap-2 rounded-sm px-6 py-3">Apply now</Link>}
               <Link href="/careers#open-roles" className="careers-ghost-link">See open roles</Link>
             </div>
           </div>
           <ol className="careers-closing-points">
-            {reassurances.map(([title, copy], i) => (
+            {reassurances.map(([title, copy]) => (
               <li key={title}>
-                <span>{String(i + 1).padStart(2, '0')}</span>
                 <div><h3>{title}</h3><p>{copy}</p></div>
               </li>
             ))}

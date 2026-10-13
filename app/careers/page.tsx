@@ -6,6 +6,7 @@ import { RoleBrowser } from '@/components/role-browser'
 import { CareersClosing } from '@/components/careers-closing'
 import { Faq } from '@/components/faq'
 import { careerFaqs, careerProcess, careerValues } from '@/lib/site-data'
+import { HomeSteps } from '@/components/home-steps'
 import { getCareerOpenings, jobCode } from '@/lib/careers'
 import { pageMetadata } from '@/lib/metadata'
 import { images } from '@/lib/images'
@@ -33,7 +34,6 @@ export default async function Careers() {
       <main>
         <section className="careers-hero">
           <div className="shell">
-            <p className="careers-kicker">CAREERS <span>/</span> <em>JOIN ARCVEL</em></p>
             <h1>Find your next role.</h1>
             <p className="careers-lede">
               {jobs.length
@@ -41,13 +41,13 @@ export default async function Careers() {
                 : 'No open roles right now—but we’re always glad to hear from strong engineers and AI specialists.'}
             </p>
             <div className="careers-hero-actions">
-              <a href={jobs.length ? '#open-roles' : '/careers/apply'} className="button-primary inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3">
+              <a href={jobs.length ? '#open-roles' : '/careers/apply'} className="button-primary inline-flex min-h-12 items-center gap-2 rounded-sm px-6 py-3">
                 {jobs.length ? <>See open roles <ArrowDown className="size-4" /></> : <>Send a general application</>}
               </a>
               <a href="#life" className="careers-ghost-link">How we work <ArrowDown className="size-4" /></a>
             </div>
             <dl className="careers-stats">
-              <div><dt>Open roles</dt><dd>{String(jobs.length).padStart(2, '0')}</dd></div>
+              <div><dt>Open roles</dt><dd>{jobs.length}</dd></div>
               <div><dt>Work model</dt><dd>Remote-first</dd></div>
               <div><dt>Hiring process</dt><dd>~2 weeks</dd></div>
               <div><dt>Employment</dt><dd>Full-time</dd></div>
@@ -84,9 +84,8 @@ export default async function Careers() {
               <figure className="photo-band life-photo"><Image src={images.teamCafe.src} alt={images.teamCafe.alt} fill sizes="(max-width: 1024px) 100vw, 480px" className="photo-band-img" /></figure>
             </div>
             <ol className="life-list">
-              {careerValues.map(([title, copy], i) => (
+              {careerValues.map(([title, copy]) => (
                 <li className="life-item" key={title}>
-                  <span className="life-num">{String(i + 1).padStart(2, '0')}</span>
                   <div>
                     <h3>{title}</h3>
                     <p>{copy}</p>
@@ -100,15 +99,7 @@ export default async function Careers() {
         <section className="section approach-section">
           <div className="shell">
             <SectionHeading eyebrow="HOW WE HIRE" title="A hiring process built to respect your time." copy="No trick puzzles, no endless rounds. A practical conversation about the work you'd actually do—usually wrapped up in a couple of weeks." />
-            <div className="process-grid">
-              {careerProcess.map(([number, title, copy]) => (
-                <article className="process-step" key={number}>
-                  <span className="process-number">{number}</span>
-                  <h3>{title}</h3>
-                  <p>{copy}</p>
-                </article>
-              ))}
-            </div>
+            <HomeSteps steps={careerProcess.map(([, title, copy]) => ({ title, copy }))} />
           </div>
         </section>
 

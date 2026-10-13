@@ -29,7 +29,7 @@ export default async function CareersApply() {
             {careerOpenings.map((job, i) => (
               <li key={job.slug}>
                 <a href={`/careers/${job.slug}`} className="hiring-panel-link">
-                  <span className="svc-panel-idx">{String(i + 1).padStart(2, '0')}</span> {job.role}
+                  {job.role}
                   <span className="hiring-panel-meta">{job.experience}</span>
                 </a>
               </li>
