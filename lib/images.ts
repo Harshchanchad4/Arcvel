@@ -7,8 +7,8 @@ export type SiteImage = { src: string; alt: string; source: string }
 const unsplash = (id: string) => `https://unsplash.com/photos/${id}`
 
 export const images = {
-  teamPlanning: { src: '/images/team-planning.webp', alt: 'Team planning a project with sticky notes on a wall', source: unsplash('photo-1552664730-d307ca884978') },
-  teamCafe: { src: '/images/team-cafe.webp', alt: 'Small team collaborating on laptops in a relaxed workspace', source: unsplash('photo-1521737604893-d14cc237f11d') },
+  teamPlanning: { src: '/images/team-planning.webp', alt: 'Six colleagues working through a plan together around a conference table', source: unsplash('photo-1781246212288-7fa538344718') },
+  teamCafe: { src: '/images/team-cafe.webp', alt: 'Colleagues sharing lunch and laughing around an office table', source: unsplash('flagged/photo-1564697259787-6fc88465d327') },
   engineersPairing: { src: '/images/engineers-pairing.webp', alt: 'Two developers reviewing code together at a monitor', source: unsplash('photo-1531482615713-2afd69097998') },
 } satisfies Record<string, SiteImage>
 
@@ -17,12 +17,12 @@ export const images = {
 const unsplashImg = (file: string, alt: string, id: string): SiteImage => ({ src: `/images/${file}.webp`, alt, source: unsplash(id) })
 
 export const industryImages: Record<string, SiteImage> = {
-  '/d2c': unsplashImg('industry-d2c', 'Apparel boutique with clothing displayed on shelves and racks', 'photo-1441986300917-64674bd600d8'),
-  '/industries/fintech': unsplashImg('industry-fintech', 'Trading terminal showing live price charts and an order book', 'photo-1590283603385-17ffb3a7f29f'),
-  '/industries/healthcare': unsplashImg('industry-healthcare', 'Doctor in a white coat with a stethoscope using a smartphone', 'photo-1576091160399-112ba8d25d1d'),
-  '/industries/saas-startups': unsplashImg('industry-saas', 'Startup team discussing a product plan at a whiteboard', 'photo-1557804506-669a67965ba0'),
-  '/industries/logistics': unsplashImg('industry-logistics', 'Aerial view of a container port with cranes and stacked shipping containers', 'photo-1494412574643-ff11b0a5c1c3'),
-  '/industries/professional-services': unsplashImg('industry-professional-services', 'Professional reviewing and signing a document', 'photo-1450101499163-c8848c66ca85'),
+  '/d2c': unsplashImg('industry-d2c', 'Founder checking an order on a phone while packing parcels', 'photo-1770013413878-2530e2c3d82b'),
+  '/industries/fintech': unsplashImg('industry-fintech', 'Customer paying by phone at a contactless card terminal', 'photo-1556742077-0a6b6a4a4ac4'),
+  '/industries/healthcare': unsplashImg('industry-healthcare', 'Nurse taking a patient reading with a handheld device in a clinic', 'photo-1711397818267-4d90734b0e47'),
+  '/industries/saas-startups': unsplashImg('industry-saas', 'Product team reviewing work together on laptops in a bright office', 'photo-1690378820474-b468b8ee64d3'),
+  '/industries/logistics': unsplashImg('industry-logistics', 'Warehouse worker in a hard hat checking stock on the shelves', 'photo-1709803857195-dbd9eb6dc4bf'),
+  '/industries/professional-services': unsplashImg('industry-professional-services', 'Consultant taking notes during a client meeting at a laptop', 'photo-1551836022-d5d88e9218df'),
 }
 
 // One photograph per project card on /work, keyed by project title.
@@ -31,10 +31,10 @@ export const industryImages: Record<string, SiteImage> = {
 // setting each system runs in (a shopper, a stockroom, a kitchen counter), not
 // the client's own screens, which stay private.
 export const workImages: Record<string, SiteImage> = {
-  'Shopify Store for a Clothing Brand': unsplashImg('work-apparel', 'Shopper browsing a fashion store on a smartphone', 'photo-1768987439370-bd60d3d0b28b'),
-  'Headless Shopify + Strapi for a Skincare Brand': unsplashImg('work-skincare', 'Hand holding a serum dropper bottle', 'photo-1620916297397-a4a5402a3c6c'),
-  'Retail Operations Integration': unsplashImg('work-retail-ops', 'Store staff checking stock on a tablet', 'photo-1648824572347-517357c9c44e'),
-  'AI Operations Platform': unsplashImg('work-ai', 'Operations team working at their desks', 'photo-1551434678-e076c223a692'),
-  'Scalable SaaS Platform': unsplashImg('work-saas', 'Close-up of a product analytics dashboard', 'photo-1686061594225-3e92c0cd51b0'),
-  'Ordering Platform for a Multi-Restaurant Chain': unsplashImg('work-restaurant', 'Restaurant counter with a point-of-sale terminal', 'photo-1556745750-68295fefafc5'),
+  'Shopify Store for a Clothing Brand': unsplashImg('work-apparel', 'Product photoshoot in a studio with a rack of clothing', 'photo-1758613655581-0e3491b0f556'),
+  'Headless Shopify + Strapi for a Skincare Brand': unsplashImg('work-skincare', 'Row of amber skincare bottles and jars', 'photo-1718490953028-021d352b14fd'),
+  'Retail Operations Integration': unsplashImg('work-retail-ops', 'Store staff checking an inventory list on a tablet', 'photo-1697545805858-556ce0a508cc'),
+  'AI Operations Platform': unsplashImg('work-ai', 'Operations floor with staff working across multiple monitors', 'photo-1580795479225-c50ab8c3348d'),
+  'Scalable SaaS Platform': unsplashImg('work-saas', 'Person reviewing analytics charts on a laptop', 'photo-1763038311036-6d18805537e5'),
+  'Ordering Platform for a Multi-Restaurant Chain': unsplashImg('work-restaurant', 'Cooks preparing orders at the pass in a busy restaurant kitchen', 'photo-1651977560788-98792cd34da0'),
 }
