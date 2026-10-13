@@ -4,7 +4,7 @@ import { SplitHero } from '@/components/motion-sections'
 import { industryLinks } from '@/lib/site-data'
 import { industryImages } from '@/lib/images'
 
-export const metadata = pageMetadata('Industries: D2C Brands, Fintech, Healthcare & More', 'D2C and e-commerce brands are our focus. We also build software and AI for fintech, healthcare, SaaS, logistics, and professional services—around the realities of each domain.', '/industries')
+export const metadata = pageMetadata('Industries: D2C Brands, Fintech, Healthcare & More', 'D2C and e-commerce brands are our focus. We also build software and AI for fintech, healthcare, SaaS, logistics, and professional services firms.', '/industries')
 
 export default function Industries() {
   return (

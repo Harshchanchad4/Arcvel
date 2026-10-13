@@ -4,7 +4,7 @@ import { SplitHero } from '@/components/motion-sections'
 import { pageMetadata } from '@/lib/metadata'
 import { images } from '@/lib/images'
 
-export const metadata = pageMetadata('About Arcvel: Senior Software & AI Engineering Team', 'Arcvel is a senior engineering team building Shopify storefronts, AI agents, and web platforms for D2C brands and product companies, as projects or as engineers who join your team.', '/about')
+export const metadata = pageMetadata('About Us: Senior Software & AI Engineering Team', 'A senior engineering team building Shopify storefronts, AI agents, and web platforms for D2C brands and product companies, as projects or embedded engineers.', '/about')
 
 // How every engagement runs, from first call to after launch.
 const method = [

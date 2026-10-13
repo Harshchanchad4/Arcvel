@@ -3,7 +3,7 @@ import { CTA, SectionHeading, SiteShell } from '@/components/site'
 import { SolutionStack, SplitHero } from '@/components/motion-sections'
 import { pillars } from '@/lib/site-data'
 
-export const metadata = pageMetadata('AI Agent, Software, Mobile & Cloud Development Solutions', 'AI agent development, custom software and API development, mobile app development, and cloud & DevOps services from a senior engineering team.', '/solutions')
+export const metadata = pageMetadata('AI Agent, Software, Mobile & Cloud Solutions', 'AI agent development, custom software and API development, mobile app development, and cloud & DevOps services from a senior engineering team.', '/solutions')
 
 export default function Solutions() {
   return (

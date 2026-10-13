@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { Check } from 'lucide-react'
 import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
-import { pageMetadata } from '@/lib/metadata'
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/metadata'
 import { industryData } from '@/lib/site-data'
 import { industryImages } from '@/lib/images'
 
@@ -73,6 +73,7 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
         </section>
         <CTA title="Building in this industry?" copy="Bring us the problem. We will bring engineering that already understands your domain." />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([['Industries', '/industries'], [item.seoTitle, `/industries/${slug}`]])) }} />
       </main>
     </SiteShell>
   )

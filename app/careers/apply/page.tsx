@@ -5,7 +5,7 @@ import { getCareerOpenings } from '@/lib/careers'
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata = pageMetadata(
-  'Apply to Arcvel — Careers',
+  'Apply for a Remote Engineering Role',
   'Apply for an open engineering role at Arcvel, or send a general application. Attach your CV and an engineer will read it.',
   '/careers/apply',
 )

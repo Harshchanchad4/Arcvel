@@ -1,6 +1,7 @@
 import { pageMetadata } from '@/lib/metadata'
 import { PageHero, SiteShell } from '@/components/site'
-export const metadata=pageMetadata('Privacy Policy','A placeholder privacy policy for Arcvel AI Solutions, pending legal review.','/privacy')
+// Kept out of search results until the final, legally reviewed policy replaces this draft.
+export const metadata={...pageMetadata('Privacy Policy','How Arcvel AI Solutions collects and uses the information you share through this website.','/privacy'),robots:{index:false,follow:true}}
 const sections: [string, string][] = [
   ['Information we collect','We may collect information you submit through the contact form, such as your name, work email, company, and project context.'],
   ['How we use information','Information is used to respond to inquiries, understand project needs, and communicate about requested services.'],

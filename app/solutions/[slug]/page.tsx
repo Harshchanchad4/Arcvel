@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { Check } from 'lucide-react'
 import { CTA, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
-import { pageMetadata } from '@/lib/metadata'
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/metadata'
 
 type Solution = {
   title: string
@@ -152,6 +152,7 @@ export default async function SolutionDetail({ params }: { params: Promise<{ slu
         </section>
         <CTA />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([['Solutions', '/solutions'], [item.seoTitle, `/solutions/${slug}`]])) }} />
       </main>
     </SiteShell>
   )

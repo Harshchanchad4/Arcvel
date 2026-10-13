@@ -10,13 +10,16 @@ const bricolage = Bricolage_Grotesque({ subsets: ['latin'], weight: ['800'], var
 const schibsted = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-inter', display: 'swap' })
 
+const homeTitle = 'Arcvel | AI-Native Engineering & Dedicated Developers'
+const homeDescription = 'AI-native engineering company with deep D2C commerce experience. We build custom software and AI systems, and our engineers join product teams worldwide.'
+
 export const metadata: Metadata = {
-  title: { default: 'Arcvel | AI-Native Software Engineering & Dedicated Developers', template: '%s | Arcvel' },
-  description: 'Arcvel is an AI-native engineering company with deep D2C commerce experience. We build custom software and AI systems, and our engineers join product teams at companies worldwide.',
+  title: { default: homeTitle, template: '%s | Arcvel' },
+  description: homeDescription,
   metadataBase: new URL('https://arcvel.tech'),
   alternates: { canonical: '/' },
-  openGraph: { title: 'Arcvel | AI-Native Software Engineering & Dedicated Developers', description: 'Arcvel is an AI-native engineering company with deep D2C commerce experience. We build custom software and AI systems, and our engineers join product teams at companies worldwide.', type: 'website', url: 'https://arcvel.tech', siteName: 'Arcvel AI Solutions' },
-  twitter: { card: 'summary_large_image', title: 'Arcvel | AI-Native Software Engineering & Dedicated Developers', description: 'Arcvel is an AI-native engineering company with deep D2C commerce experience. We build custom software and AI systems, and our engineers join product teams at companies worldwide.' },
+  openGraph: { title: homeTitle, description: homeDescription, type: 'website', url: 'https://arcvel.tech', siteName: 'Arcvel AI Solutions' },
+  twitter: { card: 'summary_large_image', title: homeTitle, description: homeDescription },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
@@ -40,7 +43,7 @@ const jsonLd = {
       '@id': 'https://arcvel.tech/#organization',
       name: 'Arcvel AI Solutions',
       url: 'https://arcvel.tech',
-      logo: 'https://arcvel.tech/icon.svg',
+      logo: 'https://arcvel.tech/apple-icon.png',
       description: 'Arcvel is an AI-native engineering company specialising in D2C commerce and custom software, with engineers who embed in product teams worldwide.',
       email: 'business@arcvel.tech',
       sameAs: [],

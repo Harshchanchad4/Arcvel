@@ -7,7 +7,7 @@ import { d2cFaqs, d2cFluency, d2cPillars, d2cPlatforms, d2cProblems } from '@/li
 
 export const metadata = pageMetadata(
   'Shopify & D2C E-commerce Development Agency',
-  'D2C commerce specialists: Shopify, Shopify Plus, Fynd, and custom headless storefronts, conversion and checkout optimisation, retention and subscriptions, and AI for commerce.',
+  'D2C commerce specialists: Shopify, Shopify Plus, Fynd, and headless storefronts, plus checkout optimisation, retention, subscriptions, and AI for commerce.',
   '/d2c',
 )
 

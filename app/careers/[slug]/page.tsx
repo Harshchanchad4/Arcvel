@@ -9,7 +9,7 @@ import { JobCard } from '@/components/job-card'
 import { careerProcess } from '@/lib/site-data'
 import { HomeSteps } from '@/components/home-steps'
 import { getCareerOpenings, jobCode } from '@/lib/careers'
-import { pageMetadata } from '@/lib/metadata'
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/metadata'
 
 const findJob = async (slug: string) => (await getCareerOpenings()).find(job => job.slug === slug)
 
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const job = await findJob(slug)
   if (!job) return pageMetadata('Careers', 'Open roles at Arcvel.', '/careers')
-  return pageMetadata(`${job.role} (${job.location}) — Careers`, job.summary, `/careers/${job.slug}`)
+  return pageMetadata(`${job.role} Job (${job.location})`, job.summary, `/careers/${job.slug}`)
 }
 
 export default async function CareerRole({ params }: { params: Promise<{ slug: string }> }) {
@@ -50,7 +50,8 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
     datePosted: job.posted,
     employmentType: 'FULL_TIME',
     jobLocationType: 'TELECOMMUTE',
-    hiringOrganization: { '@type': 'Organization', name: 'Arcvel AI Solutions', sameAs: 'https://arcvel.tech' },
+    hiringOrganization: { '@type': 'Organization', name: 'Arcvel AI Solutions', sameAs: 'https://arcvel.tech', logo: 'https://arcvel.tech/apple-icon.png' },
+    directApply: true,
     url: `https://arcvel.tech/careers/${job.slug}`,
   }
 
@@ -157,6 +158,7 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
 
         <CareersClosing title="Ready to apply?" copy={`Apply for ${job.role} in about five minutes, or browse the other roles we're hiring for.`} applyHref="#apply" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([['Careers', '/careers'], [job.role, `/careers/${job.slug}`]])) }} />
       </main>
     </SiteShell>
   )
