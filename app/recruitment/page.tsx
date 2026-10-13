@@ -32,7 +32,7 @@ export default function Recruitment() {
 
         <section id="roles" className="section shell">
           <SectionHeading title="Roles we hire for" copy="We only hire technical talent, so we go deep on the roles generalist recruiters struggle to fill." />
-          <TechStack groups={recruitmentRoles} allLabel="All roles" />
+          <TechStack groups={recruitmentRoles} />
         </section>
 
         <VerificationSection tinted />

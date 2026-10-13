@@ -99,39 +99,17 @@ export function CapabilityShowcase({ items }: { items: CardItem[] }) {
   )
 }
 
-// Technology stack as one wall of names. Pointing at a category previews its
-// tools and clicking pins it; the others dim instead of disappearing, so the
-// layout never jumps.
-export function TechStack({ groups, allLabel = 'Everything' }: { groups: [string, string[]][]; allLabel?: string }) {
-  const [pinned, setPinned] = useState<string | null>(null)
-  const [preview, setPreview] = useState<string | null>(null)
-  const active = preview ?? pinned
-  const filters: (string | null)[] = [null, ...groups.map(([g]) => g)]
-
+// Grouped items (tools, roles, terms): every category visible at once as a
+// block, so nothing hides behind a click.
+export function TechStack({ groups }: { groups: [string, string[]][] }) {
   return (
     <div className="stack">
-      <div className="stack-filters" role="group" aria-label="Filter by category" onMouseLeave={() => setPreview(null)}>
-        {filters.map(f => (
-          <button
-            type="button"
-            key={f ?? 'all'}
-            aria-pressed={pinned === f}
-            className={active === f ? 'is-active' : ''}
-            onMouseEnter={() => setPreview(f)}
-            onFocus={() => setPreview(f)}
-            onBlur={() => setPreview(null)}
-            onClick={() => setPinned(f)}
-          >
-            {f ?? allLabel}
-            <span>{f ? groups.find(([g]) => g === f)![1].length : groups.reduce((n, [, items]) => n + items.length, 0)}</span>
-          </button>
-        ))}
-      </div>
-      <ul className="stack-wall" data-filtered={active !== null}>
-        {groups.flatMap(([group, items]) => items.map(it => (
-          <li key={`${group}-${it}`} className={active === group ? 'is-on' : ''}>{it}</li>
-        )))}
-      </ul>
+      {groups.map(([group, items]) => (
+        <section className="stack-group" key={group} aria-label={group}>
+          <h3>{group}<span>{items.length}</span></h3>
+          <ul>{items.map(it => <li key={it}>{it}</li>)}</ul>
+        </section>
+      ))}
     </div>
   )
 }

@@ -60,7 +60,7 @@ export default function D2C() {
         <section id="platforms" className="section shell">
           <SectionHeading title="Shopify, Fynd, or custom" copy="We recommend the platform that fits your catalogue, channels, and stage, not the one we happen to prefer." />
           <div className="home-cases">
-            {d2cPlatforms.map(p => (
+            {d2cPlatforms.map((p, i) => (
               <article className="home-case reveal" key={p.title}>
                 <h3>{p.title}</h3>
                 <p className="home-case-copy">{p.copy}</p>
@@ -73,7 +73,7 @@ export default function D2C() {
           <SectionHeading title="What we build for D2C brands" />
           <div className="solution-rows">
             {d2cPillars.map((p, i) => (
-              <article id={p.href.split('#')[1]} className="solution-row reveal" key={p.tab}>
+              <article id={p.href.split('#')[1]} className="solution-row" style={{ '--i': i } as React.CSSProperties} key={p.tab}>
                 <div className="solution-row-main">
                   <h2>{p.tab}</h2>
                   <p className="solution-row-title">{p.title}</p>
@@ -94,7 +94,7 @@ export default function D2C() {
         <section className="section home-process">
           <div className="shell">
             <SectionHeading title="We speak D2C" copy="You won't need to explain RTO, AOV, or why COD-to-prepaid matters. We start from the numbers your brand is measured on." />
-            <TechStack groups={d2cFluency} allLabel="All terms" />
+            <TechStack groups={d2cFluency} />
           </div>
         </section>
 

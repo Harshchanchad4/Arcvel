@@ -894,8 +894,10 @@ a:hover { color: var(--foreground); }
 .hwk-controls button:hover:not(:disabled) { border-color: var(--foreground); }
 .hwk-controls button:disabled { opacity: .35; cursor: default; }
 /* The track bleeds to the viewport edges so cards are cut by the window, not the
-   column, and has room above for the hover lift. */
-.hwk-track { --bleed: calc(50vw - 50%); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(340px, calc((100% - 40px) / 2.4)); gap: 20px; position: relative; margin-inline: calc(-1 * var(--bleed)); padding: 10px var(--bleed) 6px; scroll-padding-inline: var(--bleed); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+   column, and has room above for the hover lift. --bleed mirrors the .shell
+   gutter as a fixed length: a % would mean different things in padding and in
+   scroll-padding. */
+.hwk-track { --bleed: max(24px, calc((100vw - 1260px) / 2)); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(340px, calc((100% - 40px) / 2.4)); gap: 20px; position: relative; margin-inline: calc(-1 * var(--bleed)); padding: 10px var(--bleed) 6px; scroll-padding-inline: var(--bleed); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .hwk-track::-webkit-scrollbar { display: none; }
 .hwk-track:focus-visible { outline-offset: 6px; }
 .hwk-track li { scroll-snap-align: start; }
@@ -975,18 +977,20 @@ a:hover { color: var(--foreground); }
   .vp-outcome { padding: 24px !important; }
 }
 
-/* Technology stack wall (Services) */
-.stack { margin-top: 48px; }
-.stack-filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.stack-filters button { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 16px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted-foreground); font-size: .92rem; font-weight: 500; transition: color .2s ease, border-color .2s ease, background-color .2s ease; }
-.stack-filters button span { color: inherit; font-size: .8rem; font-variant-numeric: tabular-nums; opacity: .7; }
-.stack-filters button:hover { border-color: var(--foreground); color: var(--foreground); }
-.stack-filters button.is-active { border-color: var(--foreground); background: var(--foreground); color: var(--background); }
-.stack-wall { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 40px; padding-top: 36px; border-top: 1px solid var(--border); }
-.stack-wall li { font-family: var(--font-display), var(--font-heading); font-size: clamp(1.4rem, 2.4vw, 2.1rem); font-weight: 500; line-height: 1.35; letter-spacing: -.02em; transition: color .3s ease, opacity .3s ease; }
-.stack-wall[data-filtered="true"] li { opacity: .22; }
-.stack-wall[data-filtered="true"] li.is-on { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .stack-wall li { transition: none; } }
+/* Grouped items (tools, roles, terms): all categories visible as blocks */
+.stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+.stack-group { padding: 28px 28px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); transition: border-color .25s ease; }
+.stack-group:hover { border-color: #a9a7a1; }
+.stack-group h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 1.2rem; font-weight: 600; letter-spacing: -.015em; }
+.stack-group h3 span { color: var(--muted-foreground); font-family: var(--font-sans); font-size: .85rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.stack-group ul { margin-top: 16px; }
+.stack-group li { padding: 9px 0; border-top: 1px solid var(--border); color: var(--text-2); font-size: .98rem; }
+@media (max-width: 1024px) { .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .stack { grid-template-columns: 1fr; gap: 12px; }
+  .stack-group { padding: 22px 20px 14px; }
+  .stack-group ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+}
 
 /* Detail rows: replaces the boxed two- and three-column grids (About, solution
    and industry pages) with titled rows; the hovered row comes forward. */
@@ -1027,3 +1031,30 @@ a:hover { color: var(--foreground); }
 .sec-head > h2 { flex: 1 1 460px; max-width: 22ch; }
 .sec-head > div { flex: 0 1 44ch; min-width: min(100%, 36ch); }
 .sec-head-solo > h2 { max-width: 28ch; }
+
+/* Solution rows (Solutions, D2C) lost their index column: two columns, then one. */
+.solution-row { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 32px 64px; }
+.solution-row-label { font-size: .9rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.solution-row-panel { border-radius: 16px; }
+@media (max-width: 900px) { .solution-row { grid-template-columns: 1fr; gap: 24px; padding: 36px 0; } }
+
+/* Solution areas as stacking cards: each pins near the top and the next slides
+   over it, leaving the edge of the one before. Plain list on small or short
+   screens so a card is never taller than the space it sticks in. */
+.solution-rows { display: grid; gap: 24px; margin-top: 48px; border-top: 0; }
+.solution-row { padding: 48px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); }
+.solution-row-panel, .solution-row:hover .solution-row-panel { border-color: var(--border); background: var(--background); }
+@media (min-width: 901px) and (min-height: 760px) {
+  .solution-row { position: sticky; top: calc(104px + var(--i, 0) * 16px); box-shadow: 0 -10px 30px -18px rgba(31,32,35,.18); }
+}
+@media (max-width: 900px) { .solution-row { padding: 28px 24px; } }
+
+/* FAQ everywhere matches the homepage: open hairline rows, no box. */
+.faq-list { border: 0; border-top: 1px solid var(--border); background: none; }
+.faq-item, .faq-item:last-child { border-bottom: 1px solid var(--border); }
+.faq-item.is-open { background: none; }
+.faq-question { gap: 24px; padding: 24px 0; font-size: 1.08rem; font-weight: 500; }
+.faq-q-text, .faq-item.is-open .faq-q-text, .faq-question:hover .faq-q-text { color: var(--foreground); }
+.faq-icon-ring, .faq-item.is-open .faq-icon-ring, .faq-question:hover .faq-icon-ring { border-color: var(--border); color: var(--foreground); box-shadow: none; }
+.faq-answer-inner p { padding: 0 48px 26px 0; color: var(--muted-foreground); line-height: 1.75; }
+@media (max-width: 560px) { .faq-answer-inner p { padding-right: 0; } .faq-question { padding: 20px 0; font-size: 1rem; } }

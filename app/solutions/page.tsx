@@ -23,7 +23,7 @@ export default function Solutions() {
           <SectionHeading title="Solution areas" />
           <div className="solution-rows">
             {pillars.map((p, i) => (
-              <article className="solution-row reveal" key={p.tab}>
+              <article className="solution-row" style={{ '--i': i } as React.CSSProperties} key={p.tab}>
                 <div className="solution-row-main">
                   <h2>{p.tab}</h2>
                   <p className="solution-row-title">{p.title}</p>
