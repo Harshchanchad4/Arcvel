@@ -1048,16 +1048,34 @@ a:hover { color: var(--foreground); }
 .solution-row-panel { border-radius: 16px; }
 @media (max-width: 900px) { .solution-row { grid-template-columns: 1fr; gap: 24px; padding: 36px 0; } }
 
-/* Solution areas as stacking cards: each pins near the top and the next slides
-   over it, leaving the edge of the one before. Plain list on small or short
-   screens so a card is never taller than the space it sticks in. */
-.solution-rows { display: grid; gap: 24px; margin-top: 48px; border-top: 0; }
+/* Solution areas (SolutionStack). Mobile/tablet: stacking cards, the sticky
+   top is set per card in JS so a tall card pins only once its end is in view.
+   Desktop: a sticky list of areas beside cards that scroll past. */
+.solution-stack { margin-top: 48px; }
+.solution-rows { display: grid; gap: 24px; margin-top: 0; border-top: 0; }
 .solution-row { padding: 48px; border: 1px solid var(--border); border-radius: 20px; background: var(--card); }
 .solution-row-panel, .solution-row:hover .solution-row-panel { border-color: var(--border); background: var(--background); }
-@media (min-width: 901px) and (min-height: 760px) {
-  .solution-row { position: sticky; top: calc(104px + var(--i, 0) * 16px); box-shadow: 0 -10px 30px -18px rgba(31,32,35,.18); }
-}
-@media (max-width: 900px) { .solution-row { padding: 28px 24px; } }
+.solution-stack[data-layout="stack"] .solution-row { position: sticky; box-shadow: 0 -10px 30px -18px rgba(31,32,35,.18); will-change: transform; }
+@media (max-width: 1024px) { .solution-row { grid-template-columns: 1fr; gap: 24px; padding: 32px 28px; } }
+@media (max-width: 600px) { .solution-row { padding: 26px 20px; border-radius: 16px; } .solution-rows { gap: 16px; } }
+
+.solution-stack[data-layout="split"] { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 64px; align-items: start; }
+.solution-nav { position: sticky; top: 128px; }
+.solution-nav ul { display: flex; flex-direction: column; border-left: 1px solid var(--border); }
+.solution-nav button { position: relative; display: block; width: 100%; padding: 12px 0 12px 22px; text-align: left; color: var(--muted-foreground); font-family: var(--font-heading); font-size: 1.35rem; font-weight: 500; letter-spacing: -.02em; transition: color .25s ease; }
+.solution-nav button:hover { color: var(--foreground); }
+.solution-nav button[aria-current] { color: var(--foreground); }
+.solution-nav button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+.solution-nav-mark { position: absolute; left: -1px; top: 10px; bottom: 10px; width: 2px; border-radius: 2px; background: var(--accent); }
+.solution-stack[data-layout="split"] .solution-row { grid-template-columns: 1fr; gap: 28px; padding: 44px; scroll-margin-top: 120px; transition: border-color .35s ease, box-shadow .35s ease; }
+.solution-stack[data-layout="split"] .solution-row[data-active] { border-color: #b4b2ac; box-shadow: 0 18px 40px -28px rgba(31,32,35,.35); }
+.solution-stack[data-layout="split"] .solution-row h2 { font-size: 2.1rem; }
+.solution-stack[data-layout="split"] .solution-row-panel { padding: 20px 24px 6px; }
+.solution-stack[data-layout="split"] .solution-row-panel ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+.solution-stack[data-layout="split"] .solution-row-panel li + li { border-top: 0; }
+.solution-stack[data-layout="split"] .solution-row-panel li { border-top: 1px solid var(--border); }
+.solution-stack[data-layout="split"] .solution-row-panel li:nth-child(-n+2) { border-top: 0; }
+@media (prefers-reduced-motion: reduce) { .solution-nav button, .solution-row { transition: none; } }
 
 /* FAQ everywhere matches the homepage: open hairline rows, no box. */
 .faq-list { border: 0; border-top: 1px solid var(--border); background: none; }

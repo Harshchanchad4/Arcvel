@@ -1,7 +1,5 @@
-import Link from 'next/link'
-import { Check } from 'lucide-react'
 import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
-import { SplitHero, TechStack } from '@/components/motion-sections'
+import { SolutionStack, SplitHero, TechStack } from '@/components/motion-sections'
 import { Faq } from '@/components/faq'
 import { industryImages } from '@/lib/images'
 import { pageMetadata } from '@/lib/metadata'
@@ -76,24 +74,7 @@ export default function D2C() {
 
         <section id="build" className="section shell">
           <SectionHeading title="What we build for D2C brands" />
-          <div className="solution-rows">
-            {d2cPillars.map((p, i) => (
-              <article id={p.href.split('#')[1]} className="solution-row" style={{ '--i': i } as React.CSSProperties} key={p.tab}>
-                <div className="solution-row-main">
-                  <h2>{p.tab}</h2>
-                  <p className="solution-row-title">{p.title}</p>
-                  <p>{p.copy}</p>
-                  <Link href="/contact" className="home-text-link">Talk to us about {p.tab.toLowerCase()}</Link>
-                </div>
-                <div className="solution-row-panel">
-                  <p className="solution-row-label">What we build</p>
-                  <ul>
-                    {p.points.map(pt => <li key={pt}><Check className="size-4 shrink-0" aria-hidden="true" />{pt}</li>)}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
+          <SolutionStack items={d2cPillars.map(p => ({ id: p.href.split('#')[1], tab: p.tab, title: p.title, copy: p.copy, points: p.points, cta: { label: `Talk to us about ${p.tab.toLowerCase()}`, href: '/contact' } }))} label="What we build" />
         </section>
 
         <section className="section home-process">

@@ -1,10 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { createRef, Fragment, useEffect, useLayoutEffect, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { ChevronRight, Check } from 'lucide-react'
 import { Watermark } from '@/components/watermark'
-import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type Variants } from 'motion/react'
 
 // Shared entrance variants — a soft fade + slide-up with an eased curve.
 // Children stagger so each element arrives just after the previous one.
@@ -123,6 +123,121 @@ export function TechStack({ groups }: { groups: [string, string[]][] }) {
           </motion.ul>
         </section>
       ))}
+    </div>
+  )
+}
+
+// Solution areas. Two layouts over the same cards:
+// - Desktop: a sticky list of the areas on the left follows the scroll (the
+//   card in the middle of the screen is the current one) and jumps on click.
+// - Mobile/tablet: the cards stack, each pinning just below the header while
+//   the next slides over it. A card taller than the screen pins only once its
+//   bottom is visible, and covered cards shrink back slightly.
+export type SolutionItem = { id?: string; tab: string; title: string; copy: string; points: string[]; cta: { label: string; href: string } }
+
+const DESKTOP = '(min-width: 1025px)'
+
+function useMedia(query: string) {
+  const [match, setMatch] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const on = () => setMatch(mq.matches)
+    on()
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [query])
+  return match
+}
+
+function SolutionCard({ item, i, last, active, stacked, cardRef, next }: {
+  item: SolutionItem; i: number; last: boolean; active: boolean; stacked: boolean
+  cardRef: RefObject<HTMLElement | null>; next?: RefObject<HTMLElement | null>
+}) {
+  const reduce = useReducedMotion()
+  const ref = cardRef
+  const [top, setTop] = useState<number | null>(null)
+  // Shrinks only while the next card slides up over this one.
+  const { scrollYProgress: covered } = useScroll({ target: next, offset: ['start end', 'start 120px'] })
+  const scale = useTransform(covered, [0.35, 1], [1, last ? 1 : 0.95])
+
+  useLayoutEffect(() => {
+    if (!stacked || !ref.current) { setTop(null); return }
+    const el = ref.current
+    const measure = () => setTop(Math.min(88 + i * 12, window.innerHeight - el.offsetHeight - 16))
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    window.addEventListener('resize', measure)
+    return () => { ro.disconnect(); window.removeEventListener('resize', measure) }
+  }, [stacked, i])
+
+  return (
+    <motion.article
+      ref={ref}
+      id={item.id} data-active={active ? '' : undefined}
+      className="solution-row"
+      style={stacked ? { top: top ?? 88, scale: reduce ? 1 : scale, transformOrigin: 'top center' } : undefined}
+    >
+      <div className="solution-row-main">
+        <h2>{item.tab}</h2>
+        <p className="solution-row-title">{item.title}</p>
+        <p>{item.copy}</p>
+        <Link href={item.cta.href} className="home-text-link">{item.cta.label}</Link>
+      </div>
+      <div className="solution-row-panel">
+        <p className="solution-row-label">What we build</p>
+        <ul>{item.points.map(pt => <li key={pt}><Check className="size-4 shrink-0" aria-hidden="true" />{pt}</li>)}</ul>
+      </div>
+    </motion.article>
+  )
+}
+
+export function SolutionStack({ items, label = 'Areas' }: { items: SolutionItem[]; label?: string }) {
+  const desktop = useMedia(DESKTOP)
+  const reduce = useReducedMotion()
+  const [refs] = useState(() => items.map(() => createRef<HTMLElement>()))
+  const [active, setActive] = useState(0)
+
+  // Desktop: the card crossing the middle of the viewport is the current one.
+  useEffect(() => {
+    if (!desktop) return
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) setActive(refs.findIndex(r => r.current === e.target))
+    }, { rootMargin: '-45% 0px -50% 0px' })
+    refs.forEach(r => r.current && io.observe(r.current))
+    return () => io.disconnect()
+  }, [desktop, refs])
+
+  const jump = (i: number) => {
+    const el = refs[i].current
+    if (!el) return
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3, behavior: reduce ? 'auto' : 'smooth' })
+  }
+
+  return (
+    <div className="solution-stack" data-layout={desktop ? 'split' : 'stack'}>
+      {desktop && (
+        <nav className="solution-nav" aria-label={label}>
+          <ul>
+            {items.map((it, i) => (
+              <li key={it.tab}>
+                <button type="button" aria-current={active === i ? 'true' : undefined} onClick={() => jump(i)}>
+                  {active === i && <motion.span layoutId="solution-nav-mark" className="solution-nav-mark" transition={{ duration: reduce ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] }} />}
+                  {it.tab}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      <div className="solution-rows">
+        {items.map((it, i) => (
+          <SolutionCard
+            key={it.tab} item={it} i={i} last={i === items.length - 1} active={desktop && active === i} stacked={!desktop}
+            cardRef={refs[i]} next={refs[i + 1]}
+          />
+        ))}
+      </div>
     </div>
   )
 }
