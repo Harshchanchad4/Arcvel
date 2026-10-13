@@ -99,15 +99,28 @@ export function CapabilityShowcase({ items }: { items: CardItem[] }) {
   )
 }
 
-// Grouped items (tools, roles, terms): every category visible at once as a
-// block, so nothing hides behind a click.
+// Grouped items (tools, roles, terms): every category visible at once as one
+// row, so nothing hides behind a click. Chips cascade in once as each row
+// scrolls into view.
+const stackEase = [0.16, 1, 0.3, 1] as const
+
 export function TechStack({ groups }: { groups: [string, string[]][] }) {
+  const reduce = useReducedMotion()
+  const chip: Variants = {
+    hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.96 },
+    show: { opacity: 1, y: 0, scale: 1, transition: { duration: reduce ? 0.2 : 0.5, ease: stackEase } },
+  }
   return (
     <div className="stack">
       {groups.map(([group, items]) => (
-        <section className="stack-group" key={group} aria-label={group}>
-          <h3>{group}<span>{items.length}</span></h3>
-          <ul>{items.map(it => <li key={it}>{it}</li>)}</ul>
+        <section key={group} className="stack-row" aria-label={group}>
+          <h3>
+            <span className="stack-row-name">{group}</span>
+            <span className="stack-row-count">{items.length}</span>
+          </h3>
+          <motion.ul initial="hidden" whileInView="show" viewport={{ once: true, margin: '0px 0px -12% 0px' }} transition={{ staggerChildren: reduce ? 0 : 0.035 }}>
+            {items.map(it => <motion.li key={it} variants={chip}>{it}</motion.li>)}
+          </motion.ul>
         </section>
       ))}
     </div>

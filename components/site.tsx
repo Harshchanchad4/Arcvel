@@ -57,7 +57,7 @@ export function Navbar() {
     return () => { document.body.style.overflow = '' }
   }, [open])
 
-  return <header className={`site-nav ${scrolled ? 'is-scrolled' : ''}`}>
+  return <header className={`site-nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
     <div className="shell flex h-18 items-center justify-between"><Logo /><nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">{navItems.map(({ label, href, children }) => children ? (
       <div className="nav-item-has-children" key={href}>
         <Link href={href} aria-current={isActive(href) ? 'page' : undefined} className={isActive(href) ? 'nav-link-active' : ''}>{label} <ChevronDown className="nav-caret" aria-hidden="true" /></Link>
@@ -69,15 +69,14 @@ export function Navbar() {
           <div className="nav-dropdown-foot"><span>Not sure where you fit? We&apos;ll help you scope it.</span><Link href={href} className="card-link mt-0!">View all {label.toLowerCase()}</Link></div>
         </div></div>
       </div>
-    ) : <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={isActive(href) ? 'nav-link-active' : ''}>{label}</Link>)}</nav><div className="hidden lg:block"><Link href="/contact" className="button-primary inline-flex min-h-10 items-center rounded-sm px-4 py-2 text-sm">Let&apos;s Talk</Link></div><button className="inline-flex size-10 shrink-0 items-center justify-center rounded-sm border border-border lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button></div>
+    ) : <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={isActive(href) ? 'nav-link-active' : ''}>{label}</Link>)}</nav><div className="hidden lg:block"><Link href="/contact" className="button-primary inline-flex min-h-10 items-center rounded-sm px-4 py-2 text-sm">Let&apos;s Talk</Link></div><button className="menu-toggle inline-flex size-10 shrink-0 items-center justify-center rounded-sm border border-border lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button></div>
     {open && <nav className="mobile-menu shell border-t border-border lg:hidden" aria-label="Mobile primary">
       <ul className="mobile-nav-list">{navItems.map(({ label, href, children }, i) => {
-        const num = String(i + 1).padStart(2, '0')
         const rowActive = isActive(href)
         if (!children) return (
           <li className="mobile-nav-row" key={href} style={{ animationDelay: `${i * 45}ms` }}>
             <Link href={href} aria-current={rowActive ? 'page' : undefined} className={`mobile-nav-link ${rowActive ? 'is-active' : ''}`} onClick={() => setOpen(false)}>
-              <span className="mobile-nav-num">{num}</span><span className="mobile-nav-label">{label}</span><ChevronRight className="mobile-nav-go" aria-hidden="true" />
+              <span className="mobile-nav-label">{label}</span><ChevronRight className="mobile-nav-go" aria-hidden="true" />
             </Link>
           </li>
         )
@@ -86,7 +85,7 @@ export function Navbar() {
           <li className={`mobile-nav-row ${expanded ? 'is-expanded' : ''}`} key={href} style={{ animationDelay: `${i * 45}ms` }}>
             <div className="mobile-nav-head">
               <Link href={href} aria-current={rowActive ? 'page' : undefined} className={`mobile-nav-link ${rowActive ? 'is-active' : ''}`} onClick={() => setOpen(false)}>
-                <span className="mobile-nav-num">{num}</span><span className="mobile-nav-label">{label}</span>
+                <span className="mobile-nav-label">{label}</span>
               </Link>
               <button type="button" className="mobile-nav-toggle" aria-expanded={expanded} aria-label={`${expanded ? 'Collapse' : 'Expand'} ${label}`} onClick={() => setOpenSection(expanded ? null : href)}>
                 <ChevronDown className="mobile-nav-chevron" aria-hidden="true" />
