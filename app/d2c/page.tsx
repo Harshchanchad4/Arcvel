@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import { Check } from 'lucide-react'
-import { CTA, SectionHeading, SiteShell } from '@/components/site'
+import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero, TechStack } from '@/components/motion-sections'
 import { Faq } from '@/components/faq'
+import { industryImages } from '@/lib/images'
 import { pageMetadata } from '@/lib/metadata'
 import { d2cFaqs, d2cFluency, d2cPillars, d2cPlatforms, d2cProblems } from '@/lib/site-data'
 
@@ -45,6 +46,10 @@ export default function D2C() {
           primary={{ label: 'Get a free store audit', href: '/contact' }}
           secondary={{ label: 'What we build', href: '#build' }}
         />
+
+        <div className="shell pb-16 md:pb-24">
+          <PhotoBand image={industryImages['/d2c']} />
+        </div>
 
         <section className="section home-process">
           <div className="shell">
