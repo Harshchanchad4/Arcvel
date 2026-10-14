@@ -144,6 +144,7 @@ export function ContactForm() {
       </label>
       <Turnstile action="contact" handle={turnstile} />
       {error && <p className="form-error">{error}</p>}
+      <p className="form-consent">We use your details only to reply to this brief, as described in our <a href="/privacy">Privacy Policy</a>.</p>
       <Button className="button-primary mx-auto mt-2 min-h-14 w-fit rounded-sm px-10 py-4 text-base" type="submit" disabled={loading}>
         {loading ? 'Sending…' : <>Send Project Brief <Send className="ml-2 size-5 shrink-0" /></>}
       </Button>
