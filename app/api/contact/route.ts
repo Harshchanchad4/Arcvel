@@ -12,6 +12,8 @@
 // this isn't done inline.
 import { after } from 'next/server'
 import { EMAIL_RE, clientIp, createRateLimiter, isHoneypotHit } from '@/lib/form-guard'
+import { backupLead, clearLeadBackup } from '@/lib/lead-backup'
+import { TURNSTILE_ERROR, verifyTurnstile } from '@/lib/turnstile'
 
 export const dynamic = 'force-dynamic'
 
@@ -45,14 +47,15 @@ type Brief = {
 // all attempts well inside the 30s waitUntil budget.
 const RETRY_DELAYS_MS = [0, 2000, 5000]
 
-async function appendToSheet(b: Brief): Promise<void> {
+async function appendToSheet(b: Brief, backupKey: string | null): Promise<void> {
   for (const delay of RETRY_DELAYS_MS) {
     if (delay) await new Promise(r => setTimeout(r, delay))
-    if (await postToSheet(b)) return
+    if (await postToSheet(b)) return clearLeadBackup(backupKey)
   }
-  // Every attempt failed. The visitor has already been told it was sent, so
-  // log the whole brief: this is the only place the lead can be recovered from.
-  console.error('LEAD NOT SAVED — recover from this log', JSON.stringify(b))
+  // Every attempt failed. The visitor has already been told it was sent. The
+  // copy in LEADS (lib/lead-backup.ts) stays; the log is the fallback in case
+  // that write failed too.
+  console.error('LEAD NOT SAVED — recover from LEADS KV or this log', backupKey, JSON.stringify(b))
 }
 
 async function postToSheet(b: Brief): Promise<boolean> {
@@ -107,7 +110,8 @@ export async function POST(request: Request) {
   }
 
   // Rate limit by IP.
-  if (isRateLimited(clientIp(request))) {
+  const ip = clientIp(request)
+  if (isRateLimited(ip)) {
     return Response.json({ error: 'Too many submissions. Please try again in a few minutes.' }, { status: 429 })
   }
 
@@ -132,7 +136,13 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Please enter a valid email address.' }, { status: 400 })
   }
 
-  after(() => appendToSheet(brief))
+  if (!(await verifyTurnstile(get('cf-turnstile-response', 2048), 'contact', ip))) {
+    return Response.json({ error: TURNSTILE_ERROR }, { status: 403 })
+  }
+
+  // Saved before replying, so the brief survives even if the sheet never gets it.
+  const backupKey = await backupLead('contact', brief)
+  after(() => appendToSheet(brief, backupKey))
   return Response.json({ ok: true })
 }
 

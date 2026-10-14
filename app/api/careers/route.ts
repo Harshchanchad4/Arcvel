@@ -11,6 +11,8 @@ import { Buffer } from 'node:buffer'
 import { after } from 'next/server'
 import { EMAIL_RE, clientIp, createRateLimiter, isHoneypotHit } from '@/lib/form-guard'
 import { CV_MAX_MB } from '@/lib/careers-config'
+import { backupLead, clearLeadBackup } from '@/lib/lead-backup'
+import { TURNSTILE_ERROR, verifyTurnstile } from '@/lib/turnstile'
 
 export const dynamic = 'force-dynamic'
 
@@ -51,14 +53,15 @@ type Cv = { name: string; type: string; data: string }
 // 2 × 12s attempts + 3s of backoff = 27s, inside the 30s waitUntil budget.
 const RETRY_DELAYS_MS = [0, 3000]
 
-async function sendToSheet(app: Application, cv: Cv): Promise<void> {
+async function sendToSheet(app: Application, cv: Cv, backupKey: string | null): Promise<void> {
   for (const delay of RETRY_DELAYS_MS) {
     if (delay) await new Promise(r => setTimeout(r, delay))
-    if (await postToSheet(app, cv)) return
+    if (await postToSheet(app, cv)) return clearLeadBackup(backupKey)
   }
-  // The applicant has already been told it was sent. The CV itself is too big
-  // to log, so log everything else: enough to contact them and ask again.
-  console.error('APPLICATION NOT SAVED — recover from this log', JSON.stringify({ ...app, cv: cv.name }))
+  // The applicant has already been told it was sent. The copy in LEADS
+  // (lib/lead-backup.ts) keeps the CV too; the CV is too big to log, so the log
+  // holds everything else, in case that write failed as well.
+  console.error('APPLICATION NOT SAVED — recover from LEADS KV or this log', backupKey, JSON.stringify({ ...app, cv: cv.name }))
 }
 
 async function postToSheet(app: Application, cv: Cv): Promise<boolean> {
@@ -119,7 +122,8 @@ export async function POST(request: Request) {
     return Response.json({ ok: true })
   }
 
-  if (isRateLimited(clientIp(request))) {
+  const ip = clientIp(request)
+  if (isRateLimited(ip)) {
     return Response.json({ error: 'Too many applications from this connection. Please try again later.' }, { status: 429 })
   }
 
@@ -147,6 +151,10 @@ export async function POST(request: Request) {
     return Response.json({ error: `Your CV must be ${CV_MAX_MB} MB or smaller.` }, { status: 400 })
   }
 
+  if (!(await verifyTurnstile(get('cf-turnstile-response', 2048), 'application', ip))) {
+    return Response.json({ error: TURNSTILE_ERROR }, { status: 403 })
+  }
+
   // Read the file before responding: the request body isn't available after.
   const cv: Cv = {
     // Keep the extension but drop anything path-like from the visitor's filename.
@@ -157,7 +165,10 @@ export async function POST(request: Request) {
     data: Buffer.from(await file.arrayBuffer()).toString('base64'),
   }
 
-  after(() => sendToSheet(app, cv))
+  // Saved before replying, so the application (CV included) survives even if
+  // the sheet never gets it.
+  const backupKey = await backupLead('application', { ...app, cv })
+  after(() => sendToSheet(app, cv, backupKey))
   return Response.json({ ok: true })
 }
 

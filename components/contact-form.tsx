@@ -2,6 +2,7 @@
 import { useRef, useState } from 'react'
 import { Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Turnstile, type TurnstileHandle } from '@/components/turnstile'
 
 export function ContactForm() {
   const [sent, setSent] = useState(false)
@@ -9,6 +10,7 @@ export function ContactForm() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const warmed = useRef(false)
+  const turnstile = useRef<TurnstileHandle>(null)
 
   // Wake the API Worker as soon as someone starts the form, so a cold start is
   // paid while they type rather than after they press submit.
@@ -46,6 +48,7 @@ export function ContactForm() {
       budget: budgetRaw === 'Custom range' ? str('budgetCustom') : clean(budgetRaw),
       referral: clean(str('referral')),
       _gotcha: str('_gotcha'), // honeypot — must stay empty
+      'cf-turnstile-response': str('cf-turnstile-response'),
     }
 
     setLoading(true)
@@ -71,6 +74,8 @@ export function ContactForm() {
       setError('We couldn’t reach our server. Check your connection and try again—your answers are still here.')
     } finally {
       setLoading(false)
+      // Turnstile tokens are single-use; a retry needs a fresh one.
+      turnstile.current?.reset()
     }
   }
 
@@ -137,6 +142,7 @@ export function ContactForm() {
           <option>Other</option>
         </select>
       </label>
+      <Turnstile action="contact" handle={turnstile} />
       {error && <p className="form-error">{error}</p>}
       <Button className="button-primary mx-auto mt-2 min-h-14 w-fit rounded-sm px-10 py-4 text-base" type="submit" disabled={loading}>
         {loading ? 'Sending…' : <>Send Project Brief <Send className="ml-2 size-5 shrink-0" /></>}

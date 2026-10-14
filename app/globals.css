@@ -1119,3 +1119,11 @@ html { scrollbar-color: #b4b2ac var(--background); }
   .footer-legal { gap: 8px 20px; }
   .footer .footer-col a { padding-block: 11px; }
 }
+
+/* Turnstile widget: reserve its height so the form doesn't jump when it loads. */
+.form-turnstile { min-height: 65px; }
+.form-turnstile:empty { display: none; }
+/* Contact hero: optional link to book a call instead of writing a brief. */
+.contact-book { position: relative; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted-foreground); font-size: .9rem; line-height: 1.5; }
+.contact-book a { color: var(--foreground); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.contact-book a:hover { color: var(--accent); }
