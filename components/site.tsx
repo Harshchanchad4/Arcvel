@@ -4,7 +4,7 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ChevronDown, ChevronRight, Menu, X, Sparkles, Code2, Smartphone, Cloud, Landmark, HeartPulse, Layers, ShoppingCart, Truck, Briefcase, type LucideIcon } from 'lucide-react'
 import { solutionLinks, industryLinks } from '@/lib/site-data'
 import type { SiteImage } from '@/lib/images'
@@ -39,6 +39,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [openSection, setOpenSection] = useState<string | null>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
   const isActive = (href: string) => pathname === href || pathname?.startsWith(href + '/')
 
@@ -57,7 +58,9 @@ export function Navbar() {
   useEffect(() => {
     if (!open) { setOpenSection(null); return }
     document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = '' }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); toggleRef.current?.focus() } }
+    window.addEventListener('keydown', onKey)
+    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', onKey) }
   }, [open])
 
   return <header className={`site-nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
@@ -72,7 +75,7 @@ export function Navbar() {
           <div className="nav-dropdown-foot"><span>Not sure where you fit? We&apos;ll help you scope it.</span><Link href={href} className="card-link mt-0!">View all {label.toLowerCase()}</Link></div>
         </div></div>
       </div>
-    ) : <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={isActive(href) ? 'nav-link-active' : ''}>{label}</Link>)}</nav><div className="hidden lg:block"><Link href="/contact" className="button-primary inline-flex min-h-10 items-center rounded-sm px-4 py-2 text-sm">Let&apos;s Talk</Link></div><button className="menu-toggle inline-flex size-10 shrink-0 items-center justify-center rounded-sm border border-border lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}><AnimatePresence mode="wait" initial={false}><motion.span key={open ? 'x' : 'm'} className="grid place-items-center" initial={{ opacity: 0, rotate: -45 }} animate={{ opacity: 1, rotate: 0 }} exit={{ opacity: 0, rotate: 45 }} transition={{ duration: 0.16 }}>{open ? <X /> : <Menu />}</motion.span></AnimatePresence></button></div>
+    ) : <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={isActive(href) ? 'nav-link-active' : ''}>{label}</Link>)}</nav><div className="hidden lg:block"><Link href="/contact" className="button-primary inline-flex min-h-10 items-center rounded-sm px-4 py-2 text-sm">Let&apos;s Talk</Link></div><button ref={toggleRef} className="menu-toggle inline-flex size-10 shrink-0 items-center justify-center rounded-sm border border-border lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}><AnimatePresence mode="wait" initial={false}><motion.span key={open ? 'x' : 'm'} className="grid place-items-center" initial={{ opacity: 0, rotate: -45 }} animate={{ opacity: 1, rotate: 0 }} exit={{ opacity: 0, rotate: 45 }} transition={{ duration: 0.16 }}>{open ? <X /> : <Menu />}</motion.span></AnimatePresence></button></div>
     <AnimatePresence>{open && <motion.nav key="mobile-menu" className="mobile-menu border-t border-border lg:hidden" aria-label="Mobile primary" initial={{ clipPath: 'inset(0 0 100% 0)', opacity: 0.6 }} animate={{ clipPath: 'inset(0 0 0% 0)', opacity: 1 }} exit={{ clipPath: 'inset(0 0 100% 0)', opacity: 0 }} transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}>
       <ul className="mobile-nav-list">{navItems.map(({ label, href, children }, i) => {
         const rowActive = isActive(href)
@@ -126,7 +129,7 @@ function FooterAccordion({ title, links }: { title: string; links: [string, stri
   )
 }
 
-export function Footer() { return <footer className="footer"><div className="shell"><div className="footer-grid grid gap-10 border-b border-border pb-10 md:grid-cols-[1.5fr_repeat(3,1fr)]"><div className="footer-brand"><Logo /><p className="mt-4 max-w-xs text-sm text-muted-foreground">Engineering for D2C brands and product teams: storefronts, AI agents, and web platforms.</p></div><FooterAccordion title="Company" links={[['About', '/about'], ['How We Work', '/about#method'], ['Hire Developers', '/recruitment'], ['Careers', '/careers'], ['Work', '/work'], ['Contact', '/contact']]} /><FooterAccordion title="Solutions" links={[['D2C Brands', '/d2c'], ['AI & Automation', '/solutions/ai-automation'], ['Software Engineering', '/solutions/software-engineering'], ['Mobile', '/solutions/mobile'], ['Cloud & DevOps', '/solutions/cloud-devops']]} /><FooterAccordion title="Connect" links={[['business@arcvel.tech', 'mailto:business@arcvel.tech'], ['Start a project', '/contact']]} /></div><div className="flex flex-col items-center gap-3 pt-6 text-center text-xs text-muted-foreground md:flex-row md:items-center md:justify-between md:text-left"><span>© 2026 Arcvel AI Solutions. All rights reserved.</span><span className="flex gap-5"><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Service</Link></span></div></div></footer> }
+export function Footer() { return <footer className="footer"><div className="shell"><div className="footer-grid grid gap-10 border-b border-border pb-10 md:grid-cols-[1.5fr_repeat(3,1fr)]"><div className="footer-brand"><Logo /><p className="mt-4 max-w-xs text-sm text-muted-foreground">Engineering for D2C brands and product teams: storefronts, AI agents, and web platforms.</p></div><FooterAccordion title="Company" links={[['About', '/about'], ['How We Work', '/about#method'], ['Hire Developers', '/recruitment'], ['Careers', '/careers'], ['Work', '/work'], ['Contact', '/contact']]} /><FooterAccordion title="Solutions" links={[['D2C Brands', '/d2c'], ['AI & Automation', '/solutions/ai-automation'], ['Software Engineering', '/solutions/software-engineering'], ['Mobile', '/solutions/mobile'], ['Cloud & DevOps', '/solutions/cloud-devops']]} /><FooterAccordion title="Connect" links={[['business@arcvel.tech', 'mailto:business@arcvel.tech'], ['Start a project', '/contact']]} /></div><div className="flex flex-col items-center gap-3 pt-6 text-center text-xs text-muted-foreground md:flex-row md:items-center md:justify-between md:text-left"><span>© 2026 Arcvel AI Solutions. All rights reserved.</span><span className="footer-legal flex gap-5"><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Service</Link></span></div></div></footer> }
 
 // Section title with its intro beside it. `eyebrow` is accepted for older call
 // sites but no longer rendered: the heading carries the meaning on its own.

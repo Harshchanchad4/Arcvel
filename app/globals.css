@@ -195,7 +195,7 @@ html { scrollbar-color: #b4b2ac var(--background); }
 .role-open-app strong { color: var(--foreground); font-weight: 600; }
 .role-open-app .card-link { margin-top: 0 !important; }
 .hiring-panel-link { display: flex; flex: 1; align-items: center; gap: 12px; color: inherit; }
-.hiring-panel-meta { margin-left: auto; color: var(--muted-foreground); font-family: var(--font-mono); font-size: .7rem; }
+.hiring-panel-meta { margin-left: auto; color: var(--muted-foreground); font-family: var(--font-mono); font-size: .75rem; }
 /* Role detail page */
 .role-facts { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; border: 1px solid var(--border); border-radius: 8px; background: rgba(234,232,228,0.5); }
 .role-facts div { padding: 14px 16px; }
@@ -1107,3 +1107,15 @@ html { scrollbar-color: #b4b2ac var(--background); }
 .faq-icon-ring, .faq-item.is-open .faq-icon-ring, .faq-question:hover .faq-icon-ring { border-color: var(--border); color: var(--foreground); box-shadow: none; }
 .faq-answer-inner p { padding: 0 48px 26px 0; color: var(--muted-foreground); line-height: 1.75; }
 @media (max-width: 560px) { .faq-answer-inner p { padding-right: 0; } .faq-question { padding: 20px 0; font-size: 1rem; } }
+
+/* 404 / error pages */
+.not-found { min-height: 70vh; }
+.not-found .svc-hero-cta { margin-top: 32px; }
+
+/* Touch targets: text links get a 44px hit area on touch and small screens
+   (the visible text and layout stay the same). */
+@media (max-width: 1023px), (pointer: coarse) {
+  a.home-text-link, a.card-link, a.careers-ghost-link, a.hiring-panel-link, .footer-legal a, .footer a.footer-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-legal { gap: 8px 20px; }
+  .footer .footer-col a { padding-block: 11px; }
+}
