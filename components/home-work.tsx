@@ -50,15 +50,11 @@ export function HomeWork({ projects }: { projects: Project[] }) {
         {projects.map(p => (
           <li key={p.title}>
             <Link href="/work" className="hwk-card">
-              <p className="hwk-tag"><span>{p.category}</span><em>{list(p.sector)}</em></p>
+              <p className="hw-meta"><span>{p.category}</span>{list(p.sector)}</p>
               <h3>{p.title}</h3>
               <p className="hwk-problem">{p.problem}</p>
-              <div className="hwk-result">
-                <p className="hwk-result-label">Result</p>
-                <p>{p.result}</p>
-              </div>
-              <ul className="hwk-chips" aria-label="Built with">{p.technology.split(' · ').map(t => <li key={t}>{t}</li>)}</ul>
-              <span className="hwk-more">Read the case study<ChevronRight aria-hidden className="size-4" /></span>
+              <p className="hwk-result">{p.result}</p>
+              <p className="hw-tech">Built with {list(p.technology)}.</p>
             </Link>
           </li>
         ))}
