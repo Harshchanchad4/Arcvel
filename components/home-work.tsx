@@ -1,7 +1,9 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { workImages } from '@/lib/images'
 import type { Project } from '@/lib/work'
 
 // Turns "A · B · C" from the work data into "A, B and C".
@@ -50,6 +52,8 @@ export function HomeWork({ projects }: { projects: Project[] }) {
         {projects.map(p => (
           <li key={p.title}>
             <Link href="/work" className="hwk-card">
+              {workImages[p.title] && <div className="hwk-media"><Image src={workImages[p.title].src} alt={workImages[p.title].alt} fill sizes="(max-width: 640px) 84vw, 480px" /></div>}
+              <div className="hwk-body">
               <p className="hwk-tag"><span>{p.category}</span><em>{list(p.sector)}</em></p>
               <h3>{p.title}</h3>
               <p className="hwk-problem">{p.problem}</p>
@@ -58,7 +62,7 @@ export function HomeWork({ projects }: { projects: Project[] }) {
                 <p>{p.result}</p>
               </div>
               <ul className="hwk-chips" aria-label="Built with">{p.technology.split(' · ').map(t => <li key={t}>{t}</li>)}</ul>
-              <span className="hwk-more">Read the case study<ChevronRight aria-hidden className="size-4" /></span>
+              </div>
             </Link>
           </li>
         ))}
