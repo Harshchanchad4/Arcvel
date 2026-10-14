@@ -917,26 +917,29 @@ html { scrollbar-color: #b4b2ac var(--background); }
 .hwk-track::-webkit-scrollbar { display: none; }
 .hwk-track:focus-visible { outline-offset: 6px; }
 .hwk-track li { scroll-snap-align: start; }
-/* Each card is four rows (title, problem, result, stack). The track defines
-   the rows and every card takes them via subgrid, so the sections start at
-   the same height across cards however long the text runs. */
+/* Each card is four rows (tech strip, name, problem, result). The track defines
+   the rows and every card takes them via subgrid, so the sections start at the
+   same height across cards however long the text runs. */
 .hwk-track { grid-template-rows: auto auto auto auto; }
 .hwk-track li { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
 .hwk-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--card); transition: border-color .25s ease; }
 .hwk-card:hover { border-color: #a9a7a1; }
 .hwk-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
-.hwk-top { padding: 26px 28px 22px; }
+/* The visual anchor: the real marks of what the project was built with. */
+.hwk-stack { display: flex; flex-wrap: wrap; align-content: center; gap: 10px 20px; padding: 20px 28px; border-bottom: 1px solid var(--border); background: var(--background); }
+.hwk-stack li { display: inline-flex; align-items: center; gap: 8px; color: var(--foreground); font-size: .9rem; font-weight: 500; line-height: 1; }
+.hwk-stack svg { flex: none; width: 20px; height: 20px; fill: currentColor; }
+.hwk-ident { padding: 26px 28px 8px; }
 .hwk-cat { color: var(--muted-foreground); font-size: .85rem; }
 .hwk-cat b { margin-right: 10px; color: var(--foreground); font-weight: 600; }
 .hwk-card h3 { margin-top: 10px; font-size: 1.4rem; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
-.hwk-before { padding: 18px 28px 22px; border-block: 1px solid var(--border); background: var(--background); }
-.hwk-before p:last-child { color: var(--text-2); line-height: 1.55; }
-.hwk-after { padding: 20px 28px 24px; }
-.hwk-label { margin-bottom: 6px; color: var(--muted-foreground); font-size: .8rem; }
-.hwk-after .hwk-label { color: var(--accent); font-weight: 500; }
-.hwk-after p:last-child { font-family: var(--font-display), var(--font-heading); font-size: 1.2rem; font-weight: 500; line-height: 1.38; letter-spacing: -.01em; }
-.hwk-chips { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; padding: 0 28px 26px; }
-.hwk-chips li { padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; color: var(--text-2); font-size: .82rem; line-height: 1.3; }
+.hwk-row { padding: 16px 28px 0; }
+.hwk-row:last-child { padding-bottom: 28px; }
+.hwk-label { margin-bottom: 4px; color: var(--muted-foreground); font-size: .8rem; }
+.hwk-row p:last-child { color: var(--muted-foreground); line-height: 1.55; }
+.hwk-win { margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--border); }
+.hwk-win .hwk-label { color: var(--accent); font-weight: 500; }
+.hwk-win p:last-child { color: var(--foreground); font-family: var(--font-display), var(--font-heading); font-size: 1.2rem; font-weight: 500; line-height: 1.38; letter-spacing: -.01em; }
 
 /* Homepage why: pinned heading, reasons come into focus */
 .hwy { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px 96px; }
@@ -966,7 +969,7 @@ html { scrollbar-color: #b4b2ac var(--background); }
 
 @media (max-width: 900px) {
   .hwk-track { grid-auto-columns: 84%; }
-  .hwk-top { padding: 22px 22px 18px; } .hwk-before { padding: 16px 22px 18px; } .hwk-after { padding: 18px 22px 20px; } .hwk-chips { padding: 0 22px 22px; }
+  .hwk-stack { padding: 16px 22px; } .hwk-ident { padding: 22px 22px 6px; } .hwk-row { padding: 14px 22px 0; } .hwk-row:last-child { padding-bottom: 24px; }
   .hwy { grid-template-columns: 1fr; }
   .hwy-side { position: static; }
   .hwy-list li { padding-block: 40px; opacity: 1; }
