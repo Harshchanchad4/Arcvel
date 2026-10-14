@@ -917,23 +917,26 @@ html { scrollbar-color: #b4b2ac var(--background); }
 .hwk-track::-webkit-scrollbar { display: none; }
 .hwk-track:focus-visible { outline-offset: 6px; }
 .hwk-track li { scroll-snap-align: start; }
-.hwk-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--card); transition: border-color .25s ease; }
-.hwk-card:hover { border-color: #a9a7a1; }
+.hwk-card { position: relative; display: flex; flex-direction: column; height: 100%; padding: 32px; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--card); transition: border-color .25s ease, transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease; }
+/* A blue rule draws across the top edge on hover. */
+.hwk-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.16,1,.3,1); }
+.hwk-card:hover, .hwk-card:focus-visible { border-color: #a9a7a1; transform: translateY(-4px); box-shadow: 0 22px 40px -30px rgba(31,32,35,.45); }
+.hwk-card:hover::before, .hwk-card:focus-visible::before { transform: scaleX(1); }
 .hwk-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
-.hwk-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--border); }
-.hwk-media img { object-fit: cover; filter: saturate(.85); }
-.hwk-body { display: flex; flex: 1; flex-direction: column; padding: 28px 32px 32px; }
 .hwk-tag { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: .85rem; color: var(--muted-foreground); }
 .hwk-tag span { display: inline-flex; align-items: center; gap: 8px; padding: 4px 11px 4px 9px; border: 1px solid var(--border); border-radius: 999px; color: var(--foreground); font-weight: 500; }
 .hwk-tag span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .hwk-tag em { font-style: normal; }
-.hwk-card h3 { margin-top: 16px; font-size: 1.4rem; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
-.hwk-problem { margin-top: 10px; color: var(--muted-foreground); line-height: 1.6; }
-.hwk-result { margin-top: 20px; padding-left: 16px; border-left: 2px solid var(--accent); }
+.hwk-card h3 { margin-top: 18px; font-size: 1.45rem; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+.hwk-problem { margin-top: 12px; color: var(--muted-foreground); line-height: 1.6; }
+.hwk-result { margin-top: 24px; padding-left: 16px; border-left: 2px solid var(--accent); }
 .hwk-result-label { color: var(--accent); font-size: .85rem; font-weight: 500; }
-.hwk-result p:last-child { margin-top: 6px; font-family: var(--font-display), var(--font-heading); font-size: 1.1rem; font-weight: 500; line-height: 1.4; letter-spacing: -.01em; }
+.hwk-result p:last-child { margin-top: 6px; font-family: var(--font-display), var(--font-heading); font-size: 1.15rem; font-weight: 500; line-height: 1.4; letter-spacing: -.01em; }
 .hwk-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 24px; }
 .hwk-chips li { padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; color: var(--text-2); font-size: .82rem; line-height: 1.3; }
+.hwk-more { display: inline-flex; align-items: center; gap: 2px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--foreground); font-size: .92rem; font-weight: 500; }
+.hwk-more svg { transition: transform .3s cubic-bezier(.16,1,.3,1); }
+.hwk-card:hover .hwk-more svg { transform: translateX(4px); }
 
 /* Homepage why: pinned heading, reasons come into focus */
 .hwy { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px 96px; }
@@ -963,7 +966,7 @@ html { scrollbar-color: #b4b2ac var(--background); }
 
 @media (max-width: 900px) {
   .hwk-track { grid-auto-columns: 84%; }
-  .hwk-body { padding: 22px 22px 26px; }
+  .hwk-card { padding: 26px; }
   .hwy { grid-template-columns: 1fr; }
   .hwy-side { position: static; }
   .hwy-list li { padding-block: 40px; opacity: 1; }
@@ -973,7 +976,7 @@ html { scrollbar-color: #b4b2ac var(--background); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hwk-card, .hst li, .hst::after, .hwy-list li, .hwy-dots li { transition: none; }
-
+  .hwk-card:hover, .hwk-card:focus-visible { transform: none; } .hwk-card::before, .hwk-more svg { transition: none; }
 }
 
 /* Vetting pipeline (Hire Developers) */
