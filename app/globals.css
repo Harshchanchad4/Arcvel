@@ -514,10 +514,8 @@ html { scrollbar-color: #b4b2ac var(--background); }
 .job-panel-lede { margin-top: 24px; color: var(--text-2); font-size: 1.08rem; line-height: 1.8; }
 .job-panel-note { margin-top: 14px; color: var(--muted-foreground); font-size: .95rem; line-height: 1.75; }
 .job-numbered { display: grid; margin-top: 8px; }
-.job-numbered li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.job-numbered li { padding: 20px 0; border-bottom: 1px solid var(--border); }
 .job-numbered li:last-child { border-bottom: 0; padding-bottom: 0; }
-.job-numbered span { font-family: var(--font-mono); font-size: 1.6rem; line-height: 1.1; color: rgba(31,32,35,0.18); transition: color .3s ease; }
-.job-numbered li:hover span { color: var(--foreground); }
 .job-numbered p { color: var(--text-2); font-size: 1rem; line-height: 1.75; }
 .job-bullets { display: grid; gap: 16px; margin-top: 24px; }
 .job-bullets li { position: relative; padding-left: 30px; color: var(--text-2); font-size: 1rem; line-height: 1.75; }
@@ -562,8 +560,6 @@ html { scrollbar-color: #b4b2ac var(--background); }
   .role-filter-label { width: 100%; }
   .job-card { padding: 22px; }
   .job-body { padding-block: 48px 64px; }
-  .job-numbered li { grid-template-columns: 44px 1fr; }
-  .job-numbered span { font-size: 1.25rem; }
   .life-item { grid-template-columns: 52px 1fr; }
   .careers-closing { padding-bottom: 72px; }
 }
