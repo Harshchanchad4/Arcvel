@@ -37,8 +37,10 @@ export default function Work() {
                     <div><dt>The challenge</dt><dd>{problem}</dd></div>
                     <div>
                       <dt>What we built</dt>
-                      <dd>{solution}</dd>
-                      {highlights && <ul>{highlights.map(h => <li key={h}>{h}</li>)}</ul>}
+                      <dd>
+                        {solution}
+                        {highlights && <ul>{highlights.map(h => <li key={h}>{h}</li>)}</ul>}
+                      </dd>
                     </div>
                   </dl>
                   {quote && (
