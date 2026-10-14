@@ -2,23 +2,29 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
-import { Bricolage_Grotesque, Inter } from 'next/font/google'
+import { Bricolage_Grotesque, Inter, Schibsted_Grotesk } from 'next/font/google'
 import './globals.css'
 
-const bricolage = Bricolage_Grotesque({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-bricolage', display: 'swap' })
+// Logo wordmark only; headings use Geist.
+const bricolage = Bricolage_Grotesque({ subsets: ['latin'], weight: ['800'], variable: '--font-bricolage', display: 'swap' })
+const schibsted = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-inter', display: 'swap' })
 
+const homeTitle = 'Arcvel | AI-Native Engineering & Dedicated Developers'
+const homeDescription = 'AI-native engineering company with deep D2C commerce experience. We build custom software and AI systems, and our engineers join product teams worldwide.'
+
 export const metadata: Metadata = {
-  title: { default: 'Arcvel | AI-Native Software Engineering & Dedicated Developers', template: '%s | Arcvel' },
-  description: 'Arcvel is an AI-native engineering company with deep D2C commerce experience. We build custom software and AI systems, and our engineers join product teams at companies worldwide.',
+  title: { default: homeTitle, template: '%s | Arcvel' },
+  description: homeDescription,
   metadataBase: new URL('https://arcvel.tech'),
   alternates: { canonical: '/' },
-  openGraph: { title: 'Arcvel | AI-Native Software Engineering & Dedicated Developers', description: 'Arcvel is an AI-native engineering company with deep D2C commerce experience. We build custom software and AI systems, and our engineers join product teams at companies worldwide.', type: 'website', url: 'https://arcvel.tech', siteName: 'Arcvel AI Solutions' },
-  twitter: { card: 'summary_large_image', title: 'Arcvel | AI-Native Software Engineering & Dedicated Developers', description: 'Arcvel is an AI-native engineering company with deep D2C commerce experience. We build custom software and AI systems, and our engineers join product teams at companies worldwide.' },
+  openGraph: { title: homeTitle, description: homeDescription, type: 'website', url: 'https://arcvel.tech', siteName: 'Arcvel AI Solutions' },
+  twitter: { card: 'summary_large_image', title: homeTitle, description: homeDescription },
   icons: {
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/icon-dark-32x32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/icon-light-32x32.png', type: 'image/png', sizes: '32x32', media: '(prefers-color-scheme: light)' },
+      { url: '/icon-dark-32x32.png', type: 'image/png', sizes: '32x32', media: '(prefers-color-scheme: dark)' },
     ],
     apple: '/apple-icon.png',
   },
@@ -38,7 +44,7 @@ const jsonLd = {
       '@id': 'https://arcvel.tech/#organization',
       name: 'Arcvel AI Solutions',
       url: 'https://arcvel.tech',
-      logo: 'https://arcvel.tech/icon.svg',
+      logo: 'https://arcvel.tech/apple-icon.png',
       description: 'Arcvel is an AI-native engineering company specialising in D2C commerce and custom software, with engineers who embed in product teams worldwide.',
       email: 'business@arcvel.tech',
       sameAs: [],
@@ -77,7 +83,7 @@ const jsonLd = {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`bg-background ${GeistSans.variable} ${GeistMono.variable} ${inter.variable} ${bricolage.variable}`}><head>
+  return <html lang="en" className={`bg-background ${GeistSans.variable} ${GeistMono.variable} ${inter.variable} ${bricolage.variable} ${schibsted.variable}`}><head>
     {/* Without JS, scroll-reveal and Motion entrances never run — show everything instead of leaving it at opacity 0. */}
     <noscript><style>{'[style*="opacity:0"],[style*="opacity: 0"],.reveal,.capability-card,.profile-card,.case-card,.booking-card,.why-item,.trust-item,.process-step,.tech-group,.overlap-banner,.role-card,.faq-item{opacity:1!important;transform:none!important}'}</style></noscript>
   </head><body className="antialiased">

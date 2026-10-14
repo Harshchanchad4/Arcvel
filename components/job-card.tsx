@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, Briefcase, Clock, MapPin } from 'lucide-react'
+import { Briefcase, Clock, MapPin } from 'lucide-react'
 
 /** The fields a role card needs — kept small so it can be passed to client components. */
 export type JobCardData = {
@@ -16,7 +16,6 @@ export type JobCardData = {
 export function JobCard({ job, index }: { job: JobCardData; index: number }) {
   return (
     <Link href={`/careers/${job.slug}`} className="job-card">
-      <span className="job-card-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
       <div className="job-card-top">
         <span className="job-card-team">{job.team}</span>
         <span className="job-card-code">{job.code}</span>
@@ -28,7 +27,7 @@ export function JobCard({ job, index }: { job: JobCardData; index: number }) {
         <li><Briefcase className="size-3.5" aria-hidden="true" />{job.type}</li>
         <li><Clock className="size-3.5" aria-hidden="true" />{job.experience}</li>
       </ul>
-      <span className="job-card-cta">View role <ArrowRight className="size-4" aria-hidden="true" /></span>
+      <span className="job-card-cta">View role</span>
     </Link>
   )
 }

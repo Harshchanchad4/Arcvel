@@ -1,10 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
-import { ArrowUpRight, ChevronRight, Check } from 'lucide-react'
+import { createRef, Fragment, useEffect, useLayoutEffect, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
+import { ChevronRight, Check } from 'lucide-react'
 import { Watermark } from '@/components/watermark'
-import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type Variants } from 'motion/react'
 
 // Shared entrance variants — a soft fade + slide-up with an eased curve.
 // Children stagger so each element arrives just after the previous one.
@@ -62,7 +62,7 @@ export function CapabilityShowcase({ items }: { items: CardItem[] }) {
                       {it.points.map(point => <li key={point}><Check className="size-4" /><span>{point}</span></li>)}
                     </ul>
                   )}
-                  <Link href={it.href ?? '/contact'} className="card-link">{capCta(it)} <ArrowUpRight className="size-4" /></Link>
+                  <Link href={it.href ?? '/contact'} className="card-link">{capCta(it)}</Link>
                 </div>
               </div>
             </li>
@@ -90,7 +90,7 @@ export function CapabilityShowcase({ items }: { items: CardItem[] }) {
               </ul>
             )}
             <Link href={href} className="card-link">
-              {cta} <ArrowUpRight className="size-4" />
+              {cta}
             </Link>
           </motion.div>
         </AnimatePresence>
@@ -99,43 +99,146 @@ export function CapabilityShowcase({ items }: { items: CardItem[] }) {
   )
 }
 
-// Technology stack grid. Groups stagger in on scroll and each tag staggers in
-// after its group heading; tags lift and glow on hover for a tactile feel.
-const stackContainer: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1 } },
-}
-
-const stackGroup: Variants = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1], staggerChildren: 0.03, delayChildren: 0.08 } },
-}
-
-const stackTag: Variants = {
-  hidden: { opacity: 0, y: 8, scale: 0.96 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } },
-}
+// Grouped items (tools, roles, terms): every category visible at once as one
+// row, so nothing hides behind a click. Chips cascade in once as each row
+// scrolls into view.
+const stackEase = [0.16, 1, 0.3, 1] as const
 
 export function TechStack({ groups }: { groups: [string, string[]][] }) {
+  const reduce = useReducedMotion()
+  const chip: Variants = {
+    hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.96 },
+    show: { opacity: 1, y: 0, scale: 1, transition: { duration: reduce ? 0.2 : 0.5, ease: stackEase } },
+  }
   return (
-    <motion.div
-      className="tech-grid mt-12"
-      variants={stackContainer}
-      initial={'hidden'}
-      whileInView={'show'}
-      viewport={{ once: true, amount: 0.15 }}
-    >
+    <div className="stack">
       {groups.map(([group, items]) => (
-        <motion.div className="tech-group" key={group} variants={stackGroup}>
-          <motion.p variants={stackTag}>{group}</motion.p>
-          <div>
-            {items.map(it => (
-              <motion.span key={it} variants={stackTag}>{it}</motion.span>
-            ))}
-          </div>
-        </motion.div>
+        <section key={group} className="stack-row" aria-label={group}>
+          <h3>
+            <span className="stack-row-name">{group}</span>
+            <span className="stack-row-count">{items.length}</span>
+          </h3>
+          <motion.ul initial="hidden" whileInView="show" viewport={{ once: true, margin: '0px 0px -12% 0px' }} transition={{ staggerChildren: reduce ? 0 : 0.035 }}>
+            {items.map(it => <motion.li key={it} variants={chip}>{it}</motion.li>)}
+          </motion.ul>
+        </section>
       ))}
-    </motion.div>
+    </div>
+  )
+}
+
+// Solution areas. Two layouts over the same cards:
+// - Desktop: a sticky list of the areas on the left follows the scroll (the
+//   card in the middle of the screen is the current one) and jumps on click.
+// - Mobile/tablet: the cards stack, each pinning just below the header while
+//   the next slides over it. A card taller than the screen pins only once its
+//   bottom is visible, and covered cards shrink back slightly.
+export type SolutionItem = { id?: string; tab: string; title: string; copy: string; points: string[]; cta: { label: string; href: string } }
+
+const DESKTOP = '(min-width: 1025px)'
+
+function useMedia(query: string) {
+  const [match, setMatch] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const on = () => setMatch(mq.matches)
+    on()
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [query])
+  return match
+}
+
+function SolutionCard({ item, i, last, active, stacked, cardRef, next }: {
+  item: SolutionItem; i: number; last: boolean; active: boolean; stacked: boolean
+  cardRef: RefObject<HTMLElement | null>; next?: RefObject<HTMLElement | null>
+}) {
+  const reduce = useReducedMotion()
+  const ref = cardRef
+  const [top, setTop] = useState<number | null>(null)
+  // Shrinks only while the next card slides up over this one.
+  const { scrollYProgress: covered } = useScroll({ target: next, offset: ['start end', 'start 120px'] })
+  const scale = useTransform(covered, [0.35, 1], [1, last ? 1 : 0.95])
+
+  useLayoutEffect(() => {
+    if (!stacked || !ref.current) { setTop(null); return }
+    const el = ref.current
+    const measure = () => setTop(Math.min(88 + i * 12, window.innerHeight - el.offsetHeight - 16))
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    window.addEventListener('resize', measure)
+    return () => { ro.disconnect(); window.removeEventListener('resize', measure) }
+  }, [stacked, i])
+
+  return (
+    <motion.article
+      ref={ref}
+      id={item.id} data-active={active ? '' : undefined}
+      className="solution-row"
+      style={stacked ? { top: top ?? 88, scale: reduce ? 1 : scale, transformOrigin: 'top center' } : undefined}
+    >
+      <div className="solution-row-main">
+        <h2>{item.tab}</h2>
+        <p className="solution-row-title">{item.title}</p>
+        <p>{item.copy}</p>
+        <Link href={item.cta.href} className="home-text-link">{item.cta.label}</Link>
+      </div>
+      <div className="solution-row-panel">
+        <p className="solution-row-label">What we build</p>
+        <ul>{item.points.map(pt => <li key={pt}><Check className="size-4 shrink-0" aria-hidden="true" />{pt}</li>)}</ul>
+      </div>
+    </motion.article>
+  )
+}
+
+export function SolutionStack({ items, label = 'Areas' }: { items: SolutionItem[]; label?: string }) {
+  const desktop = useMedia(DESKTOP)
+  const reduce = useReducedMotion()
+  const [refs] = useState(() => items.map(() => createRef<HTMLElement>()))
+  const [active, setActive] = useState(0)
+
+  // Desktop: the card crossing the middle of the viewport is the current one.
+  useEffect(() => {
+    if (!desktop) return
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) setActive(refs.findIndex(r => r.current === e.target))
+    }, { rootMargin: '-45% 0px -50% 0px' })
+    refs.forEach(r => r.current && io.observe(r.current))
+    return () => io.disconnect()
+  }, [desktop, refs])
+
+  const jump = (i: number) => {
+    const el = refs[i].current
+    if (!el) return
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.3, behavior: reduce ? 'auto' : 'smooth' })
+  }
+
+  return (
+    <div className="solution-stack" data-layout={desktop ? 'split' : 'stack'}>
+      {desktop && (
+        <nav className="solution-nav" aria-label={label}>
+          <ul>
+            {items.map((it, i) => (
+              <li key={it.tab}>
+                <button type="button" aria-current={active === i ? 'true' : undefined} onClick={() => jump(i)}>
+                  {active === i && <motion.span layoutId="solution-nav-mark" className="solution-nav-mark" transition={{ duration: reduce ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] }} />}
+                  {it.tab}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      <div className="solution-rows">
+        {items.map((it, i) => (
+          <SolutionCard
+            key={it.tab} item={it} i={i} last={i === items.length - 1} active={desktop && active === i} stacked={!desktop}
+            cardRef={refs[i]} next={refs[i + 1]}
+          />
+        ))}
+      </div>
+    </div>
   )
 }
 
@@ -144,11 +247,10 @@ export function ServicesHero() {
   return (
     <section className="svc-hero svc-hero-single shell">
       <div className="svc-hero-copy">
-        <p className="eyebrow enter" style={enter(0)}>SERVICES</p>
         <h1 className="enter" style={enter(1)}>Software and AI engineering, from first build to long-term support.</h1>
         <p className="page-lede enter" style={enter(2)}>We build web platforms, AI agents, mobile apps, and the cloud they run on. One senior team owns the work from the first plan to production.</p>
         <div className="svc-hero-cta enter" style={enter(3)}>
-          <Link href="/contact" className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Start a project <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>
+          <Link href="/contact" className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Start a project</Link>
           <Link href="#capabilities" className="button-secondary inline-flex min-h-12 items-center rounded-sm px-5 py-3">See what we build</Link>
         </div>
       </div>
@@ -183,8 +285,9 @@ export function EngagementModels({ items }: { items: [string, string][] }) {
 // of them leave the right half of the hero empty.
 type HeroCta = { label: string; href: string }
 
-export function SplitHero({ eyebrow, title, copy, primary, secondary, trust, watermark = false, children }: {
-  eyebrow: string
+export function SplitHero({ title, copy, primary, secondary, trust, watermark = false, children }: {
+  /** Accepted for older call sites; no longer rendered. */
+  eyebrow?: string
   title: string
   copy: string
   primary?: HeroCta
@@ -198,12 +301,11 @@ export function SplitHero({ eyebrow, title, copy, primary, secondary, trust, wat
     <section className={`svc-hero shell${children ? '' : ' svc-hero-single'}`}>
       {watermark && <Watermark />}
       <div className="svc-hero-copy">
-        <p className="eyebrow enter" style={enter(0)}><span className="pulse-dot" /> {eyebrow}</p>
         <h1 className="enter" style={enter(1)}>{title}</h1>
         <p className="page-lede enter" style={enter(2)}>{copy}</p>
         {(primary || secondary) && (
           <div className="svc-hero-cta enter" style={enter(3)}>
-            {primary && <Link href={primary.href} className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">{primary.label} <ArrowUpRight className="ml-2 size-4 shrink-0" /></Link>}
+            {primary && <Link href={primary.href} className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">{primary.label}</Link>}
             {secondary && <Link href={secondary.href} className="button-secondary inline-flex min-h-12 items-center rounded-sm px-5 py-3">{secondary.label}</Link>}
           </div>
         )}
@@ -219,7 +321,6 @@ export function SplitHero({ eyebrow, title, copy, primary, secondary, trust, wat
 
       {children && (
         <div className="svc-hero-panel enter" style={enter(2)}>
-          <span className="svc-panel-grid" aria-hidden="true" />
           {children}
         </div>
       )}

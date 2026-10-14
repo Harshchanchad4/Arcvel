@@ -1,9 +1,10 @@
 import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
+import { HomeSteps } from '@/components/home-steps'
 import { SplitHero } from '@/components/motion-sections'
 import { pageMetadata } from '@/lib/metadata'
 import { images } from '@/lib/images'
 
-export const metadata = pageMetadata('About Arcvel: Senior Software & AI Engineering Team', 'Arcvel is a senior engineering team building Shopify storefronts, AI agents, and web platforms for D2C brands and product companies, as projects or as engineers who join your team.', '/about')
+export const metadata = pageMetadata('About Us: Senior Software & AI Engineering Team', 'A senior engineering team building Shopify storefronts, AI agents, and web platforms for D2C brands and product companies, as projects or embedded engineers.', '/about')
 
 // How every engagement runs, from first call to after launch.
 const method = [
@@ -43,15 +44,7 @@ export default function About() {
         <section id="method" className="section home-process">
           <div className="shell">
             <SectionHeading title="How we work" copy="The same five steps on every project, whether it is a storefront, an AI agent, or a platform rebuild." />
-            <ol className="home-steps home-steps-5">
-              {method.map((st, i) => (
-                <li key={st.title} className="reveal">
-                  <span className="home-step-num">{i + 1}</span>
-                  <h3>{st.title}</h3>
-                  <p>{st.copy}</p>
-                </li>
-              ))}
-            </ol>
+            <HomeSteps steps={method} />
           </div>
         </section>
 

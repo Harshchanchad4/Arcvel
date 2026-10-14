@@ -96,7 +96,7 @@ export function ApplicationForm({ role, roles = [] }: { role?: string; roles?: s
       {role ? (
         <input type="hidden" name="role" value={role} />
       ) : (
-        <label><span className="field-label">Role you're applying for</span>
+        <label><span className="field-label">Role you&apos;re applying for</span>
           <select required name="role" defaultValue="">
             <option value="" disabled>Choose one</option>
             {roles.map(r => <option key={r}>{r}</option>)}

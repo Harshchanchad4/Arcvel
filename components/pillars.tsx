@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { useState } from 'react'
-import { ArrowUpRight, Check } from 'lucide-react'
+import { Check } from 'lucide-react'
 import type { Pillar } from '@/lib/site-data'
 
 export function Pillars({ items }: { items: Pillar[] }) {
@@ -28,7 +28,7 @@ export function Pillars({ items }: { items: Pillar[] }) {
             <div className="pillars-panel-main">
               <h3>{p.title}</h3>
               <p className="pillars-copy">{p.copy}</p>
-              <Link href={p.href} className="card-link">Explore {p.tab} <ArrowUpRight className="size-4" /></Link>
+              <Link href={p.href} className="card-link">Explore {p.tab}</Link>
             </div>
             <ul className="pillars-points">
               {p.points.map(pt => (
