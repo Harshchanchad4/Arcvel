@@ -1,6 +1,7 @@
 import { pageMetadata } from '@/lib/metadata'
 import { PageHero, SiteShell } from '@/components/site'
-export const metadata=pageMetadata('Terms of Service','Placeholder terms of service for Arcvel AI Solutions, pending legal review.','/terms')
+// Kept out of search results until the final, legally reviewed terms replace this draft.
+export const metadata={...pageMetadata('Terms of Service','Terms for using the Arcvel AI Solutions website.','/terms'),robots:{index:false,follow:true}}
 const sections: [string, string][] = [
   ['Use of this website','This website provides general information about Arcvel AI Solutions and is not a binding statement of scope, pricing, or deliverables.'],
   ['Project agreements','Services, deliverables, intellectual property, confidentiality, payment, and support terms should be defined in a written agreement for each engagement.'],

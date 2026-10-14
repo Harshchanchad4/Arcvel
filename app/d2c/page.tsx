@@ -1,14 +1,13 @@
-import Link from 'next/link'
-import { ArrowRight, Check } from 'lucide-react'
-import { CTA, SectionHeading, SiteShell } from '@/components/site'
-import { SplitHero } from '@/components/motion-sections'
+import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
+import { SolutionStack, SplitHero, TechStack } from '@/components/motion-sections'
 import { Faq } from '@/components/faq'
+import { industryImages } from '@/lib/images'
 import { pageMetadata } from '@/lib/metadata'
 import { d2cFaqs, d2cFluency, d2cPillars, d2cPlatforms, d2cProblems } from '@/lib/site-data'
 
 export const metadata = pageMetadata(
   'Shopify & D2C E-commerce Development Agency',
-  'D2C commerce specialists: Shopify, Shopify Plus, Fynd, and custom headless storefronts, conversion and checkout optimisation, retention and subscriptions, and AI for commerce.',
+  'D2C commerce specialists: Shopify, Shopify Plus, Fynd, and headless storefronts, plus checkout optimisation, retention, subscriptions, and AI for commerce.',
   '/d2c',
 )
 
@@ -46,6 +45,10 @@ export default function D2C() {
           secondary={{ label: 'What we build', href: '#build' }}
         />
 
+        <div className="shell pb-16 md:pb-24">
+          <PhotoBand image={industryImages['/d2c']} />
+        </div>
+
         <section className="section home-process">
           <div className="shell">
             <SectionHeading title="Problems we fix for D2C brands" copy="Every brand hits the same walls as it grows. We start with the one costing you the most revenue." />
@@ -60,7 +63,7 @@ export default function D2C() {
         <section id="platforms" className="section shell">
           <SectionHeading title="Shopify, Fynd, or custom" copy="We recommend the platform that fits your catalogue, channels, and stage, not the one we happen to prefer." />
           <div className="home-cases">
-            {d2cPlatforms.map(p => (
+            {d2cPlatforms.map((p, i) => (
               <article className="home-case reveal" key={p.title}>
                 <h3>{p.title}</h3>
                 <p className="home-case-copy">{p.copy}</p>
@@ -71,38 +74,13 @@ export default function D2C() {
 
         <section id="build" className="section shell">
           <SectionHeading title="What we build for D2C brands" />
-          <div className="solution-rows">
-            {d2cPillars.map((p, i) => (
-              <article id={p.href.split('#')[1]} className="solution-row reveal" key={p.tab}>
-                <span className="solution-row-index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                <div className="solution-row-main">
-                  <h2>{p.tab}</h2>
-                  <p className="solution-row-title">{p.title}</p>
-                  <p>{p.copy}</p>
-                  <Link href="/contact" className="home-text-link">Talk to us about {p.tab.toLowerCase()} <ArrowRight className="size-4" /></Link>
-                </div>
-                <div className="solution-row-panel">
-                  <p className="solution-row-label">What we build</p>
-                  <ul>
-                    {p.points.map(pt => <li key={pt}><Check className="size-4 shrink-0" aria-hidden="true" />{pt}</li>)}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
+          <SolutionStack items={d2cPillars.map(p => ({ id: p.href.split('#')[1], tab: p.tab, title: p.title, copy: p.copy, points: p.points, cta: { label: `Talk to us about ${p.tab.toLowerCase()}`, href: '/contact' } }))} label="What we build" />
         </section>
 
         <section className="section home-process">
           <div className="shell">
             <SectionHeading title="We speak D2C" copy="You won't need to explain RTO, AOV, or why COD-to-prepaid matters. We start from the numbers your brand is measured on." />
-            <div className="tech-grid mt-12">
-              {d2cFluency.map(([group, terms]) => (
-                <div className="tech-group" key={group}>
-                  <p>{group}</p>
-                  <div>{terms.map(t => <span key={t}>{t}</span>)}</div>
-                </div>
-              ))}
-            </div>
+            <TechStack groups={d2cFluency} />
           </div>
         </section>
 

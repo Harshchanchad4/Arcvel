@@ -55,7 +55,7 @@ export function RoleBrowser({ jobs }: { jobs: JobCardData[] }) {
       </div>
 
       <div className="role-browser-bar" aria-live="polite">
-        <span>Showing <strong>{String(visible.length).padStart(2, '0')}</strong> of {String(jobs.length).padStart(2, '0')} roles</span>
+        <span>Showing <strong>{visible.length}</strong> of {jobs.length} roles</span>
         {filtered && <button type="button" className="role-reset" onClick={reset}><X className="size-3.5" aria-hidden="true" /> Clear filters</button>}
       </div>
 

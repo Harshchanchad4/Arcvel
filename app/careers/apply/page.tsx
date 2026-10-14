@@ -5,7 +5,7 @@ import { getCareerOpenings } from '@/lib/careers'
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata = pageMetadata(
-  'Apply to Arcvel — Careers',
+  'Apply for a Remote Engineering Role',
   'Apply for an open engineering role at Arcvel, or send a general application. Attach your CV and an engineer will read it.',
   '/careers/apply',
 )
@@ -29,7 +29,7 @@ export default async function CareersApply() {
             {careerOpenings.map((job, i) => (
               <li key={job.slug}>
                 <a href={`/careers/${job.slug}`} className="hiring-panel-link">
-                  <span className="svc-panel-idx">{String(i + 1).padStart(2, '0')}</span> {job.role}
+                  {job.role}
                   <span className="hiring-panel-meta">{job.experience}</span>
                 </a>
               </li>
@@ -40,7 +40,6 @@ export default async function CareersApply() {
         <section id="apply" className="section shell apply-section">
           <div className="mx-auto max-w-3xl">
             <div className="text-center">
-              <p className="eyebrow justify-center">APPLICATION</p>
               <h2 className="mt-4 text-balance text-[clamp(1.5rem,2.4vw,2.1rem)] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground">Tell us about yourself.</h2>
               <p className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground">Takes about five minutes. Everything marked optional can be skipped.</p>
             </div>

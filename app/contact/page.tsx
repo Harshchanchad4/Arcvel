@@ -3,7 +3,7 @@ import { SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { pageMetadata } from '@/lib/metadata'
 
-export const metadata = pageMetadata('Contact Us: D2C Store Audit, Hire Developers & Projects', 'Talk to Arcvel about growing your D2C brand, hiring engineer-vetted developers, or building AI and custom software. A senior engineer replies with a clear next step.', '/contact')
+export const metadata = pageMetadata('Contact Us: D2C Audits, Hiring & Projects', 'Talk to Arcvel about your D2C brand, hiring engineer-vetted developers, or building AI and custom software. A senior engineer replies with a clear next step.', '/contact')
 
 export default function Contact() {
   return (
@@ -29,7 +29,7 @@ export default function Contact() {
           <div className="mx-auto max-w-3xl">
             <div className="text-center">
               <h2 className="text-balance text-[clamp(1.5rem,2.4vw,2.1rem)] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground">Tell us about your project.</h2>
-              <p className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground">The more context you share, the more useful our first reply will be. Everything except your name, email, and the problem is optional—fill in what's relevant.</p>
+              <p className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground">The more context you share, the more useful our first reply will be. Everything except your name, email, and the problem is optional—fill in what&apos;s relevant.</p>
             </div>
             <ContactForm />
           </div>

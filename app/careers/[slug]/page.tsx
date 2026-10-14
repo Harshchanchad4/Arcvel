@@ -1,14 +1,15 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowUpRight, Briefcase, Check, Clock, Layers, MapPin } from 'lucide-react'
+import { ArrowLeft, Briefcase, Check, Clock, Layers, MapPin } from 'lucide-react'
 import { SectionHeading, SiteShell } from '@/components/site'
 import { Watermark } from '@/components/watermark'
 import { ApplicationForm } from '@/components/application-form'
 import { CareersClosing } from '@/components/careers-closing'
 import { JobCard } from '@/components/job-card'
 import { careerProcess } from '@/lib/site-data'
+import { HomeSteps } from '@/components/home-steps'
 import { getCareerOpenings, jobCode } from '@/lib/careers'
-import { pageMetadata } from '@/lib/metadata'
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/metadata'
 
 const findJob = async (slug: string) => (await getCareerOpenings()).find(job => job.slug === slug)
 
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params
   const job = await findJob(slug)
   if (!job) return pageMetadata('Careers', 'Open roles at Arcvel.', '/careers')
-  return pageMetadata(`${job.role} (${job.location}) — Careers`, job.summary, `/careers/${job.slug}`)
+  return pageMetadata(`${job.role} Job (${job.location})`, job.summary, `/careers/${job.slug}`)
 }
 
 export default async function CareerRole({ params }: { params: Promise<{ slug: string }> }) {
@@ -49,7 +50,8 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
     datePosted: job.posted,
     employmentType: 'FULL_TIME',
     jobLocationType: 'TELECOMMUTE',
-    hiringOrganization: { '@type': 'Organization', name: 'Arcvel AI Solutions', sameAs: 'https://arcvel.tech' },
+    hiringOrganization: { '@type': 'Organization', name: 'Arcvel AI Solutions', sameAs: 'https://arcvel.tech', logo: 'https://arcvel.tech/apple-icon.png' },
+    directApply: true,
     url: `https://arcvel.tech/careers/${job.slug}`,
   }
 
@@ -60,7 +62,6 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
           <Watermark />
           <div className="shell">
             <Link href="/careers#open-roles" className="job-back"><ArrowLeft className="size-4" aria-hidden="true" /> All open roles</Link>
-            <p className="careers-kicker">OPEN ROLE <span>/</span> <em>{code}</em></p>
             <h1>{job.role}</h1>
             <ul className="job-chips">
               <li><MapPin className="size-4" aria-hidden="true" />{job.location}</li>
@@ -70,8 +71,8 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
             </ul>
             <p className="careers-lede">{job.summary}</p>
             <div className="careers-hero-actions">
-              <a href="#apply" className="button-primary inline-flex min-h-12 items-center gap-2 rounded-full px-6 py-3">Apply for this role <ArrowUpRight className="size-4" /></a>
-              <Link href="/careers#open-roles" className="careers-ghost-link">See other roles <ArrowUpRight className="size-4" /></Link>
+              <a href="#apply" className="button-primary inline-flex min-h-12 items-center gap-2 rounded-sm px-6 py-3">Apply for this role</a>
+              <Link href="/careers#open-roles" className="careers-ghost-link">See other roles</Link>
             </div>
           </div>
         </section>
@@ -88,7 +89,7 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
               <h2 className="job-panel-title">What you&apos;ll do</h2>
               <ol className="job-numbered">
                 {job.responsibilities.map((item, i) => (
-                  <li key={item}><span>{String(i + 1).padStart(2, '0')}</span><p>{item}</p></li>
+                  <li key={item}><p>{item}</p></li>
                 ))}
               </ol>
             </article>
@@ -115,7 +116,7 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
             <dl>
               {facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
             </dl>
-            <a href="#apply" className="button-primary flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3">Apply for this role <ArrowUpRight className="size-4" /></a>
+            <a href="#apply" className="button-primary flex min-h-12 items-center justify-center gap-2 rounded-sm px-6 py-3">Apply for this role</a>
             <Link href="/careers#open-roles" className="job-snapshot-secondary">See other roles</Link>
             <ul className="job-snapshot-points">
               <li><Check className="size-4" aria-hidden="true" /> Takes about five minutes</li>
@@ -129,22 +130,14 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
         <section className="section approach-section">
           <div className="shell">
             <SectionHeading eyebrow="HOW WE HIRE" title="What happens after you apply." copy="No trick puzzles, no endless rounds. Usually wrapped up in a couple of weeks." />
-            <div className="process-grid">
-              {careerProcess.map(([number, title, copy]) => (
-                <article className="process-step" key={number}>
-                  <span className="process-number">{number}</span>
-                  <h3>{title}</h3>
-                  <p>{copy}</p>
-                </article>
-              ))}
-            </div>
+            <HomeSteps steps={careerProcess.map(([, title, copy]) => ({ title, copy }))} />
           </div>
         </section>
 
         <section id="apply" className="section shell apply-section">
           <div className="mx-auto max-w-3xl">
             <div className="text-center">
-              <p className="eyebrow justify-center">APPLY · {code}</p>
+              <p className="apply-code">Role {code}</p>
               <h2 className="mt-4 text-balance text-[clamp(1.5rem,2.4vw,2.1rem)] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground">Apply for {job.role}.</h2>
               <p className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground">Takes about five minutes. Attach your CV and tell us briefly why this role fits—an engineer reads every application.</p>
             </div>
@@ -165,6 +158,7 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
 
         <CareersClosing title="Ready to apply?" copy={`Apply for ${job.role} in about five minutes, or browse the other roles we're hiring for.`} applyHref="#apply" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jobPostingJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([['Careers', '/careers'], [job.role, `/careers/${job.slug}`]])) }} />
       </main>
     </SiteShell>
   )
