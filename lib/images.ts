@@ -39,23 +39,9 @@ export const workImages: Record<string, SiteImage> = {
   'Ordering Platform for a Multi-Restaurant Chain': unsplashImg('work-restaurant', 'Cooks preparing orders at the pass in a busy restaurant kitchen', 'photo-1651977560788-98792cd34da0'),
 }
 
-// Photos supplied by Arcvel rather than Unsplash.
-const supplied = (file: string, alt: string): SiteImage => ({ src: `/images/${file}.webp`, alt, source: 'Supplied by Arcvel' })
-
-// One photograph per D2C category in the homepage categories section, keyed by category name.
-export const categoryImages: Record<string, SiteImage> = {
-  'Fashion & Apparel': unsplashImg('cat-fashion', 'Clothing boutique with rails of shirts and jackets', 'photo-1441984904996-e0b6ba687e04'),
-  'Beauty & Skincare': unsplashImg('cat-beauty', 'Hand reaching for a jar of cream beside a serum bottle and sheet mask', 'photo-1552046122-03184de85e08'),
-  'Food & Beverage': unsplashImg('cat-food-beans', 'Roasted coffee beans spilling from a tin onto a table', 'photo-1628925618955-3b835829b79e'),
-  'Health & Wellness': unsplashImg('cat-wellness-softgels', 'Open palm holding a handful of supplement softgels and tablets', 'photo-1556739664-787e863d09c4'),
-  'Home & Living': unsplashImg('cat-home', 'Bright living room with a grey sofa, side tables, and plants', 'photo-1583847268964-b28dc8f51f92'),
-  'Electronics & Gadgets': supplied('cat-electronics-desk', 'Tablet with keyboard, headphones, and a phone laid out on a desk'),
-  'Jewellery & Accessories': supplied('cat-jewellery-bracelets', 'Hand showing a stack of fine gold bracelets on the wrist'),
-  'Baby & Kids': supplied('cat-kids-care', 'Basket of baby care products beside soft toys and stacking rings'),
-}
-
 // One photograph per service row on the homepage, keyed by the service's route.
 export const serviceImages: Record<string, SiteImage> = {
+  '/d2c': unsplashImg('cat-fashion', 'Clothing boutique with rails of shirts and jackets', 'photo-1441984904996-e0b6ba687e04'),
   '/solutions/ai-automation': unsplashImg('svc-ai', 'Support headset resting beside an open laptop', 'photo-1553775282-20af80779df7'),
   '/solutions/software-engineering': unsplashImg('svc-software', 'Laptop screen showing colourful source code', 'photo-1607799279861-4dd421887fb3'),
   '/solutions/mobile': unsplashImg('svc-mobile', 'Person using a shopping app on a smartphone', 'photo-1512428559087-560fa5ceab42'),

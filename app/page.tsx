@@ -3,7 +3,6 @@ import { SiteShell } from '@/components/site'
 import { ContactForm } from '@/components/contact-form'
 import { Mail } from 'lucide-react'
 import { Faq } from '@/components/faq'
-import { HomeCategories, type HomeCategory } from '@/components/home-categories'
 import { HomeCapabilities, type HomeCapability } from '@/components/home-capabilities'
 import { HomeIndustries } from '@/components/home-industries'
 import { HomeFlow } from '@/components/home-flow'
@@ -13,21 +12,9 @@ import { HomeWork } from '@/components/home-work'
 import { projects } from '@/lib/work'
 import { serviceFaqs } from '@/lib/site-data'
 
-// D2C categories we build for. `need` is what that category's shoppers care about;
-// `builds` are the features that answer it.
-const categories: HomeCategory[] = [
-  { name: 'Fashion & Apparel', need: 'Fit and returns decide the margin.', builds: ['Size and fit guides', 'Shoppable lookbooks', 'Returns and exchanges'] },
-  { name: 'Beauty & Skincare', need: 'Shoppers buy routines, not single products.', builds: ['Routine builders and quizzes', 'Subscriptions and refills', 'Ingredient and how-to pages'] },
-  { name: 'Food & Beverage', need: 'Freshness and repeat orders drive the business.', builds: ['Subscribe-and-save', 'Delivery slots and pincode checks', 'COD to prepaid nudges'] },
-  { name: 'Health & Wellness', need: 'Trust comes before the first order.', builds: ['Product-finder quizzes', 'Refill reminders', 'Label and ingredient detail'] },
-  { name: 'Home & Living', need: 'Big, considered buys with tricky delivery.', builds: ['Configurators for size and finish', '3D and AR previews', 'Freight and install scheduling'] },
-  { name: 'Electronics & Gadgets', need: 'Specs and after-sales win the comparison.', builds: ['Spec comparison and filters', 'Warranty registration', 'EMI and financing at checkout'] },
-  { name: 'Jewellery & Accessories', need: 'High-value orders need confidence at every step.', builds: ['Customisation and engraving', 'Live metal-rate pricing', 'Insured shipping and tracking'] },
-  { name: 'Baby & Kids', need: 'Needs change every few months.', builds: ['Age-stage recommendations', 'Bundles and gift registries', 'Reorder reminders'] },
-]
-
-// Everything beyond the storefront, each tied back to what it means for a D2C brand.
+// What we build, starting with the storefront, each tied back to what it means for a D2C brand.
 const capabilities: HomeCapability[] = [
+  { name: 'D2C storefronts', title: 'A storefront built for how your category sells.', copy: 'Fashion, beauty, food, wellness, home, electronics, jewellery, or kids: each sells differently. We build the features your shoppers expect, on Shopify, Strapi, Fynd, or a custom stack.', examples: ['Size guides and lookbooks for fashion', 'Routine quizzes and refills for beauty', 'Subscribe-and-save for food and wellness', 'Configurators and AR for home and electronics'], href: '/d2c', cta: 'How we work with D2C brands' },
   { name: 'AI agents & automation', title: 'AI agents that take routine work off your team.', copy: 'Support, merchandising, and operations agents on OpenAI, Anthropic, or open models, with evals, guardrails, and a person in control.', examples: ['Order-status and returns support', 'Product Q&A grounded in your catalogue', 'Catalogue tagging and enrichment', 'Copilots for CX and ops teams'], href: '/solutions/ai-automation', cta: 'Explore AI agents' },
   { name: 'Web software & APIs', title: 'The software behind the store.', copy: 'Custom platforms, internal tools, and the APIs that connect your commerce stack to the rest of the business.', examples: ['Headless storefronts on Next.js', 'OMS, ERP, and 3PL integrations', 'Admin panels and internal tools', 'B2B and wholesale portals'], href: '/solutions/software-engineering', cta: 'Explore software engineering' },
   { name: 'Mobile apps', title: 'An app your best customers open every week.', copy: 'iOS and Android apps, cross-platform or native, connected to your store, payments, and notifications.', examples: ['Shopping apps synced with your store', 'Push notifications and app-only offers', 'Loyalty and rewards in the app', 'App Store and Play Store release'], href: '/solutions/mobile', cta: 'Explore mobile apps' },
@@ -72,18 +59,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="hw-section shell" id="categories">
-          <div className="hw-head">
-            <h2>Built for every D2C category</h2>
-            <p>Each category sells differently. We build the storefront features your shoppers expect, on Shopify, Strapi, Fynd, or a custom stack. <Link href="/d2c" className="hw-inline-link">How we work with D2C brands</Link></p>
-          </div>
-          <HomeCategories categories={categories} />
-        </section>
-
         <section className="hw-section shell" id="capabilities">
           <div className="hw-head">
-            <h2>Beyond the storefront</h2>
-            <p>The same senior team builds what sits around the store: AI, apps, integrations, infrastructure, and data.</p>
+            <h2>Everything your brand runs on</h2>
+            <p>One senior team builds the store and everything around it: AI, apps, integrations, infrastructure, and data.</p>
           </div>
           <HomeCapabilities items={capabilities} />
         </section>
