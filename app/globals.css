@@ -1377,7 +1377,7 @@ a.mega-promo:hover { color: #fff; }
 /* ── Homepage hero with background video (components/hero-video.tsx) ───────
    Full-height video under a dark layer; copy sits low-left. The header switches
    to light-on-dark while it floats over the hero (.site-nav.on-dark). */
-.hv { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: max(640px, 100svh); overflow: hidden; background: #1a1b1e; color: #fff; }
+.hv { position: relative; isolation: isolate; display: flex; align-items: stretch; min-height: max(640px, 100svh); overflow: hidden; background: #1a1b1e; color: #fff; }
 .hv-media, .hv-media picture, .hv-media img, .hv-media video { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hv-media { z-index: -1; }
 .hv-media img, .hv-media video { object-fit: cover; }
@@ -1385,8 +1385,9 @@ a.mega-promo:hover { color: #fff; }
 .hv-media video[data-playing] { opacity: 1; }
 /* The black layer: an even tint plus a heavier fade behind the text. */
 .hv-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,9,12,.55) 0%, rgba(8,9,12,.35) 35%, rgba(8,9,12,.7) 100%), linear-gradient(90deg, rgba(8,9,12,.45) 0%, rgba(8,9,12,0) 65%); }
-.hv-inner { padding-block: 160px 72px; }
-.hv-eyebrow { display: inline-flex; padding: 7px 14px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; background: rgba(255,255,255,.08); backdrop-filter: blur(8px); color: rgba(255,255,255,.9); font-size: .82rem; font-weight: 500; }
+/* Main pitch at the top, platform list pinned to the bottom of the hero. */
+.hv-inner { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding-block: 160px 72px; }
+.hv-eyebrow { width: fit-content; display: inline-flex; padding: 7px 14px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; background: rgba(255,255,255,.08); backdrop-filter: blur(8px); color: rgba(255,255,255,.9); font-size: .82rem; font-weight: 500; }
 .hv h1 { margin-top: 22px; max-width: 16ch; color: #fff; font-family: var(--font-display), var(--font-heading); font-size: clamp(2.5rem, 5.4vw, 4.9rem); font-weight: 600; line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
 .hv-lede { margin-top: 24px; max-width: 52ch; color: rgba(255,255,255,.84); font-size: clamp(1.05rem, 1.35vw, 1.22rem); line-height: 1.6; }
 .hv-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
@@ -1396,12 +1397,16 @@ a.mega-promo:hover { color: #fff; }
 .hv-btn-ghost { border: 1px solid rgba(255,255,255,.5); color: #fff; }
 .hv-btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.1); color: #fff; }
 .hv-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.hv-stack { margin-top: 56px; padding-top: 22px; max-width: 760px; border-top: 1px solid rgba(255,255,255,.22); color: rgba(255,255,255,.9); font-size: .92rem; line-height: 1.6; }
+.hv-stack { padding-top: 22px; max-width: 760px; border-top: 1px solid rgba(255,255,255,.22); color: rgba(255,255,255,.9); font-size: .92rem; line-height: 1.6; }
 .hv-stack span { display: block; margin-bottom: 4px; color: rgba(255,255,255,.6); font-size: .8rem; }
 @media (max-width: 767px) {
   .hv-inner { padding-block: 128px 44px; }
   .hv-media::after { background: linear-gradient(180deg, rgba(8,9,12,.5) 0%, rgba(8,9,12,.4) 40%, rgba(8,9,12,.82) 100%); }
   .hv-actions .hv-btn { flex: 1 1 0; padding-inline: 14px; }
+  /* Phones: label and headline at the top; intro, buttons, and platforms at the bottom. */
+  .hv-inner { justify-content: flex-start; gap: 0; }
+  .hv-main { display: contents; }
+  .hv-lede { margin-top: auto; padding-top: 24px; }
   .hv-stack { margin-top: 36px; }
 }
 

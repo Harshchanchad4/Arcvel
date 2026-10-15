@@ -23,7 +23,7 @@ const capabilities: HomeCapability[] = [
   { name: 'Dedicated engineers', title: 'Senior engineers who join your team.', copy: 'Vetted engineers who work in your tools, rituals, and hours, from a single specialist to a small pod.', examples: ['Shopify and storefront developers', 'React, Node.js, and Python engineers', 'Single engineers or small pods', 'Long-term team extension'], href: '/recruitment', cta: 'Hire developers' },
 ]
 
-const platforms = 'Shopify, Fynd, Next.js, Strapi, Node.js, Python, OpenAI and Anthropic models, and AWS.'
+const platforms = 'E-commerce platforms (Shopify, Fynd, Strapi, BigCommerce), Next.js, Strapi, Node.js, Python, OpenAI and Anthropic models, and AWS.'
 
 
 
@@ -48,12 +48,14 @@ export default function Home() {
         <section className="hv" aria-labelledby="hero-title">
           <HeroVideo />
           <div className="shell hv-inner">
-            <p className="hv-eyebrow enter" style={enter(0)}>Shopify &middot; AI agents &middot; Custom software</p>
-            <h1 id="hero-title" className="enter" style={enter(1)}>The engineering partner for D2C brands and product teams.</h1>
-            <p className="hv-lede enter" style={enter(2)}>We design, build, and run Shopify storefronts, AI agents, and web platforms. Hand us a project, or add senior engineers to your team.</p>
-            <div className="hv-actions enter" style={enter(3)}>
-              <Link href="/contact" className="hv-btn hv-btn-primary">Start a project</Link>
-              <Link href="/work" className="hv-btn hv-btn-ghost">See our work</Link>
+            <div className="hv-main">
+              <p className="hv-eyebrow enter" style={enter(0)}>E-commerce &middot; AI agents &middot; Custom software</p>
+              <h1 id="hero-title" className="enter" style={enter(1)}>The engineering partner for D2C brands and product teams.</h1>
+              <p className="hv-lede enter" style={enter(2)}>We design, build, and run e-commerce storefronts, AI agents, and web platforms. Hand us a project, or add senior engineers to your team.</p>
+              <div className="hv-actions enter" style={enter(3)}>
+                <Link href="/contact" className="hv-btn hv-btn-primary">Start a project</Link>
+                <Link href="/work" className="hv-btn hv-btn-ghost">See our work</Link>
+              </div>
             </div>
             <p className="hv-stack enter" style={enter(4)}><span>We build on</span>{platforms}</p>
           </div>

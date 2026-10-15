@@ -19,13 +19,13 @@ export function HeroVideo() {
   return (
     <div className="hv-media" aria-hidden="true">
       <picture>
-        <source media="(max-width: 767px)" srcSet="/images/hero-poster-mobile-2.webp" />
+        <source media="(max-width: 767px)" srcSet="/images/hero-poster-mobile-3.webp" />
         {/* eslint-disable-next-line @next/next/no-img-element -- art-directed poster needs <picture> */}
-        <img src="/images/hero-poster-desktop.webp" alt="" fetchPriority="high" decoding="async" />
+        <img src="/images/hero-poster-desktop-2.webp" alt="" fetchPriority="high" decoding="async" />
       </picture>
       <video ref={ref} muted loop playsInline preload="none" data-playing={playing ? '' : undefined} onPlaying={() => setPlaying(true)}>
-        <source media="(max-width: 767px)" src="/videos/hero-mobile-2.mp4" type="video/mp4" />
-        <source src="/videos/hero-desktop.mp4" type="video/mp4" />
+        <source media="(max-width: 767px)" src="/videos/hero-mobile-3.mp4" type="video/mp4" />
+        <source src="/videos/hero-desktop-2.mp4" type="video/mp4" />
       </video>
     </div>
   )
