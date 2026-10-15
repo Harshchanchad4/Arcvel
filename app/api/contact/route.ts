@@ -69,7 +69,9 @@ async function postToSheet(b: Brief): Promise<boolean> {
       signal: AbortSignal.timeout(7000),
     })
     const out = await res.json().catch(() => ({}))
-    if (!res.ok || out.ok === false) {
+    // Only an explicit { ok: true } counts: an HTML page (Google login or error
+    // page from a misconfigured deployment) parses to {} and must not clear the backup.
+    if (!res.ok || out.ok !== true) {
       console.error('Sheet webhook error', res.status, out)
       return false
     }
