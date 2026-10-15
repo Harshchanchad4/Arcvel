@@ -1115,6 +1115,98 @@ a.mega-promo:hover { color: #fff; }
   .site-footer-bottom { flex-direction: column; align-items: flex-start; }
 }
 
+/* ── About: story at the top of the page (app/about/page.tsx) ──────────── */
+.about-story { padding-top: 110px; padding-bottom: 36px; }
+.about-story-eyebrow { color: var(--muted-foreground); font-size: 1rem; font-weight: 500; }
+.about-story h2 { max-width: 30ch; margin-top: 12px; font-family: var(--font-display), var(--font-heading); font-size: clamp(2rem, 3.6vw, 3.25rem); font-weight: 500; line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
+.about-story-lead { display: flex; flex-direction: column; gap: 12px; max-width: 68ch; margin-top: 24px; color: var(--muted-foreground); font-size: 1.02rem; line-height: 1.65; }
+/* The page hero now sits below the story, so it no longer needs room for the fixed header. */
+.about-story + .svc-hero { padding-top: 36px; border-top: 1px solid var(--border); }
+@media (max-width: 640px) {
+  .about-story { padding-top: 104px; padding-bottom: 40px; }
+  .about-story h2 { font-size: clamp(1.6rem, 7vw, 2.1rem); }
+  .about-story-lead { margin-top: 18px; font-size: .95rem; }
+  .about-story + .svc-hero { padding-top: 40px; }
+}
+
+/* ── About: who we are (app/about/page.tsx) ────────────────────────────
+   Full-width statement and copy; below, three facts stacked on the left and the team photo on the right. */
+.about-who { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px 72px; align-items: end; }
+.about-who-head { grid-column: 1 / -1; }
+.about-who-facts { border-top: 1px solid var(--border); }
+.about-who-facts li { padding: 26px 0; border-bottom: 1px solid var(--border); }
+.about-who-facts h3 { font-size: 1.1rem; font-weight: 500; letter-spacing: -.015em; }
+.about-who-facts p { margin-top: 8px; color: var(--muted-foreground); font-size: .95rem; line-height: 1.6; }
+.about-who-eyebrow { color: var(--accent); font-family: var(--font-mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+.about-who h2 { margin-top: 14px; font-family: var(--font-display), var(--font-heading); font-size: clamp(1.9rem, 3.2vw, 2.9rem); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
+.about-who-copy { margin-top: 16px; color: var(--muted-foreground); font-size: 1.02rem; line-height: 1.7; }
+.about-who-photo { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: var(--card); }
+.about-who-photo img { object-fit: cover; object-position: 50% 40%; }
+/* Narrow screens: statement, photo, then facts. */
+@media (max-width: 900px) {
+  .about-who { grid-template-columns: 1fr; gap: 32px; }
+  .about-who-photo { order: 1; }
+  .about-who-facts { order: 2; }
+  .about-who h2 { font-size: clamp(1.7rem, 7vw, 2.2rem); }
+  .about-who-photo { aspect-ratio: 16 / 10; }
+  .about-who-facts li { padding: 20px 0; }
+}
+
+/* ── About: how we work (app/about/page.tsx) ───────────────────────────
+   Light band with a soft blue wash. The steps run left to right along a
+   line through their numbers; below 1100px the row becomes a swipeable strip. */
+.about-method { padding-block: 88px; border-block: 1px solid var(--border); background: radial-gradient(70% 90% at 50% 45%, rgba(47,95,208,.10), transparent 70%), var(--card); }
+.about-method-head { max-width: 680px; }
+.about-method-head h2 { font-family: var(--font-display), var(--font-heading); font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 500; line-height: 1.12; letter-spacing: -.03em; }
+.about-method-head p { margin-top: 14px; color: var(--muted-foreground); font-size: 1.02rem; line-height: 1.7; }
+.about-method-list { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 24px; margin-top: 56px; }
+.about-method-list li { position: relative; }
+/* Connector from each number to the next one. */
+.about-method-list li:not(:last-child)::after { content: ''; position: absolute; top: 21px; left: 52px; right: -16px; height: 1px; background: rgba(47,95,208,.35); }
+.about-method-num { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgba(47,95,208,.35); border-radius: 50%; background: var(--card); color: var(--accent); font-family: var(--font-mono); font-size: .8rem; transition: background-color .2s ease, color .2s ease; }
+.about-method-list li:hover .about-method-num { background: var(--accent); color: #fff; }
+.about-method-list h3 { margin-top: 22px; font-size: 1.05rem; font-weight: 500; line-height: 1.3; letter-spacing: -.015em; }
+.about-method-list p { margin-top: 8px; color: var(--muted-foreground); font-size: .9rem; line-height: 1.55; }
+@media (max-width: 1100px) {
+  .about-method-list { display: flex; gap: 24px; margin-inline: -24px; padding: 0 24px 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 24px; scrollbar-width: none; }
+  .about-method-list::-webkit-scrollbar { display: none; }
+  .about-method-list li { flex: 0 0 220px; scroll-snap-align: start; }
+}
+@media (max-width: 640px) {
+  .about-method { padding-block: 56px; }
+  .about-method-list { margin-top: 36px; }
+  .about-method-list li { flex-basis: 70%; }
+}
+@media (prefers-reduced-motion: reduce) { .about-method-num { transition: none; } }
+
+/* ── About: small teams + how we keep you informed (app/about/page.tsx) ──
+   Sized to fit a single screen: pitch and photo on the left, the six
+   standards as a numbered grid on the right. Open layout on the page
+   background, hairline rules and blue numbers, like the homepage sections. */
+.about-values { padding-block: 72px; }
+.about-values-panel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; }
+.about-values-side { display: flex; flex-direction: column; align-items: flex-start; }
+.about-values-side h2 { font-family: var(--font-display), var(--font-heading); font-size: clamp(1.8rem, 2.8vw, 2.5rem); font-weight: 500; line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
+.about-values-side p { margin-top: 16px; color: var(--muted-foreground); font-size: 1rem; line-height: 1.65; }
+.about-values-cta { margin-top: 24px; }
+.about-values-photo { position: relative; width: 100%; flex: 1; min-height: 200px; margin-top: 32px; overflow: hidden; border-radius: 16px; background: var(--card); }
+.about-values-photo img { object-fit: cover; }
+.about-values-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; border-top: 1px solid var(--border); }
+.about-values-list li { padding: 28px 28px 28px 0; border-bottom: 1px solid var(--border); }
+.about-values-list li:nth-child(even) { padding: 28px 0 28px 28px; border-left: 1px solid var(--border); }
+.about-values-list span { color: var(--accent); font-family: var(--font-mono); font-size: .78rem; }
+.about-values-list h3 { margin-top: 14px; font-size: 1.2rem; font-weight: 500; letter-spacing: -.02em; }
+.about-values-list p { margin-top: 8px; color: var(--muted-foreground); font-size: .95rem; line-height: 1.55; }
+@media (max-width: 900px) {
+  .about-values-panel { grid-template-columns: 1fr; gap: 40px; }
+  .about-values-photo { flex: none; aspect-ratio: 16 / 9; min-height: 0; }
+}
+@media (max-width: 560px) {
+  .about-values { padding-block: 48px; }
+  .about-values-list { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .about-values-list li, .about-values-list li:nth-child(even) { padding: 22px 0; border-left: 0; }
+}
+
 /* ── Homepage: what we build (components/home-capabilities.tsx) ── */
 .hcap { display: flex; flex-direction: column; gap: 96px; margin-top: 64px; }
 .hcap-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 72px; }
