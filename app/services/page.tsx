@@ -1,8 +1,9 @@
 import { pageMetadata } from '@/lib/metadata'
 import { CTA, SectionHeading, SiteShell } from '@/components/site'
-import { CapabilityShowcase, TechStack, ServicesHero, EngagementModels } from '@/components/motion-sections'
+import { CapabilityShowcase, ServicesHero, EngagementModels } from '@/components/motion-sections'
+import { TechLogos } from '@/components/tech-logos'
 import { Faq } from '@/components/faq'
-import { serviceLinks, techGroups, serviceFaqs } from '@/lib/site-data'
+import { serviceLinks, techStack, serviceFaqs } from '@/lib/site-data'
 
 export const metadata = pageMetadata('Software Engineering & AI Development Services', 'End-to-end AI development, software engineering, mobile app development, and cloud DevOps services for ambitious teams.', '/services')
 
@@ -32,8 +33,14 @@ export default function Services() {
 
         <section id="technology" className="section approach-section">
           <div className="shell">
-            <SectionHeading eyebrow="TECHNOLOGY" title="Tools we use" copy="We pick the stack that fits the problem and your team, not the one that is in fashion." />
-            <TechStack groups={techGroups} />
+            <div className="tl-head">
+              <div>
+                <p className="tl-pill">+ Proven technologies</p>
+                <h2>The technology stack behind what we build</h2>
+              </div>
+              <p>We pick the stack that fits the problem and your team, not the one that is in fashion. These are the tools our engineers ship to production with.</p>
+            </div>
+            <TechLogos groups={techStack} />
           </div>
         </section>
 

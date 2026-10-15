@@ -61,8 +61,8 @@ export default function D2C() {
         </section>
 
         <section id="platforms" className="section shell">
-          <SectionHeading title="Shopify, Fynd, or custom" copy="We recommend the platform that fits your catalogue, channels, and stage, not the one we happen to prefer." />
-          <div className="home-cases">
+          <SectionHeading title="Shopify, Strapi, Fynd, or custom" copy="We recommend the platform that fits your catalogue, channels, and stage, not the one we happen to prefer." />
+          <div className="home-cases home-cases-4">
             {d2cPlatforms.map((p, i) => (
               <article className="home-case reveal" key={p.title}>
                 <h3>{p.title}</h3>

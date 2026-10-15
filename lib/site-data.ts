@@ -11,13 +11,18 @@ export const serviceLinks = [
   {title:'Maintenance & Scaling',copy:'Keep important systems healthy, secure, and ready to grow long after launch.',points:['Proactive monitoring and support','Performance and scalability tuning','Security patching and upgrades','Ongoing feature development']},
 ]
 export const processSteps = [['01','Understand','We start with the business problem.'],['02','Architect','We define the right technical direction.'],['03','Build','We work in focused, visible iterations.'],['04','Ship','We test, deploy, document, and hand over properly.'],['05','Improve','We optimize based on real-world feedback.']]
-export const techGroups: [string, string[]][] = [
-  ['Languages', ['TypeScript', 'JavaScript', 'Python', 'Go', 'Rust', 'Java', 'Kotlin', 'Swift', 'C#', 'PHP']],
-  ['Frontend & Mobile', ['React', 'Next.js', 'Vue', 'Svelte', 'React Native', 'Flutter', 'SwiftUI', 'Tailwind CSS']],
-  ['Backend & APIs', ['Node.js', 'NestJS', 'Django', 'FastAPI', 'Spring Boot', '.NET', 'Rails', 'GraphQL', 'gRPC']],
-  ['AI & Machine Learning', ['OpenAI', 'Anthropic', 'LangChain', 'LlamaIndex', 'Hugging Face', 'PyTorch', 'MCP', 'Vector DBs', 'RAG']],
-  ['Data & Analytics', ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Kafka', 'Snowflake', 'Elasticsearch', 'Airflow']],
-  ['Cloud & DevOps', ['AWS', 'GCP', 'Azure', 'Docker', 'Kubernetes', 'Terraform', 'CI/CD', 'Vercel']],
+// Technology stack on /services, grouped the way buyers scan for it. `icon` is a
+// logo file in /public/tech (Simple Icons, CC0; AWS, Azure, C# from Devicon, MIT);
+// items without one show a lettered badge.
+export type TechItem = { name: string; icon?: string }
+export const techStack: { group: string; items: TechItem[] }[] = [
+  { group: 'Front-End', items: [{ name: 'TypeScript', icon: 'typescript' }, { name: 'JavaScript', icon: 'javascript' }, { name: 'React', icon: 'react' }, { name: 'Next.js', icon: 'nextdotjs' }, { name: 'Vue.js', icon: 'vuedotjs' }, { name: 'Svelte', icon: 'svelte' }, { name: 'Tailwind CSS', icon: 'tailwindcss' }] },
+  { group: 'Back-End', items: [{ name: 'Node.js', icon: 'nodedotjs' }, { name: 'NestJS', icon: 'nestjs' }, { name: 'Python', icon: 'python' }, { name: 'Django', icon: 'django' }, { name: 'FastAPI', icon: 'fastapi' }, { name: 'Go', icon: 'go' }, { name: 'Rust', icon: 'rust' }, { name: 'Java', icon: 'openjdk' }, { name: 'Spring Boot', icon: 'springboot' }, { name: '.NET', icon: 'dotnet' }, { name: 'C#', icon: 'csharp' }, { name: 'PHP', icon: 'php' }, { name: 'Ruby on Rails', icon: 'rubyonrails' }, { name: 'GraphQL', icon: 'graphql' }, { name: 'gRPC' }] },
+  { group: 'Mobile', items: [{ name: 'React Native', icon: 'react' }, { name: 'Flutter', icon: 'flutter' }, { name: 'Swift & SwiftUI', icon: 'swift' }, { name: 'Kotlin', icon: 'kotlin' }] },
+  { group: 'Commerce & CMS', items: [{ name: 'Shopify', icon: 'shopify' }, { name: 'Strapi', icon: 'strapi' }, { name: 'Fynd' }] },
+  { group: 'Databases & Data', items: [{ name: 'PostgreSQL', icon: 'postgresql' }, { name: 'MySQL', icon: 'mysql' }, { name: 'MongoDB', icon: 'mongodb' }, { name: 'Redis', icon: 'redis' }, { name: 'Elasticsearch', icon: 'elasticsearch' }, { name: 'Kafka', icon: 'apachekafka' }, { name: 'Snowflake', icon: 'snowflake' }, { name: 'Airflow', icon: 'apacheairflow' }] },
+  { group: 'Cloud & DevOps', items: [{ name: 'AWS', icon: 'aws' }, { name: 'Google Cloud', icon: 'googlecloud' }, { name: 'Microsoft Azure', icon: 'azure' }, { name: 'Docker', icon: 'docker' }, { name: 'Kubernetes', icon: 'kubernetes' }, { name: 'Terraform', icon: 'terraform' }, { name: 'Vercel', icon: 'vercel' }, { name: 'CI/CD' }] },
+  { group: 'AI & Machine Learning', items: [{ name: 'OpenAI' }, { name: 'Anthropic', icon: 'anthropic' }, { name: 'LangChain', icon: 'langchain' }, { name: 'LlamaIndex' }, { name: 'Hugging Face', icon: 'huggingface' }, { name: 'PyTorch', icon: 'pytorch' }, { name: 'MCP', icon: 'modelcontextprotocol' }, { name: 'Vector databases' }, { name: 'RAG' }] },
 ]
 
 export type Pillar = { tab: string; eyebrow: string; title: string; copy: string; points: string[]; href: string }
@@ -234,14 +239,15 @@ export const d2cPillars: Pillar[] = [
 
 // The commerce platforms we specialise in — shown on the home page and /d2c.
 export const d2cPlatforms = [
-  { label: 'SHOPIFY & SHOPIFY PLUS', title: 'Shopify', copy: 'Custom themes and sections, Shopify apps, checkout extensions, Shopify Functions, and Plus migrations, built to load fast and convert.', href: '/d2c#platforms', cta: 'Shopify expertise' },
-  { label: 'FYND PLATFORM', title: 'Fynd', copy: 'FDK React themes, Fynd extensions, Storefront GraphQL, and omnichannel setups that connect your store, marketplaces, and stores in one system.', href: '/d2c#platforms', cta: 'Fynd expertise' },
-  { label: 'CUSTOM & HEADLESS', title: 'Custom commerce', copy: 'Headless storefronts on Next.js or Hydrogen, custom checkout and OMS, and integrations built when an off-the-shelf theme can no longer keep up.', href: '/d2c#platforms', cta: 'Custom builds' },
+  { label: 'SHOPIFY & SHOPIFY PLUS', title: 'Shopify', copy: 'Custom themes and sections, Shopify apps, checkout extensions, Shopify Functions, and Plus migrations, built to load fast and convert.', href: '/d2c#platforms', cta: 'Shopify expertise', points: ['Custom themes & sections', 'Shopify apps', 'Checkout extensions', 'Shopify Functions', 'Shopify Plus migrations'] },
+  { label: 'STRAPI HEADLESS CMS', title: 'Strapi', copy: 'Content models, editorial workflows, and APIs on Strapi, paired with Shopify or a custom backend so marketing can publish without a developer.', href: '/d2c#platforms', cta: 'Strapi expertise', points: ['Content modeling', 'Editorial workflows', 'Shopify + Strapi storefronts', 'Custom plugins & APIs'] },
+  { label: 'FYND PLATFORM', title: 'Fynd', copy: 'FDK React themes, Fynd extensions, Storefront GraphQL, and omnichannel setups that connect your store, marketplaces, and stores in one system.', href: '/d2c#platforms', cta: 'Fynd expertise', points: ['FDK React themes', 'Fynd extensions', 'Storefront GraphQL', 'Omnichannel setups'] },
+  { label: 'CUSTOM & HEADLESS', title: 'Custom commerce', copy: 'Headless storefronts on Next.js or Hydrogen, custom checkout and OMS, and integrations built when an off-the-shelf theme can no longer keep up.', href: '/d2c#platforms', cta: 'Custom builds', points: ['Headless on Next.js', 'Shopify Hydrogen', 'Custom checkout & OMS', 'Commerce integrations'] },
 ]
 
 // D2C vocabulary, grouped — proof we speak the language, not just the stack.
 export const d2cFluency: [string, string[]][] = [
-  ['Platforms', ['Shopify', 'Shopify Plus', 'Fynd Platform', 'FDK themes & extensions', 'Hydrogen', 'Next.js headless']],
+  ['Platforms', ['Shopify', 'Shopify Plus', 'Strapi', 'Fynd Platform', 'FDK themes & extensions', 'Hydrogen', 'Next.js headless']],
   ['Metrics we move', ['Conversion rate', 'AOV', 'CAC', 'LTV', 'Repeat rate', 'RTO %', 'Core Web Vitals']],
   ['Storefront & checkout', ['PDP & PLP', 'Cart & checkout', 'COD → prepaid', 'Bundles & upsells', 'Search & filters', 'One-click checkout']],
   ['Retention', ['Subscriptions', 'Loyalty & rewards', 'Reviews & UGC', 'Email, SMS & WhatsApp', 'Segmentation', 'Win-back flows']],
