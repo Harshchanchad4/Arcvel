@@ -63,13 +63,3 @@ export const serviceImages: Record<string, SiteImage> = {
   '/services#capabilities': unsplashImg('svc-data', 'Analytics dashboard with charts on a laptop', 'photo-1551288049-bebda4e38f71'),
   '/recruitment': images.engineersPairing,
 }
-
-// One photograph per card in the homepage differentiators carousel, keyed by card title.
-export const differentiatorImages: Record<string, SiteImage> = {
-  'Senior engineers only': unsplashImg('diff-senior', 'Four colleagues looking at a laptop together at a meeting table', 'photo-1603201667230-bd139210db18'),
-  'We know D2C': unsplashImg('diff-d2c', 'Person handing over a sealed cardboard parcel', 'photo-1566576721346-d4a3b4eaeb55'),
-  'One team, end to end': unsplashImg('diff-end-to-end', 'Hand pointing at product wireframes pinned to a wall', 'photo-1531403009284-440f080d1e12'),
-  'AI in how we build': unsplashImg('diff-ai-collab', 'A robot hand and a human hand reaching toward the letters AI', 'photo-1694903089438-bf28d4697d9a'),
-  'Plans in writing': unsplashImg('diff-plan', 'Person writing on a printed document with a pen', 'photo-1450101499163-c8848c66ca85'),
-  'Inside your team’s rhythm': unsplashImg('diff-remote', 'Laptop on a video call with a coffee mug beside it', 'photo-1606770347238-77fcfd29906c'),
-}

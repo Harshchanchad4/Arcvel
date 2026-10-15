@@ -8,7 +8,7 @@ import { HomeCapabilities, type HomeCapability } from '@/components/home-capabil
 import { HomeIndustries } from '@/components/home-industries'
 import { HomeFlow } from '@/components/home-flow'
 import { HeroVideo } from '@/components/hero-video'
-import { HomeDifferentiators, type Differentiator } from '@/components/home-differentiators'
+import type { Differentiator } from '@/components/home-differentiators'
 import { HomeWork } from '@/components/home-work'
 import { projects } from '@/lib/work'
 import { serviceFaqs } from '@/lib/site-data'
@@ -41,13 +41,12 @@ const platforms = 'Shopify, Fynd, Next.js, Strapi, Node.js, Python, OpenAI and A
 
 
 // Why teams pick us. Each title keys a photo in lib/images.ts.
+// Shown along the bottom of the project-flow panel: what holds at every stage.
 const differentiators: Differentiator[] = [
-  { title: 'Senior engineers only', copy: 'Everyone on your project has shipped production systems. No juniors learning on your budget, and no account managers between you and the people writing the code.' },
-  { title: 'We know D2C', copy: 'Most of our work is e-commerce. We already know Shopify, Fynd, checkout, and the numbers D2C teams watch every week: conversion, order value, repeat rate, and RTO.' },
-  { title: 'One team, end to end', copy: 'Storefront, backend, apps, AI, and infrastructure under one team. Nothing gets lost between vendors, and one group owns the result.' },
-  { title: 'AI in how we build', copy: 'We use AI tools across design, code, and testing, so routine work moves faster and senior time goes to the hard problems.' },
-  { title: 'Plans in writing', copy: 'Scope, team, timeline, and a cost range, in writing, before you commit. Changes are agreed before they are built, so the invoice has no surprises.' },
-  { title: 'Inside your team’s rhythm', copy: 'We work in your Slack, Jira, and GitHub, overlap your working hours, and show you working software every week or two.' },
+  { icon: 'senior', title: 'Senior engineers only', copy: 'No juniors, no account managers in between.' },
+  { icon: 'd2c', title: 'We know D2C', copy: 'Shopify, Fynd, checkout, and the numbers you watch.' },
+  { icon: 'team', title: 'One team, end to end', copy: 'Store, backend, apps, AI, and infrastructure.' },
+  { icon: 'ai', title: 'AI in how we build', copy: 'Routine work moves faster; seniors take the hard parts.' },
 ]
 
 // The questions buyers ask first; full list lives on /services.
@@ -110,15 +109,11 @@ export default function Home() {
         </section>
 
         <section className="hw-section shell">
-          <HomeDifferentiators items={differentiators} />
-        </section>
-
-        <section className="hw-section shell">
           <div className="hf-head">
             <h2>From first call to working software. <span>No surprises along the way.</span></h2>
             <p>You commit to nothing until you have a plan in writing. After that you see working software every week or two, and you always know what happens next.</p>
           </div>
-          <HomeFlow />
+          <HomeFlow promises={differentiators} />
         </section>
 
         <section className="hw-section shell hw-faq">
