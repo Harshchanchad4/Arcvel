@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Turnstile, type TurnstileHandle } from '@/components/turnstile'
 
 // `compact` keeps only what's needed to start a conversation (the API requires
 // name, email, and problem); the /contact page shows the full brief.
@@ -27,6 +28,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
     const help = q.getAll('help')
     form.querySelectorAll<HTMLInputElement>('input[name="services"]').forEach(box => { if (help.includes(box.value)) box.checked = true })
   }, [])
+  const turnstile = useRef<TurnstileHandle>(null)
 
   // Wake the API Worker as soon as someone starts the form, so a cold start is
   // paid while they type rather than after they press submit.
@@ -64,6 +66,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
       budget: budgetRaw === 'Custom range' ? str('budgetCustom') : clean(budgetRaw),
       referral: clean(str('referral')),
       _gotcha: str('_gotcha'), // honeypot — must stay empty
+      'cf-turnstile-response': str('cf-turnstile-response'),
     }
 
     setLoading(true)
@@ -89,6 +92,8 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
       setError('We couldn’t reach our server. Check your connection and try again—your answers are still here.')
     } finally {
       setLoading(false)
+      // Turnstile tokens are single-use; a retry needs a fresh one.
+      turnstile.current?.reset()
     }
   }
 
@@ -172,7 +177,9 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         </select>
       </label>
       </>}
+      <Turnstile action="contact" handle={turnstile} />
       {error && <p className="form-error">{error}</p>}
+      <p className="form-consent">We use your details only to reply to this brief, as described in our <a href="/privacy">Privacy Policy</a>.</p>
       <Button className={`button-primary mt-2 min-h-14 w-fit rounded-sm px-10 py-4 text-base ${compact ? '' : 'mx-auto'}`} type="submit" disabled={loading}>
         {loading ? 'Sending…' : <>{compact ? 'Send message' : 'Send Project Brief'} <Send className="ml-2 size-5 shrink-0" /></>}
       </Button>

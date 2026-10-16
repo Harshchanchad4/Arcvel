@@ -135,7 +135,7 @@ html { scrollbar-color: #b4b2ac var(--background); }
 .role-open-app strong { color: var(--foreground); font-weight: 600; }
 .role-open-app .card-link { margin-top: 0 !important; }
 .hiring-panel-link { display: flex; flex: 1; align-items: center; gap: 12px; color: inherit; }
-.hiring-panel-meta { margin-left: auto; color: var(--muted-foreground); font-family: var(--font-mono); font-size: .7rem; }
+.hiring-panel-meta { margin-left: auto; color: var(--muted-foreground); font-family: var(--font-mono); font-size: .75rem; }
 /* Role detail page */
 .role-facts { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-top: 18px; border: 1px solid var(--border); border-radius: 8px; background: rgba(234,232,228,0.5); }
 .role-facts div { padding: 14px 16px; }
@@ -454,10 +454,8 @@ html { scrollbar-color: #b4b2ac var(--background); }
 .job-panel-lede { margin-top: 24px; color: var(--text-2); font-size: 1.08rem; line-height: 1.8; }
 .job-panel-note { margin-top: 14px; color: var(--muted-foreground); font-size: .95rem; line-height: 1.75; }
 .job-numbered { display: grid; margin-top: 8px; }
-.job-numbered li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.job-numbered li { padding: 20px 0; border-bottom: 1px solid var(--border); }
 .job-numbered li:last-child { border-bottom: 0; padding-bottom: 0; }
-.job-numbered span { font-family: var(--font-mono); font-size: 1.6rem; line-height: 1.1; color: rgba(31,32,35,0.18); transition: color .3s ease; }
-.job-numbered li:hover span { color: var(--foreground); }
 .job-numbered p { color: var(--text-2); font-size: 1rem; line-height: 1.75; }
 .job-bullets { display: grid; gap: 16px; margin-top: 24px; }
 .job-bullets li { position: relative; padding-left: 30px; color: var(--text-2); font-size: 1rem; line-height: 1.75; }
@@ -502,8 +500,6 @@ html { scrollbar-color: #b4b2ac var(--background); }
   .role-filter-label { width: 100%; }
   .job-card { padding: 22px; }
   .job-body { padding-block: 48px 64px; }
-  .job-numbered li { grid-template-columns: 44px 1fr; }
-  .job-numbered span { font-size: 1.25rem; }
   .life-item { grid-template-columns: 52px 1fr; }
   .careers-closing { padding-bottom: 72px; }
 }
@@ -814,12 +810,29 @@ html { scrollbar-color: #b4b2ac var(--background); }
 .hwk-track::-webkit-scrollbar { display: none; }
 .hwk-track:focus-visible { outline-offset: 6px; }
 .hwk-track li { scroll-snap-align: start; }
-.hwk-card { display: flex; flex-direction: column; height: 100%; padding: 36px; border: 1px solid var(--border); border-radius: 18px; background: var(--card); transition: border-color .25s ease, transform .35s cubic-bezier(.16,1,.3,1); }
-.hwk-card:hover { border-color: #a9a7a1; transform: translateY(-4px); }
-.hwk-card h3 { margin-top: 14px; font-size: 1.4rem; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
-.hwk-problem { margin-top: 12px; color: var(--muted-foreground); line-height: 1.6; }
-.hwk-result { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); font-family: var(--font-display), var(--font-heading); font-size: 1.15rem; font-weight: 500; line-height: 1.4; letter-spacing: -.01em; }
-.hwk-card .hw-tech { margin-top: auto; padding-top: 24px; }
+/* Each card is four rows (tech strip, name, problem, result). The track defines
+   the rows and every card takes them via subgrid, so the sections start at the
+   same height across cards however long the text runs. */
+.hwk-track { grid-template-rows: auto auto auto auto; }
+.hwk-track li { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+.hwk-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--card); transition: border-color .25s ease; }
+.hwk-card:hover { border-color: #a9a7a1; }
+.hwk-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+/* The visual anchor: the real marks of what the project was built with. */
+.hwk-stack { display: flex; flex-wrap: wrap; align-content: center; gap: 10px 20px; padding: 20px 28px; border-bottom: 1px solid var(--border); background: var(--background); }
+.hwk-stack li { display: inline-flex; align-items: center; gap: 8px; color: var(--foreground); font-size: .9rem; font-weight: 500; line-height: 1; }
+.hwk-stack svg { flex: none; width: 20px; height: 20px; fill: currentColor; }
+.hwk-ident { padding: 26px 28px 8px; }
+.hwk-cat { color: var(--muted-foreground); font-size: .85rem; }
+.hwk-cat b { margin-right: 10px; color: var(--foreground); font-weight: 600; }
+.hwk-card h3 { margin-top: 10px; font-size: 1.4rem; font-weight: 600; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+.hwk-row { padding: 16px 28px 0; }
+.hwk-row:last-child { padding-bottom: 28px; }
+.hwk-label { margin-bottom: 4px; color: var(--muted-foreground); font-size: .8rem; }
+.hwk-row p:last-child { color: var(--muted-foreground); line-height: 1.55; }
+.hwk-win { margin-top: 8px; padding-top: 20px; border-top: 1px solid var(--border); }
+.hwk-win .hwk-label { color: var(--accent); font-weight: 500; }
+.hwk-win p:last-child { color: var(--foreground); font-family: var(--font-display), var(--font-heading); font-size: 1.2rem; font-weight: 500; line-height: 1.38; letter-spacing: -.01em; }
 
 
 /* Homepage steps: switch on in order as the line fills */
@@ -837,14 +850,16 @@ html { scrollbar-color: #b4b2ac var(--background); }
 
 @media (max-width: 900px) {
   .hwk-track { grid-auto-columns: 84%; }
-  .hwk-card { padding: 28px; }
+  .hwk-stack { padding: 16px 22px; } .hwk-ident { padding: 22px 22px 6px; } .hwk-row { padding: 14px 22px 0; } .hwk-row:last-child { padding-bottom: 24px; }
+  .hwy { grid-template-columns: 1fr; }
+  .hwy-side { position: static; }
+  .hwy-list li { padding-block: 40px; opacity: 1; }
   .hst { grid-template-columns: 1fr; gap: 32px; padding-top: 0; padding-left: 32px; }
   .hst::before { top: 0; bottom: 0; left: 0; right: auto; width: 2px; height: auto; }
   .hst::after { top: 0; left: 0; width: 2px; height: calc(var(--fill, 0) * 100%); transition: height .6s cubic-bezier(.16,1,.3,1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hwk-card, .hst li, .hst::after { transition: none; }
-  .hwk-card:hover { transform: none; }
+  .hwk-card, .hst li, .hst::after, .hwy-list li, .hwy-dots li { transition: none; }
 }
 
 /* Vetting pipeline (Hire Developers) */
@@ -1682,3 +1697,28 @@ a.mega-promo:hover { color: #fff; }
   .hd li + li { border-top: 1px solid rgba(255,255,255,.1); }
 }
 @media (prefers-reduced-motion: reduce) { .hf-text, .hf-phone { animation: none; } }
+/* 404 / error pages */
+.not-found { min-height: 70vh; }
+.not-found .svc-hero-cta { margin-top: 32px; }
+
+/* Touch targets: text links get a 44px hit area on touch and small screens
+   (the visible text and layout stay the same). */
+@media (max-width: 1023px), (pointer: coarse) {
+  a.home-text-link, a.card-link, a.careers-ghost-link, a.hiring-panel-link, .footer-legal a, .footer a.footer-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-legal { gap: 8px 20px; }
+  .footer .footer-col a { padding-block: 11px; }
+}
+
+/* Turnstile widget: reserve its height so the form doesn't jump when it loads. */
+.form-turnstile { min-height: 65px; }
+.form-turnstile:empty { display: none; }
+/* Contact hero: optional link to book a call instead of writing a brief. */
+.contact-book { position: relative; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted-foreground); font-size: .9rem; line-height: 1.5; }
+.contact-book a { color: var(--foreground); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.contact-book a:hover { color: var(--accent); }
+/* Work page proof: a client-approved number and quote, shown only when set in lib/work.ts. */
+.work-metric { margin-top: 14px; color: var(--muted-foreground); font-size: .95rem; line-height: 1.5; }
+.work-metric strong { display: block; color: var(--foreground); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; }
+.work-quote { margin-top: 22px; padding-left: 16px; border-left: 2px solid var(--accent); }
+.work-quote blockquote { color: var(--foreground); font-size: 1rem; line-height: 1.65; }
+.work-quote figcaption { margin-top: 8px; color: var(--muted-foreground); font-size: .85rem; }

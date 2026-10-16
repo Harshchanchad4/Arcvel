@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { FileText, Send, Upload, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { CV_MAX_MB, GENERAL_APPLICATION } from '@/lib/careers-config'
+import { Turnstile, type TurnstileHandle } from '@/components/turnstile'
 
 const CV_ACCEPT = '.pdf,.doc,.docx'
 
@@ -15,6 +16,7 @@ export function ApplicationForm({ role, roles = [] }: { role?: string; roles?: s
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [cv, setCv] = useState<File | null>(null)
+  const turnstile = useRef<TurnstileHandle>(null)
   const fileInput = useRef<HTMLInputElement>(null)
   const warmed = useRef(false)
 
@@ -78,6 +80,8 @@ export function ApplicationForm({ role, roles = [] }: { role?: string; roles?: s
       setError('We couldn’t reach our server. Check your connection and try again—your answers are still here.')
     } finally {
       setLoading(false)
+      // Turnstile tokens are single-use; a retry needs a fresh one.
+      turnstile.current?.reset()
     }
   }
 
@@ -96,7 +100,7 @@ export function ApplicationForm({ role, roles = [] }: { role?: string; roles?: s
       {role ? (
         <input type="hidden" name="role" value={role} />
       ) : (
-        <label><span className="field-label">Role you're applying for</span>
+        <label><span className="field-label">Role you&apos;re applying for</span>
           <select required name="role" defaultValue="">
             <option value="" disabled>Choose one</option>
             {roles.map(r => <option key={r}>{r}</option>)}
@@ -174,6 +178,7 @@ export function ApplicationForm({ role, roles = [] }: { role?: string; roles?: s
           <option>Other</option>
         </select>
       </label>
+      <Turnstile action="application" handle={turnstile} />
       {error && <p className="form-error" role="alert">{error}</p>}
       <p className="form-consent">By applying, you agree that we store your details and CV to assess your application, as described in our <a href="/privacy">Privacy Policy</a>.</p>
       <Button className="button-primary mx-auto mt-2 min-h-14 w-fit rounded-sm px-10 py-4 text-base" type="submit" disabled={loading}>

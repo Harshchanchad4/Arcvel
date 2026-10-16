@@ -25,21 +25,30 @@ export default function Work() {
         <section id="work" className="section shell">
           <SectionHeading title="Projects" copy="D2C and e-commerce first, then AI, SaaS, and restaurant ordering systems." />
           <div className="work-list">
-            {orderedProjects.map(({ title, category, sector, problem, solution, result, highlights, technology }) => (
+            {orderedProjects.map(({ title, category, sector, problem, solution, result, highlights, technology, metric, quote }) => (
               <article className="work-row reveal" key={title}>
                 <div className="work-media"><Image src={workImages[title].src} alt={workImages[title].alt} fill sizes="(max-width: 900px) 100vw, 560px" /></div>
                 <div className="work-body">
                   <p className="work-meta">{category} · {sector}</p>
                   <h3>{title}</h3>
+                  {metric && <p className="work-metric"><strong>{metric.value}</strong> {metric.label}</p>}
                   <p className="work-result">{result}</p>
                   <dl className="work-details">
                     <div><dt>The challenge</dt><dd>{problem}</dd></div>
                     <div>
                       <dt>What we built</dt>
-                      <dd>{solution}</dd>
-                      {highlights && <ul>{highlights.map(h => <li key={h}>{h}</li>)}</ul>}
+                      <dd>
+                        {solution}
+                        {highlights && <ul>{highlights.map(h => <li key={h}>{h}</li>)}</ul>}
+                      </dd>
                     </div>
                   </dl>
+                  {quote && (
+                    <figure className="work-quote">
+                      <blockquote>“{quote.text}”</blockquote>
+                      <figcaption>{quote.by}</figcaption>
+                    </figure>
+                  )}
                   <ul className="work-stack" aria-label="Technology">{technology.split(' · ').map(t => <li key={t}>{t}</li>)}</ul>
                 </div>
               </article>

@@ -5,6 +5,9 @@ import { pageMetadata } from '@/lib/metadata'
 
 export const metadata = pageMetadata('Contact Us: D2C Audits, Hiring & Projects', 'Talk to Arcvel about your D2C brand, hiring engineer-vetted developers, or building AI and custom software. A senior engineer replies with a clear next step.', '/contact')
 
+// Booking page (e.g. a Cal.com link). The "book a call" line only shows once it's set.
+const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL
+
 export default function Contact() {
   return (
     <SiteShell>
@@ -23,13 +26,16 @@ export default function Contact() {
             <li><span>2</span><div><strong>Short call</strong><p>15 minutes to understand the problem.</p></div></li>
             <li><span>3</span><div><strong>Written plan</strong><p>Scope, team, and cost range, before you commit.</p></div></li>
           </ol>
+          {BOOKING_URL && (
+            <p className="contact-book">Rather talk first? <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">Book a 15-minute call</a> and skip the form.</p>
+          )}
         </SplitHero>
 
         <section id="project-inquiry" className="section shell">
           <div className="mx-auto max-w-3xl">
             <div className="text-center">
               <h2 className="text-balance text-[clamp(1.5rem,2.4vw,2.1rem)] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground">Tell us about your project.</h2>
-              <p className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground">The more context you share, the more useful our first reply will be. Everything except your name, email, and the problem is optional—fill in what's relevant.</p>
+              <p className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground">The more context you share, the more useful our first reply will be. Everything except your name, email, and the problem is optional—fill in what&apos;s relevant.</p>
             </div>
             <ContactForm />
           </div>
