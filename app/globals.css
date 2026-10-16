@@ -1129,27 +1129,28 @@ a.mega-promo:hover { color: #fff; }
   .about-story + .svc-hero { padding-top: 40px; }
 }
 
-/* ── About: who we are (app/about/page.tsx) ────────────────────────────
-   Full-width statement and copy; below, three facts stacked on the left and the team photo on the right. */
-.about-who { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px 72px; align-items: end; }
-.about-who-head { grid-column: 1 / -1; }
-.about-who-facts { border-top: 1px solid var(--border); }
-.about-who-facts li { padding: 26px 0; border-bottom: 1px solid var(--border); }
-.about-who-facts h3 { font-size: 1.1rem; font-weight: 500; letter-spacing: -.015em; }
-.about-who-facts p { margin-top: 8px; color: var(--muted-foreground); font-size: .95rem; line-height: 1.6; }
-.about-who-eyebrow { color: var(--accent); font-family: var(--font-mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
-.about-who h2 { margin-top: 14px; font-family: var(--font-display), var(--font-heading); font-size: clamp(1.9rem, 3.2vw, 2.9rem); font-weight: 500; line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
-.about-who-copy { margin-top: 16px; color: var(--muted-foreground); font-size: 1.02rem; line-height: 1.7; }
-.about-who-photo { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: var(--card); }
-.about-who-photo img { object-fit: cover; object-position: 50% 40%; }
-/* Narrow screens: statement, photo, then facts. */
+/* ── About: who we are + why us (app/about/page.tsx) ──────────────────
+   Two staggered columns sized to one screen on every viewport: eyebrow,
+   heading, copy, then a photo that fills whatever height is left. The
+   right column starts lower, like an editorial spread. */
+.about-who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 72px; height: min(100svh, 980px); min-height: 600px; padding-block: 72px; }
+.about-who-col { display: flex; flex-direction: column; min-height: 0; }
+.about-who-col--offset { padding-top: 120px; }
+.about-who-eyebrow { color: var(--accent); font-family: var(--font-mono); font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; }
+.about-who h2 { margin-top: 10px; font-family: var(--font-display), var(--font-heading); font-size: clamp(2.2rem, 4.4vw, 4rem); font-weight: 500; line-height: 1.02; letter-spacing: -.035em; }
+.about-who-copy { max-width: 46ch; margin-top: 18px; color: var(--muted-foreground); font-size: 1rem; line-height: 1.65; }
+.about-who-photo { position: relative; flex: 1 1 auto; min-height: 140px; margin-top: 36px; overflow: hidden; border-radius: 4px; background: var(--card); box-shadow: 0 24px 48px -28px rgba(0,0,0,.35); }
+.about-who-photo img { object-fit: cover; }
+/* Narrow screens: the two columns sit side by side in a flex row, each
+   stacking text over its photo, tighter so the pair fits one screen. */
 @media (max-width: 900px) {
-  .about-who { grid-template-columns: 1fr; gap: 32px; }
-  .about-who-photo { order: 1; }
-  .about-who-facts { order: 2; }
-  .about-who h2 { font-size: clamp(1.7rem, 7vw, 2.2rem); }
-  .about-who-photo { aspect-ratio: 16 / 10; }
-  .about-who-facts li { padding: 20px 0; }
+  .about-who { display: flex; flex-direction: column; gap: 16px; min-height: 560px; padding-block: 24px 40px; }
+  .about-who-col { flex: 1 1 0; min-width: 0; }
+  .about-who-col--offset { padding-top: 24px; }
+  .about-who-eyebrow { font-size: .6rem; letter-spacing: .2em; }
+  .about-who h2 { font-size: clamp(1.4rem, 7vw, 2.4rem); }
+  .about-who-copy { margin-top: 10px; font-size: .78rem; line-height: 1.5; }
+  .about-who-photo { min-height: 120px; margin-top: 18px; }
 }
 
 /* ── About: how we work (app/about/page.tsx) ───────────────────────────

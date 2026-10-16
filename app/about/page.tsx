@@ -7,13 +7,6 @@ import { images } from '@/lib/images'
 
 export const metadata = pageMetadata('About Us: Senior Software & AI Engineering Team', 'A senior engineering team building Shopify storefronts, AI agents, and web platforms for D2C brands and product companies, as projects or embedded engineers.', '/about')
 
-// Three short facts under the team photo.
-const whoFacts = [
-  ['Every layer', 'Frontend, backend, mobile, AI, data, and DevOps in one team.'],
-  ['AI in the work', 'Faster research, prototyping, review, and testing. Judgment stays with people.'],
-  ['E-commerce first', 'Shopify, Fynd, and custom headless commerce are our home ground.'],
-]
-
 // Every engagement, step by step, from first call to after launch.
 const method = [
   { title: 'Problem first', copy: 'Business goals before tech.' },
@@ -58,20 +51,23 @@ export default function About() {
           secondary={{ label: 'How we work', href: '#method' }}
         />
 
-        <section id="who-we-are" className="section shell about-who">
-          <div className="about-who-head">
+        <section id="who-we-are" className="shell about-who" aria-label="Who we are and why us">
+          <div className="about-who-col">
             <p className="about-who-eyebrow">Who we are</p>
-            <h2>A senior team covering every layer of the product, using AI where it helps.</h2>
-            <p className="about-who-copy">Clients hand us whole projects or add our engineers to their teams. Either way, the people doing the work are senior, and you talk to them directly.</p>
+            <h2>Who we are</h2>
+            <p className="about-who-copy">A senior team covering frontend, backend, mobile, AI, data, and DevOps. Clients hand us whole projects or add our engineers to their teams, and you talk to the people doing the work.</p>
+            <figure className="about-who-photo">
+              <Image src={images.teamPlanning.src} alt={images.teamPlanning.alt} fill sizes="(max-width: 900px) 50vw, 600px" />
+            </figure>
           </div>
-          <ul className="about-who-facts">
-            {whoFacts.map(([title, copy]) => (
-              <li key={title}><h3>{title}</h3><p>{copy}</p></li>
-            ))}
-          </ul>
-          <figure className="about-who-photo">
-            <Image src={images.teamPlanning.src} alt={images.teamPlanning.alt} fill sizes="(max-width: 900px) 100vw, 800px" />
-          </figure>
+          <div className="about-who-col about-who-col--offset">
+            <p className="about-who-eyebrow">Why us</p>
+            <h2>Why us</h2>
+            <p className="about-who-copy">E-commerce is our home ground: Shopify, Fynd, and custom headless commerce. We use AI for faster research, prototyping, review, and testing, while judgment stays with people.</p>
+            <figure className="about-who-photo">
+              <Image src={images.engineersPairing.src} alt={images.engineersPairing.alt} fill sizes="(max-width: 900px) 50vw, 600px" />
+            </figure>
+          </div>
         </section>
 
         <section id="method" className="about-method">
