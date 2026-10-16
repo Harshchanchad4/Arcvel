@@ -8,6 +8,9 @@
 		"directory": ".open-next/assets",
 		"binding": "ASSETS"
 	},
+	// Backup copy of each form submission until the Google Sheet has it (lib/lead-backup.ts).
+	// No id: Wrangler creates the namespace on the first deploy.
+	"kv_namespaces": [{ "binding": "LEADS" }],
 	"services": [
 		{
 			// Self-reference service binding, the service name must match the worker name
