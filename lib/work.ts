@@ -10,6 +10,12 @@ export type Project = {
   result: string
   highlights?: string[]
   technology: string
+  // Proof, shown on the Work page only when filled in. Use only numbers and
+  // words the client has approved for publication; never estimates.
+  // metric: { value: '+22%', label: 'mobile conversion, 90 days after launch' }
+  metric?: { value: string; label: string }
+  // quote: { text: '…', by: 'Head of E-commerce, skincare brand' }
+  quote?: { text: string; by: string }
 }
 
 export const projects: Project[] = [
