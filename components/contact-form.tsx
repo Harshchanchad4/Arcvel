@@ -1,15 +1,33 @@
 'use client'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Turnstile, type TurnstileHandle } from '@/components/turnstile'
 
-export function ContactForm() {
+// `compact` keeps only what's needed to start a conversation (the API requires
+// name, email, and problem); the /contact page shows the full brief.
+const HELP = ['Shopify / storefront', 'Conversion & retention', 'Hire developers', 'AI & automation', 'Software engineering', 'Mobile', 'Cloud & DevOps', 'Data & analytics']
+
+export function ContactForm({ compact = false }: { compact?: boolean }) {
   const [sent, setSent] = useState(false)
   const [budget, setBudget] = useState('Choose one')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const warmed = useRef(false)
+  const formRef = useRef<HTMLFormElement>(null)
+
+  // Footer "Get Started" links arrive with ?type=…&help=… to pre-fill the brief.
+  // Read once on mount from location (not useSearchParams) so the page stays static.
+  useEffect(() => {
+    const form = formRef.current
+    if (!form) return
+    const q = new URLSearchParams(window.location.search)
+    const type = q.get('type')
+    const select = form.elements.namedItem('type') as HTMLSelectElement | null
+    if (type && select && Array.from(select.options).some(o => o.value === type)) select.value = type
+    const help = q.getAll('help')
+    form.querySelectorAll<HTMLInputElement>('input[name="services"]').forEach(box => { if (help.includes(box.value)) box.checked = true })
+  }, [])
   const turnstile = useRef<TurnstileHandle>(null)
 
   // Wake the API Worker as soon as someone starts the form, so a cold start is
@@ -80,7 +98,7 @@ export function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={handleSubmit} onFocus={warmUp}>
+    <form ref={formRef} className="contact-form" onSubmit={handleSubmit} onFocus={warmUp}>
       {/* Honeypot: hidden from real users, tempting to bots. Leave it empty.
           The name must not resemble a real field (e.g. company_url), or browser
           autofill fills it and real submissions get dropped as spam. */}
@@ -94,6 +112,22 @@ export function ContactForm() {
         aria-hidden="true"
         style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
       />
+      {compact ? <>
+      <div className="form-row">
+        <label><span className="field-label">Full Name</span><input required name="name" autoComplete="name" /></label>
+        <label><span className="field-label">Work Email</span><input required type="email" name="email" autoComplete="email" /></label>
+      </div>
+      <label><span className="field-label">Company <span className="form-optional">optional</span></span><input name="company" autoComplete="organization" /></label>
+      <fieldset className="form-fieldset">
+        <span className="form-field-label">What do you need help with? <span className="form-optional">(select any)</span></span>
+        <div className="form-checks">
+          {HELP.map(s => (
+            <label className="form-check" key={s}><input type="checkbox" name="services" value={s} /><span>{s}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <label><span className="field-label">What are you trying to solve?</span><textarea required name="problem" rows={4} maxLength={5000} placeholder="A few lines is enough: the problem and what a good outcome looks like." /></label>
+      </> : <>
       <div className="form-row">
         <label><span className="field-label">Full Name</span><input required name="name" autoComplete="name" /></label>
         <label><span className="field-label">Work Email</span><input required type="email" name="email" autoComplete="email" /></label>
@@ -110,7 +144,7 @@ export function ContactForm() {
       <fieldset className="form-fieldset">
         <span className="form-field-label">What do you need help with? <span className="form-optional">(select any)</span></span>
         <div className="form-checks">
-          {['Shopify / storefront', 'Conversion & retention', 'Hire developers', 'AI & automation', 'Software engineering', 'Mobile', 'Cloud & DevOps', 'Data & analytics'].map(s => (
+          {HELP.map(s => (
             <label className="form-check" key={s}><input type="checkbox" name="services" value={s} /><span>{s}</span></label>
           ))}
         </div>
@@ -142,11 +176,12 @@ export function ContactForm() {
           <option>Other</option>
         </select>
       </label>
+      </>}
       <Turnstile action="contact" handle={turnstile} />
       {error && <p className="form-error">{error}</p>}
       <p className="form-consent">We use your details only to reply to this brief, as described in our <a href="/privacy">Privacy Policy</a>.</p>
-      <Button className="button-primary mx-auto mt-2 min-h-14 w-fit rounded-sm px-10 py-4 text-base" type="submit" disabled={loading}>
-        {loading ? 'Sending…' : <>Send Project Brief <Send className="ml-2 size-5 shrink-0" /></>}
+      <Button className={`button-primary mt-2 min-h-14 w-fit rounded-sm px-10 py-4 text-base ${compact ? '' : 'mx-auto'}`} type="submit" disabled={loading}>
+        {loading ? 'Sending…' : <>{compact ? 'Send message' : 'Send Project Brief'} <Send className="ml-2 size-5 shrink-0" /></>}
       </Button>
     </form>
   )

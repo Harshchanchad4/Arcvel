@@ -1,10 +1,12 @@
 import { pageMetadata } from '@/lib/metadata'
 import { CTA, SectionHeading, SiteShell } from '@/components/site'
-import { CapabilityShowcase, TechStack, ServicesHero, EngagementModels } from '@/components/motion-sections'
+import { CapabilityShowcase, ServicesHero, EngagementModels } from '@/components/motion-sections'
+import { TechLogos } from '@/components/tech-logos'
 import { Faq } from '@/components/faq'
-import { serviceLinks, techGroups, serviceFaqs } from '@/lib/site-data'
+import { ServiceDetails } from '@/components/services-sections'
+import { serviceLinks, techStack, serviceFaqs, serviceDetails, servedCountries } from '@/lib/site-data'
 
-export const metadata = pageMetadata('Software Engineering & AI Development Services', 'End-to-end AI development, software engineering, mobile app development, and cloud DevOps services for ambitious teams.', '/services')
+export const metadata = pageMetadata('Software & AI Development Services for US, UK & EU Teams', 'AI development, software engineering, mobile apps, data engineering, modernization, and cloud DevOps for companies in the US, UK, Europe, and worldwide.', '/services')
 
 const engagementModels: [string, string][] = [
   ['Fixed-scope projects', 'A focused team and clear deliverables for a defined outcome.'],
@@ -12,6 +14,19 @@ const engagementModels: [string, string][] = [
   ['Staff augmentation', 'Add the technical capacity you need without adding unnecessary layers.'],
   ['Long-term partnerships', 'Ongoing engineering support, modernization, and scaling.'],
 ]
+
+// Each service, with the countries we deliver to, for search engines.
+const servicesJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': serviceLinks.map(s => ({
+    '@type': 'Service',
+    name: s.title,
+    description: s.copy,
+    url: `https://arcvel.tech${s.href ?? '/services'}`,
+    provider: { '@id': 'https://arcvel.tech/#organization' },
+    areaServed: servedCountries.map(name => ({ '@type': 'Country', name })),
+  })),
+}
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
@@ -30,10 +45,21 @@ export default function Services() {
           <CapabilityShowcase items={serviceLinks} />
         </section>
 
+        <section id="beyond-the-build" className="section shell">
+          <SectionHeading eyebrow="SUPPORT, MODERNIZATION, PRODUCT, AND DATA" title="Beyond the first build" copy="Long-term support, modernization, new products, and data for D2C and e-commerce brands first, and for product teams in other industries, across the US, UK, Europe, and beyond." />
+          <ServiceDetails items={serviceDetails} />
+        </section>
+
         <section id="technology" className="section approach-section">
           <div className="shell">
-            <SectionHeading eyebrow="TECHNOLOGY" title="Tools we use" copy="We pick the stack that fits the problem and your team, not the one that is in fashion." />
-            <TechStack groups={techGroups} />
+            <div className="tl-head">
+              <div>
+                <p className="tl-pill">+ Proven technologies</p>
+                <h2>The technology stack behind what we build</h2>
+              </div>
+              <p>We pick the stack that fits the problem and your team, not the one that is in fashion. These are the tools our engineers ship to production with.</p>
+            </div>
+            <TechLogos groups={techStack} />
           </div>
         </section>
 
@@ -51,6 +77,7 @@ export default function Services() {
 
         <CTA />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }} />
       </main>
     </SiteShell>
   )

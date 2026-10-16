@@ -1,8 +1,9 @@
 import { CTA, CardGrid, SectionHeading, SiteShell } from '@/components/site'
-import { SplitHero, TechStack } from '@/components/motion-sections'
+import { SplitHero } from '@/components/motion-sections'
 import { Faq } from '@/components/faq'
 import { SampleShortlist, VerificationSection } from '@/components/hiring-trust'
-import { recruitmentFaqs, recruitmentModels, recruitmentRoles } from '@/lib/site-data'
+import { PositionBoard } from '@/components/position-board'
+import { recruitmentFaqs, recruitmentModels, recruitmentPositions } from '@/lib/site-data'
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata = pageMetadata(
@@ -31,8 +32,9 @@ export default function Recruitment() {
         />
 
         <section id="roles" className="section shell">
-          <SectionHeading title="Roles we hire for" copy="We only hire technical talent, so we go deep on the roles generalist recruiters struggle to fill." />
-          <TechStack groups={recruitmentRoles} />
+          <SectionHeading title="Positions we are hiring for" copy="Early-career technical roles, from freshers to 3 years of experience. Hover or tap a role to see the responsibilities and skills." />
+          <PositionBoard items={recruitmentPositions} />
+          <p className="pos-note"><strong>How to apply</strong>Apply through <a href="https://www.linkedin.com/company/arcvel-ai-labs/" target="_blank" rel="noopener noreferrer">LinkedIn</a> or email your CV and portfolio to <a href="mailto:business@arcvel.tech">business@arcvel.tech</a> with the role in the subject line.</p>
         </section>
 
         <VerificationSection tinted />

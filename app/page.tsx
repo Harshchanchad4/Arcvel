@@ -1,41 +1,36 @@
 import Link from 'next/link'
-import { CTA, SiteShell } from '@/components/site'
-import { Faq } from '@/components/faq'
-import { HomeServices, type HomeService } from '@/components/home-services'
-import { HomeSteps } from '@/components/home-steps'
-import { HomeWhy } from '@/components/home-why'
+import { SiteShell } from '@/components/site'
+import { HomeCapabilities, type HomeCapability } from '@/components/home-capabilities'
+import { HomeIndustries } from '@/components/home-industries'
+import { HomeFlow } from '@/components/home-flow'
+import { HeroVideo } from '@/components/hero-video'
+import type { Differentiator } from '@/components/home-differentiators'
 import { HomeWork } from '@/components/home-work'
 import { projects } from '@/lib/work'
-import { serviceFaqs } from '@/lib/site-data'
 
-// What we do. `work` repeats the kinds of jobs named in each service's copy.
-const services: HomeService[] = [
-  { title: 'Shopify & D2C commerce', copy: 'Themes, apps, checkout, and headless storefronts on Shopify, Fynd, or custom.', work: ['Theme builds and redesigns', 'Custom apps', 'Checkout changes', 'Headless storefronts'], href: '/d2c' },
-  { title: 'AI agents & automation', copy: 'Agents and copilots that do routine work, with a person in control.', work: ['Support and ops agents', 'Internal copilots', 'Document and data workflows'], href: '/solutions/ai-automation' },
-  { title: 'Web software & APIs', copy: 'SaaS platforms, internal tools, and the backends behind them.', work: ['SaaS platforms', 'Internal tools', 'APIs and integrations'], href: '/solutions/software-engineering' },
-  { title: 'Mobile apps', copy: 'iOS and Android apps, cross-platform or native, through to release.', work: ['Cross-platform apps', 'Native iOS and Android', 'App Store release'], href: '/solutions/mobile' },
-  { title: 'Cloud & DevOps', copy: 'Infrastructure, deploy pipelines, and monitoring that keep you shipping.', work: ['Cloud infrastructure', 'Deploy pipelines', 'Monitoring and alerts'], href: '/solutions/cloud-devops' },
-  { title: 'Dedicated engineers', copy: 'Vetted engineers who join your team, tools, and working hours.', work: ['Single engineers', 'Small pods', 'Long-term team extension'], href: '/recruitment' },
+// What we build, starting with the storefront, each tied back to what it means for a D2C brand.
+const capabilities: HomeCapability[] = [
+  { name: 'D2C storefronts', title: 'A storefront built for how your category sells.', copy: 'Fashion, beauty, food, wellness, home, electronics, jewellery, or kids: each sells differently. We build the features your shoppers expect, on Shopify, Strapi, Fynd, or a custom stack.', examples: ['Size guides and lookbooks for fashion', 'Routine quizzes and refills for beauty', 'Subscribe-and-save for food and wellness', 'Configurators and AR for home and electronics'], href: '/d2c', cta: 'How we work with D2C brands' },
+  { name: 'AI agents & automation', title: 'AI agents that take routine work off your team.', copy: 'Support, merchandising, and operations agents on OpenAI, Anthropic, or open models, with evals, guardrails, and a person in control.', examples: ['Order-status and returns support', 'Product Q&A grounded in your catalogue', 'Catalogue tagging and enrichment', 'Copilots for CX and ops teams'], href: '/solutions/ai-automation', cta: 'Explore AI agents' },
+  { name: 'Web software & APIs', title: 'The software behind the store.', copy: 'Custom platforms, internal tools, and the APIs that connect your commerce stack to the rest of the business.', examples: ['Headless storefronts on Next.js', 'OMS, ERP, and 3PL integrations', 'Admin panels and internal tools', 'B2B and wholesale portals'], href: '/solutions/software-engineering', cta: 'Explore software engineering' },
+  { name: 'Mobile apps', title: 'An app your best customers open every week.', copy: 'iOS and Android apps, cross-platform or native, connected to your store, payments, and notifications.', examples: ['Shopping apps synced with your store', 'Push notifications and app-only offers', 'Loyalty and rewards in the app', 'App Store and Play Store release'], href: '/solutions/mobile', cta: 'Explore mobile apps' },
+  { name: 'Cloud & DevOps', title: 'Infrastructure that holds up on sale day.', copy: 'Cloud setup, deploy pipelines, and monitoring built around your product, so traffic spikes and releases stay uneventful.', examples: ['Autoscaling for launches and sales', 'CI/CD so releases are routine', 'Alerts before customers notice', 'Security hardening and cost control'], href: '/solutions/cloud-devops', cta: 'Explore cloud & DevOps' },
+  { name: 'Data & analytics', title: 'One trusted view of revenue, retention, and stock.', copy: 'Pipelines and dashboards that bring store, marketing, and operations data together into numbers your team agrees on.', examples: ['Store, ads, and ops data in one place', 'Cohort, LTV, and repeat-rate dashboards', 'Inventory and demand reporting', 'Data quality checks'], href: '/services#capabilities', cta: 'Explore data & analytics' },
+  { name: 'Dedicated engineers', title: 'Senior engineers who join your team.', copy: 'Vetted engineers who work in your tools, rituals, and hours, from a single specialist to a small pod.', examples: ['Shopify and storefront developers', 'React, Node.js, and Python engineers', 'Single engineers or small pods', 'Long-term team extension'], href: '/recruitment', cta: 'Hire developers' },
 ]
 
-const platforms = 'Shopify, Fynd, Next.js, Strapi, Node.js, Python, OpenAI and Anthropic models, and AWS.'
+const platforms = 'E-commerce platforms (Shopify, Fynd, Strapi, BigCommerce), Next.js, Strapi, Node.js, Python, OpenAI and Anthropic models, and AWS.'
 
 
 
-const reasons = [
-  { title: 'Senior engineers only', copy: 'Everyone on your project has shipped production systems. No juniors learning on your budget, and no account managers in between.' },
-  { title: 'AI in how we build', copy: 'We use AI tools across design, code, and testing, so routine work moves faster and senior time goes to the hard problems.' },
-  { title: 'We know D2C', copy: 'Most of our work is e-commerce. We already know Shopify, Fynd, checkout, and the numbers D2C teams watch every week.' },
+// Why teams pick us. Each title keys a photo in lib/images.ts.
+// Shown along the bottom of the project-flow panel: what holds at every stage.
+const differentiators: Differentiator[] = [
+  { icon: 'senior', title: 'Senior engineers only', copy: 'No juniors, no account managers in between.' },
+  { icon: 'd2c', title: 'We know D2C', copy: 'Shopify, Fynd, checkout, and the numbers you watch.' },
+  { icon: 'team', title: 'One team, end to end', copy: 'Store, backend, apps, AI, and infrastructure.' },
+  { icon: 'ai', title: 'AI in how we build', copy: 'Routine work moves faster; seniors take the hard parts.' },
 ]
-
-const steps = [
-  { title: 'Talk to an engineer', copy: 'Tell us what you need. We ask questions and tell you honestly if we are the right fit.' },
-  { title: 'Get a written plan', copy: 'Scope, team, timeline, and a cost range, in writing, before you commit to anything.' },
-  { title: 'Start building', copy: 'Work starts in short cycles. You see working software every week or two.' },
-]
-
-// The questions buyers ask first; full list lives on /services.
-const faqs = [2, 3, 4, 1].map(i => serviceFaqs[i])
 
 const enter = (i: number) => ({ '--i': i } as React.CSSProperties)
 
@@ -43,28 +38,40 @@ export default function Home() {
   return (
     <SiteShell>
       <main className="home">
-        <section className="hw-hero">
-          <div className="shell">
-            <h1 className="enter" style={enter(0)}>The engineering partner for D2C brands and product teams.</h1>
-            <div className="hw-hero-foot enter" style={enter(1)}>
-              <div>
-                <p className="hw-hero-lede">We design, build, and run Shopify storefronts, AI agents, and web platforms. Hand us a project, or add our engineers to your team.</p>
-                <div className="hw-hero-actions">
-                  <Link href="/contact" className="hw-btn hw-btn-primary">Start a project</Link>
-                  <Link href="/work" className="hw-btn hw-btn-ghost">See our work</Link>
-                </div>
+        <section className="hv" aria-labelledby="hero-title">
+          <HeroVideo />
+          <div className="shell hv-inner">
+            <div className="hv-main">
+              <p className="hv-eyebrow enter" style={enter(0)}>E-commerce &middot; AI agents &middot; Custom software</p>
+              <h1 id="hero-title" className="enter" style={enter(1)}>The engineering partner for D2C brands and product teams.</h1>
+              <p className="hv-lede enter" style={enter(2)}>We design, build, and run e-commerce storefronts, AI agents, and web platforms. Hand us a project, or add senior engineers to your team.</p>
+              <div className="hv-actions enter" style={enter(3)}>
+                <Link href="/contact" className="hv-btn hv-btn-primary">Start a project</Link>
+                <Link href="/work" className="hv-btn hv-btn-ghost">See our work</Link>
               </div>
-              <p className="hw-hero-stack"><span>We build on</span>{platforms}</p>
             </div>
+            <p className="hv-stack enter" style={enter(4)}><span>We build on</span>{platforms}</p>
           </div>
         </section>
 
-        <section className="hw-section shell">
+        <section className="hw-section shell" id="capabilities">
           <div className="hw-head">
-            <h2>What we build</h2>
-            <p>Six kinds of work, one team of senior engineers. Start with one and add the others as you need them.</p>
+            <h2>Everything your brand runs on</h2>
+            <p>One senior team builds the store and everything around it: AI, apps, integrations, infrastructure, and data.</p>
           </div>
-          <HomeServices services={services} />
+          <HomeCapabilities items={capabilities} />
+        </section>
+
+        <section className="home-industries" id="industries">
+          <div className="shell">
+            <HomeIndustries head={
+              <div className="hi-head">
+                <p className="hi-eyebrow">/ Industries</p>
+                <h2>Where we go deep.</h2>
+                <p>Every industry has its own rules, systems, and numbers that matter. We bring that context to the first call, so you don&apos;t spend weeks explaining it.</p>
+              </div>
+            } />
+          </div>
         </section>
 
         <section className="hw-section shell">
@@ -76,26 +83,13 @@ export default function Home() {
         </section>
 
         <section className="hw-section shell">
-          <HomeWhy reasons={reasons} />
-        </section>
-
-        <section className="hw-section shell">
-          <div className="hw-head">
-            <h2>From first call to working software</h2>
-            <p>You commit to nothing until you have a plan in writing.</p>
+          <div className="hf-head">
+            <h2>From first call to working software. <span>No surprises along the way.</span></h2>
+            <p>You commit to nothing until you have a plan in writing. After that you see working software every week or two, and you always know what happens next.</p>
           </div>
-          <HomeSteps steps={steps} />
+          <HomeFlow promises={differentiators} />
         </section>
 
-        <section className="hw-section shell hw-faq">
-          <div className="hw-faq-side">
-            <h2>Questions we hear first</h2>
-            <p>Something else on your mind? Email <a href="mailto:business@arcvel.tech">business@arcvel.tech</a> or read <Link href="/services">more answers</Link>.</p>
-          </div>
-          <Faq items={faqs} />
-        </section>
-
-        <CTA />
       </main>
     </SiteShell>
   )
