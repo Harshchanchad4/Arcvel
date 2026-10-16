@@ -44,9 +44,9 @@ export function IndustrySolutions({ items }: { items: IndustrySolution[] }) {
 // Rules we design for, region by region.
 export function IndustryCompliance({ regions }: { regions: IndustryExtras['compliance'] }) {
   return (
-    <ul className="ind-compliance">
+    <ul className="work-regions">
       {regions.map(r => (
-        <li key={r.region} className="reveal">
+        <li key={r.region} className="work-region reveal">
           <h3>{r.region}</h3>
           <ul>{r.rules.map(rule => <li key={rule}><Check aria-hidden="true" />{rule}</li>)}</ul>
         </li>

@@ -116,7 +116,6 @@ export function TechStack({ groups }: { groups: [string, string[]][] }) {
         <section key={group} className="stack-row" aria-label={group}>
           <h3>
             <span className="stack-row-name">{group}</span>
-            <span className="stack-row-count">{items.length}</span>
           </h3>
           <motion.ul initial="hidden" whileInView="show" viewport={{ once: true, margin: '0px 0px -12% 0px' }} transition={{ staggerChildren: reduce ? 0 : 0.035 }}>
             {items.map(it => <motion.li key={it} variants={chip}>{it}</motion.li>)}
