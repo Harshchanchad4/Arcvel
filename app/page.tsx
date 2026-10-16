@@ -1,8 +1,5 @@
 import Link from 'next/link'
 import { SiteShell } from '@/components/site'
-import { ContactForm } from '@/components/contact-form'
-import { Mail } from 'lucide-react'
-import { Faq } from '@/components/faq'
 import { HomeCapabilities, type HomeCapability } from '@/components/home-capabilities'
 import { HomeIndustries } from '@/components/home-industries'
 import { HomeFlow } from '@/components/home-flow'
@@ -10,7 +7,6 @@ import { HeroVideo } from '@/components/hero-video'
 import type { Differentiator } from '@/components/home-differentiators'
 import { HomeWork } from '@/components/home-work'
 import { projects } from '@/lib/work'
-import { serviceFaqs } from '@/lib/site-data'
 
 // What we build, starting with the storefront, each tied back to what it means for a D2C brand.
 const capabilities: HomeCapability[] = [
@@ -35,9 +31,6 @@ const differentiators: Differentiator[] = [
   { icon: 'team', title: 'One team, end to end', copy: 'Store, backend, apps, AI, and infrastructure.' },
   { icon: 'ai', title: 'AI in how we build', copy: 'Routine work moves faster; seniors take the hard parts.' },
 ]
-
-// The questions buyers ask first; full list lives on /services.
-const faqs = [2, 3, 4, 1].map(i => serviceFaqs[i])
 
 const enter = (i: number) => ({ '--i': i } as React.CSSProperties)
 
@@ -97,31 +90,6 @@ export default function Home() {
           <HomeFlow promises={differentiators} />
         </section>
 
-        <section className="hw-section shell hw-faq">
-          <div className="hw-faq-side">
-            <h2>Questions we hear first</h2>
-            <p>Something else on your mind? Email <a href="mailto:business@arcvel.tech">business@arcvel.tech</a> or read <Link href="/services">more answers</Link>.</p>
-          </div>
-          <Faq items={faqs} />
-        </section>
-
-        <section className="home-brief" id="contact" aria-labelledby="home-brief-title">
-          <div className="shell home-brief-grid">
-            <div className="home-brief-intro">
-              <p className="home-brief-eyebrow">Start a conversation</p>
-              <h2 id="home-brief-title">Tell us what you&apos;re building.</h2>
-              <p>A few lines is enough. You&apos;ll hear back from an engineer, not a salesperson.</p>
-              <ul className="home-brief-promises">
-                <li>A reply within one business day</li>
-                <li>An honest answer on whether we&apos;re the right fit</li>
-                <li>A written plan before you commit to anything</li>
-              </ul>
-              <a href="mailto:business@arcvel.tech" className="home-brief-mail"><Mail aria-hidden="true" />business@arcvel.tech</a>
-              <Link href="/contact" className="home-brief-full">Prefer the detailed brief? Use the full form</Link>
-            </div>
-            <div className="home-brief-card"><ContactForm compact /></div>
-          </div>
-        </section>
       </main>
     </SiteShell>
   )
