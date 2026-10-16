@@ -13,54 +13,37 @@ export const serviceLinks = [
 // Deep dives on /services for the services without their own solution page.
 // `when` is the situation a buyer recognises; `d2c` is how it applies to D2C and
 // e-commerce brands, our main focus; `alsoFor` names the other industries it serves.
-export type ServiceDetail = { id: string; title: string; when: string; copy: string; points: string[]; d2c: string; alsoFor: { label: string; href: string }[]; outcome: string }
-const ind = {
-  fintech: { label: 'Fintech', href: '/industries/fintech' },
-  health: { label: 'Healthcare', href: '/industries/healthcare' },
-  saas: { label: 'SaaS & startups', href: '/industries/saas-startups' },
-  logistics: { label: 'Logistics', href: '/industries/logistics' },
-  services: { label: 'Professional services', href: '/industries/professional-services' },
-}
+export type ServiceDetail = { id: string; title: string; when: string; copy: string; points: string[] }
+
+// /services "Beyond the first build": what each service is for, in a line or two.
 export const serviceDetails: ServiceDetail[] = [
   {
     id: 'maintenance-scaling',
     title: 'Maintenance & Scaling',
     when: 'Your product is live, growing, and needs someone watching it every day.',
-    copy: 'We keep important systems healthy, secure, and fast as traffic grows, including launches into new countries and time zones. Monitoring and support cover the hours your users are active, wherever they are.',
+    copy: 'We keep important systems healthy, secure, and fast as traffic grows, with support across your users’ time zones.',
     points: ['Proactive monitoring and support', 'Performance and scalability tuning', 'Security patching and upgrades', 'Ongoing feature development'],
-    d2c: 'Shopify and headless stores kept fast through drops, Black Friday, and peak sales, with apps, checkout, and integrations watched so revenue never stalls.',
-    alsoFor: [ind.saas, ind.fintech, ind.logistics],
-    outcome: 'Fewer incidents, and headroom for growth.',
   },
   {
     id: 'technology-modernization',
     title: 'Technology Modernization',
     when: 'An aging system slows every release, and a full rewrite feels too risky.',
-    copy: 'We assess what you have, map a step-by-step path forward, and migrate in small releases while the business keeps running. That includes moving to cloud regions in the US, UK, or EU when data has to stay where your customers are.',
+    copy: 'We map a step-by-step path forward and migrate in small releases while the business keeps running.',
     points: ['Legacy assessment and roadmap', 'Incremental refactoring and rewrites', 'Cloud and framework migration', 'Lower technical debt and risk'],
-    d2c: 'Replatforming from Magento, WooCommerce, or a custom cart to Shopify, Shopify Plus, or headless commerce, with SEO, orders, and customer data carried over.',
-    alsoFor: [ind.fintech, ind.health, ind.services],
-    outcome: 'A modern stack, with no big-bang cutover.',
   },
   {
     id: 'product-development',
     title: 'Product Development',
     when: 'You have a product idea or an early MVP and need it in front of real users fast.',
-    copy: 'One senior team takes you from discovery to a production release, then improves the product from real usage. We work with founders and product teams across North America, the UK, Europe, and beyond, on your working hours.',
+    copy: 'One senior team takes you from discovery to a production release, then improves the product from real usage.',
     points: ['Discovery and product direction', 'Rapid prototyping and MVPs', 'Iterative delivery to production', 'Analytics-informed iteration'],
-    d2c: 'Custom Shopify apps, subscription and loyalty features, product configurators, and mobile shopping apps that give your brand something competitors cannot copy.',
-    alsoFor: [ind.saas, ind.health, ind.services],
-    outcome: 'A shipped product, not a slide deck.',
   },
   {
     id: 'data-engineering',
     title: 'Data Engineering & Analytics',
     when: 'Your numbers live in five tools and nobody agrees on which one is right.',
-    copy: 'We build the pipelines, warehouse, and dashboards that give your team one trusted view of the business. Personal data is handled in line with GDPR, UK GDPR, and CCPA, so the same setup works for customers in Europe, the UK, and the US.',
+    copy: 'We build the pipelines, warehouse, and dashboards that give your team one trusted view of the business.',
     points: ['Ingestion and ETL/ELT pipelines', 'Warehouses and lakehouse modeling', 'Dashboards and self-serve analytics', 'Data quality, lineage, and governance'],
-    d2c: 'Shopify, ads, email, and marketplace data in one place, so you can see CAC, LTV, repeat rate, and contribution margin by channel and by country.',
-    alsoFor: [ind.fintech, ind.logistics, ind.saas],
-    outcome: 'Reports people trust, refreshed on schedule.',
   },
 ]
 
