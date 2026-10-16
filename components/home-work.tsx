@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { techIcons } from '@/lib/tech-icons'
 import type { Project } from '@/lib/work'
 
 // Turns "A · B · C" from the work data into "A, B and C".
@@ -50,11 +51,26 @@ export function HomeWork({ projects }: { projects: Project[] }) {
         {projects.map(p => (
           <li key={p.title}>
             <Link href="/work" className="hwk-card">
-              <p className="hw-meta"><span>{p.category}</span>{list(p.sector)}</p>
-              <h3>{p.title}</h3>
-              <p className="hwk-problem">{p.problem}</p>
-              <p className="hwk-result">{p.result}</p>
-              <p className="hw-tech">Built with {list(p.technology)}.</p>
+              <ul className="hwk-stack" aria-label="Built with">
+                {p.technology.split(' · ').map(t => (
+                  <li key={t}>
+                    {techIcons[t] && <svg viewBox="0 0 24 24" aria-hidden="true"><path d={techIcons[t]} /></svg>}
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <div className="hwk-ident">
+                <p className="hwk-cat"><b>{p.category}</b>{list(p.sector)}</p>
+                <h3>{p.title}</h3>
+              </div>
+              <div className="hwk-row">
+                <p className="hwk-label">Problem</p>
+                <p>{p.problem}</p>
+              </div>
+              <div className="hwk-row hwk-win">
+                <p className="hwk-label">Result</p>
+                <p>{p.result}</p>
+              </div>
             </Link>
           </li>
         ))}
