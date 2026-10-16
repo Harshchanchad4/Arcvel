@@ -248,7 +248,7 @@ export function ServicesHero() {
     <section className="svc-hero svc-hero-single shell">
       <div className="svc-hero-copy">
         <h1 className="enter" style={enter(1)}>Software and AI engineering, from first build to long-term support.</h1>
-        <p className="page-lede enter" style={enter(2)}>We build web platforms, AI agents, mobile apps, and the cloud they run on. One senior team owns the work from the first plan to production.</p>
+        <p className="page-lede enter" style={enter(2)}>We build web platforms, AI agents, mobile apps, and the cloud they run on for companies in the US, UK, Europe, and worldwide. One senior team owns the work from the first plan to production.</p>
         <div className="svc-hero-cta enter" style={enter(3)}>
           <Link href="/contact" className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Start a project</Link>
           <Link href="#capabilities" className="button-secondary inline-flex min-h-12 items-center rounded-sm px-5 py-3">See what we build</Link>

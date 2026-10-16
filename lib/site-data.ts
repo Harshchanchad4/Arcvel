@@ -4,20 +4,82 @@ export const serviceLinks = [
   {title:'Web & Software Engineering',href:'/solutions/software-engineering',copy:'Modern applications and APIs with an architecture that stays maintainable as you scale.',points:['Product web apps, portals, and dashboards','Well-documented, versioned APIs','Scalable, testable system architecture','Performance, accessibility, and QA baked in']},
   {title:'Mobile Engineering',href:'/solutions/mobile',copy:'Reliable mobile products built with the right technology for your users and roadmap.',points:['Cross-platform React Native and Flutter','Native iOS and Android where it counts','Offline-first behavior and real-time sync','App Store and Play Store delivery']},
   {title:'Backend & API Engineering',copy:'Durable services and clean data models that hold up under real-world load and change.',points:['Robust services and clean data models','Third-party and internal integrations','Event-driven and async processing','Auth, rate limiting, and observability']},
-  {title:'Data Engineering & Analytics',copy:'Pipelines, warehouses, and analytics that turn scattered data into decisions people trust.',points:['Ingestion and ETL/ELT pipelines','Warehouses and lakehouse modeling','Dashboards and self-serve analytics','Data quality, lineage, and governance']},
   {title:'Cloud & DevOps',href:'/solutions/cloud-devops',copy:'Deployment automation and infrastructure that make shipping safe, repeatable, and fast.',points:['CI/CD and infrastructure as code','Containers and orchestration','Monitoring, logging, and alerting','Security hardening and cost control']},
-  {title:'Product Development',copy:'From early product direction to production-ready software, with iteration guided by real usage.',points:['Discovery and product direction','Rapid prototyping and MVPs','Iterative delivery to production','Analytics-informed iteration']},
-  {title:'Technology Modernization',copy:'Reduce technical drag and create a clear, low-risk path off aging systems.',points:['Legacy assessment and roadmap','Incremental refactoring and rewrites','Cloud and framework migration','Lower technical debt and risk']},
   {title:'Maintenance & Scaling',copy:'Keep important systems healthy, secure, and ready to grow long after launch.',points:['Proactive monitoring and support','Performance and scalability tuning','Security patching and upgrades','Ongoing feature development']},
+  {title:'Technology Modernization',copy:'Reduce technical drag and create a clear, low-risk path off aging systems.',points:['Legacy assessment and roadmap','Incremental refactoring and rewrites','Cloud and framework migration','Lower technical debt and risk']},
+  {title:'Product Development',copy:'From early product direction to production-ready software, with iteration guided by real usage.',points:['Discovery and product direction','Rapid prototyping and MVPs','Iterative delivery to production','Analytics-informed iteration']},
+  {title:'Data Engineering & Analytics',copy:'Pipelines, warehouses, and analytics that turn scattered data into decisions people trust.',points:['Ingestion and ETL/ELT pipelines','Warehouses and lakehouse modeling','Dashboards and self-serve analytics','Data quality, lineage, and governance']},
 ]
+// Deep dives on /services for the services without their own solution page.
+// `when` is the situation a buyer recognises; `d2c` is how it applies to D2C and
+// e-commerce brands, our main focus; `alsoFor` names the other industries it serves.
+export type ServiceDetail = { id: string; title: string; when: string; copy: string; points: string[]; d2c: string; alsoFor: { label: string; href: string }[]; outcome: string }
+const ind = {
+  fintech: { label: 'Fintech', href: '/industries/fintech' },
+  health: { label: 'Healthcare', href: '/industries/healthcare' },
+  saas: { label: 'SaaS & startups', href: '/industries/saas-startups' },
+  logistics: { label: 'Logistics', href: '/industries/logistics' },
+  services: { label: 'Professional services', href: '/industries/professional-services' },
+}
+export const serviceDetails: ServiceDetail[] = [
+  {
+    id: 'maintenance-scaling',
+    title: 'Maintenance & Scaling',
+    when: 'Your product is live, growing, and needs someone watching it every day.',
+    copy: 'We keep important systems healthy, secure, and fast as traffic grows, including launches into new countries and time zones. Monitoring and support cover the hours your users are active, wherever they are.',
+    points: ['Proactive monitoring and support', 'Performance and scalability tuning', 'Security patching and upgrades', 'Ongoing feature development'],
+    d2c: 'Shopify and headless stores kept fast through drops, Black Friday, and peak sales, with apps, checkout, and integrations watched so revenue never stalls.',
+    alsoFor: [ind.saas, ind.fintech, ind.logistics],
+    outcome: 'Fewer incidents, and headroom for growth.',
+  },
+  {
+    id: 'technology-modernization',
+    title: 'Technology Modernization',
+    when: 'An aging system slows every release, and a full rewrite feels too risky.',
+    copy: 'We assess what you have, map a step-by-step path forward, and migrate in small releases while the business keeps running. That includes moving to cloud regions in the US, UK, or EU when data has to stay where your customers are.',
+    points: ['Legacy assessment and roadmap', 'Incremental refactoring and rewrites', 'Cloud and framework migration', 'Lower technical debt and risk'],
+    d2c: 'Replatforming from Magento, WooCommerce, or a custom cart to Shopify, Shopify Plus, or headless commerce, with SEO, orders, and customer data carried over.',
+    alsoFor: [ind.fintech, ind.health, ind.services],
+    outcome: 'A modern stack, with no big-bang cutover.',
+  },
+  {
+    id: 'product-development',
+    title: 'Product Development',
+    when: 'You have a product idea or an early MVP and need it in front of real users fast.',
+    copy: 'One senior team takes you from discovery to a production release, then improves the product from real usage. We work with founders and product teams across North America, the UK, Europe, and beyond, on your working hours.',
+    points: ['Discovery and product direction', 'Rapid prototyping and MVPs', 'Iterative delivery to production', 'Analytics-informed iteration'],
+    d2c: 'Custom Shopify apps, subscription and loyalty features, product configurators, and mobile shopping apps that give your brand something competitors cannot copy.',
+    alsoFor: [ind.saas, ind.health, ind.services],
+    outcome: 'A shipped product, not a slide deck.',
+  },
+  {
+    id: 'data-engineering',
+    title: 'Data Engineering & Analytics',
+    when: 'Your numbers live in five tools and nobody agrees on which one is right.',
+    copy: 'We build the pipelines, warehouse, and dashboards that give your team one trusted view of the business. Personal data is handled in line with GDPR, UK GDPR, and CCPA, so the same setup works for customers in Europe, the UK, and the US.',
+    points: ['Ingestion and ETL/ELT pipelines', 'Warehouses and lakehouse modeling', 'Dashboards and self-serve analytics', 'Data quality, lineage, and governance'],
+    d2c: 'Shopify, ads, email, and marketplace data in one place, so you can see CAC, LTV, repeat rate, and contribution margin by channel and by country.',
+    alsoFor: [ind.fintech, ind.logistics, ind.saas],
+    outcome: 'Reports people trust, refreshed on schedule.',
+  },
+]
+
+// Countries we deliver to, listed in the Service schema on /services.
+export const servedCountries = ['United States', 'Canada', 'United Kingdom', 'Ireland', 'Germany', 'France', 'Netherlands', 'Spain', 'Sweden', 'United Arab Emirates', 'Saudi Arabia', 'Australia', 'New Zealand', 'India', 'Singapore']
+
 export const processSteps = [['01','Understand','We start with the business problem.'],['02','Architect','We define the right technical direction.'],['03','Build','We work in focused, visible iterations.'],['04','Ship','We test, deploy, document, and hand over properly.'],['05','Improve','We optimize based on real-world feedback.']]
-export const techGroups: [string, string[]][] = [
-  ['Languages', ['TypeScript', 'JavaScript', 'Python', 'Go', 'Rust', 'Java', 'Kotlin', 'Swift', 'C#', 'PHP']],
-  ['Frontend & Mobile', ['React', 'Next.js', 'Vue', 'Svelte', 'React Native', 'Flutter', 'SwiftUI', 'Tailwind CSS']],
-  ['Backend & APIs', ['Node.js', 'NestJS', 'Django', 'FastAPI', 'Spring Boot', '.NET', 'Rails', 'GraphQL', 'gRPC']],
-  ['AI & Machine Learning', ['OpenAI', 'Anthropic', 'LangChain', 'LlamaIndex', 'Hugging Face', 'PyTorch', 'MCP', 'Vector DBs', 'RAG']],
-  ['Data & Analytics', ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Kafka', 'Snowflake', 'Elasticsearch', 'Airflow']],
-  ['Cloud & DevOps', ['AWS', 'GCP', 'Azure', 'Docker', 'Kubernetes', 'Terraform', 'CI/CD', 'Vercel']],
+// Technology stack on /services, grouped the way buyers scan for it. `icon` is a
+// logo file in /public/tech (Simple Icons, CC0; AWS, Azure, C# from Devicon, MIT);
+// items without one show a lettered badge.
+export type TechItem = { name: string; icon?: string }
+export const techStack: { group: string; items: TechItem[] }[] = [
+  { group: 'Front-End', items: [{ name: 'TypeScript', icon: 'typescript' }, { name: 'JavaScript', icon: 'javascript' }, { name: 'React', icon: 'react' }, { name: 'Next.js', icon: 'nextdotjs' }, { name: 'Vue.js', icon: 'vuedotjs' }, { name: 'Svelte', icon: 'svelte' }, { name: 'Tailwind CSS', icon: 'tailwindcss' }] },
+  { group: 'Back-End', items: [{ name: 'Node.js', icon: 'nodedotjs' }, { name: 'NestJS', icon: 'nestjs' }, { name: 'Python', icon: 'python' }, { name: 'Django', icon: 'django' }, { name: 'FastAPI', icon: 'fastapi' }, { name: 'Go', icon: 'go' }, { name: 'Rust', icon: 'rust' }, { name: 'Java', icon: 'openjdk' }, { name: 'Spring Boot', icon: 'springboot' }, { name: '.NET', icon: 'dotnet' }, { name: 'C#', icon: 'csharp' }, { name: 'PHP', icon: 'php' }, { name: 'Ruby on Rails', icon: 'rubyonrails' }, { name: 'GraphQL', icon: 'graphql' }, { name: 'gRPC' }] },
+  { group: 'Mobile', items: [{ name: 'React Native', icon: 'react' }, { name: 'Flutter', icon: 'flutter' }, { name: 'Swift & SwiftUI', icon: 'swift' }, { name: 'Kotlin', icon: 'kotlin' }] },
+  { group: 'Commerce & CMS', items: [{ name: 'Shopify', icon: 'shopify' }, { name: 'Strapi', icon: 'strapi' }, { name: 'Fynd' }] },
+  { group: 'Databases & Data', items: [{ name: 'PostgreSQL', icon: 'postgresql' }, { name: 'MySQL', icon: 'mysql' }, { name: 'MongoDB', icon: 'mongodb' }, { name: 'Redis', icon: 'redis' }, { name: 'Elasticsearch', icon: 'elasticsearch' }, { name: 'Kafka', icon: 'apachekafka' }, { name: 'Snowflake', icon: 'snowflake' }, { name: 'Airflow', icon: 'apacheairflow' }] },
+  { group: 'Cloud & DevOps', items: [{ name: 'AWS', icon: 'aws' }, { name: 'Google Cloud', icon: 'googlecloud' }, { name: 'Microsoft Azure', icon: 'azure' }, { name: 'Docker', icon: 'docker' }, { name: 'Kubernetes', icon: 'kubernetes' }, { name: 'Terraform', icon: 'terraform' }, { name: 'Vercel', icon: 'vercel' }, { name: 'CI/CD' }] },
+  { group: 'AI & Machine Learning', items: [{ name: 'OpenAI' }, { name: 'Anthropic', icon: 'anthropic' }, { name: 'LangChain', icon: 'langchain' }, { name: 'LlamaIndex' }, { name: 'Hugging Face', icon: 'huggingface' }, { name: 'PyTorch', icon: 'pytorch' }, { name: 'MCP', icon: 'modelcontextprotocol' }, { name: 'Vector databases' }, { name: 'RAG' }] },
 ]
 
 export type Pillar = { tab: string; eyebrow: string; title: string; copy: string; points: string[]; href: string }
@@ -185,6 +247,9 @@ export const serviceFaqs: [string, string][] = [
   ['How does an engagement with your team start?', 'With a short technical conversation to understand the problem, followed by a scoped proposal covering architecture, timeline, and cost before any work begins.'],
   ['Do you work with fixed-scope projects or long-term teams?', 'Both. We support fixed-scope projects, dedicated engineering teams, staff augmentation, and long-term partnerships depending on what your product needs.'],
   ['Can you modernize or maintain an existing system instead of building from scratch?', 'Yes. Technology modernization, maintenance, and scaling existing systems are core parts of our software engineering services.'],
+  ['Do you work with clients in the US, UK, and Europe?', 'Yes. We build software for companies in the United States, Canada, the United Kingdom, the European Union, the Middle East, Australia, and Asia. Engagements run remotely, with a set daily overlap with your working hours.'],
+  ['How do you handle time zone differences?', 'We agree a daily overlap window for calls and reviews, and keep everything else in writing: tickets, pull requests, and short progress notes. Work keeps moving outside your hours, and nothing waits on a meeting.'],
+  ['Do your builds meet GDPR, UK GDPR, and CCPA requirements?', 'We design data flows with GDPR, UK GDPR, and CCPA in mind from day one: data minimisation, consent, access controls, and cloud regions in the US, UK, or EU where your data needs to stay. Your legal team signs off on the final policies.'],
 ]
 
 /* ── D2C brands (primary focus) ────────────────────────────────────────── */
@@ -234,14 +299,15 @@ export const d2cPillars: Pillar[] = [
 
 // The commerce platforms we specialise in — shown on the home page and /d2c.
 export const d2cPlatforms = [
-  { label: 'SHOPIFY & SHOPIFY PLUS', title: 'Shopify', copy: 'Custom themes and sections, Shopify apps, checkout extensions, Shopify Functions, and Plus migrations, built to load fast and convert.', href: '/d2c#platforms', cta: 'Shopify expertise' },
-  { label: 'FYND PLATFORM', title: 'Fynd', copy: 'FDK React themes, Fynd extensions, Storefront GraphQL, and omnichannel setups that connect your store, marketplaces, and stores in one system.', href: '/d2c#platforms', cta: 'Fynd expertise' },
-  { label: 'CUSTOM & HEADLESS', title: 'Custom commerce', copy: 'Headless storefronts on Next.js or Hydrogen, custom checkout and OMS, and integrations built when an off-the-shelf theme can no longer keep up.', href: '/d2c#platforms', cta: 'Custom builds' },
+  { label: 'SHOPIFY & SHOPIFY PLUS', title: 'Shopify', id: 'shopify', copy: 'Custom themes and sections, Shopify apps, checkout extensions, Shopify Functions, and Plus migrations, built to load fast and convert.', href: '/d2c#shopify', cta: 'Shopify expertise', points: ['Custom themes & sections', 'Shopify apps', 'Checkout extensions', 'Shopify Functions', 'Shopify Plus migrations'] },
+  { label: 'STRAPI HEADLESS CMS', title: 'Strapi', id: 'strapi', copy: 'Content models, editorial workflows, and APIs on Strapi, paired with Shopify or a custom backend so marketing can publish without a developer.', href: '/d2c#strapi', cta: 'Strapi expertise', points: ['Content modeling', 'Editorial workflows', 'Shopify + Strapi storefronts', 'Custom plugins & APIs'] },
+  { label: 'FYND PLATFORM', title: 'Fynd', id: 'fynd', copy: 'FDK React themes, Fynd extensions, Storefront GraphQL, and omnichannel setups that connect your store, marketplaces, and stores in one system.', href: '/d2c#fynd', cta: 'Fynd expertise', points: ['FDK React themes', 'Fynd extensions', 'Storefront GraphQL', 'Omnichannel setups'] },
+  { label: 'CUSTOM & HEADLESS', title: 'Custom commerce', id: 'custom-commerce', copy: 'Headless storefronts on Next.js or Hydrogen, custom checkout and OMS, and integrations built when an off-the-shelf theme can no longer keep up.', href: '/d2c#custom-commerce', cta: 'Custom builds', points: ['Headless on Next.js', 'Shopify Hydrogen', 'Custom checkout & OMS', 'Commerce integrations'] },
 ]
 
 // D2C vocabulary, grouped — proof we speak the language, not just the stack.
 export const d2cFluency: [string, string[]][] = [
-  ['Platforms', ['Shopify', 'Shopify Plus', 'Fynd Platform', 'FDK themes & extensions', 'Hydrogen', 'Next.js headless']],
+  ['Platforms', ['Shopify', 'Shopify Plus', 'Strapi', 'Fynd Platform', 'FDK themes & extensions', 'Hydrogen', 'Next.js headless']],
   ['Metrics we move', ['Conversion rate', 'AOV', 'CAC', 'LTV', 'Repeat rate', 'RTO %', 'Core Web Vitals']],
   ['Storefront & checkout', ['PDP & PLP', 'Cart & checkout', 'COD → prepaid', 'Bundles & upsells', 'Search & filters', 'One-click checkout']],
   ['Retention', ['Subscriptions', 'Loyalty & rewards', 'Reviews & UGC', 'Email, SMS & WhatsApp', 'Segmentation', 'Win-back flows']],
@@ -258,10 +324,11 @@ export const d2cProblems: [string, string][] = [
 ]
 
 export const d2cFaqs: [string, string][] = [
-  ['Which commerce platforms do you work with?', 'Shopify and Shopify Plus, Fynd, and fully custom or headless builds on Next.js or Hydrogen. We recommend the platform that fits your catalogue, channels, and growth stage—and go custom only when the business case is clear.'],
+  ['Which commerce platforms do you work with?', 'Shopify and Shopify Plus, Strapi as a headless CMS, Fynd, and fully custom or headless builds on Next.js or Hydrogen. We recommend the platform that fits your catalogue, channels, and growth stage—and go custom only when the business case is clear.'],
   ['Do you build on Fynd?', 'Yes. We build FDK React themes, Fynd extensions, and Storefront GraphQL integrations, and set up Fynd for omnichannel brands selling across their own store, marketplaces, and physical stores.'],
   ['We already have a store. Can you improve it rather than rebuild?', 'Yes, and that is usually where we start: a performance and conversion audit, then a prioritised list of fixes ranked by expected revenue impact. Rebuilds are a last resort, not a default.'],
   ['Can you help with retention, not just the website?', 'Yes. We build and integrate subscriptions, loyalty, reviews, and email/SMS/WhatsApp automation, and connect them to clean customer data so lifecycle campaigns actually target the right people.'],
+  ['Can you help us sell internationally, in the US, UK, and Europe?', 'Yes. We set up multi-currency pricing, local languages, duties and taxes, regional shipping, and local payment methods with Shopify Markets or a headless build, for D2C brands selling in the US, UK, EU, India, the Middle East, and Australia.'],
   ['Will our store survive a big sale or product drop?', 'That is a core design goal. We load-test before major campaigns, tune caching and checkout, and make sure inventory and order systems stay correct under peak traffic.'],
 ]
 
@@ -281,6 +348,109 @@ export const recruitmentRoles: [string, string[]][] = [
   ['Product & Design', ['Product Managers', 'Product Designers', 'UX Researchers', 'Delivery Leads', 'Scrum Masters', 'BAs']],
   ['Engineering Leadership', ['CTO & VP Engineering', 'Engineering Managers', 'Directors', 'Heads of Product', 'Architects', 'Fractional CTOs']],
   ['QA & Support', ['QA Automation', 'SDET', 'Manual QA', 'Release Engineers', 'Support Engineers', 'DevRel']],
+]
+
+// Open positions on /recruitment#roles: early-career roles (0–3 years; at least
+// 1 year for full-stack, AI, data, and DevOps),
+// each with responsibilities, technical and soft skills, and the experience we look for.
+export type Position = { team: string; title: string; experience: string; summary: string; responsibilities: string[]; technical: string[]; soft: string[]; experienceNote: string }
+export const recruitmentPositions: Position[] = [
+  {
+    team: 'Software Engineering', title: 'Shopify Developer', experience: '0–2 years',
+    summary: 'Build and improve Shopify storefronts for D2C brands in India, the US, the UK, and Europe.',
+    responsibilities: ['Build custom themes, sections, and blocks in Liquid', 'Turn Figma designs into fast, responsive store pages', 'Set up and customise Shopify apps, metafields, and checkout extensions', 'Fix page speed and Core Web Vitals issues'],
+    technical: ['Shopify Liquid', 'HTML & CSS', 'JavaScript', 'Shopify CLI', 'Git', 'Theme App Extensions'],
+    soft: ['Eye for design detail', 'Clear written updates', 'Owns tasks end to end'],
+    experienceNote: 'Freshers welcome with a live Shopify store or theme in your portfolio. Up to 2 years of e-commerce work is a plus.',
+  },
+  {
+    team: 'Software Engineering', title: 'Frontend Developer', experience: '0–2 years',
+    summary: 'Build web interfaces in React and Next.js for storefronts, dashboards, and SaaS products.',
+    responsibilities: ['Build reusable React components from designs', 'Connect pages to APIs and handle loading and error states', 'Keep pages fast, accessible, and responsive', 'Write tests for important user flows'],
+    technical: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'REST & GraphQL', 'Git'],
+    soft: ['Attention to detail', 'Asks good questions', 'Takes feedback well'],
+    experienceNote: 'Freshers with strong projects are welcome. Internship or up to 2 years of React work helps.',
+  },
+  {
+    team: 'Software Engineering', title: 'Backend Developer', experience: '0–3 years',
+    summary: 'Design and build the APIs, services, and integrations behind our clients’ products.',
+    responsibilities: ['Build and document REST and GraphQL APIs', 'Design database tables and write efficient queries', 'Integrate payment, shipping, and third-party APIs', 'Add logging, tests, and error handling to services'],
+    technical: ['Node.js or Python', 'PostgreSQL', 'Redis', 'REST APIs', 'Docker', 'Git'],
+    soft: ['Structured problem solving', 'Clear documentation', 'Reliable with deadlines'],
+    experienceNote: '0–3 years building backend services. Freshers with solid backend projects can apply.',
+  },
+  {
+    team: 'Software Engineering', title: 'Full-Stack Developer', experience: '1–3 years',
+    summary: 'Ship complete features across the frontend, backend, and database.',
+    responsibilities: ['Build features end to end, from UI to database', 'Work directly with clients to clarify requirements', 'Review code and keep the codebase clean', 'Deploy and monitor releases'],
+    technical: ['React & Next.js', 'Node.js', 'TypeScript', 'PostgreSQL or MongoDB', 'AWS or Vercel', 'CI/CD basics'],
+    soft: ['Ownership', 'Communicates with clients', 'Comfortable with change'],
+    experienceNote: 'At least 1 year of full-stack work, up to 3 years, with features you can walk us through.',
+  },
+  {
+    team: 'Software Engineering', title: 'Mobile App Developer', experience: '0–2 years',
+    summary: 'Build iOS and Android apps for shopping, loyalty, and operations.',
+    responsibilities: ['Build screens and flows in React Native or Flutter', 'Connect apps to APIs, sign-in, and payments', 'Test on real devices and fix crashes', 'Help with App Store and Google Play releases'],
+    technical: ['React Native or Flutter', 'TypeScript or Dart', 'REST APIs', 'Push notifications', 'Git'],
+    soft: ['User empathy', 'Patience with debugging', 'Clear communication'],
+    experienceNote: 'Freshers with a published or demo app are welcome. Up to 2 years of mobile work helps.',
+  },
+  {
+    team: 'AI, Data & ML', title: 'AI / ML Engineer', experience: '1–2 years',
+    summary: 'Build AI agents, RAG pipelines, and LLM features that run in production.',
+    responsibilities: ['Build LLM features with prompts, tools, and retrieval', 'Prepare and clean data for models', 'Write evaluations to measure quality', 'Work with engineers to ship AI features safely'],
+    technical: ['Python', 'OpenAI & Anthropic APIs', 'LangChain or LlamaIndex', 'Vector databases', 'FastAPI', 'SQL'],
+    soft: ['Curiosity', 'Careful testing', 'Explains results simply'],
+    experienceNote: 'At least 1 year of ML or LLM work, up to 2 years. Production AI features are a strong plus.',
+  },
+  {
+    team: 'AI, Data & ML', title: 'Data Engineer', experience: '1–3 years',
+    summary: 'Build the pipelines and warehouses that give D2C brands and product teams reliable numbers.',
+    responsibilities: ['Build ETL/ELT pipelines from Shopify, ads, and app data', 'Model data in the warehouse', 'Monitor data quality and fix broken pipelines', 'Support analysts with clean datasets'],
+    technical: ['SQL', 'Python', 'dbt', 'Airflow', 'Snowflake or BigQuery', 'Git'],
+    soft: ['Precision', 'Documents as they go', 'Works well across teams'],
+    experienceNote: 'At least 1 year in data engineering or analytics engineering, up to 3 years. Strong SQL is a must.',
+  },
+  {
+    team: 'AI, Data & ML', title: 'Data Analyst', experience: '1–2 years',
+    summary: 'Turn store, marketing, and product data into insights clients act on.',
+    responsibilities: ['Build dashboards for sales, CAC, LTV, and retention', 'Answer business questions with SQL', 'Find trends and explain them in plain words', 'Check data for errors before it is shared'],
+    technical: ['SQL', 'Excel or Google Sheets', 'Looker Studio or Metabase', 'GA4', 'Python basics'],
+    soft: ['Storytelling with data', 'Business sense', 'Attention to detail'],
+    experienceNote: 'At least 1 year in an analytics role, up to 2 years. E-commerce or marketing data experience is a plus.',
+  },
+  {
+    team: 'Cloud & DevOps', title: 'DevOps Engineer', experience: '1–3 years',
+    summary: 'Set up the cloud, pipelines, and monitoring that keep releases safe.',
+    responsibilities: ['Build and maintain CI/CD pipelines', 'Manage cloud infrastructure with Terraform', 'Set up monitoring, logging, and alerts', 'Help teams fix production issues'],
+    technical: ['AWS', 'Docker', 'Linux', 'GitHub Actions', 'Terraform', 'Kubernetes basics'],
+    soft: ['Calm under pressure', 'Thinks about security', 'Writes clear runbooks'],
+    experienceNote: 'At least 1 year in DevOps, cloud, or system administration, up to 3 years. Cloud certifications are a plus.',
+  },
+  {
+    team: 'Product & Design', title: 'UI/UX Designer', experience: '0–2 years',
+    summary: 'Design storefronts, apps, and dashboards that are easy to use and good to look at.',
+    responsibilities: ['Design wireframes, flows, and high-fidelity screens', 'Build and maintain design systems in Figma', 'Run quick usability checks', 'Hand off clear specs to developers'],
+    technical: ['Figma', 'Design systems', 'Prototyping', 'Responsive design', 'Accessibility basics'],
+    soft: ['User empathy', 'Open to critique', 'Presents ideas clearly'],
+    experienceNote: 'A portfolio matters more than years. Freshers to 2 years of product or e-commerce design.',
+  },
+  {
+    team: 'Product & Design', title: 'Business Analyst', experience: '0–2 years',
+    summary: 'Translate client goals into clear requirements the engineering team can build.',
+    responsibilities: ['Run requirement calls with clients', 'Write user stories and acceptance criteria', 'Track scope, timelines, and changes', 'Test features against requirements'],
+    technical: ['Jira or Linear', 'Notion or Confluence', 'Flowcharts', 'SQL basics', 'Excel'],
+    soft: ['Listening', 'Structured writing', 'Stakeholder management'],
+    experienceNote: 'Freshers with a technical degree are welcome. Up to 2 years in BA, product, or project roles helps.',
+  },
+  {
+    team: 'QA & Testing', title: 'QA Automation Engineer', experience: '0–3 years',
+    summary: 'Catch bugs before customers do, with automated and manual testing.',
+    responsibilities: ['Write test cases for new features', 'Build automated UI and API tests', 'Run tests in CI and report results', 'Reproduce and document bugs clearly'],
+    technical: ['Playwright or Cypress', 'JavaScript or Python', 'Postman', 'SQL basics', 'Git'],
+    soft: ['Curiosity', 'Thoroughness', 'Clear bug reports'],
+    experienceNote: '0–3 years in QA. Freshers with automation projects are welcome.',
+  },
 ]
 
 /* ── Careers ────────────────────────────────────────────────────────────── */

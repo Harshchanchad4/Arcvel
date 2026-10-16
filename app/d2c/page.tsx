@@ -2,12 +2,12 @@ import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
 import { SolutionStack, SplitHero, TechStack } from '@/components/motion-sections'
 import { Faq } from '@/components/faq'
 import { industryImages } from '@/lib/images'
-import { pageMetadata } from '@/lib/metadata'
-import { d2cFaqs, d2cFluency, d2cPillars, d2cPlatforms, d2cProblems } from '@/lib/site-data'
+import { breadcrumbJsonLd, pageMetadata } from '@/lib/metadata'
+import { d2cFaqs, d2cFluency, d2cPillars, d2cPlatforms, d2cProblems, servedCountries } from '@/lib/site-data'
 
 export const metadata = pageMetadata(
   'Shopify & D2C E-commerce Development Agency',
-  'D2C commerce specialists: Shopify, Shopify Plus, Fynd, and headless storefronts, plus checkout optimisation, retention, subscriptions, and AI for commerce.',
+  'Shopify, Shopify Plus, Strapi, Fynd, and headless storefronts for D2C brands in the US, UK, Europe, and India, plus checkout, retention, and AI for commerce.',
   '/d2c',
 )
 
@@ -17,8 +17,8 @@ const serviceJsonLd = {
   name: 'D2C Brand Technology & Shopify Development',
   description: 'Shopify and headless storefronts, conversion optimisation, retention systems, operations integrations, and AI for direct-to-consumer brands.',
   serviceType: 'E-commerce development',
-  provider: { '@type': 'Organization', name: 'Arcvel AI Solutions', url: 'https://arcvel.tech' },
-  areaServed: 'Worldwide',
+  provider: { '@id': 'https://arcvel.tech/#organization' },
+  areaServed: servedCountries.map(name => ({ '@type': 'Country', name })),
   url: 'https://arcvel.tech/d2c',
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -40,7 +40,7 @@ export default function D2C() {
         <SplitHero
           eyebrow="D2C & E-COMMERCE"
           title="Shopify and e-commerce development for D2C brands."
-          copy="Shopify, Fynd, and custom headless commerce are our home ground. We build the storefront, checkout, retention, and AI systems behind D2C brands, so more traffic converts, more customers come back, and the store holds up on sale day."
+          copy="Shopify, Fynd, and custom headless commerce are our home ground. We build the storefront, checkout, retention, and AI systems behind D2C brands, for brands selling in the US, UK, Europe, India, and beyond, so more traffic converts, more customers come back, and the store holds up on sale day."
           primary={{ label: 'Get a free store audit', href: '/contact' }}
           secondary={{ label: 'What we build', href: '#build' }}
         />
@@ -61,10 +61,10 @@ export default function D2C() {
         </section>
 
         <section id="platforms" className="section shell">
-          <SectionHeading title="Shopify, Fynd, or custom" copy="We recommend the platform that fits your catalogue, channels, and stage, not the one we happen to prefer." />
-          <div className="home-cases">
-            {d2cPlatforms.map((p, i) => (
-              <article className="home-case reveal" key={p.title}>
+          <SectionHeading title="Shopify, Strapi, Fynd, or custom" copy="We recommend the platform that fits your catalogue, channels, and stage, not the one we happen to prefer." />
+          <div className="home-cases home-cases-4">
+            {d2cPlatforms.map(p => (
+              <article id={p.id} className="home-case reveal" key={p.title}>
                 <h3>{p.title}</h3>
                 <p className="home-case-copy">{p.copy}</p>
               </article>
@@ -92,6 +92,7 @@ export default function D2C() {
         <CTA title="Running a D2C brand?" copy="Share your store URL. We'll come back with the three changes we would make first, and what each is likely worth." />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([['D2C & E-commerce', '/d2c']])) }} />
       </main>
     </SiteShell>
   )

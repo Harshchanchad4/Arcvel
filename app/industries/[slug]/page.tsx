@@ -1,10 +1,14 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { Check } from 'lucide-react'
-import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
-import { SplitHero } from '@/components/motion-sections'
+import { CardGrid, CTA, SectionHeading, SiteShell } from '@/components/site'
+import { SplitHero, TechStack } from '@/components/motion-sections'
+import { IndustryChallenges, IndustryCommerce, IndustryCompliance, IndustrySolutions } from '@/components/industry-sections'
+import { Faq } from '@/components/faq'
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/metadata'
-import { industryData } from '@/lib/site-data'
-import { industryImages } from '@/lib/images'
+import { industryData, serviceLinks, servedCountries, solutionLinks } from '@/lib/site-data'
+import { industryExtras } from '@/lib/industries'
+import { industryImages, serviceImages } from '@/lib/images'
 
 export async function generateStaticParams() {
   return Object.keys(industryData).map(slug => ({ slug }))
@@ -12,28 +16,43 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const item = industryData[slug]
-  if (!item) return pageMetadata('Industries', 'Arcvel industry expertise and software engineering services.', '/industries/' + slug)
-  return pageMetadata(item.seoTitle, item.seoDescription, '/industries/' + slug)
+  const extra = industryExtras[slug]
+  if (!extra) return pageMetadata('Industries', 'Arcvel industry expertise and software engineering services.', '/industries/' + slug)
+  return pageMetadata(extra.seoTitle, extra.seoDescription, '/industries/' + slug)
+}
+
+// Title and copy for the related-solution cards, from the solution and service lists.
+const linkInfo = (href: string) => {
+  if (href === '/recruitment') return { title: 'Dedicated developers', copy: 'Senior engineers who join your team, on contract or long term.' }
+  const s = solutionLinks.find(l => l.href === href) ?? serviceLinks.find(l => l.href === href)
+  return { title: s?.title ?? href, copy: s?.copy ?? '' }
 }
 
 export default async function IndustryDetail({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params
-  const item = industryData[slug] || industryData.fintech
+  const { slug: requested } = await params
+  const slug = industryData[requested] ? requested : 'fintech'
+  const item = industryData[slug]
+  const extra = industryExtras[slug]
+  const photo = industryImages[`/industries/${slug}`]
   const serviceJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: item.seoTitle,
-    description: item.seoDescription,
+    name: extra.seoTitle,
+    description: extra.seoDescription,
     serviceType: item.seoTitle,
-    provider: { '@type': 'Organization', name: 'Arcvel AI Solutions', url: 'https://arcvel.tech' },
-    areaServed: 'Worldwide',
+    provider: { '@id': 'https://arcvel.tech/#organization' },
+    areaServed: servedCountries.map(name => ({ '@type': 'Country', name })),
     url: `https://arcvel.tech/industries/${slug}`,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: item.seoTitle,
-      itemListElement: item.items.map(i => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: i } })),
+      itemListElement: extra.solutions.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.copy } })),
     },
+  }
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: extra.faqs.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
   }
   return (
     <SiteShell>
@@ -43,20 +62,52 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
           title={item.title}
           copy={item.copy}
           primary={{ label: 'Discuss your project', href: '/contact' }}
-          secondary={{ label: 'What we build', href: '#build' }}
+          secondary={{ label: 'See the solutions', href: '#solutions' }}
         >
+          {photo && <figure className="sol-hero-photo"><Image src={photo.src} alt={photo.alt} fill priority sizes="(max-width: 900px) 100vw, 560px" /></figure>}
           <p className="svc-panel-label">What we build</p>
           <div className="tag-list">{item.items.map(i => <span key={i}>{i}</span>)}</div>
         </SplitHero>
+
+        <section id="challenges" className="section approach-section">
+          <div className="shell">
+            <SectionHeading title={`Problems ${extra.name} teams face`} copy="The issues we hear most, from teams in the US, UK, Europe, India, and beyond. Each solution below shows which ones it fixes." />
+            <IndustryChallenges items={extra.challenges} />
+          </div>
+        </section>
+
+        <section id="solutions" className="section shell">
+          <SectionHeading title="Solutions, and how the technology helps" copy="What we build to fix those problems, and why it works." />
+          <IndustrySolutions items={extra.solutions} />
+        </section>
+
+        <section id="integrations" className="section approach-section">
+          <div className="shell">
+            <SectionHeading title="Integrations we work with" copy="The platforms these systems usually connect to. If yours is not listed, we can usually connect it." />
+            <TechStack groups={extra.integrations} />
+          </div>
+        </section>
+
         <section id="build" className="section shell">
-          {industryImages[`/industries/${slug}`] && <PhotoBand image={industryImages[`/industries/${slug}`]} className="mb-16" />}
-          <SectionHeading title="Our approach" />
+          <SectionHeading title="How Arcvel helps" copy="One senior team that already knows the domain, from the first plan to running it in production." />
           <div className="home-services home-services-2">
             {item.sections.map(([title, copy]) => (
               <div className="home-service reveal" key={title}><h3>{title}</h3><p>{copy}</p></div>
             ))}
           </div>
         </section>
+
+        <section id="compliance" className="section approach-section">
+          <div className="shell">
+            <SectionHeading title="Built for the rules in your market" copy="The regulations and standards we design around in each region. Final sign-off stays with your compliance and legal team." />
+            <IndustryCompliance regions={extra.compliance} />
+          </div>
+        </section>
+
+        <section className="section shell">
+          <IndustryCommerce {...extra.commerce} />
+        </section>
+
         <section className="section approach-section">
           <div className="shell pillars-panel">
             <div className="pillars-panel-main">
@@ -71,8 +122,22 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
             </ul>
           </div>
         </section>
+
+        <section id="related" className="section shell">
+          <SectionHeading title="Related solutions" />
+          <div className="mt-12"><CardGrid items={extra.related.map(href => ({ ...linkInfo(href), href, cta: 'Explore', image: serviceImages[href] }))} /></div>
+        </section>
+
+        <section id="faq" className="section approach-section">
+          <div className="shell">
+            <SectionHeading title="Common questions" />
+            <Faq items={extra.faqs} />
+          </div>
+        </section>
+
         <CTA title="Building in this industry?" copy="Bring us the problem. We will bring engineering that already understands your domain." />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd([['Industries', '/industries'], [item.seoTitle, `/industries/${slug}`]])) }} />
       </main>
     </SiteShell>

@@ -1,135 +1,57 @@
 'use client'
-import { AnimatePresence, MotionConfig, motion } from 'motion/react'
+import { MotionConfig } from 'motion/react'
 
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, ChevronRight, Menu, X, Sparkles, Code2, Smartphone, Cloud, Landmark, HeartPulse, Layers, ShoppingCart, Truck, Briefcase, type LucideIcon } from 'lucide-react'
-import { solutionLinks, industryLinks } from '@/lib/site-data'
+import { useEffect } from 'react'
+import { Navbar } from '@/components/site-nav'
+import { Mail } from 'lucide-react'
 import type { SiteImage } from '@/lib/images'
-
-// Icon per dropdown destination — keyed by href so Solutions and Industries both resolve.
-const navIcons: Record<string, LucideIcon> = {
-  '/solutions/ai-automation': Sparkles,
-  '/solutions/software-engineering': Code2,
-  '/solutions/mobile': Smartphone,
-  '/solutions/cloud-devops': Cloud,
-  '/industries/fintech': Landmark,
-  '/industries/healthcare': HeartPulse,
-  '/industries/saas-startups': Layers,
-  '/d2c': ShoppingCart,
-  '/industries/logistics': Truck,
-  '/industries/professional-services': Briefcase,
-}
-
-export const navItems: { label: string; href: string; children?: { title: string; href: string; copy: string }[] }[] = [
-  { label: 'Services', href: '/services' },
-  { label: 'Solutions', href: '/solutions', children: solutionLinks },
-  { label: 'Industries', href: '/industries', children: industryLinks },
-  { label: 'Hire Developers', href: '/recruitment' },
-  { label: 'Work', href: '/work' },
-  { label: 'About', href: '/about' },
-]
 
 // Wordmark: "arcvel" with an accelerating, upward curve ending in a dot.
 export function Logo() { return <Link href="/" className="logo-wordmark" aria-label="Arcvel home"><svg className="logo-svg" viewBox="0 0 362 140" aria-hidden="true"><text x="0" y="104" textLength="300" lengthAdjust="spacingAndGlyphs" className="arc-mark-text">arcvel</text><path d="M8 124 Q 306 126 352 54" fill="none" strokeWidth="5" strokeLinecap="round" className="arc-mark-curve" /><circle cx="352" cy="54" r="7" className="arc-mark-dot" /></svg></Link> }
 
-export function Navbar() {
-  const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [openSection, setOpenSection] = useState<string | null>(null)
-  const toggleRef = useRef<HTMLButtonElement>(null)
-  const pathname = usePathname()
-  const isActive = (href: string) => pathname === href || pathname?.startsWith(href + '/')
+// Pre-fills the contact form (components/contact-form.tsx reads ?type= and ?help=).
+const brief = (type: string, help: string) => `/contact?${new URLSearchParams({ type, help })}`
 
-  // Close the mobile menu whenever the route changes (back/forward included).
-  useEffect(() => { setOpen(false) }, [pathname])
+// The original footer columns plus Get Started and Platforms. Company stays last.
+const footerColumns: [string, [string, string][]][] = [
+  ['Get Started', [
+    ['Start a new project', '/contact'],
+    ['Build a Shopify store', brief('D2C / e-commerce brand', 'Shopify / storefront')],
+    ['Lift conversion & retention', brief('D2C / e-commerce brand', 'Conversion & retention')],
+    ['Build an AI agent', brief('AI & automation', 'AI & automation')],
+    ['Hire dedicated developers', brief('Hire developers', 'Hire developers')],
+    ['Set up data & analytics', brief('Software engineering', 'Data & analytics')],
+    ['Apply for a role', '/careers/apply'],
+  ]],
+  ['Solutions', [['D2C Brands', '/d2c'], ['AI & Automation', '/solutions/ai-automation'], ['Software Engineering', '/solutions/software-engineering'], ['Mobile', '/solutions/mobile'], ['Cloud & DevOps', '/solutions/cloud-devops']]],
+  ['Platforms', [['Shopify', '/d2c#shopify'], ['Strapi', '/d2c#strapi'], ['Fynd', '/d2c#fynd'], ['Custom', '/d2c#custom-commerce']]],
+  ['Company', [['About', '/about'], ['How We Work', '/about#method'], ['Hire Developers', '/recruitment'], ['Careers', '/careers'], ['Work', '/work'], ['Contact', '/contact']]],
+]
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  // Lock body scroll while the mobile menu is open. Start with every section
-  // collapsed, and reset back to collapsed whenever the menu closes.
-  useEffect(() => {
-    if (!open) { setOpenSection(null); return }
-    document.body.style.overflow = 'hidden'
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); toggleRef.current?.focus() } }
-    window.addEventListener('keydown', onKey)
-    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', onKey) }
-  }, [open])
-
-  return <header className={`site-nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
-    <div className="shell flex h-18 items-center justify-between"><Logo /><nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">{navItems.map(({ label, href, children }) => children ? (
-      <div className="nav-item-has-children" key={href}>
-        <Link href={href} aria-current={isActive(href) ? 'page' : undefined} className={isActive(href) ? 'nav-link-active' : ''}>{label} <ChevronDown className="nav-caret" aria-hidden="true" /></Link>
-        <div className="nav-dropdown"><div className="nav-dropdown-panel">
-          <div className="nav-dropdown-grid">{children.map(c => { const Icon = navIcons[c.href] ?? ChevronRight; return (
-            <Link key={c.href} href={c.href} className="nav-dropdown-item"><span className="nav-dropdown-icon"><Icon className="size-[18px]" aria-hidden="true" /></span><span className="nav-dropdown-text"><span>{c.title}</span><small>{c.copy}</small></span></Link>
-          )})}</div>
-          <Link href="/contact" className="nav-dropdown-cta"><strong>Tell us what you&apos;re building.</strong><p>Share the problem and we&apos;ll map the right approach.</p><span className="card-link mt-0!">Get in touch</span></Link>
-          <div className="nav-dropdown-foot"><span>Not sure where you fit? We&apos;ll help you scope it.</span><Link href={href} className="card-link mt-0!">View all {label.toLowerCase()}</Link></div>
-        </div></div>
+export function Footer() {
+  return <footer className="site-footer">
+    <div className="shell">
+      <div className="site-footer-top">
+        <div className="site-footer-brand">
+          <Logo />
+          <p>Arcvel is an AI-native engineering company with deep D2C commerce experience. We build Shopify storefronts, AI agents, and custom software, and our senior engineers join product teams worldwide.</p>
+          <a href="mailto:business@arcvel.tech" className="site-footer-contact"><Mail aria-hidden="true" />business@arcvel.tech</a>
+          <a href="https://www.linkedin.com/company/arcvel-ai-labs/" target="_blank" rel="noopener noreferrer" className="site-footer-social" aria-label="Arcvel on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        </div>
+        <div className="site-footer-cols">{footerColumns.map(([title, links]) => (
+          <nav key={title} aria-label={title}>
+            <h2>{title}</h2>
+            <ul>{links.map(([label, href]) => <li key={label}><Link href={href}>{label}</Link></li>)}</ul>
+          </nav>
+        ))}</div>
       </div>
-    ) : <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={isActive(href) ? 'nav-link-active' : ''}>{label}</Link>)}</nav><div className="hidden lg:block"><Link href="/contact" className="button-primary inline-flex min-h-10 items-center rounded-sm px-4 py-2 text-sm">Let&apos;s Talk</Link></div><button ref={toggleRef} className="menu-toggle inline-flex size-10 shrink-0 items-center justify-center rounded-sm border border-border lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}><AnimatePresence mode="wait" initial={false}><motion.span key={open ? 'x' : 'm'} className="grid place-items-center" initial={{ opacity: 0, rotate: -45 }} animate={{ opacity: 1, rotate: 0 }} exit={{ opacity: 0, rotate: 45 }} transition={{ duration: 0.16 }}>{open ? <X /> : <Menu />}</motion.span></AnimatePresence></button></div>
-    <AnimatePresence>{open && <motion.nav key="mobile-menu" className="mobile-menu border-t border-border lg:hidden" aria-label="Mobile primary" initial={{ clipPath: 'inset(0 0 100% 0)', opacity: 0.6 }} animate={{ clipPath: 'inset(0 0 0% 0)', opacity: 1 }} exit={{ clipPath: 'inset(0 0 100% 0)', opacity: 0 }} transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}>
-      <ul className="mobile-nav-list">{navItems.map(({ label, href, children }, i) => {
-        const rowActive = isActive(href)
-        if (!children) return (
-          <li className="mobile-nav-row" key={href} style={{ animationDelay: `${i * 45}ms` }}>
-            <Link href={href} aria-current={rowActive ? 'page' : undefined} className={`mobile-nav-link ${rowActive ? 'is-active' : ''}`} onClick={() => setOpen(false)}>
-              <span className="mobile-nav-label">{label}</span><ChevronRight className="mobile-nav-go" aria-hidden="true" />
-            </Link>
-          </li>
-        )
-        const expanded = openSection === href
-        return (
-          <li className={`mobile-nav-row ${expanded ? 'is-expanded' : ''}`} key={href} style={{ animationDelay: `${i * 45}ms` }}>
-            <div className="mobile-nav-head">
-              <Link href={href} aria-current={rowActive ? 'page' : undefined} className={`mobile-nav-link ${rowActive ? 'is-active' : ''}`} onClick={() => setOpen(false)}>
-                <span className="mobile-nav-label">{label}</span>
-              </Link>
-              <button type="button" className="mobile-nav-toggle" aria-expanded={expanded} aria-label={`${expanded ? 'Collapse' : 'Expand'} ${label}`} onClick={() => setOpenSection(expanded ? null : href)}>
-                <ChevronDown className="mobile-nav-chevron" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="mobile-nav-sub" data-open={expanded}>
-              <div className="mobile-nav-sub-inner">{children.map(c => { const Icon = navIcons[c.href] ?? ChevronRight; return (
-                <Link key={c.href} href={c.href} className={`mobile-nav-child ${isActive(c.href) ? 'is-active' : ''}`} onClick={() => setOpen(false)}>
-                  <span className="mobile-nav-child-icon"><Icon className="size-[17px]" aria-hidden="true" /></span><span>{c.title}</span>
-                </Link>
-              )})}</div>
-            </div>
-          </li>
-        )
-      })}</ul>
-      <Link href="/contact" onClick={() => setOpen(false)} className="button-primary mobile-nav-cta inline-flex min-h-12 items-center justify-center rounded-sm px-4 py-2 text-sm" style={{ animationDelay: `${navItems.length * 45}ms` }}>Let&apos;s Talk</Link>
-    </motion.nav>}</AnimatePresence>
-  </header>
-}
-
-function FooterAccordion({ title, links }: { title: string; links: [string, string][] }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <div className="footer-col footer-accordion">
-      <button type="button" className="footer-accordion-trigger" aria-expanded={open} onClick={() => setOpen(o => !o)}>
-        <span className="footer-label">{title}</span>
-        <ChevronDown className="footer-accordion-icon" aria-hidden="true" />
-      </button>
-      <div className="footer-accordion-panel" style={{ gridTemplateRows: open ? '1fr' : '0fr' }}>
-        <div className="footer-accordion-inner">{links.map(([l, h]) => /^(mailto:|https?:|#)/.test(h)
-          ? <a key={h} href={h} className="footer-link" {...(h === '#' ? { onClick: (e: React.MouseEvent) => e.preventDefault(), 'aria-label': `${l} placeholder` } : {})}><span>{l}</span></a>
-          : <Link key={h} href={h} className="footer-link"><span>{l}</span></Link>)}</div>
-      </div>
+      <div className="site-footer-bottom"><span>© 2026 Arcvel AI Solutions. All rights reserved.</span><span><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Service</Link></span></div>
     </div>
-  )
+  </footer>
 }
-
-export function Footer() { return <footer className="footer"><div className="shell"><div className="footer-grid grid gap-10 border-b border-border pb-10 md:grid-cols-[1.5fr_repeat(3,1fr)]"><div className="footer-brand"><Logo /><p className="mt-4 max-w-xs text-sm text-muted-foreground">Engineering for D2C brands and product teams: storefronts, AI agents, and web platforms.</p></div><FooterAccordion title="Company" links={[['About', '/about'], ['How We Work', '/about#method'], ['Hire Developers', '/recruitment'], ['Careers', '/careers'], ['Work', '/work'], ['Contact', '/contact']]} /><FooterAccordion title="Solutions" links={[['D2C Brands', '/d2c'], ['AI & Automation', '/solutions/ai-automation'], ['Software Engineering', '/solutions/software-engineering'], ['Mobile', '/solutions/mobile'], ['Cloud & DevOps', '/solutions/cloud-devops']]} /><FooterAccordion title="Connect" links={[['business@arcvel.tech', 'mailto:business@arcvel.tech'], ['Start a project', '/contact']]} /></div><div className="flex flex-col items-center gap-3 pt-6 text-center text-xs text-muted-foreground md:flex-row md:items-center md:justify-between md:text-left"><span>© 2026 Arcvel AI Solutions. All rights reserved.</span><span className="footer-legal flex gap-5"><Link href="/privacy">Privacy Policy</Link><Link href="/terms">Terms of Service</Link></span></div></div></footer> }
 
 // Section title with its intro beside it. `eyebrow` is accepted for older call
 // sites but no longer rendered: the heading carries the meaning on its own.
@@ -227,4 +149,4 @@ function ScrollReveal() {
 
 // reducedMotion="user" lets Motion honour the OS setting itself, so components never
 // branch on it during render (which caused SSR/client mismatches that left content hidden).
-export function SiteShell({ children }: { children: React.ReactNode }) { return <MotionConfig reducedMotion="user"><Navbar /><ScrollReveal />{children}<Footer /></MotionConfig> }
+export function SiteShell({ children }: { children: React.ReactNode }) { return <MotionConfig reducedMotion="user"><Navbar logo={<Logo />} /><ScrollReveal />{children}<Footer /></MotionConfig> }
