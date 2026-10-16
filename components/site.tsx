@@ -4,46 +4,48 @@ import { MotionConfig } from 'motion/react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { Navbar } from '@/components/site-nav'
-import { Mail } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import type { SiteImage } from '@/lib/images'
+import { industryLinks } from '@/lib/site-data'
 
 // Wordmark: "arcvel" with an accelerating, upward curve ending in a dot.
 export function Logo() { return <Link href="/" className="logo-wordmark" aria-label="Arcvel home"><svg className="logo-svg" viewBox="0 0 362 140" aria-hidden="true"><text x="0" y="104" textLength="300" lengthAdjust="spacingAndGlyphs" className="arc-mark-text">arcvel</text><path d="M8 124 Q 306 126 352 54" fill="none" strokeWidth="5" strokeLinecap="round" className="arc-mark-curve" /><circle cx="352" cy="54" r="7" className="arc-mark-dot" /></svg></Link> }
 
-// Pre-fills the contact form (components/contact-form.tsx reads ?type= and ?help=).
-const brief = (type: string, help: string) => `/contact?${new URLSearchParams({ type, help })}`
-
-// The original footer columns plus Get Started and Platforms. Company stays last.
+// Solutions, Industries, then Company. D2C is an industry, so it is listed there, and the
+// commerce platforms share one section of /d2c, so they get a single link under Solutions.
 const footerColumns: [string, [string, string][]][] = [
-  ['Get Started', [
-    ['Start a new project', '/contact'],
-    ['Build a Shopify store', brief('D2C / e-commerce brand', 'Shopify / storefront')],
-    ['Lift conversion & retention', brief('D2C / e-commerce brand', 'Conversion & retention')],
-    ['Build an AI agent', brief('AI & automation', 'AI & automation')],
-    ['Hire dedicated developers', brief('Hire developers', 'Hire developers')],
-    ['Set up data & analytics', brief('Software engineering', 'Data & analytics')],
-    ['Apply for a role', '/careers/apply'],
-  ]],
-  ['Solutions', [['D2C Brands', '/d2c'], ['AI & Automation', '/solutions/ai-automation'], ['Software Engineering', '/solutions/software-engineering'], ['Mobile', '/solutions/mobile'], ['Cloud & DevOps', '/solutions/cloud-devops']]],
-  ['Platforms', [['Shopify', '/d2c#shopify'], ['Strapi', '/d2c#strapi'], ['Fynd', '/d2c#fynd'], ['Custom', '/d2c#custom-commerce']]],
+  ['Solutions', [['AI & Automation', '/solutions/ai-automation'], ['Software Engineering', '/solutions/software-engineering'], ['Mobile', '/solutions/mobile'], ['Cloud & DevOps', '/solutions/cloud-devops'], ['Commerce platforms', '/d2c#platforms']]],
+  ['Industries', industryLinks.map(i => [i.title, i.href])],
   ['Company', [['About', '/about'], ['How We Work', '/about#method'], ['Hire Developers', '/recruitment'], ['Careers', '/careers'], ['Work', '/work'], ['Contact', '/contact']]],
 ]
 
 export function Footer() {
+  // Phones show each column as an accordion (one open at a time); wider screens always show every list.
+  const [open, setOpen] = useState<string | null>(null)
+  const [phone, setPhone] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 760px)')
+    const sync = () => setPhone(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
   return <footer className="site-footer">
     <div className="shell">
       <div className="site-footer-top">
         <div className="site-footer-brand">
           <Logo />
           <p>Arcvel is an AI-native engineering company with deep D2C commerce experience. We build Shopify storefronts, AI agents, and custom software, and our senior engineers join product teams worldwide.</p>
-          <a href="mailto:business@arcvel.tech" className="site-footer-contact"><Mail aria-hidden="true" />business@arcvel.tech</a>
-          <a href="https://www.linkedin.com/company/arcvel-ai-labs/" target="_blank" rel="noopener noreferrer" className="site-footer-social" aria-label="Arcvel on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+          <div className="site-footer-reach">
+            <a href="https://www.linkedin.com/company/arcvel-ai-labs/" target="_blank" rel="noopener noreferrer" className="site-footer-social" aria-label="Arcvel on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+            <a href="mailto:business@arcvel.tech" className="site-footer-contact">business@arcvel.tech</a>
+          </div>
         </div>
         <div className="site-footer-cols">{footerColumns.map(([title, links]) => (
-          <nav key={title} aria-label={title}>
-            <h2>{title}</h2>
+          <nav key={title} aria-label={title} data-open={open === title ? '' : undefined}>
+            <h2><button type="button" className="site-footer-toggle" aria-expanded={phone ? open === title : undefined} tabIndex={phone ? undefined : -1} onClick={() => setOpen(o => o === title ? null : title)}>{title}<ChevronDown aria-hidden="true" /></button></h2>
             <ul>{links.map(([label, href]) => <li key={label}><Link href={href}>{label}</Link></li>)}</ul>
           </nav>
         ))}</div>

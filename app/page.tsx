@@ -6,6 +6,7 @@ import { HomeFlow } from '@/components/home-flow'
 import { HeroVideo } from '@/components/hero-video'
 import type { Differentiator } from '@/components/home-differentiators'
 import { HomeWork } from '@/components/home-work'
+import { TechMarquee } from '@/components/tech-marquee'
 import { projects } from '@/lib/work'
 
 // What we build, starting with the storefront, each tied back to what it means for a D2C brand.
@@ -73,6 +74,8 @@ export default function Home() {
             } />
           </div>
         </section>
+
+        <TechMarquee />
 
         <section className="hw-section shell">
           <div className="hw-head">

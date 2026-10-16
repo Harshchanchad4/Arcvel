@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  ArrowLeft, ArrowRight, BrainCircuit, Briefcase, Bug, Building2, GraduationCap, Workflow, ShoppingBag, FileText, Store, Blocks, ChevronDown, ChevronRight, Cloud, Code2, Database, HeartPulse, Landmark, Layers,
+  ArrowLeft, ArrowRight, BrainCircuit, Briefcase, Bug, ShoppingBag, FileText, Store, Blocks, ChevronDown, ChevronRight, Cloud, Code2, Database, HeartPulse, Landmark, Layers,
   Menu, PenTool, RefreshCw, Rocket, Server, ShieldCheck, ShoppingCart, Smartphone, Sparkles, Truck, Users, Wrench, X, type LucideIcon,
 } from 'lucide-react'
 import { navItems, type NavGroup, type NavItem, type NavPromo } from '@/lib/nav'
@@ -37,9 +37,6 @@ const groupIcons: Record<string, LucideIcon> = {
   Strapi: FileText,
   Fynd: Store,
   'Custom commerce': Blocks,
-  'About Arcvel': Building2,
-  'How we work': Workflow,
-  'Start your career with us': GraduationCap,
 }
 const GroupIcon = ({ label }: { label: string }) => { const Icon = groupIcons[label] ?? ChevronRight; return <span className="mega-group-icon"><Icon aria-hidden="true" /></span> }
 
@@ -113,7 +110,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
 function MegaPanel({ item, group, setGroup, onNavigate }: { item: NavItem; group: number; setGroup: (i: number) => void; onNavigate: () => void }) {
   const groups = item.groups ?? []
   const active = groups[group] ?? groups[0]
-  // Menus whose groups have no links of their own (About) get a single row of cards.
+  // Menus whose groups have no links of their own are a plain list of rows; only Solutions goes deeper.
   if (groups.every(g => g.links.length === 0)) return (
     <div className="mega-card">
       <div className="mega-body is-simple">
@@ -121,15 +118,15 @@ function MegaPanel({ item, group, setGroup, onNavigate }: { item: NavItem; group
           <Link href={item.href} className="mega-eyebrow" onClick={onNavigate}>{item.label}</Link>
           <ul className="mega-tiles">{groups.map(g => (
             <li key={g.label}>
-              <Link href={g.href} className="mega-tile" onClick={onNavigate}>
-                <GroupIcon label={g.label} /><strong>{g.label}</strong>{g.copy && <span>{g.copy}</span>}
-                <span className="mega-tile-go">Explore<ArrowRight aria-hidden="true" /></span>
+              <Link href={g.href} className="mega-group mega-tile" onClick={onNavigate}>
+                <GroupIcon label={g.label} /><span>{g.label}</span><ChevronRight className="mega-group-go" aria-hidden="true" />
               </Link>
             </li>
           ))}</ul>
         </div>
         {item.promo && <PromoCard promo={item.promo} onNavigate={onNavigate} />}
       </div>
+      {item.quick && <div className="mega-foot">{item.quick.map(q => <Link key={q.href} href={q.href} onClick={onNavigate}>{q.label}</Link>)}</div>}
     </div>
   )
   return (
