@@ -759,7 +759,7 @@ html { scrollbar-color: #b4b2ac var(--background); }
 .sec-head-solo { grid-template-columns: 1fr; }
 .sec-head h2, .home h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 600; line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; color: var(--foreground); }
 .sec-head p { max-width: 44ch; color: var(--muted-foreground); font-size: 1.05rem; line-height: 1.65; }
-.sec-head-link, .card-link, .card-link:hover { display: inline-block; margin-top: 16px; color: var(--foreground); font-size: .95rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-shadow: none; transition: text-decoration-color .2s ease; }
+.sec-head-link, .card-link { display: inline-block; margin-top: 16px; color: var(--foreground); font-size: .95rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-shadow: none; transition: text-decoration-color .2s ease; }
 .sec-head-link:hover, .card-link:hover, a:hover > .card-link { color: var(--foreground); text-decoration-color: currentColor; }
 
 .page-hero, .svc-hero { padding-top: 168px; padding-bottom: 104px; }
