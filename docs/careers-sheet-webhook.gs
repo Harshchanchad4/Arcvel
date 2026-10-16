@@ -24,8 +24,10 @@
  *
  * Each application is appended as one row to an "Applications" tab (created on
  * first run, with a header row). The CV is saved to the Drive folder CV_FOLDER
- * (created on first use, private to this account), linked from the row, and
- * attached to an alert email sent to NOTIFY_TO (Gmail quota: ~100 emails/day).
+ * (created on first use, private to this account) and linked from the row.
+ * No email is sent by default: CV attachments filled the inbox, and the sheet
+ * is the record. Set NOTIFY_TO to get an alert email again (with the CV
+ * attached; Gmail quota: ~100 emails/day).
  *
  * Open roles (what the careers pages show)
  * ----------------------------------------
@@ -52,7 +54,7 @@
  */
 
 var SECRET = '' // must match CAREERS_SHEET_WEBHOOK_TOKEN in .env.local (empty = no check)
-var NOTIFY_TO = 'business@arcvel.tech' // where application alerts are emailed (empty = no email)
+var NOTIFY_TO = '' // where application alerts are emailed (empty = no email; the sheet is the record)
 var CV_FOLDER = 'Arcvel Applications — CVs' // Drive folder that stores uploaded CVs
 
 var HEADERS = ['Timestamp', 'Role', 'Name', 'Email', 'Phone', 'Location', 'Experience', 'Notice period', 'LinkedIn', 'Portfolio / GitHub', 'Heard via', 'CV', 'Why this role']
@@ -102,11 +104,13 @@ function doPost(e) {
       cell(data.linkedin),
       cell(data.portfolio),
       cell(data.referral),
-      cvUrl || (cvBlob ? 'Upload failed — see alert email' : 'Not attached'),
+      cvUrl || (cvBlob ? 'Upload failed — ask the applicant to resend' : 'Not attached'),
       cell(data.note),
     ])
 
     // The row is the record; a failed alert email must not fail the submission.
+    // With alerts off, `mailed` is left out so the site doesn't log a warning.
+    if (!NOTIFY_TO) return json({ ok: true })
     var mailed = false
     try {
       mailed = sendAlert(data, cvBlob, cvUrl)
