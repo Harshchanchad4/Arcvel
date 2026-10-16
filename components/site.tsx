@@ -27,7 +27,7 @@ const footerColumns: [string, [string, string][]][] = [
     ['Apply for a role', '/careers/apply'],
   ]],
   ['Solutions', [['D2C Brands', '/d2c'], ['AI & Automation', '/solutions/ai-automation'], ['Software Engineering', '/solutions/software-engineering'], ['Mobile', '/solutions/mobile'], ['Cloud & DevOps', '/solutions/cloud-devops']]],
-  ['Platforms', [['Shopify', '/d2c#platforms'], ['Strapi', '/d2c#platforms'], ['Fynd', '/d2c#platforms'], ['Custom', '/d2c#platforms']]],
+  ['Platforms', [['Shopify', '/d2c#shopify'], ['Strapi', '/d2c#strapi'], ['Fynd', '/d2c#fynd'], ['Custom', '/d2c#custom-commerce']]],
   ['Company', [['About', '/about'], ['How We Work', '/about#method'], ['Hire Developers', '/recruitment'], ['Careers', '/careers'], ['Work', '/work'], ['Contact', '/contact']]],
 ]
 

@@ -49,3 +49,19 @@ export const serviceImages: Record<string, SiteImage> = {
   '/services#capabilities': unsplashImg('svc-data', 'Analytics dashboard with charts on a laptop', 'photo-1551288049-bebda4e38f71'),
   '/recruitment': images.engineersPairing,
 }
+
+// Example builds on each /solutions page: three per solution, keyed by file name.
+export const solutionImages = {
+  aiSupport: unsplashImg('sol-ai-support', 'Support agent answering a customer chat on a phone beside a laptop', 'photo-1563986768609-322da13575f3'),
+  aiCatalogue: unsplashImg('sol-ai-catalogue', 'Red and black shopping bags laid out on a dark surface', 'photo-1607082348824-0a96f2a4b9da'),
+  aiDocuments: unsplashImg('sol-ai-documents', 'Fulfilment warehouse with rows of shelving stacked with parcels', 'photo-1586528116311-ad8dd3c8310d'),
+  swWholesale: unsplashImg('sol-sw-wholesale', 'Open sign hanging in the window of a small shop', 'photo-1472851294608-062f824d29cc'),
+  swSaas: unsplashImg('sol-sw-saas', 'Laptop showing a SaaS analytics dashboard with charts', 'photo-1460925895917-afdab827c52f'),
+  swInternal: unsplashImg('sol-sw-internal', 'Laptop on a sofa showing an internal reporting dashboard', 'photo-1504868584819-f8e8b4b6d7e3'),
+  mobShopping: unsplashImg('sol-mob-shopping', 'Hand holding a phone with a mobile app dashboard open', 'photo-1551650975-87deedd944c3'),
+  mobPayments: unsplashImg('sol-mob-payments', 'Customer paying by phone at a shop counter', 'photo-1556742049-0cfed4f6a45d'),
+  mobField: unsplashImg('sol-mob-field', 'Person working on a tablet with a keyboard cover', 'photo-1573164713714-d95e436ab8d6'),
+  cloudPeak: unsplashImg('sol-cloud-peak', 'Shopper entering card details to pay online on a laptop', 'photo-1563013544-824ae1b704d3'),
+  cloudRegions: unsplashImg('sol-cloud-regions', 'Earth at night from orbit with city lights across continents', 'photo-1451187580459-43490279c0fa'),
+  cloudPipeline: unsplashImg('sol-cloud-pipeline', 'Network switch with blue cables plugged into numbered ports', 'photo-1544197150-b99a580bb7a8'),
+} satisfies Record<string, SiteImage>

@@ -1,6 +1,6 @@
 // Site menu structure, built from the same content the pages render so the two never drift.
 // Top level → groups (left column / second mobile layer) → links (third layer).
-import { serviceLinks, solutionLinks, industryLinks, industryData, d2cPillars, d2cPlatforms, recruitmentRoles } from '@/lib/site-data'
+import { serviceLinks, serviceDetails, solutionLinks, industryLinks, industryData, d2cPillars, d2cPlatforms, recruitmentRoles } from '@/lib/site-data'
 import { solutionData } from '@/lib/solutions'
 
 export type NavLink = { label: string; href: string }
@@ -16,7 +16,12 @@ const backend = serviceLinks.find(s => s.title === 'Backend & API Engineering')
 
 const services: NavGroup[] = serviceLinks
   .filter(s => !s.href && s !== backend)
-  .map(s => ({ label: s.title, href: '/services#capabilities', links: s.points.map(p => ({ label: p, href: '/services#capabilities' })) }))
+  .map(s => {
+    // Services with a deep-dive row on /services link straight to it.
+    const id = serviceDetails.find(d => d.title === s.title)?.id ?? 'capabilities'
+    const href = `/services#${id}`
+    return { label: s.title, href, links: s.points.map(p => ({ label: p, href })) }
+  })
 
 // D2C is an industry, so it lives under Industries only.
 const solutions: NavGroup[] = solutionLinks.map(s => {
