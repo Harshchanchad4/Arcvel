@@ -1102,6 +1102,10 @@ a.mega-promo:hover { color: #fff; }
 .site-footer-social { display: inline-flex; color: #0a66c2; border-radius: 3px; }
 .site-footer-social svg { width: 24px; height: 24px; }
 .site-footer-social:hover { color: #004182; }
+.site-footer-social.is-instagram { color: #e1306c; }
+.site-footer-social.is-instagram:hover { color: #b0254f; }
+.site-footer-social.is-x { color: var(--foreground); }
+.site-footer-social.is-x:hover { color: var(--text-2); }
 .site-footer-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
 .site-footer-cols h2 { margin-bottom: 20px; color: var(--foreground); font-family: var(--font-heading); font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .site-footer-cols ul { display: flex; flex-direction: column; gap: 14px; }
