@@ -1,6 +1,8 @@
 // Client projects, shown on the Work page and (a few) on the homepage. All
 // entries are client work; client names stay private.
 export type Project = {
+  // URL of the case study page: /work/[slug]
+  slug: string
   title: string
   category: string
   sector: string
@@ -20,6 +22,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'shopify-store-clothing-brand',
     title: 'Shopify Store for a Clothing Brand',
     category: 'D2C',
     sector: 'Apparel · Shopify',
@@ -30,6 +33,7 @@ export const projects: Project[] = [
     technology: 'Shopify · Liquid · JavaScript',
   },
   {
+    slug: 'headless-shopify-strapi-skincare',
     title: 'Headless Shopify + Strapi for a Skincare Brand',
     category: 'D2C',
     sector: 'Skincare · Headless',
@@ -40,6 +44,7 @@ export const projects: Project[] = [
     technology: 'Next.js · Shopify · Strapi',
   },
   {
+    slug: 'retail-operations-integration',
     title: 'Retail Operations Integration',
     category: 'D2C',
     sector: 'Omnichannel retail',
@@ -50,6 +55,7 @@ export const projects: Project[] = [
     technology: 'Node.js · Webhooks · PostgreSQL · AWS',
   },
   {
+    slug: 'ai-operations-platform',
     title: 'AI Operations Platform',
     category: 'AI & Automation',
     sector: 'Operations · AI agents',
@@ -60,6 +66,7 @@ export const projects: Project[] = [
     technology: 'LLMs · RAG · Python · APIs',
   },
   {
+    slug: 'scalable-saas-platform',
     title: 'Scalable SaaS Platform',
     category: 'SaaS',
     sector: 'B2B SaaS',
@@ -70,6 +77,7 @@ export const projects: Project[] = [
     technology: 'React · TypeScript · Node.js · PostgreSQL',
   },
   {
+    slug: 'multi-restaurant-ordering-platform',
     title: 'Ordering Platform for a Multi-Restaurant Chain',
     category: 'Food & Hospitality',
     sector: 'Restaurants · Food delivery',

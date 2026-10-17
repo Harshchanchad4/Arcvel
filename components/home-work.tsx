@@ -50,7 +50,7 @@ export function HomeWork({ projects }: { projects: Project[] }) {
       <ul className="hwk-track" ref={track} tabIndex={0} aria-label="Projects">
         {projects.map(p => (
           <li key={p.title}>
-            <Link href="/work" className="hwk-card">
+            <Link href={`/work/${p.slug}`} className="hwk-card">
               <ul className="hwk-stack" aria-label="Built with">
                 {p.technology.split(' · ').map(t => (
                   <li key={t}>
