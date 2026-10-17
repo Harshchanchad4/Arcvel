@@ -1,7 +1,7 @@
 // Site menu structure, built from the same content the pages render so the two never drift.
 // Top level → groups (second layer). Only Solutions goes a layer deeper: its links lead to real
-// pages, while every other group's points were just anchors back to the group's own section.
-import { serviceLinks, serviceDetails, solutionLinks, industryLinks, recruitmentRoles } from '@/lib/site-data'
+// pages. Services and Hire Developers are plain links; their pages already lay out the options.
+import { solutionLinks, industryLinks } from '@/lib/site-data'
 import { solutionData } from '@/lib/solutions'
 
 export type NavLink = { label: string; href: string }
@@ -10,10 +10,6 @@ export type NavPromo = { eyebrow: string; title: string; copy: string; cta: NavL
 export type NavItem = NavLink & { groups?: NavGroup[]; quick?: NavLink[]; promo?: NavPromo }
 
 const slugOf = (href: string) => href.split('/').pop() ?? ''
-
-// A service with its own /solutions page is a solution, so it is listed once, under Solutions.
-// Backend & API work is part of Software Engineering, so it is folded into that group below.
-const backend = serviceLinks.find(s => s.title === 'Backend & API Engineering')
 
 // Shorter menu labels for capabilities whose page wording runs long.
 const short: Record<string, string> = {
@@ -28,14 +24,6 @@ const short: Record<string, string> = {
   'Zero-downtime deployment': 'Zero-downtime deploys',
 }
 
-const services: NavGroup[] = serviceLinks
-  .filter(s => !s.href && s !== backend)
-  .map(s => {
-    // Services with a deep-dive row on /services link straight to it.
-    const id = serviceDetails.find(d => d.title === s.title)?.id ?? 'capabilities'
-    return { label: s.title, href: `/services#${id}`, links: [] }
-  })
-
 // D2C is an industry, so it lives under Industries only.
 const solutions: NavGroup[] = solutionLinks.map(s => {
   const href = s.href
@@ -46,16 +34,10 @@ const solutions: NavGroup[] = solutionLinks.map(s => {
 
 const industries: NavGroup[] = industryLinks.map(i => ({ label: i.title, href: i.href, links: [] }))
 
-const roles: NavGroup[] = recruitmentRoles.map(([label]) => ({ label, href: '/recruitment#roles', links: [] }))
-
 const talk: NavLink = { label: 'Talk to an engineer', href: '/contact' }
 
 export const navItems: NavItem[] = [
-  {
-    label: 'Services', href: '/services', groups: services,
-    quick: [{ label: 'All services', href: '/services' }, { label: 'Tools we use', href: '/services#technology' }, { label: 'Ways to work with us', href: '/services#engagement' }],
-    promo: { eyebrow: 'Senior engineers', title: 'From first scope to production', copy: 'One team owns product, frontend, backend, and deployment, so nothing gets lost between handoffs.', cta: talk },
-  },
+  { label: 'Services', href: '/services' },
   {
     label: 'Solutions', href: '/solutions', groups: solutions,
     quick: [{ label: 'All solutions', href: '/solutions' }],
@@ -66,11 +48,7 @@ export const navItems: NavItem[] = [
     quick: [{ label: 'All industries', href: '/industries' }],
     promo: { eyebrow: 'Domain depth', title: 'We learn your business first', copy: 'Compliance, operations, and the metrics you care about shape the architecture from day one.', cta: talk },
   },
-  {
-    label: 'Hire Developers', href: '/recruitment', groups: roles,
-    quick: [{ label: 'Hire overview', href: '/recruitment' }, { label: 'Staffing models', href: '/recruitment#staffing-models' }],
-    promo: { eyebrow: 'Vetted talent', title: 'Engineers who join your team', copy: 'Permanent, contract, or dedicated squads, screened by engineers on real work.', cta: { label: 'Start hiring', href: '/contact' } },
-  },
+  { label: 'Hire Developers', href: '/recruitment' },
   { label: 'About', href: '/about' },
   { label: 'Work', href: '/work' },
 ]
