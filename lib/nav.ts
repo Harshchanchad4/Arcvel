@@ -1,7 +1,7 @@
 // Site menu structure, built from the same content the pages render so the two never drift.
 // Top level → groups (second layer). Only Solutions goes a layer deeper: its links lead to real
 // pages, while every other group's points were just anchors back to the group's own section.
-import { serviceLinks, serviceDetails, solutionLinks, industryLinks, d2cPlatforms, recruitmentRoles } from '@/lib/site-data'
+import { serviceLinks, serviceDetails, solutionLinks, industryLinks, recruitmentRoles } from '@/lib/site-data'
 import { solutionData } from '@/lib/solutions'
 
 export type NavLink = { label: string; href: string }
@@ -44,8 +44,6 @@ const solutions: NavGroup[] = solutionLinks.map(s => {
   return { label: s.title, href, links: [...items, ...extra].map(label => ({ label: short[label] ?? label, href: `${href}#capabilities` })) }
 })
 
-const platforms: NavGroup[] = d2cPlatforms.map(p => ({ label: p.title, href: p.href, links: [] }))
-
 const industries: NavGroup[] = industryLinks.map(i => ({ label: i.title, href: i.href, links: [] }))
 
 const roles: NavGroup[] = recruitmentRoles.map(([label]) => ({ label, href: '/recruitment#roles', links: [] }))
@@ -62,11 +60,6 @@ export const navItems: NavItem[] = [
     label: 'Solutions', href: '/solutions', groups: solutions,
     quick: [{ label: 'All solutions', href: '/solutions' }],
     promo: { eyebrow: 'AI-native', title: 'Agents that ship to production', copy: 'Evals, guardrails, and logging come with every build, so you can trust it beyond the demo.', cta: talk },
-  },
-  {
-    label: 'Platforms', href: '/d2c#platforms', groups: platforms,
-    quick: [{ label: 'All platforms', href: '/d2c#platforms' }],
-    promo: { eyebrow: 'Platform-neutral', title: 'The right platform, not our favourite', copy: 'We recommend what fits your catalogue, channels, and stage, then build it to load fast and convert.', cta: talk },
   },
   {
     label: 'Industries', href: '/industries', groups: industries,
