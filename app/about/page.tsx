@@ -1,11 +1,17 @@
 import { CTA, SiteShell } from '@/components/site'
-import { SplitHero } from '@/components/motion-sections'
 import { pageMetadata } from '@/lib/metadata'
 import Image from 'next/image'
 import Link from 'next/link'
-import { images } from '@/lib/images'
+import { images, industryImages } from '@/lib/images'
 
 export const metadata = pageMetadata('About Us: Senior Software & AI Engineering Team', 'A senior engineering team building Shopify storefronts, AI agents, and web platforms for D2C brands and product companies, as projects or embedded engineers.', '/about')
+
+// Ways clients work with us, shown under the intro.
+const intro = [
+  ['Whole projects', 'Hand us the build, from scope to launch and beyond.'],
+  ['Embedded engineers', 'Add senior engineers to your own team and tools.'],
+  ['E-commerce depth', 'Storefront and checkout, plus the AI and systems behind them.'],
+]
 
 // Every engagement, step by step, from first call to after launch.
 const method = [
@@ -34,22 +40,31 @@ export default function About() {
   return (
     <SiteShell>
       <main>
-        <section className="about-story shell" aria-labelledby="about-story-title">
-          <p className="about-story-eyebrow enter" style={enter(0)}>About</p>
-          <h2 id="about-story-title" className="enter" style={enter(1)}>Senior engineers building the software D2C brands and product teams run on.</h2>
-          <div className="about-story-lead enter" style={enter(2)}>
-            <p>Arcvel designs, builds, and runs Shopify storefronts, AI agents, and web platforms. Hand us a project, or add our engineers to your team.</p>
-            <p>E-commerce is where we go deepest, from storefront and checkout to the AI and systems behind them.</p>
+        <section className="about-intro shell" aria-labelledby="about-intro-title">
+          <div className="about-intro-grid">
+            <div className="about-intro-copy">
+              <p className="about-intro-eyebrow enter" style={enter(0)}>About Arcvel</p>
+              <h1 id="about-intro-title" className="enter" style={enter(1)}>Senior engineers for D2C and product teams.</h1>
+              <p className="about-intro-lead enter" style={enter(2)}>Arcvel designs, builds, and runs Shopify storefronts, AI agents, and web platforms. The people doing the work are senior and use AI tools throughout.</p>
+              <div className="about-intro-cta enter" style={enter(3)}>
+                <Link href="/contact" className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Start a project</Link>
+                <Link href="#method" className="button-secondary inline-flex min-h-12 items-center rounded-sm px-5 py-3">How we work</Link>
+              </div>
+            </div>
+            <figure className="about-intro-photo enter" style={enter(2)}>
+              <Image src={industryImages['/industries/saas-startups'].src} alt={industryImages['/industries/saas-startups'].alt} fill priority sizes="(max-width: 900px) 100vw, 640px" />
+            </figure>
           </div>
+          <ul className="about-intro-facts enter" style={enter(4)} aria-label="How clients work with us">
+            {intro.map(([title, copy], i) => (
+              <li key={title}>
+                <span>{String(i + 1).padStart(2, '0')}</span>
+                <h2>{title}</h2>
+                <p>{copy}</p>
+              </li>
+            ))}
+          </ul>
         </section>
-
-        <SplitHero
-          eyebrow="ABOUT ARCVEL"
-          title="A senior engineering team for D2C brands and product companies."
-          copy="Arcvel builds Shopify storefronts, AI agents, and web platforms. Clients hand us whole projects, or add our engineers to their own teams. Either way, the people doing the work are senior and use AI tools throughout."
-          primary={{ label: 'Start a project', href: '/contact' }}
-          secondary={{ label: 'How we work', href: '#method' }}
-        />
 
         <section id="who-we-are" className="shell about-who" aria-label="Who we are and why us">
           <div className="about-who-col">
