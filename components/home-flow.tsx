@@ -86,6 +86,14 @@ export function HomeFlow({ promises }: { promises: Differentiator[] }) {
   const [auto, setAuto] = useState(true)
   const [inView, setInView] = useState(false)
   const root = useRef<HTMLDivElement>(null)
+  const track = useRef<HTMLDivElement>(null)
+  // Set when a swipe picked the step, so the scroll sync below doesn't scroll
+  // the track again under the finger.
+  const fromSwipe = useRef(false)
+  const touching = useRef(false)
+  const settleTimer = useRef<number>(undefined)
+  const activeRef = useRef(active)
+  activeRef.current = active
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setAuto(false); return }
@@ -96,14 +104,31 @@ export function HomeFlow({ promises }: { promises: Differentiator[] }) {
     return () => io.disconnect()
   }, [])
 
+  // Tabs and auto-advance change the step; the track follows.
+  useEffect(() => {
+    if (fromSwipe.current) { fromSwipe.current = false; return }
+    const el = track.current
+    if (!el) return
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollTo({ left: active * el.clientWidth, behavior: smooth ? 'smooth' : 'instant' })
+  }, [active])
+
+  // A swipe changes the step once the track comes to rest on a slide.
+  const settle = () => {
+    const el = track.current
+    if (!el || touching.current) return
+    const i = Math.round(el.scrollLeft / el.clientWidth)
+    if (i !== activeRef.current) { fromSwipe.current = true; setAuto(false); setActive(i) }
+  }
+  const onScroll = () => { window.clearTimeout(settleTimer.current); settleTimer.current = window.setTimeout(settle, 120) }
+
   const pick = (i: number) => { setAuto(false); setActive(i) }
-  const stage = stages[active]
 
   return (
     <div className="hf" ref={root} data-auto={auto && inView ? '' : undefined}>
       <div className="hf-rail" role="tablist" aria-label="Project stages">
         {stages.map((s, i) => (
-          <button key={s.title} type="button" role="tab" id={`hf-tab-${i}`} aria-controls="hf-panel" aria-selected={i === active}
+          <button key={s.title} type="button" role="tab" id={`hf-tab-${i}`} aria-controls={`hf-panel-${i}`} aria-selected={i === active}
             className="hf-tab" data-state={i < active ? 'done' : i === active ? 'active' : undefined} onClick={() => pick(i)}>
             <span className="hf-tab-num">{String(i + 1).padStart(2, '0')}</span>
             <span className="hf-tab-name">{s.short}</span>
@@ -113,22 +138,30 @@ export function HomeFlow({ promises }: { promises: Differentiator[] }) {
         ))}
       </div>
 
-      <div className="hf-stage" id="hf-panel" role="tabpanel" aria-labelledby={`hf-tab-${active}`}>
-        <div key={active} className="hf-text">
-          <p className="hf-step">Step {String(active + 1).padStart(2, '0')} of {String(stages.length).padStart(2, '0')}</p>
-          <h3>{stage.title}</h3>
-          <p className="hf-copy">{stage.copy}</p>
-          <p className="hf-gets-label">What you get</p>
-          <ul className="hf-gets">{stage.gets.map(g => <li key={g}><Check aria-hidden="true" />{g}</li>)}</ul>
-        </div>
-        <div className="hf-device" aria-hidden="true">
-          <div key={active} className="hf-phone">
-            <div className="hf-screen">
-              <p className="hf-status"><span>9:41</span><i /></p>
-              {stage.screen}
+      {/* Every step is a slide in a scroll-snap track, so it swipes natively on
+          touch and trackpads. Off-screen slides are inert. */}
+      <div className="hf-stage" ref={track} onScroll={onScroll}
+        onTouchStart={() => { touching.current = true; setAuto(false) }}
+        onTouchEnd={() => { touching.current = false; onScroll() }}>
+        {stages.map((stage, i) => (
+          <div key={stage.title} className="hf-slide" id={`hf-panel-${i}`} role="tabpanel" aria-labelledby={`hf-tab-${i}`} inert={i !== active}>
+            <div className="hf-text">
+              <p className="hf-step">Step {String(i + 1).padStart(2, '0')} of {String(stages.length).padStart(2, '0')}</p>
+              <h3>{stage.title}</h3>
+              <p className="hf-copy">{stage.copy}</p>
+              <p className="hf-gets-label">What you get</p>
+              <ul className="hf-gets">{stage.gets.map(g => <li key={g}><Check aria-hidden="true" />{g}</li>)}</ul>
+            </div>
+            <div className="hf-device" aria-hidden="true">
+              <div className="hf-phone">
+                <div className="hf-screen">
+                  <p className="hf-status"><span>9:41</span><i /></p>
+                  {stage.screen}
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        ))}
       </div>
 
       <HomeDifferentiators items={promises} />

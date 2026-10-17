@@ -7,7 +7,7 @@ import {
   ArrowLeft, ArrowRight, BrainCircuit, Briefcase, Bug, ShoppingBag, FileText, Store, Blocks, ChevronDown, ChevronRight, Cloud, Code2, Database, HeartPulse, Landmark, Layers,
   Menu, PenTool, RefreshCw, Rocket, Server, ShieldCheck, ShoppingCart, Smartphone, Sparkles, Truck, Users, Wrench, X, type LucideIcon,
 } from 'lucide-react'
-import { navItems, type NavGroup, type NavItem, type NavPromo } from '@/lib/nav'
+import { navItems, type NavItem, type NavPromo } from '@/lib/nav'
 
 // Icon per menu group, keyed by label (several service groups share one href).
 const groupIcons: Record<string, LucideIcon> = {
@@ -39,8 +39,6 @@ const groupIcons: Record<string, LucideIcon> = {
   'Custom commerce': Blocks,
 }
 const GroupIcon = ({ label }: { label: string }) => { const Icon = groupIcons[label] ?? ChevronRight; return <span className="mega-group-icon"><Icon aria-hidden="true" /></span> }
-
-const isPage = (href: string) => !href.includes('#')
 
 export function Navbar({ logo }: { logo: ReactNode }) {
   const pathname = usePathname()
@@ -164,7 +162,8 @@ function PromoCard({ promo, onNavigate }: { promo: NavPromo; onNavigate: () => v
   )
 }
 
-// Full-screen sheet. `path` is the drill-down: [] = top level, [i] = a menu's groups, [i, j] = a group's links.
+// Full-screen sheet. `path` is the drill-down: [] = top level, [i] = a menu's groups. It stops there:
+// each group row opens its own page. The capability links under a group are desktop-only.
 function MobileMenu({ pathname, isActive, onClose }: { pathname: string | null; isActive: (href: string) => boolean; onClose: () => void }) {
   const [path, setPath] = useState<number[]>([])
   const [dir, setDir] = useState(1)
@@ -182,8 +181,7 @@ function MobileMenu({ pathname, isActive, onClose }: { pathname: string | null; 
   }, [onClose])
 
   const item = path.length > 0 ? navItems[path[0]] : null
-  const group: NavGroup | null = item && path.length > 1 ? item.groups?.[path[1]] ?? null : null
-  const title = group?.label ?? item?.label
+  const title = item?.label
 
   // Same-page links (anchors on the current route) don't change the pathname, so close explicitly.
   const linkProps = (href: string) => ({ href, onClick: () => { if (href.split('#')[0] === pathname) onClose() } })
@@ -216,17 +214,13 @@ function MobileMenu({ pathname, isActive, onClose }: { pathname: string | null; 
               <Link {...linkProps('/contact')} className="mnav-cta">Get in touch</Link>
             </>}
 
-            {item && !group && <>
-              <ul className="mnav-list">{item.groups?.map((g, j) => <li key={g.label}>{g.links.length
-                ? <button type="button" className="mnav-row" onClick={() => push(j)}><span>{g.label}</span><ChevronRight className="mnav-go" aria-hidden="true" /></button>
-                : <Link {...linkProps(g.href)} className="mnav-row"><span>{g.label}</span></Link>}</li>)}</ul>
+            {item && <>
+              <ul className="mnav-list">{item.groups?.map(g => <li key={g.label}>
+                <Link {...linkProps(g.href)} className={`mnav-row ${isActive(g.href) ? 'is-current' : ''}`} aria-current={isActive(g.href) ? 'page' : undefined}><span>{g.label}</span><ArrowRight className="mnav-go" aria-hidden="true" /></Link>
+              </li>)}</ul>
               {item.quick && <div className="mnav-quick"><p>Quick links</p>{item.quick.map(q => <Link key={q.href} {...linkProps(q.href)}>{q.label}</Link>)}</div>}
             </>}
 
-            {group && <ul className="mnav-list">
-              {isPage(group.href) && <li><Link {...linkProps(group.href)} className="mnav-row mnav-row-all"><span>View {group.label}</span><ArrowRight className="mnav-go" aria-hidden="true" /></Link></li>}
-              {group.links.map(l => <li key={l.label}><Link {...linkProps(l.href)} className="mnav-row mnav-leaf"><span>{l.label}</span></Link></li>)}
-            </ul>}
           </motion.div>
         </AnimatePresence>
       </div>
