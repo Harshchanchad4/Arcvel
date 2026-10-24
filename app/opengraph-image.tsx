@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Arcvel — AI-native software engineering, D2C commerce, and dedicated engineers'
+export const alt = 'arcvel — AI-native software engineering, D2C commerce, and dedicated engineers'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -37,7 +37,7 @@ export default async function Image() {
             <circle cx="8" cy="23" r="2" fill="#65e2e0" />
             <circle cx="24" cy="23" r="2" fill="#65e2e0" />
           </svg>
-          <span style={{ fontSize: 32, fontWeight: 700, color: '#f4f7fb', letterSpacing: '-0.02em' }}>Arcvel</span>
+          <span style={{ fontSize: 32, fontWeight: 700, color: '#f4f7fb', letterSpacing: '-0.02em' }}>arcvel</span>
         </div>
         <div
           style={{

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { SiteShell } from '@/components/site'
 
-export const metadata = { title: { absolute: 'Page not found | Arcvel' }, robots: { index: false } }
+export const metadata = { title: { absolute: 'Page not found | arcvel' }, robots: { index: false } }
 
 export default function NotFound() {
   return (

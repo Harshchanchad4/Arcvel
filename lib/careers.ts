@@ -1,8 +1,8 @@
 // Open roles for the careers pages. They're maintained in the "Roles" tab of
-// the Arcvel Careers Google Sheet and read through its Apps Script web app
+// the arcvel Careers Google Sheet and read through its Apps Script web app
 // (docs/careers-sheet-webhook.gs) — at build time only: every careers page is
 // prerendered, so a sheet edit goes live when the site is rebuilt (the sheet's
-// "Arcvel → Publish careers to website" menu triggers that rebuild).
+// "arcvel → Publish careers to website" menu triggers that rebuild).
 //
 // With no URL configured (e.g. local dev without .env.local) the site shows no
 // open roles. If a URL is configured but the sheet can't be read, the build

@@ -1,6 +1,6 @@
 // Extra content for the shared industry template (app/industries/[slug]).
 // Each industry page follows the same story: the problems teams face, the
-// solutions and how the technology helps, the integrations involved, how Arcvel
+// solutions and how the technology helps, the integrations involved, how arcvel
 // helps, the rules we design for in each region, and where it meets e-commerce.
 // Compliance lists are what we design around, not certifications we hold.
 

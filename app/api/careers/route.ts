@@ -1,6 +1,6 @@
 // Job application handler. Works like the contact form (app/api/contact), but
 // posts to its own Google Apps Script web app (docs/careers-sheet-webhook.gs),
-// bound to a separate "Arcvel Careers" spreadsheet so applications never mix
+// bound to a separate "arcvel Careers" spreadsheet so applications never mix
 // with client leads. The script saves the CV to a Google Drive folder, appends
 // a row to the "Applications" tab (no alert email unless NOTIFY_TO is set there).
 //

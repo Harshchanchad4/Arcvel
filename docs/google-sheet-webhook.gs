@@ -1,5 +1,5 @@
 /**
- * Arcvel contact-form → Google Sheet webhook.
+ * arcvel contact-form → Google Sheet webhook.
  *
  * Setup:
  *  1. Create a new Google Sheet (in the Google account for business@arcvel.tech).
@@ -88,7 +88,7 @@ function sendAlert(data) {
   MailApp.sendEmail({
     to: NOTIFY_TO,
     replyTo: data.email || undefined,
-    name: 'Arcvel Leads',
+    name: 'arcvel Leads',
     subject: 'New project brief — ' + (data.name || 'Unknown'),
     htmlBody: html,
     body: text,

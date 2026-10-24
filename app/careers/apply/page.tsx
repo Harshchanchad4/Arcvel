@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/metadata'
 
 export const metadata = pageMetadata(
   'Apply for a Remote Engineering Role',
-  'Apply for an open engineering role at Arcvel, or send a general application. Attach your CV and an engineer will read it.',
+  'Apply for an open engineering role at arcvel, or send a general application. Attach your CV and an engineer will read it.',
   '/careers/apply',
 )
 
@@ -17,7 +17,7 @@ export default async function CareersApply() {
       <main>
         <SplitHero
           eyebrow="CAREERS · APPLY"
-          title="Apply to join Arcvel."
+          title="Apply to join arcvel."
           copy="Pick the role you're applying for—or send a general application if none fits yet. Attach your CV and tell us briefly what you want to work on."
           primary={{ label: 'Start your application', href: '#apply' }}
           secondary={{ label: 'See open roles', href: '/careers#open-roles' }}

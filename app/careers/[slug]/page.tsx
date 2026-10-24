@@ -24,7 +24,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const job = await findJob(slug)
-  if (!job) return pageMetadata('Careers', 'Open roles at Arcvel.', '/careers')
+  if (!job) return pageMetadata('Careers', 'Open roles at arcvel.', '/careers')
   return pageMetadata(`${job.role} Job (${job.location})`, job.summary, `/careers/${job.slug}`)
 }
 
@@ -50,7 +50,7 @@ export default async function CareerRole({ params }: { params: Promise<{ slug: s
     datePosted: job.posted,
     employmentType: 'FULL_TIME',
     jobLocationType: 'TELECOMMUTE',
-    hiringOrganization: { '@type': 'Organization', name: 'Arcvel AI Solutions', sameAs: 'https://arcvel.tech', logo: 'https://arcvel.tech/apple-icon.png' },
+    hiringOrganization: { '@type': 'Organization', name: 'arcvel AI Solutions', sameAs: 'https://arcvel.tech', logo: 'https://arcvel.tech/apple-icon.png' },
     directApply: true,
     url: `https://arcvel.tech/careers/${job.slug}`,
   }

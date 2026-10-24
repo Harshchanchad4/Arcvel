@@ -43,9 +43,9 @@ export default function About() {
         <section className="about-intro shell" aria-labelledby="about-intro-title">
           <div className="about-intro-grid">
             <div className="about-intro-copy">
-              <p className="about-intro-eyebrow enter" style={enter(0)}>About Arcvel</p>
+              <p className="about-intro-eyebrow enter" style={enter(0)}>About arcvel</p>
               <h1 id="about-intro-title" className="enter" style={enter(1)}>Senior engineers for D2C and product teams.</h1>
-              <p className="about-intro-lead enter" style={enter(2)}>Arcvel designs, builds, and runs Shopify storefronts, AI agents, and web platforms. The people doing the work are senior and use AI tools throughout.</p>
+              <p className="about-intro-lead enter" style={enter(2)}>arcvel designs, builds, and runs Shopify storefronts, AI agents, and web platforms. The people doing the work are senior and use AI tools throughout.</p>
               <div className="about-intro-cta enter" style={enter(3)}>
                 <Link href="/contact" className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Start a project</Link>
                 <Link href="#method" className="button-secondary inline-flex min-h-12 items-center rounded-sm px-5 py-3">How we work</Link>

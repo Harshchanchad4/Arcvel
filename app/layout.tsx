@@ -9,15 +9,15 @@ const bricolage = Bricolage_Grotesque({ subsets: ['latin'], weight: ['800'], var
 const schibsted = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-inter', display: 'swap' })
 
-const homeTitle = 'Arcvel | AI-Native Engineering & Dedicated Developers'
+const homeTitle = 'arcvel | AI-Native Engineering & Dedicated Developers'
 const homeDescription = 'AI-native engineering company with deep D2C commerce experience. We build custom software and AI systems, and our engineers join product teams worldwide.'
 
 export const metadata: Metadata = {
-  title: { default: homeTitle, template: '%s | Arcvel' },
+  title: { default: homeTitle, template: '%s | arcvel' },
   description: homeDescription,
   metadataBase: new URL('https://arcvel.tech'),
   alternates: { canonical: '/' },
-  openGraph: { title: homeTitle, description: homeDescription, type: 'website', url: 'https://arcvel.tech', siteName: 'Arcvel AI Solutions' },
+  openGraph: { title: homeTitle, description: homeDescription, type: 'website', url: 'https://arcvel.tech', siteName: 'arcvel AI Solutions' },
   twitter: { card: 'summary_large_image', title: homeTitle, description: homeDescription },
   icons: {
     icon: [
@@ -41,10 +41,10 @@ const jsonLd = {
     {
       '@type': 'Organization',
       '@id': 'https://arcvel.tech/#organization',
-      name: 'Arcvel AI Solutions',
+      name: 'arcvel AI Solutions',
       url: 'https://arcvel.tech',
       logo: 'https://arcvel.tech/apple-icon.png',
-      description: 'Arcvel is an AI-native engineering company specialising in D2C commerce and custom software, with engineers who embed in product teams worldwide.',
+      description: 'arcvel is an AI-native engineering company specialising in D2C commerce and custom software, with engineers who embed in product teams worldwide.',
       email: 'business@arcvel.tech',
       sameAs: [],
     },
@@ -52,13 +52,13 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': 'https://arcvel.tech/#website',
       url: 'https://arcvel.tech',
-      name: 'Arcvel AI Solutions',
+      name: 'arcvel AI Solutions',
       publisher: { '@id': 'https://arcvel.tech/#organization' },
     },
     {
       '@type': 'ProfessionalService',
       '@id': 'https://arcvel.tech/#service',
-      name: 'Arcvel AI Solutions',
+      name: 'arcvel AI Solutions',
       image: 'https://arcvel.tech/icon.svg',
       url: 'https://arcvel.tech',
       priceRange: '$$',
@@ -67,7 +67,7 @@ const jsonLd = {
       parentOrganization: { '@id': 'https://arcvel.tech/#organization' },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'Arcvel services',
+        name: 'arcvel services',
         itemListElement: [
           ['D2C Brand & Shopify Development', '/d2c'],
           ['Dedicated AI-Native Developers', '/recruitment'],

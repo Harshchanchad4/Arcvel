@@ -221,7 +221,7 @@ export const siteOverview = [
   { label: 'APPROACH', title: 'A delivery process built to stay honest.', copy: 'The five stages we run every engagement through, and how we keep communication clear along the way.', href: '/about#method', cta: 'See our approach' },
   { label: 'WORK', title: 'The kinds of problems we take on.', copy: 'The D2C, AI, SaaS, and mobile engagements we deliver, and the stack behind each one.', href: '/work', cta: 'See our work' },
   { label: 'RECRUITMENT', title: 'Need to grow your own team instead?', copy: 'How we help you hire vetted software, AI, and cloud talent—permanent, contract, or contract-to-hire.', href: '/recruitment', cta: 'See recruitment' },
-  { label: 'ABOUT', title: 'Who is actually behind the work.', copy: 'The team, the standards, and the reasoning behind how Arcvel operates as a partner.', href: '/about', cta: 'See about us' },
+  { label: 'ABOUT', title: 'Who is actually behind the work.', copy: 'The team, the standards, and the reasoning behind how arcvel operates as a partner.', href: '/about', cta: 'See about us' },
 ]
 
 export const serviceFaqs: [string, string][] = [
