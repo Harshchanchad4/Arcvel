@@ -415,7 +415,7 @@ html { scrollbar-color: #b4b2ac var(--background); }
 .job-card-cta svg { transition: transform .3s ease; }
 .job-card:hover .job-card-cta svg { transform: translateX(4px); }
 
-/* Life at Arcvel */
+/* Life at arcvel */
 .life-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
 .life-intro { position: sticky; top: 120px; }
 .life-photo { margin-top: 36px; aspect-ratio: 4 / 3; }
@@ -708,7 +708,7 @@ html { scrollbar-color: #b4b2ac var(--background); }
 .hw-project-result { margin-top: 16px; font-size: 1.05rem; line-height: 1.6; }
 .hw-project .hw-tech { margin-top: auto; padding-top: 24px; }
 
-/* Why Arcvel */
+/* Why arcvel */
 .hw-ink { padding-block: 120px; border-top: 1px solid var(--rule); }
 .hw-ink-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px 96px; }
 .hw-ink h2 { max-width: 14ch; }

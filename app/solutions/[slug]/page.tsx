@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const item = data[slug]
-  if (!item) return pageMetadata('Solutions', 'Arcvel solution capabilities and engineering services.', '/solutions/' + slug)
+  if (!item) return pageMetadata('Solutions', 'arcvel solution capabilities and engineering services.', '/solutions/' + slug)
   return pageMetadata(item.seoTitle, item.seoDescription, '/solutions/' + slug)
 }
 

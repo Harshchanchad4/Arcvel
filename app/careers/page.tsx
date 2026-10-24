@@ -104,7 +104,7 @@ export default async function Careers() {
         </section>
 
         <section id="faq" className="section shell">
-          <SectionHeading eyebrow="FAQ" title="Common questions about working at Arcvel." />
+          <SectionHeading eyebrow="FAQ" title="Common questions about working at arcvel." />
           <Faq items={careerFaqs} />
         </section>
 

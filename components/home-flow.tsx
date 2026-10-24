@@ -16,7 +16,7 @@ const stages: Stage[] = [
     gets: ['A reply within one business day', 'An engineer on the first call', 'An honest answer on fit'],
     copy: 'Share what you need. An engineer, not a salesperson, replies within one business day.',
     screen: <>
-      <p className="hf-screen-top">New message <span>To: Arcvel</span></p>
+      <p className="hf-screen-top">New message <span>To: arcvel</span></p>
       <div className="hf-sheet">
         <span className="hf-icon"><Mail /></span>
         <strong>We&apos;ve got your brief.</strong>

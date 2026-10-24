@@ -3,7 +3,7 @@ import { SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { pageMetadata } from '@/lib/metadata'
 
-export const metadata = pageMetadata('Contact Us: D2C Audits, Hiring & Projects', 'Talk to Arcvel about your D2C brand, hiring engineer-vetted developers, or building AI and custom software. A senior engineer replies with a clear next step.', '/contact')
+export const metadata = pageMetadata('Contact Us: D2C Audits, Hiring & Projects', 'Talk to arcvel about your D2C brand, hiring engineer-vetted developers, or building AI and custom software. A senior engineer replies with a clear next step.', '/contact')
 
 // Booking page (e.g. a Cal.com link). The "book a call" line only shows once it's set.
 const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL

@@ -18,7 +18,7 @@ export const stageNames = ['Discover', 'Pitch', 'Build', 'Handover', 'Outcome'] 
 export const caseStudies: Record<string, CaseStudy> = {
   'shopify-store-clothing-brand': {
     seoTitle: 'Shopify Store Redesign for a Clothing Brand: Case Study',
-    seoDescription: 'How Arcvel rebuilt a clothing brand’s Shopify store for speed, clear sizing, and easy merchandising, from requirements to launch.',
+    seoDescription: 'How arcvel rebuilt a clothing brand’s Shopify store for speed, clear sizing, and easy merchandising, from requirements to launch.',
     discover: {
       summary: 'A growing apparel brand had outgrown its off-the-shelf theme. Most traffic came from mobile and social, pages were slow, and shoppers kept ordering two sizes and returning one.',
       requirements: [
@@ -69,7 +69,7 @@ export const caseStudies: Record<string, CaseStudy> = {
 
   'headless-shopify-strapi-skincare': {
     seoTitle: 'Headless Shopify + Strapi Storefront for a Skincare Brand: Case Study',
-    seoDescription: 'How Arcvel built a headless Next.js storefront for a skincare brand, with Shopify for commerce and Strapi for ingredient and routine content.',
+    seoDescription: 'How arcvel built a headless Next.js storefront for a skincare brand, with Shopify for commerce and Strapi for ingredient and routine content.',
     discover: {
       summary: 'A skincare brand sells through education: ingredients, skin types, and routines. Its theme could only show a product and a description, so that content lived in blog posts that didn’t lead to a sale.',
       requirements: [
@@ -120,7 +120,7 @@ export const caseStudies: Record<string, CaseStudy> = {
 
   'retail-operations-integration': {
     seoTitle: 'ERP, POS & Shopify Inventory Integration for Omnichannel Retail: Case Study',
-    seoDescription: 'How Arcvel connected an omnichannel retailer’s online store, ERP, and POS with near real-time inventory and order sync.',
+    seoDescription: 'How arcvel connected an omnichannel retailer’s online store, ERP, and POS with near real-time inventory and order sync.',
     discover: {
       summary: 'An omnichannel retailer sold through an online store and physical shops. The store, ERP, and POS each had their own version of stock, and staff reconciled them by hand.',
       requirements: [
@@ -171,7 +171,7 @@ export const caseStudies: Record<string, CaseStudy> = {
 
   'ai-operations-platform': {
     seoTitle: 'AI Agents for Operations Automation with Human Review: Case Study',
-    seoDescription: 'How Arcvel built AI agents that handle email triage, document data entry, and follow-ups, with human review for higher-risk actions.',
+    seoDescription: 'How arcvel built AI agents that handle email triage, document data entry, and follow-ups, with human review for higher-risk actions.',
     discover: {
       summary: 'An operations team spent much of each day on the same steps: reading inbound emails and documents, typing data into systems, and chasing follow-ups.',
       requirements: [
@@ -222,7 +222,7 @@ export const caseStudies: Record<string, CaseStudy> = {
 
   'scalable-saas-platform': {
     seoTitle: 'Multi-Tenant SaaS Architecture with SSO and Billing: Case Study',
-    seoDescription: 'How Arcvel rebuilt an early-stage B2B SaaS product into a multi-tenant platform with SSO, roles, usage-based billing, and CI/CD.',
+    seoDescription: 'How arcvel rebuilt an early-stage B2B SaaS product into a multi-tenant platform with SSO, roles, usage-based billing, and CI/CD.',
     discover: {
       summary: 'A B2B SaaS company had found product-market fit on an early codebase. Every new customer needed engineering work, and enterprise deals asked for features it couldn’t offer.',
       requirements: [
@@ -273,7 +273,7 @@ export const caseStudies: Record<string, CaseStudy> = {
 
   'multi-restaurant-ordering-platform': {
     seoTitle: 'Online Ordering Platform for a Multi-Outlet Restaurant Chain: Case Study',
-    seoDescription: 'How Arcvel unified delivery-app orders, direct online ordering, and menus across outlets into one kitchen flow for a restaurant chain.',
+    seoDescription: 'How arcvel unified delivery-app orders, direct online ordering, and menus across outlets into one kitchen flow for a restaurant chain.',
     discover: {
       summary: 'A restaurant chain took orders from several delivery apps on separate tablets, plus phone orders. Menus and prices drifted between apps and outlets.',
       requirements: [

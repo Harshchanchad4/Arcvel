@@ -1,11 +1,11 @@
 /**
- * Arcvel careers form → Google Sheet webhook.
+ * arcvel careers form → Google Sheet webhook.
  *
  * This is separate from the contact-form webhook (google-sheet-webhook.gs) so
  * job applications live in their own spreadsheet, never in the leads sheet.
  *
  * Setup:
- *  1. Create a NEW Google Sheet named e.g. "Arcvel Careers" (in the Google
+ *  1. Create a NEW Google Sheet named e.g. "arcvel Careers" (in the Google
  *     account for business@arcvel.tech). Do not reuse the leads sheet.
  *  2. Extensions → Apps Script. Delete the sample code, paste ALL of this file.
  *  3. (Optional but recommended) set a shared secret: replace the empty string
@@ -35,15 +35,15 @@
  * reads them at build time (GET <web app URL>?action=roles), so a change goes
  * live only after the site is rebuilt — that's what the Publish button does.
  *
- *  1. Reload the spreadsheet: an "Arcvel" menu appears.
+ *  1. Reload the spreadsheet: an "arcvel" menu appears.
  *  2. The Roles tab (empty, with headers) is created automatically the first
- *     time the site reads it, or run Arcvel → Set up Roles tab to create it now.
+ *     time the site reads it, or run arcvel → Set up Roles tab to create it now.
  *  3. Create a Cloudflare deploy hook: Workers & Pages → arcvel → Settings →
  *     Builds → Deploy Hooks → branch "main" → Create, and copy the URL.
  *     Here: Project Settings (gear) → Script Properties → Add property
  *     DEPLOY_HOOK_URL = that URL. Keep it private: anyone with it can trigger
  *     a deploy.
- *  4. Edit roles in the tab, then Arcvel → Publish careers to website. The site
+ *  4. Edit roles in the tab, then arcvel → Publish careers to website. The site
  *     rebuilds and the change is live in a few minutes.
  *
  * Roles tab columns: Status (Open / Closed), Slug (the page URL, e.g.
@@ -55,7 +55,7 @@
 
 var SECRET = '' // must match CAREERS_SHEET_WEBHOOK_TOKEN in .env.local (empty = no check)
 var NOTIFY_TO = '' // where application alerts are emailed (empty = no email; the sheet is the record)
-var CV_FOLDER = 'Arcvel Applications — CVs' // Drive folder that stores uploaded CVs
+var CV_FOLDER = 'arcvel Applications — CVs' // Drive folder that stores uploaded CVs
 
 var HEADERS = ['Timestamp', 'Role', 'Name', 'Email', 'Phone', 'Location', 'Experience', 'Notice period', 'LinkedIn', 'Portfolio / GitHub', 'Heard via', 'CV', 'Why this role']
 
@@ -143,7 +143,7 @@ function sendAlert(data, cvBlob, cvUrl) {
   var mail = {
     to: NOTIFY_TO,
     replyTo: data.email || undefined,
-    name: 'Arcvel Careers',
+    name: 'arcvel Careers',
     subject: 'New application: ' + (data.role || 'Unknown role') + ' — ' + (data.name || 'Unknown'),
     htmlBody: html,
     body: text,
@@ -227,7 +227,7 @@ function slugify(s) {
 
 function onOpen() {
   SpreadsheetApp.getUi()
-    .createMenu('Arcvel')
+    .createMenu('arcvel')
     .addItem('Publish careers to website', 'publishCareers')
     .addItem('Check roles', 'checkRoles')
     .addSeparator()
@@ -243,7 +243,7 @@ function setupRolesTab() {
     return
   }
   createRolesTab(ss)
-  ui.alert('Roles tab created. Add a row per role, then use Arcvel → Publish careers to website.')
+  ui.alert('Roles tab created. Add a row per role, then use arcvel → Publish careers to website.')
 }
 
 // Builds an empty Roles tab (headers, formatting, Status dropdown). Used by the menu item and by

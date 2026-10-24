@@ -17,7 +17,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const extra = industryExtras[slug]
-  if (!extra) return pageMetadata('Industries', 'Arcvel industry expertise and software engineering services.', '/industries/' + slug)
+  if (!extra) return pageMetadata('Industries', 'arcvel industry expertise and software engineering services.', '/industries/' + slug)
   return pageMetadata(extra.seoTitle, extra.seoDescription, '/industries/' + slug)
 }
 
@@ -89,7 +89,7 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
         </section>
 
         <section id="build" className="section shell">
-          <SectionHeading title="How Arcvel helps" copy="One senior team that already knows the domain, from the first plan to running it in production." />
+          <SectionHeading title="How arcvel helps" copy="One senior team that already knows the domain, from the first plan to running it in production." />
           <div className="home-services home-services-2">
             {item.sections.map(([title, copy]) => (
               <div className="home-service reveal" key={title}><h3>{title}</h3><p>{copy}</p></div>
