@@ -50,6 +50,6 @@ export const navItems: NavItem[] = [
   },
   { label: 'Hire Developers', href: '/recruitment' },
   { label: 'About', href: '/about' },
-  { label: 'Careers', href: '/careers' },
   { label: 'Work', href: '/work' },
+  { label: 'Careers', href: '/careers' },
 ]
