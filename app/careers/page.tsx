@@ -29,6 +29,11 @@ export default async function Careers() {
   const careerOpenings = await getCareerOpenings()
   const jobs = careerOpenings.map(({ slug, role, team, type, location, experience, summary }) => ({ slug, code: jobCode(slug), role, team, type, location, experience, summary }))
   const teams = new Set(jobs.map(job => job.team)).size
+  const types = [...new Set(jobs.map(job => job.type))]
+  const employment = types.length === 1 ? types[0] : types.length > 1 ? 'Mixed' : '—'
+  const rolesCopy = jobs.length
+    ? 'Open a role to read the full description and apply—it takes about five minutes.'
+    : undefined
   return (
     <SiteShell>
       <main>
@@ -50,14 +55,14 @@ export default async function Careers() {
               <div><dt>Open roles</dt><dd>{jobs.length}</dd></div>
               <div><dt>Work model</dt><dd>Remote-first</dd></div>
               <div><dt>Hiring process</dt><dd>~2 weeks</dd></div>
-              <div><dt>Employment</dt><dd>Full-time</dd></div>
+              <div><dt>Employment</dt><dd>{employment}</dd></div>
             </dl>
           </div>
         </section>
 
         <section id="open-roles" className="section careers-roles">
           <div className="shell">
-            <SectionHeading eyebrow="OPEN ROLES" title="Roles we're hiring for right now." copy="All roles are full-time and remote. Open a role to read the full description and apply—it takes about five minutes." />
+            <SectionHeading eyebrow="OPEN ROLES" title="Roles we're hiring for right now." copy={rolesCopy} />
             {jobs.length > 0 ? (
               <>
                 <RoleBrowser jobs={jobs} />
