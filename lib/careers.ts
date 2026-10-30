@@ -13,12 +13,37 @@ import type { CareerOpening } from '@/lib/site-data'
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== ''
 const isList = (v: unknown): v is string[] => Array.isArray(v) && v.every(isText)
 
-function isOpening(v: unknown): v is CareerOpening {
-  if (!v || typeof v !== 'object') return false
+function isoDate(v: unknown): string | undefined {
+  if (typeof v !== 'string') return undefined
+  const s = v.trim()
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s
+  const t = Date.parse(s)
+  if (Number.isNaN(t)) return undefined
+  return new Date(t).toISOString().slice(0, 10)
+}
+
+function parseOpening(v: unknown): CareerOpening | undefined {
+  if (!v || typeof v !== 'object') return undefined
   const r = v as Record<string, unknown>
-  return (['slug', 'role', 'team', 'type', 'location', 'experience', 'posted', 'summary'] as const).every(k => isText(r[k]))
-    && /^[a-z0-9-]+$/.test(r.slug as string)
-    && (['stack', 'responsibilities', 'requirements', 'niceToHave'] as const).every(k => isList(r[k]))
+  const posted = isoDate(r.posted)
+  if (!posted) return undefined
+  if (!(['slug', 'role', 'team', 'type', 'location', 'experience', 'summary'] as const).every(k => isText(r[k]))) return undefined
+  if (!/^[a-z0-9-]+$/.test((r.slug as string).trim())) return undefined
+  if (!(['stack', 'responsibilities', 'requirements', 'niceToHave'] as const).every(k => isList(r[k]))) return undefined
+  return {
+    slug: (r.slug as string).trim(),
+    role: (r.role as string).trim(),
+    team: (r.team as string).trim(),
+    type: (r.type as string).trim(),
+    location: (r.location as string).trim(),
+    experience: (r.experience as string).trim(),
+    posted,
+    summary: (r.summary as string).trim(),
+    stack: r.stack as string[],
+    responsibilities: r.responsibilities as string[],
+    requirements: r.requirements as string[],
+    niceToHave: r.niceToHave as string[],
+  }
 }
 
 // Apps Script can take 20-30s to answer when it hasn't run for a while (a
@@ -47,7 +72,9 @@ async function loadOpenings(): Promise<CareerOpening[]> {
 }
 
 async function fetchRoles(url: string): Promise<CareerOpening[]> {
-  const res = await fetch(`${url}?action=roles`, { cache: 'force-cache', signal: AbortSignal.timeout(ATTEMPT_TIMEOUT_MS) })
+  // no-store + a unique query so a Cloudflare rebuild never reuses a cached
+  // sheet response from a previous deploy (force-cache was baking stale roles).
+  const res = await fetch(`${url}?action=roles&t=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(ATTEMPT_TIMEOUT_MS) })
   const body = await res.text()
   let data
   try {
@@ -58,7 +85,7 @@ async function fetchRoles(url: string): Promise<CareerOpening[]> {
     throw new Error(`not JSON (HTTP ${res.status}) — redeploy docs/careers-sheet-webhook.gs as a new version`)
   }
   if (!res.ok || data?.ok !== true || !Array.isArray(data.roles)) throw new Error(`unexpected response (HTTP ${res.status}): ${JSON.stringify(data).slice(0, 200)}`)
-  const roles = (data.roles as unknown[]).filter(isOpening)
+  const roles = (data.roles as unknown[]).map(parseOpening).filter((role): role is CareerOpening => Boolean(role))
   if (roles.length !== data.roles.length) console.warn(`[careers] ignored ${data.roles.length - roles.length} malformed role(s) from the sheet`)
   if (Array.isArray(data.skipped) && data.skipped.length) console.warn('[careers] rows skipped in the sheet:', data.skipped)
   console.log(`[careers] ${roles.length} open role(s) from the Roles sheet`)
