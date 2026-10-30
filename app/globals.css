@@ -380,11 +380,13 @@ html { scrollbar-color: #b4b2ac var(--background); }
 .role-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47,95,208,0.18); }
 .role-search input { flex: 1; min-width: 0; height: 48px; background: transparent; color: var(--foreground); font-size: .95rem; outline: none; }
 .role-search input::placeholder { color: rgba(31,32,35,0.45); }
-.role-filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.role-filter-label { min-width: 84px; color: var(--muted-foreground); font-family: var(--font-mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; }
-.role-chip { padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted-foreground); font-size: .82rem; transition: color .2s ease, border-color .2s ease, background .2s ease; }
-.role-chip:hover { color: var(--foreground); border-color: rgba(31,32,35,0.24); }
+.role-filter-group { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: start; column-gap: 12px; }
+.role-filter-label { padding-top: 8px; color: var(--muted-foreground); font-family: var(--font-mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; }
+.role-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.role-chip { cursor: pointer; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--muted-foreground); font-size: .82rem; transition: color .2s ease, border-color .2s ease, background .2s ease; }
+.role-chip:hover:not(:disabled) { color: var(--foreground); border-color: rgba(31,32,35,0.24); }
 .role-chip[aria-pressed="true"] { border-color: var(--accent); background: rgba(47,95,208,0.16); color: var(--foreground); }
+.role-chip:disabled { cursor: not-allowed; opacity: .38; }
 .role-chip:focus-visible, .role-reset:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .role-browser-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 32px; margin: 26px 0 16px; color: var(--muted-foreground); font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; }
 .role-browser-bar strong { color: var(--foreground); font-weight: 600; }
@@ -497,7 +499,8 @@ html { scrollbar-color: #b4b2ac var(--background); }
   .careers-stats div:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--border); }
   .careers-stats div:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
   .role-filters { padding: 14px; }
-  .role-filter-label { width: 100%; }
+  .role-filter-group { grid-template-columns: 1fr; row-gap: 8px; }
+  .role-filter-label { padding-top: 0; }
   .job-card { padding: 22px; }
   .job-body { padding-block: 48px 64px; }
   .life-item { grid-template-columns: 52px 1fr; }
