@@ -62,7 +62,7 @@ export function RoleBrowser({ jobs }: { jobs: JobCardData[] }) {
     return jobs.filter(job => matches(job, sel))
   }, [jobs, team, type, location, query])
 
-  const filters: Filter[] = [
+  const allFilters: Filter[] = [
     {
       key: 'team',
       label: 'Team',
@@ -84,7 +84,8 @@ export function RoleBrowser({ jobs }: { jobs: JobCardData[] }) {
       set: setLocation,
       options: unique(jobs.map(j => j.location)),
     },
-  ].filter(f => f.options.length > 2)
+  ]
+  const filters = allFilters.filter(f => f.options.length > 2)
 
   const filtered =
     query !== '' ||
