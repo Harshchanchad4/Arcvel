@@ -72,9 +72,10 @@ async function loadOpenings(): Promise<CareerOpening[]> {
 }
 
 async function fetchRoles(url: string): Promise<CareerOpening[]> {
-  // no-store + a unique query so a Cloudflare rebuild never reuses a cached
-  // sheet response from a previous deploy (force-cache was baking stale roles).
-  const res = await fetch(`${url}?action=roles&t=${Date.now()}`, { cache: 'no-store', signal: AbortSignal.timeout(ATTEMPT_TIMEOUT_MS) })
+  // Cache this request as build-time data so pages and /sitemap.xml can be
+  // prerendered. The unique query keeps each deployment from reusing the
+  // previous build's sheet response.
+  const res = await fetch(`${url}?action=roles&t=${Date.now()}`, { cache: 'force-cache', signal: AbortSignal.timeout(ATTEMPT_TIMEOUT_MS) })
   const body = await res.text()
   let data
   try {
