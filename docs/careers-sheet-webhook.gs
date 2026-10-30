@@ -179,8 +179,11 @@ function readRoles() {
   // First read on a fresh sheet: create the tab with the starter roles, so the
   // site never needs someone to run the menu item before it can publish.
   var sheet = ss.getSheetByName('Roles') || createRolesTab(ss)
-  var values = sheet.getDataRange().getDisplayValues()
+  var range = sheet.getDataRange()
+  var values = range.getDisplayValues()
+  var rawValues = range.getValues()
   var header = values.shift().map(function (h) { return String(h).trim().toLowerCase() })
+  rawValues.shift()
   var col = function (name) { return header.indexOf(name.toLowerCase()) }
   var get = function (row, name) { var i = col(name); return i < 0 ? '' : String(row[i] || '').trim() }
   var list = function (row, name) { return get(row, name).split(/\r?\n/).map(function (s) { return s.replace(/^[-•*]\s*/, '').trim() }).filter(String) }
@@ -189,7 +192,12 @@ function readRoles() {
   var problems = []
   var seen = {}
   values.forEach(function (row, i) {
-    if (get(row, 'Status').toLowerCase() !== 'open') return
+    var status = get(row, 'Status').toLowerCase()
+    if (!status || status === 'closed') return
+    if (status !== 'open') {
+      problems.push('Row ' + (i + 2) + ' (' + (get(row, 'Role') || 'untitled') + '): Status must be Open or Closed (got "' + get(row, 'Status') + '")')
+      return
+    }
     var role = {
       slug: slugify(get(row, 'Slug') || get(row, 'Role')),
       role: get(row, 'Role'),
@@ -197,7 +205,7 @@ function readRoles() {
       type: get(row, 'Type') || 'Full-time',
       location: get(row, 'Location') || 'Remote',
       experience: get(row, 'Experience'),
-      posted: get(row, 'Posted'),
+      posted: postedIso(get(row, 'Posted'), col('Posted') < 0 ? '' : rawValues[i][col('Posted')]),
       summary: get(row, 'Summary'),
       stack: list(row, 'Stack'),
       responsibilities: list(row, 'Responsibilities'),
@@ -207,7 +215,7 @@ function readRoles() {
     var missing = ['role', 'team', 'experience', 'summary'].filter(function (k) { return !role[k] })
     if (!role.responsibilities.length) missing.push('responsibilities')
     if (!role.requirements.length) missing.push('requirements')
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(role.posted)) missing.push('posted (YYYY-MM-DD)')
+    if (!role.posted) missing.push('posted (a date, ideally YYYY-MM-DD)')
     if (seen[role.slug]) missing.push('a unique slug')
     if (missing.length) {
       problems.push('Row ' + (i + 2) + ' (' + (role.role || 'untitled') + '): needs ' + missing.join(', '))
@@ -217,6 +225,17 @@ function readRoles() {
     roles.push(role)
   })
   return { roles: roles, problems: problems }
+}
+
+function postedIso(display, raw) {
+  var s = String(display || '').trim()
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s
+  if (Object.prototype.toString.call(raw) === '[object Date]' && !isNaN(raw.getTime())) {
+    return Utilities.formatDate(raw, Session.getScriptTimeZone(), 'yyyy-MM-dd')
+  }
+  var t = Date.parse(s)
+  if (!isNaN(t)) return Utilities.formatDate(new Date(t), Session.getScriptTimeZone(), 'yyyy-MM-dd')
+  return ''
 }
 
 function slugify(s) {
