@@ -1,16 +1,24 @@
 import type { Metadata, Viewport } from 'next'
-import { GeistSans } from 'geist/font/sans'
+import localFont from 'next/font/local'
 import { GeistMono } from 'geist/font/mono'
-import { Bricolage_Grotesque, Inter, Schibsted_Grotesk } from 'next/font/google'
+import { Bricolage_Grotesque } from 'next/font/google'
 import './globals.css'
 
-// Logo wordmark only; headings use Geist.
+// Logo wordmark only; the site uses General Sans.
 const bricolage = Bricolage_Grotesque({ subsets: ['latin'], weight: ['800'], variable: '--font-bricolage', display: 'swap' })
-const schibsted = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
-const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-inter', display: 'swap' })
+const generalSans = localFont({
+  src: [
+    { path: '../public/fonts/general-sans/regular.woff2', weight: '400', style: 'normal' },
+    { path: '../public/fonts/general-sans/medium.woff2', weight: '500', style: 'normal' },
+    { path: '../public/fonts/general-sans/semibold.woff2', weight: '600', style: 'normal' },
+    { path: '../public/fonts/general-sans/bold.woff2', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-general-sans',
+  display: 'swap',
+})
 
-const homeTitle = 'arcvel | AI-Native Engineering & Dedicated Developers'
-const homeDescription = 'AI-native engineering company with deep D2C commerce experience. We build custom software and AI systems, and our engineers join product teams worldwide.'
+const homeTitle = 'arcvel | D2C Storefronts, CRM & Digital Experience'
+const homeDescription = 'Arcvel advises, designs, and builds D2C storefronts, CRM experiences, and custom websites for manufacturers, guided by business outcomes.'
 
 export const metadata: Metadata = {
   title: { default: homeTitle, template: '%s | arcvel' },
@@ -44,7 +52,7 @@ const jsonLd = {
       name: 'arcvel AI Solutions',
       url: 'https://arcvel.tech',
       logo: 'https://arcvel.tech/apple-icon.png',
-      description: 'arcvel is an AI-native engineering company specialising in D2C commerce and custom software, with engineers who embed in product teams worldwide.',
+      description: 'Arcvel advises and builds D2C storefronts, CRM experiences, and custom digital platforms for manufacturers and product teams.',
       email: 'business@arcvel.tech',
       sameAs: [],
     },
@@ -63,13 +71,16 @@ const jsonLd = {
       url: 'https://arcvel.tech',
       priceRange: '$$',
       areaServed: 'Worldwide',
-      description: 'AI-native custom software development, D2C and Shopify development, AI agents, dedicated developers for global teams, mobile apps, and cloud & DevOps.',
+      description: 'D2C storefront and CRM engineering, digital experience consulting, custom websites and platforms for manufacturers, and senior product engineering.',
       parentOrganization: { '@id': 'https://arcvel.tech/#organization' },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'arcvel services',
         itemListElement: [
           ['D2C Brand & Shopify Development', '/d2c'],
+          ['CRM Integration & Customer Experience', '/solutions/software-engineering'],
+          ['Manufacturing Websites & Digital Platforms', '/solutions/software-engineering'],
+          ['Digital Experience Consulting', '/services'],
           ['Dedicated AI-Native Developers', '/recruitment'],
           ['AI Agent Development & Automation', '/solutions/ai-automation'],
           ['Custom Software & Web App Development', '/solutions/software-engineering'],
@@ -82,7 +93,7 @@ const jsonLd = {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`bg-background ${GeistSans.variable} ${GeistMono.variable} ${inter.variable} ${bricolage.variable} ${schibsted.variable}`}><head>
+  return <html lang="en" className={`bg-background ${generalSans.variable} ${GeistMono.variable} ${bricolage.variable}`}><head>
     {/* Without JS, scroll-reveal and Motion entrances never run — show everything instead of leaving it at opacity 0. */}
     <noscript><style>{'[style*="opacity:0"],[style*="opacity: 0"],.reveal,.capability-card,.profile-card,.case-card,.booking-card,.why-item,.trust-item,.process-step,.tech-group,.overlap-banner,.role-card,.faq-item{opacity:1!important;transform:none!important}'}</style></noscript>
   </head><body className="antialiased">
