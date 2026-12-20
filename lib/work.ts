@@ -1,8 +1,10 @@
 // Client projects, shown on the Work page and (a few) on the homepage. All
 // entries are client work; client names stay private.
 export type Project = {
+  proposed?: boolean
   // URL of the case study page: /work/[slug]
   slug: string
+  focus: string
   title: string
   category: string
   sector: string
@@ -23,6 +25,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'shopify-store-clothing-brand',
+    focus: 'Mobile commerce · Merchandising · Performance',
     title: 'Shopify Store for a Clothing Brand',
     category: 'D2C',
     sector: 'Apparel · Shopify',
@@ -34,6 +37,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'headless-shopify-strapi-skincare',
+    focus: 'Headless commerce · Editorial content · Product bundles',
     title: 'Headless Shopify + Strapi for a Skincare Brand',
     category: 'D2C',
     sector: 'Skincare · Headless',
@@ -45,6 +49,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'retail-operations-integration',
+    focus: 'Inventory sync · Order routing · Reconciliation',
     title: 'Retail Operations Integration',
     category: 'D2C',
     sector: 'Omnichannel retail',
@@ -56,6 +61,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'ai-operations-platform',
+    focus: 'Document intake · Workflow automation · Human review',
     title: 'AI Operations Platform',
     category: 'AI & Automation',
     sector: 'Operations · AI agents',
@@ -66,18 +72,21 @@ export const projects: Project[] = [
     technology: 'LLMs · RAG · Python · APIs',
   },
   {
-    slug: 'scalable-saas-platform',
-    title: 'Scalable SaaS Platform',
-    category: 'SaaS',
-    sector: 'B2B SaaS',
-    problem: 'An early codebase straining under new customers and features.',
-    solution: 'A multi-tenant architecture that scales with every new account.',
-    result: 'New customers onboard without engineering work, on a codebase built to scale rather than be rewritten.',
-    highlights: ['Tenant isolation, roles, and SSO', 'Billing and an admin console', 'CI/CD with automated tests'],
-    technology: 'React · TypeScript · Node.js · PostgreSQL',
+    slug: 'fashion-logistics-crm',
+    proposed: true,
+    focus: 'Wholesale assortments · Reverse logistics · Retailer reorders',
+    title: 'Logistics-integrated CRM for a fashion brand',
+    category: 'CRM',
+    sector: 'Fashion · Wholesale and D2C',
+    problem: 'Assortment orders, samples, courier exceptions, and customer history are split across tools.',
+    solution: 'A proposed CRM connecting apparel inventory, wholesale ordering, support, and courier events.',
+    result: 'One place to book size-and-colour assortments, track samples, and handle exchanges across wholesale and D2C.',
+    highlights: ['Live stock reservations by size and colour', 'Sample tracking and a courier-connected exchange desk', 'Retailer reordering and WhatsApp follow-ups'],
+    technology: 'Warehouse ERP · Courier APIs · WhatsApp Business',
   },
   {
     slug: 'multi-restaurant-ordering-platform',
+    focus: 'Order consolidation · Menu sync · Outlet reporting',
     title: 'Ordering Platform for a Multi-Restaurant Chain',
     category: 'Food & Hospitality',
     sector: 'Restaurants · Food delivery',
