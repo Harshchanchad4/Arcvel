@@ -1,9 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Check } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import { CTA, SiteShell } from '@/components/site'
-import { SplitHero } from '@/components/motion-sections'
 import { CaseStudyRail } from '@/components/case-study-rail'
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/metadata'
 import { caseStudies, stageNames } from '@/lib/case-studies'
@@ -36,6 +35,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const story = caseStudies[slug]
   if (!project || !story) notFound()
   const image = workImages[project.title]
+  const proposed = project.proposed
   // Two more case studies, same category first.
   const related = projects
     .filter(p => p.slug !== slug && caseStudies[p.slug])
@@ -57,22 +57,30 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   return (
     <SiteShell>
       <main>
-        <SplitHero title={project.title} copy={project.result}
-          primary={{ label: 'Start a similar project', href: '/contact' }}
-          secondary={{ label: 'Read the story', href: '#discover' }}>
-          <figure className="sol-hero-photo"><Image src={image.src} alt={image.alt} fill priority sizes="(max-width: 900px) 100vw, 560px" /></figure>
-          <dl className="cs-facts">
-            <div><dt>Sector</dt><dd>{project.category} · {project.sector}</dd></div>
-            <div><dt>Built with</dt><dd><ul className="work-stack">{project.technology.split(' · ').map(t => <li key={t}>{t}</li>)}</ul></dd></div>
+        <section className="case-hero shell" aria-labelledby="case-title">
+          <Image className="case-hero-image" src={image.src} alt={image.alt} fill preload sizes="100vw" />
+          <div className="case-hero-shade" aria-hidden="true" />
+          <div className="case-hero-content">
+            <p className="case-hero-kicker">{proposed && 'MVP concept · '}{project.category} · {project.sector}</p>
+            <h1 id="case-title">{project.title}</h1>
+            <p className="case-hero-copy">{project.result}</p>
+            <div className="case-hero-actions">
+              <Link href="/contact" className="button-primary inline-flex min-h-12 items-center rounded-sm px-5 py-3">Start a similar project</Link>
+              <Link href="#discover" className="case-hero-story">{proposed ? 'Explore the MVP' : 'Read the story'} <ArrowRight className="size-4" aria-hidden="true" /></Link>
+            </div>
+          </div>
+          <dl className="case-hero-meta">
+            <div><dt>{proposed ? 'Planned integrations' : 'Built with'}</dt><dd>{project.technology}</dd></div>
+            <div><dt>Focus</dt><dd>{project.focus}</dd></div>
           </dl>
-        </SplitHero>
+        </section>
 
         <div className="cs shell">
           <CaseStudyRail stages={stages} />
 
           <div className="cs-body">
             <section id="discover" className="cs-stage">
-              <StageHead index={0} title="What the client needed" />
+              <StageHead index={0} title={proposed ? 'Business context' : 'What the client needed'} />
               <p className="cs-lede">{story.discover.summary}</p>
               <div className="cs-cols">
                 <div><h3>Requirements</h3><ul className="cs-checks">{story.discover.requirements.map(r => <li key={r}><Check aria-hidden="true" />{r}</li>)}</ul></div>
@@ -81,7 +89,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </section>
 
             <section id="pitch" className="cs-stage">
-              <StageHead index={1} title="What we proposed" />
+              <StageHead index={1} title={proposed ? 'Recommended approach' : 'What we proposed'} />
               <p className="cs-lede">{story.pitch.summary}</p>
               <h3>Options we weighed</h3>
               <ul className="cs-options">{story.pitch.options.map(o => (
@@ -91,16 +99,16 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                   <p>{o.why}</p>
                 </li>
               ))}</ul>
-              <h3>What we agreed</h3>
+              <h3>{proposed ? 'Recommended scope' : 'What we agreed'}</h3>
               <ul className="cs-checks">{story.pitch.agreed.map(a => <li key={a}><Check aria-hidden="true" />{a}</li>)}</ul>
             </section>
 
             <section id="build" className="cs-stage">
-              <StageHead index={2} title="How we built it" />
+              <StageHead index={2} title={proposed ? 'Proposed MVP modules' : 'How we built it'} />
               <p className="cs-lede">{story.build.summary}</p>
-              <h3>Every requirement, and what we built for it</h3>
+              <h3>{proposed ? 'Modules and workflows' : 'Every requirement, and what we built for it'}</h3>
               <table className="cs-map">
-                <thead><tr><th scope="col">Requirement</th><th scope="col">What we built</th></tr></thead>
+                <thead><tr><th scope="col">Requirement</th><th scope="col">{proposed ? 'Proposed implementation' : 'What we built'}</th></tr></thead>
                 <tbody>{story.build.delivered.map(([need, solution]) => <tr key={need}><th scope="row">{need}</th><td>{solution}</td></tr>)}</tbody>
               </table>
               <h3>Platform and architecture</h3>
@@ -108,13 +116,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             </section>
 
             <section id="handover" className="cs-stage">
-              <StageHead index={3} title="Launch and handover" />
+              <StageHead index={3} title={proposed ? 'Pilot and rollout plan' : 'Launch and handover'} />
               <p className="cs-lede">{story.handover.summary}</p>
               <ol className="cs-steps">{story.handover.steps.map(s => <li key={s}>{s}</li>)}</ol>
             </section>
 
             <section id="outcome" className="cs-stage">
-              <StageHead index={4} title="The outcome" />
+              <StageHead index={4} title={proposed ? 'What to measure' : 'The outcome'} />
               {project.metric && <p className="work-metric"><strong>{project.metric.value}</strong> {project.metric.label}</p>}
               <p className="cs-result">{project.result}</p>
               <p className="cs-lede">{story.outcome.summary}</p>
