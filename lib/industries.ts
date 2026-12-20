@@ -20,92 +20,6 @@ export type IndustryExtras = {
 }
 
 export const industryExtras: Record<string, IndustryExtras> = {
-  fintech: {
-    name: 'fintech',
-    seoTitle: 'Fintech Software Development for US, UK & EU Companies',
-    seoDescription: 'Fintech software development for the US, UK, EU, and India: payment platforms, lending and trading systems, banking and open-banking integrations, KYC, and fraud tooling.',
-    challenges: [
-      { title: 'Money that does not add up', copy: 'Retries, webhooks, and partial failures create duplicate charges and ledgers that drift from the bank.' },
-      { title: 'Slow, manual onboarding', copy: 'KYC and AML checks done by hand lose customers at sign-up and leave gaps auditors will find.' },
-      { title: 'Fraud that outpaces rules', copy: 'Static rules either block good customers or miss new fraud patterns entirely.' },
-      { title: 'Compliance across markets', copy: 'PCI DSS, PSD2, FCA, and RBI rules differ, and every new country adds work.' },
-      { title: 'Legacy cores and brittle integrations', copy: 'Old banking cores and many providers make every new product feature slow and risky.' },
-      { title: 'Reporting nobody trusts', copy: 'Finance, risk, and regulators each pull different numbers from different systems.' },
-    ],
-    solutions: [
-      { title: 'Double-entry ledger and reconciliation', fixes: [0, 5], copy: 'A single source of truth for every balance and movement, reconciled daily against banks and processors.', how: 'Idempotent APIs and an append-only ledger mean a retried request can never move money twice, and every number traces back to an entry.', tech: ['PostgreSQL', 'Event sourcing', 'Stripe', 'Bank APIs'] },
-      { title: 'Automated KYC and AML onboarding', fixes: [1, 3], copy: 'Identity, document, and sanctions checks in one flow, with manual review only for real edge cases.', how: 'Provider APIs verify identity in seconds, risk scores route each case, and every decision is logged for audit.', tech: ['Onfido', 'Sumsub', 'ComplyAdvantage', 'Workflow engine'] },
-      { title: 'Real-time fraud and risk scoring', fixes: [2], copy: 'Transactions scored as they happen, combining rules and machine learning your risk team can understand.', how: 'Streaming events feed models that explain each score, so analysts see why something was flagged and tune it.', tech: ['Kafka', 'Python', 'ML models', 'Feature store'] },
-      { title: 'Modern APIs around legacy cores', fixes: [4], copy: 'A clean API layer in front of older systems, so new products ship without touching the core every time.', how: 'An integration layer translates between modern services and legacy formats, with queues absorbing slow or failing upstreams.', tech: ['Node.js', 'Go', 'Queues', 'Open banking'] },
-    ],
-    integrations: [
-      ['Payments & processing', ['Stripe', 'Adyen', 'Checkout.com', 'Razorpay', 'PayPal', 'Apple Pay & Google Pay']],
-      ['Banking & open banking', ['Plaid', 'TrueLayer', 'Tink', 'Modern Treasury', 'Core banking APIs', 'UPI & Account Aggregator']],
-      ['Identity & compliance', ['Onfido', 'Sumsub', 'Persona', 'ComplyAdvantage', 'e-signatures']],
-      ['Data & reporting', ['Snowflake', 'dbt', 'Metabase', 'Accounting & ERP']],
-    ],
-    compliance: [
-      { region: 'United States', rules: ['PCI DSS', 'SOC 2', 'GLBA', 'State money transmission rules'] },
-      { region: 'United Kingdom', rules: ['FCA requirements', 'UK Open Banking', 'UK GDPR', 'Strong customer authentication'] },
-      { region: 'European Union', rules: ['PSD2 and SCA', 'GDPR', 'DORA', 'MiCA for crypto-assets'] },
-      { region: 'India', rules: ['RBI guidelines', 'Payment data localisation', 'DPDP Act', 'UPI and NPCI rules'] },
-    ],
-    commerce: {
-      title: 'Where fintech meets e-commerce',
-      copy: 'Payments are where D2C brands win or lose the sale. We build the checkout, wallet, and payout systems behind online stores and marketplaces.',
-      points: ['Checkout, BNPL, and local payment methods', 'Refunds, chargebacks, and reconciliation', 'Marketplace and seller payouts', 'COD-to-prepaid and payment link flows'],
-    },
-    related: ['/solutions/software-engineering', '/solutions/ai-automation', '/solutions/cloud-devops'],
-    faqs: [
-      ['Do you build fintech software for companies in the US, UK, and EU?', 'Yes. We build payment, lending, banking, and wealth products for companies in the US, UK, EU, India, and other markets, with each market’s rules planned in from the start.'],
-      ['Are you PCI DSS compliant?', 'We design systems to meet PCI DSS, usually by keeping card data with a certified processor such as Stripe or Adyen so your scope stays small. Your own certification is done with a qualified assessor.'],
-      ['Can you integrate open banking?', 'Yes. We work with Plaid in the US, TrueLayer and Tink in the UK and EU, and Account Aggregator in India, for account data, payments, and verification.'],
-      ['How do you make sure money is never lost or duplicated?', 'Idempotent APIs, a double-entry ledger, and daily reconciliation against banks and processors. Every movement is traceable, and retries cannot create duplicates.'],
-    ],
-  },
-  healthcare: {
-    name: 'healthcare',
-    seoTitle: 'Healthcare Software Development (HIPAA, UK & EU)',
-    seoDescription: 'Healthcare software development for the US, UK, and EU: HIPAA-aware patient portals, telehealth, EHR and FHIR integrations, and clinical tools built with privacy by design.',
-    challenges: [
-      { title: 'Data stuck in separate systems', copy: 'EHRs, labs, and devices rarely talk to each other, so clinicians re-enter the same information.' },
-      { title: 'Privacy risk at every step', copy: 'Protected health information spread across tools makes breaches and failed audits more likely.' },
-      { title: 'Admin work burning out staff', copy: 'Scheduling, intake, notes, and billing take time away from patients.' },
-      { title: 'Patients who drop off', copy: 'Clunky portals and hard-to-book appointments mean missed visits and poor follow-up.' },
-      { title: 'Different rules in every market', copy: 'HIPAA, NHS standards, and EU medical device rules each change how a product must be built.' },
-      { title: 'Systems that must not fail', copy: 'Downtime in a clinical tool affects care, not just revenue.' },
-    ],
-    solutions: [
-      { title: 'FHIR-based interoperability', fixes: [0], copy: 'Your product reads and writes patient data with existing EHRs instead of becoming another silo.', how: 'Standard HL7 and FHIR APIs map records between systems, so data flows once and stays consistent everywhere.', tech: ['FHIR', 'HL7', 'Epic & Cerner APIs', 'Integration engine'] },
-      { title: 'Privacy-by-design architecture', fixes: [1, 4], copy: 'PHI is isolated, encrypted, and only visible to the people who need it, with every access logged.', how: 'Encryption, role-based access, and audit logs are built into the platform, so protection does not depend on people following policy.', tech: ['AWS or Azure (HIPAA-eligible)', 'KMS', 'Audit logging', 'SSO'] },
-      { title: 'AI for clinical admin', fixes: [2], copy: 'Intake, triage notes, coding suggestions, and summaries drafted by AI and checked by staff.', how: 'Models grounded in your forms and guidelines draft the paperwork, while a clinician reviews and approves every output.', tech: ['LLMs', 'RAG', 'Speech-to-text', 'Human review'] },
-      { title: 'Patient portals and telehealth', fixes: [3, 5], copy: 'Booking, video visits, messages, results, and payments in one reliable, accessible app.', how: 'Mobile and web apps built on resilient cloud services, with reminders and self-service that keep patients engaged.', tech: ['React Native', 'WebRTC video', 'Notifications', 'Payments'] },
-    ],
-    integrations: [
-      ['Clinical systems', ['Epic', 'Oracle Health (Cerner)', 'athenahealth', 'NHS Spine & GP systems', 'HL7 v2', 'FHIR R4']],
-      ['Care delivery', ['Twilio video', 'Zoom for Healthcare', 'e-prescribing', 'Lab & imaging systems']],
-      ['Devices & monitoring', ['Apple HealthKit', 'Google Health Connect', 'Wearables', 'BLE medical devices']],
-      ['Payments & admin', ['Stripe', 'Insurance & claims APIs', 'Scheduling', 'CRM']],
-    ],
-    compliance: [
-      { region: 'United States', rules: ['HIPAA and HITECH', 'ONC Cures Act and FHIR access', 'FDA rules for software as a medical device'] },
-      { region: 'United Kingdom', rules: ['UK GDPR', 'NHS Data Security and Protection Toolkit', 'DCB0129 and DCB0160 clinical safety', 'UK Core FHIR'] },
-      { region: 'European Union', rules: ['GDPR for health data', 'EU MDR for medical software', 'European Health Data Space'] },
-      { region: 'India', rules: ['DPDP Act', 'ABDM health records'] },
-    ],
-    commerce: {
-      title: 'Where healthcare meets e-commerce',
-      copy: 'Health and wellness is one of the fastest-growing D2C categories. We build stores and apps for brands that sell health products direct, with the care that category needs.',
-      points: ['Subscriptions for supplements and refills', 'Online consultations before purchase', 'Health questionnaires and safe data handling', 'Claims and product content kept compliant'],
-    },
-    related: ['/solutions/software-engineering', '/solutions/mobile', '/solutions/ai-automation'],
-    faqs: [
-      ['Do you build HIPAA-compliant software?', 'We build HIPAA-aware systems: encryption, access controls, audit logs, and HIPAA-eligible cloud services under a business associate agreement. Formal compliance also depends on your own policies and processes.'],
-      ['Can you integrate with Epic, Cerner, or NHS systems?', 'Yes. We use FHIR and HL7 to connect with Epic, Oracle Health (Cerner), athenahealth, and NHS services, depending on what each system and market allows.'],
-      ['Do you build healthcare software for the UK and Europe?', 'Yes. For the UK we design for UK GDPR, the NHS DSP Toolkit, and DCB0129 clinical safety. For the EU we design for GDPR and, where relevant, EU MDR.'],
-      ['Can AI be used safely in healthcare products?', 'Yes, with limits. We use AI for admin work like intake and summaries, grounded in your own guidance, with a clinician approving every output that affects care.'],
-    ],
-  },
   'saas-startups': {
     name: 'SaaS',
     seoTitle: 'SaaS & Startup MVP Development for US, UK & EU Founders',
@@ -235,4 +149,83 @@ export const industryExtras: Record<string, IndustryExtras> = {
       ['Can you work as a white-label partner for our agency?', 'Yes. Agencies bring us in to build Shopify, headless, and custom projects for their clients, under their brand and process.'],
     ],
   },
+}
+
+industryExtras['crm-development'] = {
+  name: 'crm-development',
+  seoTitle: 'CRM Development for Manufacturing & D2C Brands',
+  seoDescription: 'Custom CRM development for manufacturing and D2C brands, connecting customer records, sales, service, production, dealers, and commerce systems.',
+  challenges: [
+    { title: 'Customer data is split everywhere', copy: 'Sales, service, production, and commerce teams each keep a different version of the customer.' },
+    { title: 'Quotes and enquiries move slowly', copy: 'Requests are copied between inboxes, spreadsheets, ERP screens, and sales tools.' },
+    { title: 'Dealer and wholesale context is missing', copy: 'Partners need visibility into products, quotes, orders, and support without exposing internal systems.' },
+    { title: 'Repeat purchase is hard to see', copy: 'D2C teams cannot connect campaigns, order history, support, and retention signals.' },
+    { title: 'Service issues arrive too late', copy: 'Customer and product issues are discovered after they become escalations.' },
+    { title: 'Every integration becomes a project', copy: 'ERP, Shopify, warehouse, support, and analytics systems drift apart over time.' },
+  ],
+  solutions: [
+    { title: 'Customer 360 and account intelligence', fixes: [0, 3], copy: 'One reliable customer record across sales, service, production, orders, and marketing.', how: 'We model the account, contact, order, product, and interaction relationships once, then expose the right context to each team.', tech: ['PostgreSQL', 'Next.js', 'CRM APIs', 'Event webhooks'] },
+    { title: 'Quote, enquiry, and dealer workflows', fixes: [1, 2], copy: 'Move an opportunity from enquiry to quote to order without retyping the same data.', how: 'Rules route work to the right team, keep approvals visible, and give partners a secure portal for the information they need.', tech: ['Workflow engine', 'Role-based access', 'Partner portal', 'ERP APIs'] },
+    { title: 'Service and support operations', fixes: [4], copy: 'Turn customer issues into visible cases with ownership, history, and next actions.', how: 'Support requests connect to the customer, order, product, and previous conversations so teams resolve issues with context.', tech: ['Support inbox', 'SLA workflows', 'Notifications', 'Audit logs'] },
+    { title: 'Connected commerce and production data', fixes: [5], copy: 'Keep CRM, Shopify, ERP, warehouse, and analytics systems aligned.', how: 'Events, retries, reconciliation, and clear system ownership keep customer and operational data dependable.', tech: ['Shopify', 'ERP integrations', 'Queues', 'Data quality checks'] },
+  ],
+  integrations: [
+    ['Commerce & CRM', ['Shopify', 'HubSpot', 'Salesforce', 'Custom storefronts', 'Customer data platforms']],
+    ['Manufacturing & ERP', ['SAP', 'NetSuite', 'Microsoft Dynamics', 'Odoo', 'Dealer portals']],
+    ['Operations & support', ['Zendesk', 'Intercom', 'Warehouse APIs', 'Email and messaging', 'Service tools']],
+    ['Data & automation', ['PostgreSQL', 'Snowflake', 'Webhooks', 'Workflow engines', 'AI agents']],
+  ],
+  compliance: [
+    { region: 'United States', rules: ['Role-based access', 'Audit logging', 'CCPA where applicable'] },
+    { region: 'United Kingdom', rules: ['UK GDPR', 'Access and retention controls', 'Operational audit trails'] },
+    { region: 'European Union', rules: ['GDPR', 'Data processing agreements', 'European Accessibility Act'] },
+    { region: 'Global', rules: ['Least-privilege access', 'Encryption in transit and at rest', 'Documented data ownership'] },
+  ],
+  commerce: { title: 'Where CRM meets D2C commerce', copy: 'Connect customer profiles, orders, support, loyalty, and retention workflows so the storefront experience improves with every interaction.', points: ['Customer 360 for repeat purchase', 'Post-purchase support and returns', 'Campaign and catalogue context', 'Dealer and wholesale workflows'] },
+  related: ['/solutions/software-engineering', '/solutions/ai-automation', '/recruitment'],
+  faqs: [
+    ['Can you build a CRM around our ERP?', 'Yes. We can keep the ERP as the system of record for products, production, or finance while giving sales and service teams a faster CRM layer.'],
+    ['Can the CRM support both manufacturing and D2C?', 'Yes. We design the shared customer and product model first, then give each channel its own workflows, permissions, and views.'],
+    ['Do you integrate Shopify and existing support tools?', 'Yes. Orders, customer profiles, returns, support cases, and marketing signals can be connected with clear ownership and reliable sync.'],
+  ],
+}
+
+industryExtras.travel = {
+  name: 'travel',
+  seoTitle: 'Travel & Hospitality Software Development',
+  seoDescription: 'Travel and hospitality software development for booking, guest journeys, itineraries, partner operations, payments, and service automation.',
+  challenges: [
+    { title: 'Booking and operations are disconnected', copy: 'A reservation is made in one system while the guest journey is managed somewhere else.' },
+    { title: 'Guests repeat the same questions', copy: 'Teams spend time answering status, itinerary, change, and arrival questions manually.' },
+    { title: 'Supplier information changes constantly', copy: 'Availability, prices, room or route details, and partner rules drift across channels.' },
+    { title: 'Changes create service friction', copy: 'Cancellations, upgrades, refunds, and itinerary changes require too many handoffs.' },
+    { title: 'Teams lack a live operating view', copy: 'Managers see pieces of the trip but not the full set of bookings, exceptions, and guest needs.' },
+    { title: 'Repeat travel is underused', copy: 'Past trips and preferences are not connected to loyalty, offers, and service.' },
+  ],
+  solutions: [
+    { title: 'Booking and guest journey platform', fixes: [0, 1, 3], copy: 'A connected flow from discovery and booking through arrival, changes, and post-trip support.', how: 'Web and mobile experiences share one reservation and identity layer, with clear status and self-service at every step.', tech: ['Next.js', 'React Native', 'Payments', 'Notifications'] },
+    { title: 'Itinerary and partner operations', fixes: [2, 4], copy: 'Keep suppliers, availability, itineraries, and exceptions visible to the teams coordinating the trip.', how: 'Partner APIs and internal workflows bring changes into one operating view, with approvals for sensitive updates.', tech: ['Partner APIs', 'Workflow engine', 'Operations dashboard', 'Event streaming'] },
+    { title: 'Travel CRM and loyalty', fixes: [5], copy: 'Use guest preferences, history, and service context to create better repeat experiences.', how: 'Customer profiles connect trips, requests, offers, and support so marketing and operations work from the same history.', tech: ['CRM', 'Customer data model', 'Segmentation', 'Personalisation'] },
+    { title: 'AI guest and operations support', fixes: [1, 4], copy: 'Automate routine questions and surface exceptions while keeping a person in control.', how: 'Grounded agents answer from current booking and policy data, escalating changes and edge cases to staff.', tech: ['RAG', 'LLMs', 'Policy retrieval', 'Human review'] },
+  ],
+  integrations: [
+    ['Booking & inventory', ['Booking engines', 'GDS and supplier APIs', 'Property systems', 'Availability feeds']],
+    ['Guest experience', ['Payments', 'Email and SMS', 'Maps and itinerary APIs', 'Reviews and loyalty']],
+    ['Operations', ['Partner portals', 'Housekeeping and service tools', 'CRM', 'Analytics']],
+    ['AI & automation', ['RAG', 'Workflow engines', 'Document processing', 'Support agents']],
+  ],
+  compliance: [
+    { region: 'United States', rules: ['PCI-aware payments', 'CCPA where applicable', 'Accessibility for booking journeys'] },
+    { region: 'United Kingdom', rules: ['UK GDPR', 'Consumer booking protections', 'Accessible travel information'] },
+    { region: 'European Union', rules: ['GDPR', 'PSD2-aware payments', 'European Accessibility Act'] },
+    { region: 'Global', rules: ['Secure identity and payments', 'Partner data agreements', 'Operational audit trails'] },
+  ],
+  commerce: { title: 'Where travel meets direct commerce', copy: 'Let guests book directly, manage the trip themselves, and receive relevant offers and support without losing the human touch.', points: ['Direct booking and payments', 'Guest portals and itinerary changes', 'Loyalty and repeat travel', 'AI support grounded in live trip data'] },
+  related: ['/solutions/software-engineering', '/solutions/mobile', '/solutions/ai-automation'],
+  faqs: [
+    ['Can you connect booking and guest operations?', 'Yes. We connect reservation, guest identity, itinerary, supplier, service, and notification data into one journey.'],
+    ['Can you connect our booking engine to supplier inventory?', 'We map availability, pricing, confirmation, and cancellation to the data your suppliers provide, then plan the integration around your access and booking rules.'],
+    ['Can you build a guest mobile app?', 'Yes. We build web and mobile experiences for booking, check-in, itinerary updates, service requests, and loyalty.'],
+    ['Can AI answer travel questions safely?', 'Yes. We ground answers in current booking, itinerary, and policy data and route changes or sensitive cases to staff.'],
+  ],
 }

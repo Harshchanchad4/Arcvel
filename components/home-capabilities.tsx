@@ -12,7 +12,7 @@ export function HomeCapabilities({ items }: { items: HomeCapability[] }) {
         const image = serviceImages[s.href]
         return (
           <article key={s.name} className="hcap-row">
-            <div className="hcap-media">{image && <Image src={image.src} alt={image.alt} fill sizes="(max-width: 860px) 100vw, 560px" />}</div>
+            <div className={`hcap-media hcap-media-${String(i + 1).padStart(2, '0')}`}>{image && <Image src={image.src} alt={image.alt} fill sizes="(max-width: 860px) 100vw, 560px" />}</div>
             <div className="hcap-body">
               <p className="hcap-name"><span>{String(i + 1).padStart(2, '0')}</span>{s.name}</p>
               <h3>{s.title}</h3>
