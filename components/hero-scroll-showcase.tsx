@@ -160,6 +160,7 @@ interface Dot {
   sx: number
   sy: number
   r: number
+  sr: number
   color: string
   delay: number
 }
@@ -187,11 +188,9 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
     let rafId = 0
 
     const buildDots = () => {
-      const parent = canvas.parentElement
-      const rawW = parent ? parent.clientWidth : window.innerWidth
-      const cssW = Math.max(0, Math.round(rawW || window.innerWidth || 0))
+      const cssW = Math.max(0, Math.round(window.innerWidth || 0))
       if (cssW < 20) return
-      const cssH = Math.round(Math.min(Math.max(cssW * 0.36, 260), 460))
+      const cssH = Math.max(0, Math.round(window.innerHeight || 0))
       if (cssH < 20) return
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
 
@@ -202,15 +201,21 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
       canvas.style.height = `${cssH}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
+      // Logo bounding box centered inside the full-screen canvas
+      const logoW = Math.min(cssW * 0.84, 1080)
+      const logoH = Math.min(Math.max(logoW * 0.36, 220), 420)
+      const logoOx = (cssW - logoW) * 0.5
+      const logoOy = (cssH - logoH) * 0.48
+
       const off = document.createElement('canvas')
-      off.width = Math.round(cssW)
-      off.height = Math.round(cssH)
+      off.width = Math.round(logoW)
+      off.height = Math.round(logoH)
       const octx = off.getContext('2d')
       if (!octx) return
 
-      const fontSize = Math.min(cssW * 0.23, cssH * 0.62)
-      const wordX = cssW * 0.08
-      const wordY = cssH * 0.64
+      const fontSize = Math.min(logoW * 0.23, logoH * 0.62)
+      const wordX = logoW * 0.08
+      const wordY = logoH * 0.64
 
       octx.fillStyle = '#000'
       octx.font = `800 ${fontSize}px "Bricolage Grotesque", "Geist", system-ui, sans-serif`
@@ -220,16 +225,16 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
 
       const img = octx.getImageData(0, 0, off.width, off.height).data
 
-      const spacing = Math.max(7, Math.min(13, Math.round(cssW / 98)))
+      const spacing = Math.max(7, Math.min(13, Math.round(logoW / 96)))
       const rowH = spacing * 0.866
       const dotR = spacing * 0.37
 
       const nextDots: Dot[] = []
       const palette = ['#14161a', '#14161a', '#14161a', '#14161a', '#14161a', '#14161a', '#2f5fd0', '#7c9cf0', '#c9967a']
 
-      for (let row = 0, y = spacing; y < cssH - spacing; row++, y += rowH) {
+      for (let row = 0, y = spacing; y < logoH - spacing; row++, y += rowH) {
         const offsetX = row % 2 === 0 ? 0 : spacing * 0.5
-        for (let x = spacing + offsetX; x < cssW - spacing; x += spacing) {
+        for (let x = spacing + offsetX; x < logoW - spacing; x += spacing) {
           const px = Math.round(x)
           const py = Math.round(y)
           if (px < 0 || py < 0 || px >= off.width || py >= off.height) continue
@@ -237,17 +242,24 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
           if (alpha > 120) {
             const hash = Math.sin(px * 12.9898 + py * 78.233) * 43758.5453
             const rand = hash - Math.floor(hash)
+            const hash2 = Math.sin(px * 93.989 + py * 47.123) * 29834.1234
+            const rand2 = hash2 - Math.floor(hash2)
             const color = palette[Math.floor(rand * palette.length)]
-            const angle = rand * Math.PI * 2
-            const spread = 45 + rand * 120
+            // Variable start sizes: small, medium, and big dots across the full screen
+            const sizeTier = (rand * 3) | 0
+            const sr = dotR * (sizeTier === 0 ? 0.6 : sizeTier === 1 ? 1.15 : 1.9)
+            // Start scattered across and beyond the ENTIRE full screen viewport
+            const sx = (rand * 1.24 - 0.12) * cssW
+            const sy = (rand2 * 1.24 - 0.12) * cssH
             nextDots.push({
-              tx: x,
-              ty: y,
-              sx: x + Math.cos(angle) * spread,
-              sy: y + Math.sin(angle) * spread + 55,
+              tx: logoOx + x,
+              ty: logoOy + y,
+              sx,
+              sy,
               r: dotR,
+              sr,
               color,
-              delay: (x / cssW) * 0.35 + rand * 0.12,
+              delay: rand2 * 0.16,
             })
           }
         }
@@ -258,10 +270,15 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
 
     const drawCurveAndDot = (t: number, w: number, h: number) => {
       if (t <= 0.02) return
-      const scaleX = (w * 0.86) / 362
-      const scaleY = (h * 0.72) / 140
-      const ox = w * 0.07
-      const oy = h * 0.18
+      const logoW = Math.min(w * 0.84, 1080)
+      const logoH = Math.min(Math.max(logoW * 0.36, 220), 420)
+      const logoOx = (w - logoW) * 0.5
+      const logoOy = (h - logoH) * 0.48
+
+      const scaleX = (logoW * 0.86) / 362
+      const scaleY = (logoH * 0.72) / 140
+      const ox = logoOx + logoW * 0.07
+      const oy = logoOy + logoH * 0.18
 
       const x0 = ox + 8 * scaleX
       const y0 = oy + 124 * scaleY
@@ -285,7 +302,7 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
           else ctx.lineTo(px, py)
         }
         ctx.strokeStyle = '#2f5fd0'
-        ctx.lineWidth = Math.max(4, Math.min(8, w * 0.006))
+        ctx.lineWidth = Math.max(4, Math.min(8, logoW * 0.006))
         ctx.lineCap = 'round'
         ctx.stroke()
         ctx.restore()
@@ -294,7 +311,7 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
       const dotT = Math.min(1, Math.max(0, (t - 0.62) / 0.35))
       if (dotT > 0) {
         const eased = 1 - Math.pow(1 - dotT, 3)
-        const bigR = Math.max(11, Math.min(24, w * 0.019)) * eased
+        const bigR = Math.max(11, Math.min(24, logoW * 0.019)) * eased
         ctx.save()
         ctx.beginPath()
         ctx.arc(x1, y1, bigR, 0, Math.PI * 2)
@@ -315,12 +332,13 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
       const dots = dotsRef.current
       for (let i = 0; i < dots.length; i++) {
         const d = dots[i]
-        const local = Math.min(1, Math.max(0, (reveal - d.delay) / 0.48))
-        if (local <= 0.01) continue
-        const eased = 1 - Math.pow(1 - local, 3)
+        const local = Math.min(1, Math.max(0, (reveal - d.delay) / 0.8))
+        // Smoothstep easing so dots stay distributed across the full screen longer
+        const eased = local * local * (3 - 2 * local)
 
         let x = d.sx + (d.tx - d.sx) * eased
         let y = d.sy + (d.ty - d.sy) * eased
+        const curR = d.sr + (d.r - d.sr) * eased
 
         if (mouse.active && local > 0.7) {
           const dx = x - mouse.x
@@ -334,10 +352,11 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
           }
         }
 
-        ctx.globalAlpha = eased
+        // Keep all dots crisp & fully visible across the entire screen like PurplePie
+        ctx.globalAlpha = 1
         ctx.fillStyle = d.color
         ctx.beginPath()
-        ctx.arc(x, y, d.r * (0.45 + 0.55 * eased), 0, Math.PI * 2)
+        ctx.arc(x, y, curR, 0, Math.PI * 2)
         ctx.fill()
       }
 

@@ -18,7 +18,9 @@ export type HomeCapability = {
 
 export function HomeCapabilities({ items }: { items: HomeCapability[] }) {
   const sectionRef = useRef<HTMLDivElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
   const [activeIdx, setActiveIdx] = useState(0)
+  const [maxShift, setMaxShift] = useState(0)
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -31,19 +33,50 @@ export function HomeCapabilities({ items }: { items: HomeCapability[] }) {
     mass: 0.35,
   })
 
+  useEffect(() => {
+    const measure = () => {
+      if (!trackRef.current) return
+      // Exact pixel shift so the 100vw closing slide stops DEAD CENTER on screen
+      const shift = Math.max(0, trackRef.current.scrollWidth - window.innerWidth)
+      setMaxShift(shift)
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [items.length])
+
   // Total slides = capability cards + 1 final "There's more to discover." slide
   const totalSlides = items.length + 1
-  const endPct = -((totalSlides - 1) / totalSlides) * 100
-  const x = useTransform(smooth, [0, 1], ['0%', `${endPct}%`])
-  const titleOpacity = useTransform(smooth, [0.72, 0.88], [1, 0])
+  // Finish horizontal slide by 0.80 so the slide is DEAD CENTER before the button expands
+  const x = useTransform(smooth, [0, 0.80], [0, -maxShift])
+  const titleOpacity = useTransform(smooth, [0.62, 0.76], [1, 0])
+
+  // Fade out button text completely BEFORE expansion starts so it never blurs/stretches
+  const btnTextOpacity = useTransform(smooth, [0.80, 0.835], [1, 0])
+  const endHeadingOpacity = useTransform(smooth, [0.80, 0.84], [1, 0])
+  // Expand the ACTUAL "View All Services" button itself to cover the entire viewport
+  const btnScale = useTransform(smooth, [0.84, 0.99], [1, 36])
 
   useEffect(() => {
-    const unsubscribe = smooth.on('change', (v) => {
-      const idx = Math.min(items.length - 1, Math.max(0, Math.floor(v * totalSlides)))
-      setActiveIdx(idx)
+    const unsubscribe = smooth.on('change', () => {
+      if (!trackRef.current) return
+      const centerX = window.innerWidth * 0.5
+      const slides = trackRef.current.querySelectorAll<HTMLElement>('.pproj-slide:not(.pproj-slide-end)')
+      let bestIdx = 0
+      let bestDist = Infinity
+      slides.forEach((el, i) => {
+        const rect = el.getBoundingClientRect()
+        const mid = rect.left + rect.width * 0.5
+        const dist = Math.abs(mid - centerX)
+        if (dist < bestDist) {
+          bestDist = dist
+          bestIdx = i
+        }
+      })
+      setActiveIdx(bestIdx)
     })
     return () => unsubscribe()
-  }, [smooth, items.length, totalSlides])
+  }, [smooth])
 
   const activeItem = items[activeIdx] ?? items[0]
   const activeBg = serviceImages[activeItem.href]
@@ -86,7 +119,7 @@ export function HomeCapabilities({ items }: { items: HomeCapability[] }) {
 
         {/* Horizontal staggered browser-framed card track */}
         <div className="pproj-viewport">
-          <motion.div className="pproj-track" style={{ x }}>
+          <motion.div ref={trackRef} className="pproj-track" style={{ x }}>
             {items.map((item, index) => {
               const image = serviceImages[item.href]
               const isHigh = index % 2 === 1
@@ -126,11 +159,20 @@ export function HomeCapabilities({ items }: { items: HomeCapability[] }) {
             {/* Final closing slide matching Praella's "There's more to discover." */}
             <div className="pproj-slide pproj-slide-end">
               <div className="pproj-end">
-                <h3>There&apos;s more to discover.</h3>
-                <Link href="/services" className="pproj-end-cta">
-                  <span>View All Services</span>
-                  <ArrowRight aria-hidden="true" />
-                </Link>
+                <motion.h3 style={{ opacity: endHeadingOpacity }}>
+                  There&apos;s more to discover.
+                </motion.h3>
+                <motion.div
+                  className="pproj-end-cta-wrap"
+                  style={{ scale: btnScale }}
+                >
+                  <Link href="/services" className="pproj-end-cta">
+                    <motion.span className="pproj-end-cta-inner" style={{ opacity: btnTextOpacity }}>
+                      <span>View All Services</span>
+                      <ArrowRight aria-hidden="true" />
+                    </motion.span>
+                  </Link>
+                </motion.div>
               </div>
             </div>
           </motion.div>

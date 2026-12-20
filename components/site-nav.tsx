@@ -151,18 +151,50 @@ export function Navbar({ logo }: { logo: ReactNode }) {
     setMobileOpen(false)
   }, [pathname])
 
-  // Detect whether the section directly behind the header is dark or light
+  // Detect whether the section directly behind the header is dark/blue or light
   useEffect(() => {
     const checkSurface = () => {
       if (pathname === '/') {
+        const headerY = 40
+        // Blue Industries section ("Where we go deep.") -> white header text/logo/CTA
+        const industries = document.querySelector<HTMLElement>('.home-industries')
+        if (industries) {
+          const ir = industries.getBoundingClientRect()
+          if (ir.top <= headerY && ir.bottom > headerY) {
+            setOverDark(true)
+            return
+          }
+        }
+        // Praella dark capabilities showcase -> white header text/logo/CTA
+        const capabilities = document.querySelector<HTMLElement>('.pproj-scroll')
+        if (capabilities) {
+          const cr = capabilities.getBoundingClientRect()
+          if (cr.top <= headerY && cr.bottom > headerY) {
+            setOverDark(true)
+            return
+          }
+        }
+        // Dark "Our company pillars" sliding panel -> white header while dark panel is under header
+        const pillars = document.querySelector<HTMLElement>('.pwipe-scroll')
+        if (pillars) {
+          const pr = pillars.getBoundingClientRect()
+          if (pr.top <= headerY && pr.bottom > headerY) {
+            const maxScroll = Math.max(1, pillars.offsetHeight - window.innerHeight)
+            const progress = Math.min(1, Math.max(0, -pr.top / maxScroll))
+            setOverDark(progress < 0.56)
+            return
+          }
+        }
+        // Dark hero Stages 1 & 2 (progress < 0.62)
         const hero = document.querySelector<HTMLElement>('.hs-scroll')
         if (hero) {
           const rect = hero.getBoundingClientRect()
           const maxScroll = Math.max(1, hero.offsetHeight - window.innerHeight)
           const progress = Math.min(1, Math.max(0, -rect.top / maxScroll))
-          // Hero is dark during Stages 1 & 2 (progress < 0.62), then transitions to light Stage 3
-          setOverDark(progress < 0.62)
-          return
+          if (rect.bottom > headerY) {
+            setOverDark(progress < 0.62)
+            return
+          }
         }
       }
       setOverDark(false)
