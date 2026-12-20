@@ -3,7 +3,7 @@ import { SiteShell } from '@/components/site'
 import { HomeCapabilities, type HomeCapability } from '@/components/home-capabilities'
 import { HomeIndustries } from '@/components/home-industries'
 import { HomeFlow } from '@/components/home-flow'
-import { HeroVideo } from '@/components/hero-video'
+import { HeroScrollShowcase } from '@/components/hero-scroll-showcase'
 import type { Differentiator } from '@/components/home-differentiators'
 import { HomeWork } from '@/components/home-work'
 import { TechMarquee } from '@/components/tech-marquee'
@@ -39,21 +39,7 @@ export default function Home() {
   return (
     <SiteShell>
       <main className="home">
-        <section className="hv" aria-labelledby="hero-title">
-          <HeroVideo />
-          <div className="shell hv-inner">
-            <div className="hv-main">
-              <p className="hv-eyebrow enter" style={enter(0)}>E-commerce &middot; AI agents &middot; Custom software</p>
-              <h1 id="hero-title" className="enter" style={enter(1)}>The engineering partner for D2C brands and product teams.</h1>
-              <p className="hv-lede enter" style={enter(2)}>We design, build, and run e-commerce storefronts, AI agents, and web platforms. Hand us a project, or add senior engineers to your team.</p>
-              <div className="hv-actions enter" style={enter(3)}>
-                <Link href="/contact" className="hv-btn hv-btn-primary">Start a project</Link>
-                <Link href="/work" className="hv-btn hv-btn-ghost">See our work</Link>
-              </div>
-            </div>
-            <p className="hv-stack enter" style={enter(4)}><span>We build on</span>{platforms}</p>
-          </div>
-        </section>
+        <HeroScrollShowcase />
 
         <section className="hw-section shell" id="capabilities">
           <div className="hw-head">
