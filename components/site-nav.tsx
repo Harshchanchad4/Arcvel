@@ -185,6 +185,15 @@ export function Navbar({ logo }: { logo: ReactNode }) {
             return
           }
         }
+        // Dark footer -> white header
+        const footerEl = document.querySelector<HTMLElement>('.cbf-footer')
+        if (footerEl) {
+          const fr = footerEl.getBoundingClientRect()
+          if (fr.top <= headerY && fr.bottom > headerY) {
+            setOverDark(true)
+            return
+          }
+        }
         // Dark "From first call to working software" project-flow panel -> white header
         const flowPanel = document.querySelector<HTMLElement>('.hf')
         if (flowPanel) {
@@ -267,14 +276,6 @@ export function Navbar({ logo }: { logo: ReactNode }) {
               Services
             </button>
 
-            <Link
-              href="/work"
-              className={`cb-pill-item ${isActive('/work') ? 'is-active' : ''}`}
-              onMouseEnter={() => hideMenu(80)}
-            >
-              Work
-            </Link>
-
             <div className="cb-dropdown-anchor" onMouseEnter={() => showMenu('industries')}>
               <button
                 type="button"
@@ -312,6 +313,14 @@ export function Navbar({ logo }: { logo: ReactNode }) {
                 )}
               </AnimatePresence>
             </div>
+
+            <Link
+              href="/work"
+              className={`cb-pill-item ${isActive('/work') ? 'is-active' : ''}`}
+              onMouseEnter={() => hideMenu(80)}
+            >
+              Work
+            </Link>
 
             <Link
               href="/about"
@@ -497,9 +506,6 @@ export function Navbar({ logo }: { logo: ReactNode }) {
                       <span>Services</span>
                       <ChevronRight aria-hidden="true" />
                     </button>
-                    <Link href="/work" className="cb-mobile-row" onClick={closeMobile}>
-                      <span>Work</span>
-                    </Link>
                     <button
                       type="button"
                       className="cb-mobile-row"
@@ -508,6 +514,9 @@ export function Navbar({ logo }: { logo: ReactNode }) {
                       <span>Industries</span>
                       <ChevronRight aria-hidden="true" />
                     </button>
+                    <Link href="/work" className="cb-mobile-row" onClick={closeMobile}>
+                      <span>Work</span>
+                    </Link>
                     <Link href="/about" className="cb-mobile-row" onClick={closeMobile}>
                       <span>About</span>
                     </Link>
