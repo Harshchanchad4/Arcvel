@@ -1,4 +1,4 @@
-// Photography used across the site. Every image is from Unsplash under the
+// Photography used across the site. Stock photos are from Unsplash under the
 // Unsplash License (free for commercial use, no attribution required — see
 // https://unsplash.com/license). Files are self-hosted in /public/images;
 // `source` records the original photo so it can be re-fetched or swapped.
@@ -17,7 +17,7 @@ export const images = {
 const unsplashImg = (file: string, alt: string, id: string): SiteImage => ({ src: `/images/${file}.webp`, alt, source: unsplash(id) })
 
 export const industryImages: Record<string, SiteImage> = {
-  '/d2c': unsplashImg('industry-d2c', 'Founder checking an order on a phone while packing parcels', 'photo-1770013413878-2530e2c3d82b'),
+  '/d2c': { src: '/images/d2c-brand-systems-banner.webp', alt: 'D2C merchandiser arranging fashion, beauty, wellness and packaged goods for an online brand', source: 'Generated campaign asset — Magnific, Arcvel D2C category-atlas brief' },
   '/industries/fintech': unsplashImg('industry-fintech', 'Customer paying by phone at a contactless card terminal', 'photo-1556742077-0a6b6a4a4ac4'),
   '/industries/healthcare': unsplashImg('industry-healthcare', 'Nurse taking a patient reading with a handheld device in a clinic', 'photo-1711397818267-4d90734b0e47'),
   '/industries/saas-startups': unsplashImg('industry-saas', 'Product team reviewing work together on laptops in a bright office', 'photo-1690378820474-b468b8ee64d3'),
@@ -31,23 +31,23 @@ export const industryImages: Record<string, SiteImage> = {
 // setting each system runs in (a shopper, a stockroom, a kitchen counter), not
 // the client's own screens, which stay private.
 export const workImages: Record<string, SiteImage> = {
-  'Shopify Store for a Clothing Brand': unsplashImg('work-apparel', 'Product photoshoot in a studio with a rack of clothing', 'photo-1758613655581-0e3491b0f556'),
-  'Headless Shopify + Strapi for a Skincare Brand': unsplashImg('work-skincare', 'Row of amber skincare bottles and jars', 'photo-1718490953028-021d352b14fd'),
-  'Retail Operations Integration': unsplashImg('work-retail-ops', 'Store staff checking an inventory list on a tablet', 'photo-1697545805858-556ce0a508cc'),
-  'AI Operations Platform': unsplashImg('work-ai', 'Operations floor with staff working across multiple monitors', 'photo-1580795479225-c50ab8c3348d'),
-  'Scalable SaaS Platform': unsplashImg('work-saas', 'Person reviewing analytics charts on a laptop', 'photo-1763038311036-6d18805537e5'),
-  'Ordering Platform for a Multi-Restaurant Chain': unsplashImg('work-restaurant', 'Cooks preparing orders at the pass in a busy restaurant kitchen', 'photo-1651977560788-98792cd34da0'),
+  'Shopify Store for a Clothing Brand': { src: '/images/work-apparel-banner.jpg', alt: 'Two fashion models in a designed fashion campaign set, one standing and one seated in a chair', source: 'Generated campaign asset selected from Magnific' },
+  'Headless Shopify + Strapi for a Skincare Brand': { src: '/images/work-skincare-model.webp', alt: 'Male model holding an amber skincare serum bottle', source: 'Generated editorial illustration for Arcvel' },
+  'Retail Operations Integration': { src: '/images/work-retail-ops-banner.webp', alt: 'Retail worker scanning merchandise at a stock counter', source: 'Generated editorial illustration for Arcvel' },
+  'AI Operations Platform': { src: '/images/work-ai-banner.webp', alt: 'Operations specialist comparing paperwork with a laptop', source: 'Generated editorial illustration for Arcvel' },
+  'Logistics-integrated CRM for a fashion brand': { src: '/images/work-fashion-crm-banner.webp', alt: 'Two apparel workers checking a tablet and sorting garments at a dispatch counter', source: 'Generated editorial illustration for Arcvel' },
+  'Ordering Platform for a Multi-Restaurant Chain': { src: '/images/work-restaurant-banner.webp', alt: 'Chef packing a takeaway order next to a kitchen terminal', source: 'Generated editorial illustration for Arcvel' },
 }
 
 // One photograph per service row on the homepage, keyed by the service's route.
 export const serviceImages: Record<string, SiteImage> = {
-  '/d2c': unsplashImg('cat-fashion', 'Clothing boutique with rails of shirts and jackets', 'photo-1441984904996-e0b6ba687e04'),
-  '/solutions/ai-automation': unsplashImg('svc-ai', 'Support headset resting beside an open laptop', 'photo-1553775282-20af80779df7'),
-  '/solutions/software-engineering': unsplashImg('svc-software', 'Laptop screen showing colourful source code', 'photo-1607799279861-4dd421887fb3'),
-  '/solutions/mobile': unsplashImg('svc-mobile', 'Person using a shopping app on a smartphone', 'photo-1512428559087-560fa5ceab42'),
-  '/solutions/cloud-devops': unsplashImg('svc-cloud', 'Server rack with neatly routed network cables', 'photo-1558494949-ef010cbdcc31'),
-  '/services#capabilities': unsplashImg('svc-data', 'Analytics dashboard with charts on a laptop', 'photo-1551288049-bebda4e38f71'),
-  '/recruitment': images.engineersPairing,
+  '/d2c': { src: '/images/d2c-premium-mall-banner.webp', alt: 'Premium multi-floor mall filled with fashion, beauty, wellness, home, electronics, jewellery and kids D2C storefronts', source: 'Generated campaign asset — Arcvel D2C multi-brand mall brief' },
+  '/solutions/ai-automation': { src: '/images/sol-ai-automation-workflow-banner.webp', alt: 'D2C operations team moving spreadsheets, order lists and manual work into approved AI workflows', source: 'Generated campaign asset — Arcvel spreadsheet-to-AI automation brief' },
+  '/solutions/software-engineering': { src: '/images/sol-software-premium-store-banner.webp', alt: 'Customer purchasing at a premium store counter while a seller uses the brand web app on a tablet', source: 'Generated campaign asset — Magnific, Arcvel premium-store software brief' },
+  '/solutions/mobile': { src: '/images/sol-mobile-app-mockup-banner.webp', alt: 'Customer using a D2C shopping app beside a full premium mobile app mockup', source: 'Generated campaign asset — Magnific, Arcvel premium mobile app mockup brief' },
+  '/solutions/cloud-devops': { src: '/images/sol-cloud-modern-datacenter-banner.webp', alt: 'Professional infrastructure engineer reviewing a modern server aisle in a high-density data center', source: 'Generated campaign asset — Magnific, Arcvel modern data-center brief' },
+  '/services#capabilities': { src: '/images/d2c-data-analytics-banner.webp', alt: 'D2C commerce team reviewing revenue, retention, inventory and demand analytics in one workspace', source: 'Generated campaign asset — Arcvel trusted commerce analytics brief' },
+  '/recruitment': { src: '/images/recruitment-premium-office-banner.webp', alt: 'Senior engineers collaborating around a shared product table in a premium modern office', source: 'Generated campaign asset — Arcvel dedicated engineers office brief' },
 }
 
 // Example builds on each /solutions page: three per solution, keyed by file name.

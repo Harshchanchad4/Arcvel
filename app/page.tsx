@@ -7,7 +7,6 @@ import { HeroVideo } from '@/components/hero-video'
 import type { Differentiator } from '@/components/home-differentiators'
 import { HomeWork } from '@/components/home-work'
 import { TechMarquee } from '@/components/tech-marquee'
-import { projects } from '@/lib/work'
 
 // What we build, starting with the storefront, each tied back to what it means for a D2C brand.
 const capabilities: HomeCapability[] = [
@@ -77,12 +76,12 @@ export default function Home() {
 
         <TechMarquee />
 
-        <section className="hw-section shell">
+        <section className="hw-work-section" aria-label="Arcvel experience">
           <div className="hw-head">
-            <h2>Recent work</h2>
-            <p>Client names stay private. We are happy to walk you through any of these on a call.</p>
+            <h2>Experience that travels.</h2>
+            <p>Our engineers have worked inside demanding commerce, CRM, and platform teams. Client names stay private; the responsibility and kind of work do not.</p>
           </div>
-          <HomeWork projects={projects} />
+          <HomeWork />
         </section>
 
         <section className="hw-section shell">
