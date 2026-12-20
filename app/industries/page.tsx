@@ -4,7 +4,7 @@ import { SplitHero } from '@/components/motion-sections'
 import { industryLinks } from '@/lib/site-data'
 import { industryImages } from '@/lib/images'
 
-export const metadata = pageMetadata('Industries: D2C Brands, Fintech, Healthcare & More', 'D2C and e-commerce brands are our focus. We also build software and AI for fintech, healthcare, SaaS, logistics, and professional services firms.', '/industries')
+export const metadata = pageMetadata('Industries: D2C, CRM, Travel & More', 'D2C and e-commerce brands are our focus. We also build CRM platforms for manufacturing and D2C, plus software and AI for travel, SaaS, logistics, and professional services teams.', '/industries')
 
 export default function Industries() {
   return (
@@ -13,7 +13,7 @@ export default function Industries() {
         <SplitHero
           eyebrow="INDUSTRIES"
           title="Software and AI development for the industries we know."
-          copy="Most of our work is with D2C and e-commerce brands. We also build for fintech, healthcare, SaaS, logistics, and professional services, and we start from the rules and constraints each one brings."
+          copy="Most of our work is with D2C and e-commerce brands. We also build CRM platforms for manufacturing and D2C, plus software and AI for travel, SaaS, logistics, and professional services teams."
           primary={{ label: 'Discuss your project', href: '/contact' }}
           secondary={{ label: 'See industries', href: '#industries' }}
         />

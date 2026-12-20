@@ -57,7 +57,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   return (
     <SiteShell>
       <main>
-        <section className="case-hero shell" aria-labelledby="case-title">
+        <section className={`case-hero case-hero-${slug} shell`} aria-labelledby="case-title">
           <Image className="case-hero-image" src={image.src} alt={image.alt} fill preload sizes="100vw" />
           <div className="case-hero-shade" aria-hidden="true" />
           <div className="case-hero-content">

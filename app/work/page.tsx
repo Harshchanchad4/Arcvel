@@ -31,8 +31,8 @@ export default function Work() {
               <article className="work-row reveal" key={title}>
                 {/* The image repeats the title link, so it's skipped by keyboard and screen readers. */}
                 {caseStudies[slug]
-                  ? <Link href={`/work/${slug}`} className="work-media" tabIndex={-1} aria-hidden="true"><Image src={workImages[title].src} alt="" fill sizes="(max-width: 900px) 100vw, 560px" /></Link>
-                  : <div className="work-media"><Image src={workImages[title].src} alt={workImages[title].alt} fill sizes="(max-width: 900px) 100vw, 560px" /></div>}
+                  ? <Link href={`/work/${slug}`} className="work-media" tabIndex={-1} aria-hidden="true"><Image src={workImages[title].thumbnailSrc ?? workImages[title].src} alt="" fill sizes="(max-width: 900px) 100vw, 560px" /></Link>
+                  : <div className="work-media"><Image src={workImages[title].thumbnailSrc ?? workImages[title].src} alt={workImages[title].alt} fill sizes="(max-width: 900px) 100vw, 560px" /></div>}
                 <div className="work-body">
                   <p className="work-meta">{proposed && 'MVP concept · '}{category} · {sector}</p>
                   <h3>{caseStudies[slug] ? <Link href={`/work/${slug}`}>{title}</Link> : title}</h3>
