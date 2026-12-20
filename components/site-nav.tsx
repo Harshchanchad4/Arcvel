@@ -185,6 +185,24 @@ export function Navbar({ logo }: { logo: ReactNode }) {
             return
           }
         }
+        // Dark "From first call to working software" project-flow panel -> white header
+        const flowPanel = document.querySelector<HTMLElement>('.hf')
+        if (flowPanel) {
+          const fr = flowPanel.getBoundingClientRect()
+          if (fr.top <= headerY && fr.bottom > headerY) {
+            setOverDark(true)
+            return
+          }
+        }
+        // Dark "Experience that travels." carousel section -> white header
+        const workCarousel = document.querySelector<HTMLElement>('.cbcar-section')
+        if (workCarousel) {
+          const wr = workCarousel.getBoundingClientRect()
+          if (wr.top <= headerY && wr.bottom > headerY) {
+            setOverDark(true)
+            return
+          }
+        }
         // Dark hero Stages 1 & 2 (progress < 0.62)
         const hero = document.querySelector<HTMLElement>('.hs-scroll')
         if (hero) {
