@@ -59,13 +59,7 @@ export default function Home() {
 
         <CompanyPillars />
 
-        <section className="hw-work-section" aria-label="Arcvel experience">
-          <div className="hw-head">
-            <h2>Experience that travels.</h2>
-            <p>Our engineers have worked inside demanding commerce, CRM, and platform teams. Client names stay private; the responsibility and kind of work do not.</p>
-          </div>
-          <HomeWork />
-        </section>
+        <HomeWork />
 
         <section className="hw-section shell">
           <div className="hf-head">
