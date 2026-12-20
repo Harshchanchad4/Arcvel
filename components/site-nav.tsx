@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import {
-  ArrowLeft, ArrowRight, BrainCircuit, Briefcase, Bug, ShoppingBag, FileText, Store, Blocks, ChevronDown, ChevronRight, Cloud, Code2, Database, HeartPulse, Landmark, Layers,
+  ArrowLeft, ArrowRight, BrainCircuit, Briefcase, Bug, ShoppingBag, FileText, Store, Blocks, ChevronDown, ChevronRight, Cloud, Code2, Database, Factory, Layers, Plane,
   Menu, PenTool, RefreshCw, Rocket, Server, ShieldCheck, ShoppingCart, Smartphone, Sparkles, Truck, Users, Wrench, X, type LucideIcon,
 } from 'lucide-react'
 import { navItems, type NavItem, type NavPromo } from '@/lib/nav'
@@ -23,8 +23,8 @@ const groupIcons: Record<string, LucideIcon> = {
   'Maintenance & Scaling': Wrench,
   'D2C & E-commerce': ShoppingCart,
   'D2C & E-commerce Brands': ShoppingCart,
-  'Fintech & Financial Services': Landmark,
-  'Healthcare & Health Tech': HeartPulse,
+  'CRM Development for Manufacturing & D2C': Factory,
+  'Travel & Hospitality': Plane,
   'SaaS & Startups': Layers,
   'Logistics & Supply Chain': Truck,
   'Professional Services': Briefcase,

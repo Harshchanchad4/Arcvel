@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import { Check } from 'lucide-react'
 import { CardGrid, CTA, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero, TechStack } from '@/components/motion-sections'
@@ -17,7 +18,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const extra = industryExtras[slug]
-  if (!extra) return pageMetadata('Industries', 'arcvel industry expertise and software engineering services.', '/industries/' + slug)
+  if (!Object.hasOwn(industryExtras, slug)) notFound()
   return pageMetadata(extra.seoTitle, extra.seoDescription, '/industries/' + slug)
 }
 
@@ -29,8 +30,8 @@ const linkInfo = (href: string) => {
 }
 
 export default async function IndustryDetail({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug: requested } = await params
-  const slug = industryData[requested] ? requested : 'fintech'
+  const { slug } = await params
+  if (!Object.hasOwn(industryData, slug) || !Object.hasOwn(industryExtras, slug)) notFound()
   const item = industryData[slug]
   const extra = industryExtras[slug]
   const photo = industryImages[`/industries/${slug}`]
