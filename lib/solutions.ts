@@ -260,12 +260,12 @@ export const solutionExtras: Record<string, SolutionExtras> = {
       },
       {
         image: img.mobPayments,
-        industry: 'Retail & fintech',
+        industry: 'Retail & e-commerce',
         title: 'In-app payments and wallets',
         problem: 'Customers want to pay fast in-app and in store, with saved cards and digital wallets.',
         built: ['Apple Pay, Google Pay, and card payments through Stripe or local gateways', 'Order and receipt history across online and in-store', 'Secure sign-in with passkeys or one-time codes'],
         stack: ['Flutter', 'Stripe', 'Node.js', 'Auth'],
-        link: { label: 'Fintech', href: '/industries/fintech' },
+        link: { label: 'D2C solutions', href: '/d2c' },
       },
       {
         image: img.mobField,

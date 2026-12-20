@@ -1470,6 +1470,7 @@ a.mega-promo:hover { color: #fff; }
 .hcap-row:nth-child(even) .hcap-media { order: 2; }
 .hcap-media { position: relative; overflow: hidden; aspect-ratio: 5 / 4; border-radius: 18px; background: var(--surface); }
 .hcap-media img { object-fit: cover; }
+.hcap-media-02, .hcap-media-06 { aspect-ratio: 16 / 9; }
 .hcap-name { display: flex; align-items: center; gap: 14px; color: var(--graphite); font-size: .9rem; font-weight: 500; }
 .hcap-name span { color: var(--blue); font-family: var(--font-mono); font-size: .8rem; }
 .hcap-body h3 { margin-top: 18px; max-width: 18ch; font-family: var(--font-display), var(--font-heading); font-size: clamp(1.6rem, 2.6vw, 2.25rem); font-weight: 500; line-height: 1.12; letter-spacing: -.03em; }
@@ -1748,6 +1749,7 @@ a.mega-promo:hover { color: #fff; }
 .case-hero.shell { position: relative; display: grid; grid-template-rows: 1fr auto; width: 100%; min-height: 100svh; overflow: hidden; background: #17181b; color: #fff; isolation: isolate; --case-gutter: max(24px, calc((100% - 1260px) / 2)); }
 .case-hero-image { z-index: -2; object-fit: cover; object-position: center; }
 .case-hero-shade { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(10,11,13,.9) 0%, rgba(10,11,13,.58) 34%, rgba(10,11,13,.08) 68%), linear-gradient(0deg, rgba(10,11,13,.7), transparent 42%); }
+.case-hero-ai-operations-platform .case-hero-shade { background: linear-gradient(90deg, rgba(10,11,13,.995) 0%, rgba(10,11,13,.94) 30%, rgba(10,11,13,.55) 48%, rgba(10,11,13,.08) 72%), linear-gradient(0deg, rgba(10,11,13,.7), transparent 42%); }
 .case-hero-content { align-self: center; width: min(44%, 520px); margin-inline-start: var(--case-gutter); padding-block: 112px 40px; }
 .case-hero-kicker { color: #b7c6ff; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .08em; }
 .case-hero h1 { margin-top: 16px; font-size: clamp(2.25rem, 4vw, 3.75rem); font-weight: 500; line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }

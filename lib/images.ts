@@ -2,7 +2,7 @@
 // Unsplash License (free for commercial use, no attribution required — see
 // https://unsplash.com/license). Files are self-hosted in /public/images;
 // `source` records the original photo so it can be re-fetched or swapped.
-export type SiteImage = { src: string; alt: string; source: string }
+export type SiteImage = { src: string; alt: string; source: string; thumbnailSrc?: string }
 
 const unsplash = (id: string) => `https://unsplash.com/photos/${id}`
 
@@ -18,11 +18,11 @@ const unsplashImg = (file: string, alt: string, id: string): SiteImage => ({ src
 
 export const industryImages: Record<string, SiteImage> = {
   '/d2c': { src: '/images/d2c-brand-systems-banner.webp', alt: 'D2C merchandiser arranging fashion, beauty, wellness and packaged goods for an online brand', source: 'Generated campaign asset — Magnific, Arcvel D2C category-atlas brief' },
-  '/industries/fintech': unsplashImg('industry-fintech', 'Customer paying by phone at a contactless card terminal', 'photo-1556742077-0a6b6a4a4ac4'),
-  '/industries/healthcare': unsplashImg('industry-healthcare', 'Nurse taking a patient reading with a handheld device in a clinic', 'photo-1711397818267-4d90734b0e47'),
-  '/industries/saas-startups': unsplashImg('industry-saas', 'Product team reviewing work together on laptops in a bright office', 'photo-1690378820474-b468b8ee64d3'),
-  '/industries/logistics': unsplashImg('industry-logistics', 'Warehouse worker in a hard hat checking stock on the shelves', 'photo-1709803857195-dbd9eb6dc4bf'),
-  '/industries/professional-services': unsplashImg('industry-professional-services', 'Consultant taking notes during a client meeting at a laptop', 'photo-1551836022-d5d88e9218df'),
+  '/industries/crm-development': { src: '/images/industry-crm-development.webp', alt: 'Manufacturing workbench and production floor with a CRM dashboard for quotes and customer accounts', source: 'Generated campaign asset — Arcvel manufacturing and D2C CRM brief' },
+  '/industries/travel': { src: '/images/industry-travel-booking.webp', alt: 'Couple using a phone beside a lake in Queenstown, with a mobile travel booking website shown alongside them', source: 'Generated illustration for Arcvel — Queenstown travel booking concept' },
+  '/industries/saas-startups': { src: '/images/industry-saas-premium.webp', alt: 'SaaS product team collaborating around a product analytics prototype', source: 'Generated campaign asset — Arcvel SaaS product team brief' },
+  '/industries/logistics': { src: '/images/industry-logistics-premium.webp', alt: 'Logistics operations lead checking inventory and dispatch in a modern fulfillment center', source: 'Generated campaign asset — Arcvel logistics operations brief' },
+  '/industries/professional-services': { src: '/images/industry-professional-services-premium.webp', alt: 'Senior consultant and client reviewing a decision framework in a premium meeting room', source: 'Generated campaign asset — Arcvel professional services brief' },
 }
 
 // One photograph per project card on /work, keyed by project title.
@@ -31,12 +31,12 @@ export const industryImages: Record<string, SiteImage> = {
 // setting each system runs in (a shopper, a stockroom, a kitchen counter), not
 // the client's own screens, which stay private.
 export const workImages: Record<string, SiteImage> = {
-  'Shopify Store for a Clothing Brand': { src: '/images/work-apparel-banner.jpg', alt: 'Two fashion models in a designed fashion campaign set, one standing and one seated in a chair', source: 'Generated campaign asset selected from Magnific' },
-  'Headless Shopify + Strapi for a Skincare Brand': { src: '/images/work-skincare-model.webp', alt: 'Male model holding an amber skincare serum bottle', source: 'Generated editorial illustration for Arcvel' },
-  'Retail Operations Integration': { src: '/images/work-retail-ops-banner.webp', alt: 'Retail worker scanning merchandise at a stock counter', source: 'Generated editorial illustration for Arcvel' },
-  'AI Operations Platform': { src: '/images/work-ai-banner.webp', alt: 'Operations specialist comparing paperwork with a laptop', source: 'Generated editorial illustration for Arcvel' },
-  'Logistics-integrated CRM for a fashion brand': { src: '/images/work-fashion-crm-banner.webp', alt: 'Two apparel workers checking a tablet and sorting garments at a dispatch counter', source: 'Generated editorial illustration for Arcvel' },
-  'Ordering Platform for a Multi-Restaurant Chain': { src: '/images/work-restaurant-banner.webp', alt: 'Chef packing a takeaway order next to a kitchen terminal', source: 'Generated editorial illustration for Arcvel' },
+  'Shopify Store for a Clothing Brand': { src: '/images/work-apparel-banner.jpg', thumbnailSrc: '/images/work-apparel-thumb.webp', alt: 'Two fashion models in a designed fashion campaign set, one standing and one seated in a chair', source: 'Generated campaign asset selected from Magnific' },
+  'Headless Shopify + Strapi for a Skincare Brand': { src: '/images/work-skincare-model.webp', thumbnailSrc: '/images/work-skincare-thumb.webp', alt: 'Male model holding an amber skincare serum bottle', source: 'Generated editorial illustration for Arcvel' },
+  'Retail Operations Integration': { src: '/images/work-retail-ops-banner.webp', thumbnailSrc: '/images/work-retail-ops-thumb.webp', alt: 'Retail worker scanning merchandise at a stock counter', source: 'Generated editorial illustration for Arcvel' },
+  'AI Operations Platform': { src: '/images/work-ai-operations-platform.webp', thumbnailSrc: '/images/work-ai-operations-platform-thumb.webp', alt: 'Operations specialist reviewing document intake, AI workflow automation and human review in an operations workspace', source: 'User-provided case-study hero asset' },
+  'Logistics-integrated CRM for a fashion brand': { src: '/images/work-fashion-crm-banner.webp', thumbnailSrc: '/images/work-fashion-crm-thumb.webp', alt: 'Two apparel workers checking a tablet and sorting garments at a dispatch counter', source: 'Generated editorial illustration for Arcvel' },
+  'Ordering Platform for a Multi-Restaurant Chain': { src: '/images/work-restaurant-banner.webp', thumbnailSrc: '/images/work-restaurant-thumb.webp', alt: 'Chef packing a takeaway order next to a kitchen terminal', source: 'Generated editorial illustration for Arcvel' },
 }
 
 // One photograph per service row on the homepage, keyed by the service's route.

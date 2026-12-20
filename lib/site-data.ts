@@ -51,6 +51,7 @@ export const serviceDetails: ServiceDetail[] = [
 export const servedCountries = ['United States', 'Canada', 'United Kingdom', 'Ireland', 'Germany', 'France', 'Netherlands', 'Spain', 'Sweden', 'United Arab Emirates', 'Saudi Arabia', 'Australia', 'New Zealand', 'India', 'Singapore']
 
 export const processSteps = [['01','Understand','We start with the business problem.'],['02','Architect','We define the right technical direction.'],['03','Build','We work in focused, visible iterations.'],['04','Ship','We test, deploy, document, and hand over properly.'],['05','Improve','We optimize based on real-world feedback.']]
+
 // Technology stack on /services, grouped the way buyers scan for it. `icon` is a
 // logo file in /public/tech (Simple Icons, CC0; AWS, Azure, C# from Devicon, MIT);
 // items without one show a lettered badge.
@@ -106,8 +107,8 @@ export const pillars: Pillar[] = [
 
 export const industryLinks = [
   { title: 'D2C & E-commerce Brands', href: '/d2c', copy: 'Shopify and headless storefronts, conversion, retention, and AI built for direct-to-consumer growth.' },
-  { title: 'Fintech & Financial Services', href: '/industries/fintech', copy: 'Secure, compliant payment platforms, trading tools, dashboards, and financial integrations.' },
-  { title: 'Healthcare & Health Tech', href: '/industries/healthcare', copy: 'HIPAA-aware systems, patient platforms, and clinical workflows built on privacy by design.' },
+  { title: 'CRM Development for Manufacturing & D2C', href: '/industries/crm-development', copy: 'Connected CRM platforms for production, sales, customer journeys, dealer networks, and repeat commerce.' },
+  { title: 'Travel & Hospitality', href: '/industries/travel', copy: 'Booking, guest, itinerary, and operations platforms that make travel experiences easier to buy and run.' },
   { title: 'SaaS & Startups', href: '/industries/saas-startups', copy: 'Multi-tenant product platforms and MVPs built to launch fast and scale cleanly.' },
   { title: 'Logistics & Supply Chain', href: '/industries/logistics', copy: 'Tracking, routing, and automation that removes operational friction end to end.' },
   { title: 'Professional Services', href: '/industries/professional-services', copy: 'Client portals, workflow automation, and AI copilots for expert-led teams.' },
@@ -127,39 +128,39 @@ export type Industry = {
 }
 
 export const industryData: Record<string, Industry> = {
-  fintech: {
-    title: 'Fintech software built for trust, compliance, and scale.',
-    copy: 'We build secure financial products—payment platforms, lending tools, trading dashboards, and banking integrations—where correctness, auditability, and regulatory compliance are engineered in from the first commit, not bolted on before launch.',
-    eyebrow: 'FINTECH & FINANCIAL SERVICES',
-    seoTitle: 'Fintech Software Development & Payments',
-    seoDescription: 'Fintech software development by senior engineers: secure payment platforms, lending and trading systems, banking API integrations, and compliant dashboards.',
-    items: ['Payment platforms', 'Lending & underwriting', 'Trading & investing tools', 'Banking API integrations', 'KYC / AML workflows', 'Fraud detection', 'Financial dashboards', 'Ledger & reconciliation', 'PCI-DSS compliance', 'Open banking', 'Wallets & payouts', 'Regulatory reporting'],
+  'crm-development': {
+    title: 'Custom CRM development for manufacturing and D2C brands.',
+    copy: 'We build CRM systems that connect leads, customers, production, dealers, service, and repeat commerce—so teams stop working from disconnected spreadsheets and start from one trusted customer record.',
+    eyebrow: 'CRM DEVELOPMENT · MANUFACTURING & D2C',
+    seoTitle: 'CRM Development for Manufacturing & D2C Brands',
+    seoDescription: 'Custom CRM development for manufacturers and D2C brands: customer data, dealer portals, sales workflows, service operations, and commerce integrations.',
+    items: ['Customer 360', 'Lead and opportunity workflows', 'Dealer and wholesale portals', 'Production-to-customer visibility', 'Service and support CRM', 'D2C retention journeys', 'Quote and enquiry management', 'Sales dashboards', 'ERP and Shopify integrations', 'Role-based access', 'Workflow automation', 'Customer analytics'],
     sections: [
-      ['What we build', 'Payment and payout platforms, lending and underwriting engines, trading and portfolio tools, and the banking, card, and ledger integrations behind them—engineered for accuracy and auditability.'],
-      ['Security & compliance first', 'PCI-DSS-aware architecture, encryption in transit and at rest, least-privilege access, and full audit trails, so security reviews and regulatory obligations are met by design rather than patched later.'],
-      ['Integrations that matter', 'Stripe, Plaid, and core banking, card, KYC/AML, and open-banking providers connected cleanly, with reconciliation and idempotency handled so money movement stays correct under real-world failure.'],
-      ['AI where it earns trust', 'Fraud detection, document intelligence, and financial copilots built with guardrails, explainability, and human-in-the-loop review—so automation supports decisions without becoming a black box.'],
+      ['What we build', 'Custom CRM platforms for sales, service, dealer networks, manufacturing enquiries, and D2C customer journeys—connected to the systems your teams already use.'],
+      ['One customer record', 'Bring leads, orders, quotes, service history, preferences, and communications together so every team sees the same context.'],
+      ['Workflows that match the business', 'Automate handoffs from enquiry to quote, production to delivery, and first order to repeat purchase while keeping people in control of exceptions.'],
+      ['Integrations that stay reliable', 'Connect ERP, Shopify, warehouse, support, email, and analytics systems with clear ownership, retries, and audit trails.'],
     ],
-    outcomesTitle: 'What you get from a fintech engagement.',
-    outcomesCopy: 'A financial system you can defend in a security review and an audit—not just demo to investors.',
-    outcomes: ['An architecture designed around correctness, idempotency, and auditability of every transaction', 'Security controls and access boundaries mapped to PCI-DSS and your regulatory scope', 'Clean integrations with payment, banking, and KYC/AML providers, with reconciliation built in', 'Fraud and risk tooling with explainable, human-reviewable decisions', 'Complete audit logging so compliance and disputes are traceable end to end', 'Documentation your compliance, security, and finance teams can actually rely on'],
+    outcomesTitle: 'What you get from a CRM engagement.',
+    outcomesCopy: 'A customer system that fits how your business sells, makes, services, and grows.',
+    outcomes: ['A customer 360 view shared across sales, operations, service, and marketing', 'Faster quote, enquiry, and follow-up workflows', 'Dealer, wholesale, and internal portals with the right permissions', 'D2C retention journeys grounded in real order and customer data', 'Reliable ERP, commerce, warehouse, and support integrations', 'Dashboards your teams can use without reconciling spreadsheets first'],
   },
-  healthcare: {
-    title: 'Healthcare software that respects patients, privacy, and clinical reality.',
-    copy: 'We build health-tech platforms—patient portals, telehealth, clinical tools, and data systems—where privacy, reliability, and the way clinicians actually work come first. HIPAA-aware architecture and interoperability are part of the design, not a late-stage scramble.',
-    eyebrow: 'HEALTHCARE & HEALTH TECH',
-    seoTitle: 'Healthcare Software Development (HIPAA)',
-    seoDescription: 'HIPAA-aware healthcare software development: patient portals, telehealth platforms, clinical workflow tools, and EHR/FHIR integrations by senior engineers.',
-    items: ['Patient portals', 'Telehealth platforms', 'Clinical workflow tools', 'EHR / EMR integration', 'HL7 & FHIR', 'HIPAA-aware architecture', 'Scheduling & intake', 'Remote monitoring', 'Health data pipelines', 'Care coordination', 'Medical device backends', 'Analytics & reporting'],
+  travel: {
+    title: 'Travel software development for booking and guest operations.',
+    copy: 'We build booking, guest, itinerary, and operations platforms for travel agencies, tour operators, and hospitality teams that need a smoother customer experience and a clearer view of what is happening behind every trip.',
+    eyebrow: 'TRAVEL & HOSPITALITY',
+    seoTitle: 'Travel & Hospitality Software Development',
+    seoDescription: 'Travel software development for booking, guest journeys, itineraries, partner operations, payments, and service automation.',
+    items: ['Booking platforms', 'Guest portals', 'Itinerary builders', 'Partner and supplier portals', 'Travel CRM', 'Availability and pricing', 'Payments and refunds', 'Check-in workflows', 'Reviews and loyalty', 'Operations dashboards', 'Notifications', 'AI travel support'],
     sections: [
-      ['What we build', 'Patient portals, telehealth and remote-monitoring platforms, clinical and care-coordination tools, and the secure data pipelines and integrations that connect them to the systems providers already use.'],
-      ['Privacy by design', 'HIPAA-aware architecture with encryption, strict access control, audit logging, and data-minimization—so protected health information is safeguarded structurally, not by policy alone.'],
-      ['Interoperability', 'HL7, FHIR, and EHR/EMR integrations that let your product exchange data with existing clinical systems instead of becoming another isolated island of information.'],
-      ['Built for clinical workflows', 'We design around how clinicians and patients actually behave—reducing clicks, respecting real care pathways, and keeping the system reliable when it matters most.'],
+      ['What we build', 'Booking and guest platforms, itinerary builders, partner portals, travel CRM, and the operations tools that keep trips moving.'],
+      ['A smoother guest journey', 'Make discovery, booking, payment, changes, check-in, and post-trip support feel like one connected experience across web and mobile.'],
+      ['Operations behind the experience', 'Give teams one live view of bookings, suppliers, availability, exceptions, and guest requests so they can act before a problem reaches the traveller.'],
+      ['Designed for change', 'Travel rules, inventory, prices, and plans change constantly. We build workflows and integrations that adapt without making every update a release project.'],
     ],
-    outcomesTitle: 'What you get from a healthcare engagement.',
-    outcomesCopy: 'A health product that clears a privacy review and fits the way care is actually delivered.',
-    outcomes: ['HIPAA-aware architecture with encryption, access control, and full audit logging', 'EHR/EMR interoperability via HL7 and FHIR, not a walled-off data silo', 'Workflows designed around real clinical and patient behavior, validated early', 'A reliability and data-integrity plan for systems people depend on', 'Clear separation and handling of PHI across every environment', 'Documentation your compliance and clinical stakeholders can review with confidence'],
+    outcomesTitle: 'What you get from a travel engagement.',
+    outcomesCopy: 'A travel product that is easier for guests to use and easier for your team to operate.',
+    outcomes: ['A connected booking and guest experience across web and mobile', 'Clear operational visibility across suppliers, bookings, and exceptions', 'Flexible itinerary, availability, pricing, and change workflows', 'Secure payment, refund, notification, and identity flows', 'Partner and supplier tools that reduce manual coordination', 'Analytics that show conversion, repeat travel, and service friction'],
   },
   'saas-startups': {
     title: 'SaaS platforms and MVPs built to launch fast and scale cleanly.',
