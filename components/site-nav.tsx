@@ -78,7 +78,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
   const current = menu !== null ? navItems[menu] : null
 
   return <>
-    <header ref={headerRef} className={`site-nav ${scrolled ? 'is-scrolled' : ''} ${pathname === '/' && !scrolled ? 'on-dark' : ''}`} onMouseLeave={() => closeMenu(160)} onMouseEnter={() => window.clearTimeout(timer.current)}>
+    <header ref={headerRef} className={`site-nav ${scrolled ? 'is-scrolled' : ''} ${!scrolled && (pathname === '/' || pathname.startsWith('/work/')) ? 'on-dark' : ''}`} onMouseLeave={() => closeMenu(160)} onMouseEnter={() => window.clearTimeout(timer.current)}>
       <div className="shell nav-bar">
         {logo}
         <nav className="nav-pill flex" aria-label="Primary">
