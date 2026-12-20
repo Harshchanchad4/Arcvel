@@ -1503,7 +1503,7 @@ a.mega-promo:hover { color: #fff; }
 /* ── Homepage: industries (components/home-industries.tsx) ─────────────────
    Blue band. Desktop: numbered list on the left drives a row of photo panels;
    the active panel widens to show its details. Phones: a swipeable card strip. */
-.home-industries { overflow: hidden; padding-block: 112px; background: radial-gradient(120% 90% at 100% 0%, #3b6fe6 0%, transparent 55%), linear-gradient(160deg, #2a56c4 0%, #1f46a8 55%, #18357f 100%); color: #fff; }
+.home-industries { overflow: hidden; padding-block: 112px; background: #2a56c4; color: #fff; }
 .hi { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; gap: 64px; }
 .hi-eyebrow { color: rgba(255,255,255,.7); font-family: var(--font-mono); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; }
 .hi-head h2 { margin-top: 16px; color: #fff; font-family: var(--font-display), var(--font-heading); font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 500; line-height: 1.04; letter-spacing: -.035em; }
@@ -1977,25 +1977,36 @@ a.mega-promo:hover { color: #fff; }
 }
 
 .hs-logo-wrap {
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
+  pointer-events: none;
 }
 
 .hs-logo-canvas {
   display: block;
   width: 100%;
-  max-width: 1120px;
+  height: 100%;
+  max-width: none;
   cursor: default;
 }
 
 .hs-logo-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(32px, 10vh, 92px);
+  text-align: center;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #4f545c;
+  pointer-events: none;
 }
 
 .hs-hint {
@@ -2379,20 +2390,20 @@ a.mega-promo:hover { color: #fff; }
   }
 }
 
-/* Exact Craftberry-style blurred header (no bottom line, swaps light/dark based on section behind it) */
+/* Exact Craftberry-style transparent header (only center menu pill has frosted background) */
 .cb-header {
   position: fixed;
   inset: 0 0 auto;
   z-index: 60;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   border-bottom: 0;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: color 0.25s ease;
 }
 
-/* Light section behind header -> Dark theme header */
 .cb-header.header-dark {
-  background: rgba(11, 12, 15, 0.78);
+  background: transparent;
   color: #f4f5f7;
 }
 
@@ -2400,9 +2411,8 @@ a.mega-promo:hover { color: #fff; }
   fill: #f4f5f7;
 }
 
-/* Dark section behind header -> Light theme header */
 .cb-header.header-light {
-  background: rgba(255, 255, 255, 0.82);
+  background: transparent;
   color: #111214;
 }
 
@@ -2411,8 +2421,17 @@ a.mega-promo:hover { color: #fff; }
 }
 
 .cb-header.header-light .cb-pill {
-  background: rgba(17, 18, 20, 0.06);
-  border-color: rgba(17, 18, 20, 0.08);
+  background: rgba(17, 18, 20, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: rgba(17, 18, 20, 0.14);
+}
+
+.cb-header.header-dark .cb-pill {
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 .cb-header.header-light .cb-pill-item {
@@ -2449,14 +2468,19 @@ a.mega-promo:hover { color: #fff; }
 }
 
 .cb-header-bar {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: 20px;
   min-height: 76px;
 }
 
+.cb-logo {
+  justify-self: start;
+}
+
 .cb-pill {
+  justify-self: center;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -2464,6 +2488,13 @@ a.mega-promo:hover { color: #fff; }
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cb-right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
 .cb-pill-item {
@@ -3166,6 +3197,7 @@ a.mega-promo:hover { color: #fff; }
 .pproj-sticky {
   position: sticky;
   top: 0;
+  z-index: 10;
   height: 100svh;
   min-height: 620px;
   overflow: hidden;
@@ -3246,7 +3278,7 @@ a.mega-promo:hover { color: #fff; }
   position: relative;
   z-index: 3;
   width: 100%;
-  overflow: hidden;
+  overflow: visible;
   padding-top: 64px;
 }
 
@@ -3400,7 +3432,7 @@ a.mega-promo:hover { color: #fff; }
   gap: 10px;
   padding: 14px 28px;
   border-radius: 9999px;
-  background: #2f5fd0;
+  background: #2a56c4;
   color: #ffffff;
   font-size: 0.95rem;
   font-weight: 500;
@@ -3412,10 +3444,45 @@ a.mega-promo:hover { color: #fff; }
   height: 16px;
 }
 
+.pproj-end-cta-wrap {
+  position: relative;
+  z-index: 90;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.pproj-end-cta-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .pproj-end-cta:hover {
   background: #3b6ce0;
   color: #ffffff;
-  transform: scale(1.04);
+}
+
+/* Fix contrast on blue Industries section so headings & list items are crisp white */
+.home-industries .hi-eyebrow,
+.home-industries .hi-head h2,
+.home-industries .hi-head p,
+.home-industries .hi-item,
+.home-industries .hi-item button,
+.home-industries .hi-row,
+.home-industries .hi-row button,
+.home-industries .hi-label,
+.home-industries .hi-num {
+  color: #ffffff !important;
+}
+
+/* Remove bottom gap between capabilities and blue Industries section */
+#capabilities.hw-section {
+  padding-block: 0;
+  margin-block: 0;
+}
+
+.home-industries {
+  margin-top: 0;
 }
 
 @media (max-width: 860px) {
@@ -3453,5 +3520,306 @@ a.mega-promo:hover { color: #fff; }
   }
   .pproj-slide-end {
     width: 84vw;
+  }
+}
+
+/* Praella "What we do" -> "Our partners" inspired Company Pillars section */
+.cpil-section {
+  position: relative;
+  background: #0c0d10;
+  color: #f4f5f7;
+  padding-block: clamp(88px, 12vw, 148px);
+}
+
+.cpil-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+}
+
+.cpil-sticky {
+  position: sticky;
+  top: 120px;
+}
+
+.cpil-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6ea0ff;
+  margin-bottom: 18px;
+}
+
+.cpil-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 4vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  color: #f4f5f7;
+  text-wrap: balance;
+}
+
+.cpil-sub {
+  margin-top: 20px;
+  max-width: 400px;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: rgba(244, 245, 247, 0.68);
+}
+
+.cpil-rail {
+  margin-top: 40px;
+  width: 2px;
+  height: 140px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.cpil-rail-fill {
+  width: 100%;
+  height: 100%;
+  background: #2f5fd0;
+  transform-origin: top center;
+}
+
+.cpil-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cpil-card {
+  padding: clamp(28px, 3.6vw, 44px);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.cpil-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(110, 160, 255, 0.45);
+  transform: translateY(-2px);
+}
+
+.cpil-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.cpil-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: #6ea0ff;
+}
+
+.cpil-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(244, 245, 247, 0.78);
+}
+
+.cpil-card-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #f4f5f7;
+}
+
+.cpil-card-copy {
+  margin-top: 14px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: rgba(244, 245, 247, 0.72);
+}
+
+@media (max-width: 860px) {
+  .cpil-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .cpil-sticky {
+    position: relative;
+    top: auto;
+  }
+  .cpil-rail {
+    display: none;
+  }
+}
+
+/* Exact Praella video replication: Dark "Our company pillars" slides LEFT revealing light TechMarquee */
+.pwipe-scroll {
+  position: relative;
+  height: 240vh;
+  background: #f5f5f5;
+}
+
+.pwipe-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+}
+
+.pwipe-under {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #f5f5f5;
+  z-index: 1;
+}
+
+.pwipe-under .tm {
+  width: 100%;
+  background: transparent;
+  border: 0;
+}
+
+.pwipe-over {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #0b0e1c;
+  color: #f4f5f7;
+  display: flex;
+  align-items: center;
+  will-change: transform;
+  box-shadow: 24px 0 60px rgba(0, 0, 0, 0.28);
+}
+
+.pwipe-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(36px, 6vw, 96px);
+  align-items: center;
+}
+
+.pwipe-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6ea0ff;
+  margin-bottom: 18px;
+}
+
+.pwipe-over .pwipe-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+}
+
+.pwipe-copy {
+  margin-top: 22px;
+  max-width: 420px;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: rgba(244, 245, 247, 0.72);
+}
+
+.pwipe-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.pwipe-row {
+  padding-block: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: default;
+  transition: padding-left 0.22s ease;
+}
+
+.pwipe-row:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pwipe-row-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+  font-weight: 500;
+  color: rgba(244, 245, 247, 0.9);
+  transition: color 0.2s ease;
+}
+
+.pwipe-arrow {
+  width: 18px;
+  height: 18px;
+  color: #6ea0ff;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 0.2s ease, transform 0.22s ease;
+  flex: none;
+}
+
+.pwipe-row.is-active .pwipe-row-head {
+  color: #ffffff;
+}
+
+.pwipe-row.is-active .pwipe-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.pwipe-row-copy {
+  margin-top: 8px;
+  padding-left: 30px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(244, 245, 247, 0.62);
+}
+
+@media (max-width: 860px) {
+  .pwipe-scroll {
+    height: auto;
+  }
+  .pwipe-sticky {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .pwipe-over,
+  .pwipe-under {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    transform: none !important;
+  }
+  .pwipe-over {
+    padding-block: 64px;
+  }
+  .pwipe-under {
+    padding-block: 56px;
+  }
+  .pwipe-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 }

@@ -6,7 +6,7 @@ import { HomeFlow } from '@/components/home-flow'
 import { HeroScrollShowcase } from '@/components/hero-scroll-showcase'
 import type { Differentiator } from '@/components/home-differentiators'
 import { HomeWork } from '@/components/home-work'
-import { TechMarquee } from '@/components/tech-marquee'
+import { CompanyPillars } from '@/components/company-pillars'
 import { projects } from '@/lib/work'
 
 // What we build, starting with the storefront, each tied back to what it means for a D2C brand.
@@ -42,10 +42,6 @@ export default function Home() {
         <HeroScrollShowcase />
 
         <section className="hw-section shell" id="capabilities">
-          <div className="hw-head">
-            <h2>Everything your brand runs on</h2>
-            <p>One senior team builds the store and everything around it: AI, apps, integrations, infrastructure, and data.</p>
-          </div>
           <HomeCapabilities items={capabilities} />
         </section>
 
@@ -61,7 +57,7 @@ export default function Home() {
           </div>
         </section>
 
-        <TechMarquee />
+        <CompanyPillars />
 
         <section className="hw-section shell">
           <div className="hw-head">
