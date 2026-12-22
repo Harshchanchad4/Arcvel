@@ -2,9 +2,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Check } from 'lucide-react'
-import { CardGrid, CTA, SectionHeading, SiteShell } from '@/components/site'
+import { CTA, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero, TechStack } from '@/components/motion-sections'
-import { IndustryChallenges, IndustryCommerce, IndustryCompliance, IndustrySolutions } from '@/components/industry-sections'
+import { IndustryCardGrid, IndustryChallenges, IndustryCommerce, IndustryCompliance, IndustrySolutions } from '@/components/industry-sections'
 import { Faq } from '@/components/faq'
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/metadata'
 import { industryData, serviceLinks, servedCountries, solutionLinks } from '@/lib/site-data'
@@ -57,7 +57,7 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
   }
   return (
     <SiteShell>
-      <main>
+      <main className="solution-theme">
         <SplitHero
           eyebrow={item.eyebrow}
           title={item.title}
@@ -126,7 +126,7 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
 
         <section id="related" className="section shell">
           <SectionHeading title="Related solutions" />
-          <div className="mt-12"><CardGrid items={extra.related.map(href => ({ ...linkInfo(href), href, cta: 'Explore', image: serviceImages[href] }))} /></div>
+          <div className="mt-12"><IndustryCardGrid items={extra.related.map(href => ({ ...linkInfo(href), href, cta: 'Explore', image: serviceImages[href] }))} /></div>
         </section>
 
         <section id="faq" className="section approach-section">

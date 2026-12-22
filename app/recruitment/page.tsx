@@ -21,7 +21,7 @@ const faqJsonLd = {
 export default function Recruitment() {
   return (
     <SiteShell>
-      <main>
+      <main className="solution-theme recruit-theme">
         <SplitHero
           eyebrow="HIRE DEVELOPERS"
           title="Hire dedicated developers, vetted by engineers before you meet them."

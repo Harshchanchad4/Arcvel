@@ -2,6 +2,7 @@
 'use client'
 
 import { useMemo, useState, type Dispatch, type SetStateAction } from 'react'
+import { motion } from 'motion/react'
 import { Search, X } from 'lucide-react'
 import { JobCard, type JobCardData } from '@/components/job-card'
 
@@ -209,12 +210,20 @@ export function RoleBrowser({ jobs }: { jobs: JobCardData[] }) {
 
       {visible.length > 0 ? (
         <div className="job-grid">
-          {visible.map(job => (
-            <JobCard
-              job={job}
-              index={jobs.findIndex(j => j.slug === job.slug)}
+          {visible.map((job, i) => (
+            <motion.div
               key={job.slug}
-            />
+              className="flex flex-col"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: Math.min(i, 5) * 0.06, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <JobCard
+                job={job}
+                index={jobs.findIndex(j => j.slug === job.slug)}
+              />
+            </motion.div>
           ))}
         </div>
       ) : (

@@ -27,7 +27,6 @@ export function Footer() {
       {/* Top dark band: Brand + 3 navigation columns */}
       <div className="cbf-top shell">
         <div className="cbf-brand">
-          <div className="cbf-logo"><Logo /></div>
           <p className="cbf-label">Get in touch</p>
           <a href="mailto:business@arcvel.tech" className="cbf-email">
             business@arcvel.tech

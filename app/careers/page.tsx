@@ -4,6 +4,7 @@ import { ArrowDown} from 'lucide-react'
 import { SectionHeading, SiteShell } from '@/components/site'
 import { RoleBrowser } from '@/components/role-browser'
 import { CareersClosing } from '@/components/careers-closing'
+import { CareersLifeList, CareersStats } from '@/components/careers-animated'
 import { Faq } from '@/components/faq'
 import { careerFaqs, careerProcess, careerValues } from '@/lib/site-data'
 import { HomeSteps } from '@/components/home-steps'
@@ -36,7 +37,7 @@ export default async function Careers() {
     : undefined
   return (
     <SiteShell>
-      <main>
+      <main className="careers-theme">
         <section className="careers-hero">
           <div className="shell">
             <h1>Find your next role.</h1>
@@ -51,12 +52,14 @@ export default async function Careers() {
               </a>
               <a href="#life" className="careers-ghost-link">How we work <ArrowDown className="size-4" /></a>
             </div>
-            <dl className="careers-stats">
-              <div><dt>Open roles</dt><dd>{jobs.length}</dd></div>
-              <div><dt>Work model</dt><dd>Remote-first</dd></div>
-              <div><dt>Hiring process</dt><dd>~2 weeks</dd></div>
-              <div><dt>Employment</dt><dd>{employment}</dd></div>
-            </dl>
+            <CareersStats
+              stats={[
+                { label: 'Open roles', value: jobs.length },
+                { label: 'Work model', value: 'Remote-first' },
+                { label: 'Hiring process', value: '~2 weeks' },
+                { label: 'Employment', value: employment },
+              ]}
+            />
           </div>
         </section>
 
@@ -88,16 +91,7 @@ export default async function Careers() {
               <SectionHeading eyebrow="LIFE AT ARCVEL" title="How we work as a team." copy="We keep the structure flat and the work meaningful—so the people who build here can focus on craft and outcomes, not process." />
               <figure className="photo-band life-photo"><Image src={images.teamCafe.src} alt={images.teamCafe.alt} fill sizes="(max-width: 1024px) 100vw, 480px" className="photo-band-img" /></figure>
             </div>
-            <ol className="life-list">
-              {careerValues.map(([title, copy]) => (
-                <li className="life-item" key={title}>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{copy}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <CareersLifeList values={careerValues} />
           </div>
         </section>
 
