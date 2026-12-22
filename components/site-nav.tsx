@@ -123,6 +123,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileView, setMobileView] = useState<'root' | 'services' | 'industries'>('root')
   const [overDark, setOverDark] = useState(false)
+  const [scrolledPastHero, setScrolledPastHero] = useState(false)
   const timer = useRef<number | undefined>(undefined)
   const headerRef = useRef<HTMLElement>(null)
 
@@ -154,8 +155,40 @@ export function Navbar({ logo }: { logo: ReactNode }) {
   // Detect whether the section directly behind the header is dark/blue or light
   useEffect(() => {
     const checkSurface = () => {
+      const headerY = 40
+      const isThemedPage =
+        pathname.startsWith('/solutions') ||
+        pathname.startsWith('/industries') ||
+        pathname.startsWith('/work') ||
+        pathname.startsWith('/about') ||
+        pathname.startsWith('/recruitment') ||
+        pathname.startsWith('/careers')
+      setScrolledPastHero(
+        isThemedPage &&
+          window.scrollY > Math.max(240, window.innerHeight * 0.6)
+      )
+      // Dark hero on /solutions & /industries pages -> white header
+      if (isThemedPage) {
+        // Dark "How we work" band on /about -> white header
+        const aboutMethod = document.querySelector<HTMLElement>('.about-theme .about-method')
+        if (aboutMethod) {
+          const ar = aboutMethod.getBoundingClientRect()
+          if (ar.top <= headerY && ar.bottom > headerY) {
+            setOverDark(true)
+            return
+          }
+        }
+        // Dark hero on /solutions, /industries, /work -> white header
+        const solHero = document.querySelector<HTMLElement>('.solution-theme .split-hero, .solution-theme .svc-hero, .careers-theme .careers-hero')
+        if (solHero) {
+          const sr = solHero.getBoundingClientRect()
+          if (sr.top <= headerY && sr.bottom > headerY) {
+            setOverDark(true)
+            return
+          }
+        }
+      }
       if (pathname === '/') {
-        const headerY = 40
         // Blue Industries section ("Where we go deep.") -> white header text/logo/CTA
         const industries = document.querySelector<HTMLElement>('.home-industries')
         if (industries) {
@@ -257,7 +290,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
     <>
       <header
         ref={headerRef}
-        className={`cb-header ${overDark ? 'header-dark' : 'header-light'}`}
+        className={`cb-header ${overDark ? 'header-dark' : 'header-light'} ${scrolledPastHero ? 'is-scrolled' : ''}`}
         onMouseLeave={() => hideMenu(160)}
         onMouseEnter={() => window.clearTimeout(timer.current)}
       >

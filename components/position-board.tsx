@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { motion } from 'motion/react'
 import { ChevronDown } from 'lucide-react'
 import type { Position } from '@/lib/site-data'
 
@@ -15,7 +16,14 @@ export function PositionBoard({ items }: { items: Position[] }) {
   const toggle = (i: number) => setActive(a => (mobile() && a === i ? null : i))
 
   return (
-    <div className="pos-board" style={{ '--pos-rows': items.length } as React.CSSProperties}>
+    <motion.div
+      className="pos-board"
+      style={{ '--pos-rows': items.length } as React.CSSProperties}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+    >
       {items.map((p, i) => {
         const open = active === i
         const id = `pos-${i}`
@@ -53,6 +61,6 @@ export function PositionBoard({ items }: { items: Position[] }) {
           </div>
         )
       })}
-    </div>
+    </motion.div>
   )
 }
