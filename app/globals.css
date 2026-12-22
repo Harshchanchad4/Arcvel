@@ -1939,11 +1939,11 @@ a.mega-promo:hover { color: #fff; }
 }
 
 /* Stage 1 (D2C) floating positions */
-.hs-d2c-arrow    { top: 10%; left: 3%;   width: clamp(120px, 14vw, 220px); }
-.hs-d2c-sneaker  { top: 26%; left: 1%;   width: clamp(185px, 22vw, 350px); }
-.hs-d2c-bag      { bottom: 2%; left: 6%; width: clamp(155px, 18vw, 285px); }
+.hs-d2c-arrow    { top: 10%; left: 3%;   width: clamp(150px, 17vw, 275px); }
+.hs-d2c-sneaker  { top: 25%; left: 3%;   width: clamp(145px, 16vw, 255px); }
+.hs-d2c-bag      { bottom: 8%; left: 6%; width: clamp(155px, 18vw, 285px); }
 .hs-d2c-bullseye { top: 16%; right: 3%;  width: clamp(125px, 14vw, 220px); }
-.hs-d2c-cart     { bottom: 4%; right: 2%; width: clamp(180px, 21vw, 340px); }
+.hs-d2c-cart     { bottom: 9%; right: 2%; width: clamp(180px, 21vw, 340px); }
 
 /* Stage 2 (AI & Automation) floating positions */
 .hs-ai-workflow  { top: 13%; left: 2%;   width: clamp(175px, 21vw, 330px); }
