@@ -23,6 +23,7 @@ const nextConfig = {
       { source: '/:legacyCareer(career|jobs|join-us|vacancies|open-roles|open-positions|job-openings)/:path*', destination: '/careers', permanent: true },
       { source: '/pages/:legacyCareer(careers|career|jobs|join-us|vacancies|open-roles|open-positions|job-openings)/:path*', destination: '/careers', permanent: true },
       { source: '/company/:legacyCareer(careers|jobs)/:path*', destination: '/careers', permanent: true },
+      { source: '/careers/customer-success-manager', destination: '/careers', permanent: false },
       { source: '/work/scalable-saas-platform', destination: '/work/fashion-logistics-crm', permanent: true },
       { source: '/industries/ecommerce', destination: '/d2c', permanent: true },
     ]
