@@ -11,51 +11,55 @@ const SERVICE_TAGS = ['D2C Storefronts', 'AI & Automation', 'Platforms', 'Embedd
 const CASES = [
   {
     brand: 'D2C Apparel',
-    metricTop: '+11.01%',
-    metricLabel: 'Conversion rate',
-    metricHighlight: '60%',
-    headlineRest: 'faster storefront launches',
-    summary: 'Senior storefront engineers building headless Shopify builds, merchandising, and checkout that keep stores moving.',
+    badge: 'Shopify',
+    badgeLabel: 'Apparel storefront',
+    headlineStart: 'A Shopify storefront',
+    headlineRest: 'built around fit and mobile shopping',
+    summary: 'A custom theme with size guides, colour swatches, and merchandising sections the team can edit.',
     tags: ['D2C Storefronts', 'Performance'],
     industry: 'D2C & E-commerce',
     image: '/images/work-apparel-banner.jpg',
-    href: '/d2c',
+    href: '/work/shopify-store-clothing-brand',
+    linkLabel: 'Read case study',
   },
   {
-    brand: 'Fashion CRM',
-    metricTop: '11 Weeks',
-    metricLabel: 'Start to launch',
-    metricHighlight: 'Connected',
-    headlineRest: 'customer journeys across every channel',
-    summary: 'CRM integrations, lifecycle workflows, and customer data systems teams can actually act on.',
-    tags: ['AI & Automation', 'CRM & Retention'],
-    industry: 'Fashion & Retail',
-    image: '/images/work-fashion-crm-banner.webp',
-    href: '/solutions/ai-automation',
+    brand: 'AI Operations',
+    badge: 'AI agents',
+    badgeLabel: 'Operations workflows',
+    headlineStart: 'Routine work automated',
+    headlineRest: 'with human review for exceptions',
+    summary: 'Agents handle document intake, triage, and data entry, then pass higher-risk decisions to a person.',
+    tags: ['AI & Automation', 'Human review'],
+    industry: 'Operations',
+    image: '/images/work-ai-banner.webp',
+    href: '/work/ai-operations-platform',
+    linkLabel: 'Read case study',
   },
   {
-    brand: 'Commerce Stack',
-    metricTop: '2,100+',
-    metricLabel: 'SKUs structured',
-    metricHighlight: 'Complex',
-    headlineRest: 'products made clearer for every buyer',
-    summary: 'Specification libraries, dealer portals, quote flows, and internal system integrations.',
-    tags: ['Platforms', 'APIs & Portals'],
-    industry: 'Manufacturing & B2B',
-    image: '/images/sol-software-commerce-banner.webp',
-    href: '/solutions/software-engineering',
+    brand: 'Retail Operations',
+    badge: 'Inventory sync',
+    badgeLabel: 'Retail integration',
+    headlineStart: 'Shared stock and order data',
+    headlineRest: 'across the store, ERP, and POS',
+    summary: 'Near real-time sync, alerts for failed updates, and reconciliation reports.',
+    tags: ['Platforms', 'APIs & Integrations'],
+    industry: 'Retail',
+    image: '/images/work-retail-ops-banner.webp',
+    href: '/work/retail-operations-integration',
+    linkLabel: 'Read case study',
   },
   {
-    brand: 'AI Engineering',
-    metricTop: 'Senior Only',
-    metricLabel: 'Embedded pods',
-    metricHighlight: '4 weeks',
-    headlineRest: 'from kickoff to embedded velocity',
-    summary: 'Focused specialists or small pods working in your rituals, tools, and time zones.',
+    brand: 'Embedded Engineering',
+    badge: 'Senior engineers',
+    badgeLabel: 'Embedded teams',
+    headlineStart: 'Senior engineers',
+    headlineRest: 'who work in your team’s tools and hours',
+    summary: 'Add a specialist or a small engineering team to work alongside your product team.',
     tags: ['Embedded Pods', 'React · Node · Python'],
     industry: 'SaaS & Product Teams',
-    image: '/images/work-ai-banner.webp',
+    image: '/images/sol-software-commerce-banner.webp',
     href: '/recruitment',
+    linkLabel: 'Explore embedded teams',
   },
 ]
 
@@ -149,8 +153,8 @@ export function HomeWork() {
                   <span className="cbcar-brand">{item.brand}</span>
 
                   <div className="cbcar-metric-badge">
-                    <strong>{item.metricTop}</strong>
-                    <span>{item.metricLabel}</span>
+                    <strong>{item.badge}</strong>
+                    <span>{item.badgeLabel}</span>
                   </div>
 
                   <div className="cbcar-card-tags">
@@ -163,7 +167,7 @@ export function HomeWork() {
                 <div className="cbcar-meta">
                   <p className="cbcar-meta-brand">{item.brand}</p>
                   <h3 className="cbcar-meta-title">
-                    <span className="cbcar-highlight">{item.metricHighlight}</span>{' '}
+                    <span className="cbcar-highlight">{item.headlineStart}</span>{' '}
                     {item.headlineRest}
                   </h3>
                   <p className="cbcar-meta-copy">{item.summary}</p>
@@ -172,7 +176,7 @@ export function HomeWork() {
                       Industries: <strong>{item.industry}</strong>
                     </span>
                     <Link href={item.href} className="cbcar-view-link">
-                      View Project
+                      {item.linkLabel}
                     </Link>
                   </div>
                 </div>

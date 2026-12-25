@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react'
+import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform } from 'motion/react'
 
 interface FloatingItem {
   src: string
@@ -23,9 +23,9 @@ interface QuoteStage {
 
 const QUOTE_STAGES: [QuoteStage, QuoteStage] = [
   {
-    eyebrow: '01 / D2C Brands Tech Consultant',
-    title: 'Built for D2C brands',
-    copy: 'Your tech partner for D2C brands — building high-converting storefronts, commerce stacks, and retention-driven experiences.',
+    eyebrow: 'Shopify · AI automation · Custom software',
+    title: 'Senior engineering for commerce and product teams',
+    copy: 'We build Shopify stores, connect your systems, and automate routine work. Bring us a project or add senior engineers to your team.',
     items: [
       {
         src: '/images/hero/growth-arrow.png',
@@ -440,6 +440,9 @@ export function HeroScrollShowcase() {
   const q2Y = useTransform(smooth, [0.36, 0.46, 0.60, 0.70], [44, 0, 0, -36])
   const q2Scale = useTransform(smooth, [0.36, 0.46, 0.60, 0.70], [0.96, 1, 1, 0.96])
   const q2Pointer = useTransform(q2Opacity, (v) => (v > 0.2 ? 'auto' : 'none'))
+  useMotionValueEvent(q2Opacity, 'change', (opacity) => {
+    containerRef.current?.toggleAttribute('data-automation-banner-active', opacity >= 0.5)
+  })
 
   // Stage 3: Dotted Arcvel logo reveal [0.64..0.74 -> 1]
   const stage3Opacity = useTransform(smooth, [0.64, 0.74, 1], [0, 1, 1])
@@ -500,8 +503,8 @@ export function HeroScrollShowcase() {
             <h1 className="hs-title">{QUOTE_STAGES[0].title}</h1>
             <p className="hs-sub">{QUOTE_STAGES[0].copy}</p>
             <div className="hs-actions">
-              <Link href="/contact" className="hv-btn hv-btn-primary">Start a project</Link>
-              <Link href="/work" className="hv-btn hv-btn-ghost">See our work</Link>
+              <Link href="/contact" className="hv-btn hv-btn-primary">Talk to an engineer</Link>
+              <Link href="/work" className="hv-btn hv-btn-ghost">See case studies</Link>
             </div>
           </div>
         </motion.div>

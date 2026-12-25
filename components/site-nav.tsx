@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowRight, Check, ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Cloud, Code2, Smartphone, Store, Workflow, X, type LucideIcon } from 'lucide-react'
 import { industryLinks } from '@/lib/site-data'
 
 interface ServiceEntry {
@@ -13,12 +13,12 @@ interface ServiceEntry {
   subtitle: string
   description: string
   href: string
-  thumb: string
+  image: string
+  icon: LucideIcon
   highlights: string[]
   more: { label: string; href: string }[]
   caseTitle: string
   caseHref: string
-  caseBg: string
 }
 
 const SERVICES: ServiceEntry[] = [
@@ -29,7 +29,8 @@ const SERVICES: ServiceEntry[] = [
     description:
       'Production AI agents and smart workflows with evals, guardrails, and logging built in — taking routine work off your support, ops, and merchandising teams.',
     href: '/solutions/ai-automation',
-    thumb: 'linear-gradient(135deg, #2563eb 0%, #1e1b4b 55%, #0f172a 100%)',
+    image: '/images/service-menu/ai.webp',
+    icon: Workflow,
     highlights: ['RAG & retrieval pipelines', 'Support & ops agents', 'Human-in-the-loop guardrails', 'Eval suites included'],
     more: [
       { label: 'AI Copilots', href: '/solutions/ai-automation#capabilities' },
@@ -38,7 +39,6 @@ const SERVICES: ServiceEntry[] = [
     ],
     caseTitle: 'AI support & merchandising agents built for real traffic',
     caseHref: '/solutions/ai-automation',
-    caseBg: 'linear-gradient(180deg, rgba(15,23,42,0.25) 0%, rgba(10,11,14,0.92) 100%), radial-gradient(circle at 30% 25%, #2f5fd0 0%, #0f172a 70%)',
   },
   {
     id: 'software',
@@ -47,7 +47,8 @@ const SERVICES: ServiceEntry[] = [
     description:
       'Full-stack web software, headless storefronts, and the APIs that connect your commerce stack to OMS, ERP, and 3PL systems.',
     href: '/solutions/software-engineering',
-    thumb: 'linear-gradient(135deg, #3b82f6 0%, #0f172a 60%, #1e293b 100%)',
+    image: '/images/service-menu/software.webp',
+    icon: Code2,
     highlights: ['Next.js headless builds', 'OMS, ERP & 3PL APIs', 'Admin & B2B portals', 'Event-driven architecture'],
     more: [
       { label: 'Web Applications', href: '/solutions/software-engineering#capabilities' },
@@ -56,7 +57,6 @@ const SERVICES: ServiceEntry[] = [
     ],
     caseTitle: 'One senior team building the software behind your store',
     caseHref: '/work',
-    caseBg: 'linear-gradient(180deg, rgba(15,23,42,0.2) 0%, rgba(10,11,14,0.94) 100%), radial-gradient(circle at 70% 25%, #1d4ed8 0%, #111827 72%)',
   },
   {
     id: 'd2c',
@@ -65,7 +65,8 @@ const SERVICES: ServiceEntry[] = [
     description:
       'High-converting Shopify, Fynd, Strapi, and custom D2C storefronts tailored to how fashion, beauty, food, and wellness shoppers actually buy.',
     href: '/d2c',
-    thumb: 'linear-gradient(135deg, #10b981 0%, #0f766e 50%, #0f172a 100%)',
+    image: '/images/service-menu/d2c.webp',
+    icon: Store,
     highlights: ['Zero-downtime migrations', 'Subscription & bundle flows', 'CRO & speed optimization', 'Custom checkout & apps'],
     more: [
       { label: 'Shopify Plus', href: '/d2c#platforms' },
@@ -74,7 +75,6 @@ const SERVICES: ServiceEntry[] = [
     ],
     caseTitle: 'How D2C brands scale revenue and repeat rate with arcvel',
     caseHref: '/d2c',
-    caseBg: 'linear-gradient(180deg, rgba(15,23,42,0.2) 0%, rgba(10,11,14,0.92) 100%), radial-gradient(circle at 35% 30%, #0d9488 0%, #090d16 70%)',
   },
   {
     id: 'mobile',
@@ -83,7 +83,8 @@ const SERVICES: ServiceEntry[] = [
     description:
       'Fast, native and cross-platform mobile apps synced with your store, payments, loyalty programs, and push notifications.',
     href: '/solutions/mobile',
-    thumb: 'linear-gradient(135deg, #6366f1 0%, #312e81 55%, #09090b 100%)',
+    image: '/images/service-menu/mobile.webp',
+    icon: Smartphone,
     highlights: ['iOS & Android apps', 'Real-time store sync', 'Loyalty & push offers', 'Store release & QA'],
     more: [
       { label: 'React Native', href: '/solutions/mobile#capabilities' },
@@ -92,7 +93,6 @@ const SERVICES: ServiceEntry[] = [
     ],
     caseTitle: 'Apps your best customers open every single week',
     caseHref: '/solutions/mobile',
-    caseBg: 'linear-gradient(180deg, rgba(15,23,42,0.25) 0%, rgba(10,11,14,0.94) 100%), radial-gradient(circle at 60% 25%, #4f46e5 0%, #0f172a 72%)',
   },
   {
     id: 'cloud',
@@ -101,7 +101,8 @@ const SERVICES: ServiceEntry[] = [
     description:
       'Autoscaling cloud architecture, CI/CD pipelines, monitoring, and security hardening so launches and traffic spikes stay uneventful.',
     href: '/solutions/cloud-devops',
-    thumb: 'linear-gradient(135deg, #475569 0%, #1e293b 55%, #09090b 100%)',
+    image: '/images/service-menu/cloud.webp',
+    icon: Cloud,
     highlights: ['Autoscaling for launches', 'Zero-downtime deploys', 'Proactive observability', 'Security & cost control'],
     more: [
       { label: 'AWS & Cloudflare', href: '/solutions/cloud-devops#capabilities' },
@@ -110,7 +111,6 @@ const SERVICES: ServiceEntry[] = [
     ],
     caseTitle: 'Infrastructure that holds up on your biggest launch days',
     caseHref: '/solutions/cloud-devops',
-    caseBg: 'linear-gradient(180deg, rgba(15,23,42,0.25) 0%, rgba(10,11,14,0.94) 100%), radial-gradient(circle at 40% 25%, #334155 0%, #090a0f 75%)',
   },
 ]
 
@@ -124,6 +124,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
   const [mobileView, setMobileView] = useState<'root' | 'services' | 'industries'>('root')
   const [overDark, setOverDark] = useState(false)
   const [scrolledPastHero, setScrolledPastHero] = useState(false)
+  const [scrollingDown, setScrollingDown] = useState(false)
   const timer = useRef<number | undefined>(undefined)
   const headerRef = useRef<HTMLElement>(null)
 
@@ -150,121 +151,63 @@ export function Navbar({ logo }: { logo: ReactNode }) {
   useEffect(() => {
     setOpen(null)
     setMobileOpen(false)
+    setScrollingDown(false)
   }, [pathname])
 
-  // Detect whether the section directly behind the header is dark/blue or light
   useEffect(() => {
+    const hero = document.querySelector<HTMLElement>(
+      'main :is(.hs-scroll, .split-hero, .svc-hero, .page-hero, .about-intro, .careers-hero, .case-hero)'
+    )
+    const heroIsDark = hero?.matches(
+      '.solution-theme :is(.split-hero, .svc-hero), .careers-theme .careers-hero, .case-hero'
+    )
+
     const checkSurface = () => {
-      const headerY = 40
-      const isThemedPage =
-        pathname.startsWith('/solutions') ||
-        pathname.startsWith('/industries') ||
-        pathname.startsWith('/work') ||
-        pathname.startsWith('/about') ||
-        pathname.startsWith('/recruitment') ||
-        pathname.startsWith('/careers')
-      setScrolledPastHero(
-        isThemedPage &&
-          window.scrollY > Math.max(240, window.innerHeight * 0.6)
-      )
-      // Dark hero on /solutions & /industries pages -> white header
-      if (isThemedPage) {
-        // Dark "How we work" band on /about -> white header
-        const aboutMethod = document.querySelector<HTMLElement>('.about-theme .about-method')
-        if (aboutMethod) {
-          const ar = aboutMethod.getBoundingClientRect()
-          if (ar.top <= headerY && ar.bottom > headerY) {
-            setOverDark(true)
-            return
-          }
-        }
-        // Dark hero on /solutions, /industries, /work -> white header
-        const solHero = document.querySelector<HTMLElement>('.solution-theme .split-hero, .solution-theme .svc-hero, .careers-theme .careers-hero')
-        if (solHero) {
-          const sr = solHero.getBoundingClientRect()
-          if (sr.top <= headerY && sr.bottom > headerY) {
-            setOverDark(true)
-            return
-          }
-        }
+      const heroBounds = hero?.getBoundingClientRect()
+      const heroBottom = heroBounds?.bottom ?? 0
+      const headerHeight = headerRef.current?.offsetHeight ?? 0
+      const pastHero = window.scrollY > 0 && heroBottom <= headerHeight
+      setScrolledPastHero(pastHero)
+
+      if (hero?.classList.contains('hs-scroll') && !pastHero) {
+        // The animated homepage hero switches to a light background in its final stage.
+        const scrollDistance = Math.max(1, hero.offsetHeight - window.innerHeight)
+        const progress = -(heroBounds?.top ?? 0) / scrollDistance
+        setOverDark(progress < 0.62)
+      } else {
+        setOverDark(pastHero || Boolean(heroIsDark))
       }
-      if (pathname === '/') {
-        // Blue Industries section ("Where we go deep.") -> white header text/logo/CTA
-        const industries = document.querySelector<HTMLElement>('.home-industries')
-        if (industries) {
-          const ir = industries.getBoundingClientRect()
-          if (ir.top <= headerY && ir.bottom > headerY) {
-            setOverDark(true)
-            return
-          }
-        }
-        // Praella dark capabilities showcase -> white header text/logo/CTA
-        const capabilities = document.querySelector<HTMLElement>('.pproj-scroll')
-        if (capabilities) {
-          const cr = capabilities.getBoundingClientRect()
-          if (cr.top <= headerY && cr.bottom > headerY) {
-            setOverDark(true)
-            return
-          }
-        }
-        // Dark "Our company pillars" sliding panel -> white header while dark panel is under header
-        const pillars = document.querySelector<HTMLElement>('.pwipe-scroll')
-        if (pillars) {
-          const pr = pillars.getBoundingClientRect()
-          if (pr.top <= headerY && pr.bottom > headerY) {
-            const maxScroll = Math.max(1, pillars.offsetHeight - window.innerHeight)
-            const progress = Math.min(1, Math.max(0, -pr.top / maxScroll))
-            setOverDark(progress < 0.56)
-            return
-          }
-        }
-        // Dark footer -> white header
-        const footerEl = document.querySelector<HTMLElement>('.cbf-footer')
-        if (footerEl) {
-          const fr = footerEl.getBoundingClientRect()
-          if (fr.top <= headerY && fr.bottom > headerY) {
-            setOverDark(true)
-            return
-          }
-        }
-        // Dark "From first call to working software" project-flow panel -> white header
-        const flowPanel = document.querySelector<HTMLElement>('.hf')
-        if (flowPanel) {
-          const fr = flowPanel.getBoundingClientRect()
-          if (fr.top <= headerY && fr.bottom > headerY) {
-            setOverDark(true)
-            return
-          }
-        }
-        // Dark "Experience that travels." carousel section -> white header
-        const workCarousel = document.querySelector<HTMLElement>('.cbcar-section')
-        if (workCarousel) {
-          const wr = workCarousel.getBoundingClientRect()
-          if (wr.top <= headerY && wr.bottom > headerY) {
-            setOverDark(true)
-            return
-          }
-        }
-        // Dark hero Stages 1 & 2 (progress < 0.62)
-        const hero = document.querySelector<HTMLElement>('.hs-scroll')
-        if (hero) {
-          const rect = hero.getBoundingClientRect()
-          const maxScroll = Math.max(1, hero.offsetHeight - window.innerHeight)
-          const progress = Math.min(1, Math.max(0, -rect.top / maxScroll))
-          if (rect.bottom > headerY) {
-            setOverDark(progress < 0.62)
-            return
-          }
-        }
-      }
-      setOverDark(false)
     }
+
+    let lastScrollY = Math.max(0, window.scrollY)
+    let downwardDistance = 0
+    const onScroll = () => {
+      const scrollY = Math.max(0, window.scrollY)
+      const delta = scrollY - lastScrollY
+
+      if (delta < 0 || scrollY === 0) {
+        downwardDistance = 0
+        setScrollingDown(false)
+      } else if (delta > 0 && downwardDistance < 8) {
+        downwardDistance += delta
+        if (downwardDistance >= 8) setScrollingDown(true)
+      }
+      lastScrollY = scrollY
+
+      checkSurface()
+    }
+
     checkSurface()
-    window.addEventListener('scroll', checkSurface, { passive: true })
+    window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', checkSurface)
+    const observer = new ResizeObserver(checkSurface)
+    if (hero) observer.observe(hero)
+    if (headerRef.current) observer.observe(headerRef.current)
+
     return () => {
-      window.removeEventListener('scroll', checkSurface)
+      window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', checkSurface)
+      observer.disconnect()
     }
   }, [pathname])
 
@@ -290,7 +233,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
     <>
       <header
         ref={headerRef}
-        className={`cb-header ${overDark ? 'header-dark' : 'header-light'} ${scrolledPastHero ? 'is-scrolled' : ''}`}
+        className={`cb-header ${overDark ? 'header-dark' : 'header-light'} ${scrolledPastHero ? 'is-scrolled' : ''} ${scrollingDown && !open && !mobileOpen ? 'is-scrolling-down' : ''}`}
         onMouseLeave={() => hideMenu(160)}
         onMouseEnter={() => window.clearTimeout(timer.current)}
       >
@@ -424,7 +367,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
                       onFocus={() => setActiveServiceIdx(i)}
                       onClick={() => setOpen(null)}
                     >
-                      <span className="cb-mega-thumb" style={{ background: svc.thumb }} aria-hidden="true" />
+                      <span className="cb-mega-thumb" aria-hidden="true"><svc.icon /></span>
                       <span className="cb-mega-item-text">
                         <strong>{svc.title}</strong>
                         <small>{svc.subtitle}</small>
@@ -439,7 +382,6 @@ export function Navbar({ logo }: { logo: ReactNode }) {
                   <div className="cb-mega-card">
                     <div className="cb-mega-card-head">
                       <h3>{activeService.title}</h3>
-                      <ArrowRight className="cb-mega-card-arrow" aria-hidden="true" />
                     </div>
                     <p>{activeService.description}</p>
                     <div className="cb-mega-checks">
@@ -480,10 +422,11 @@ export function Navbar({ logo }: { logo: ReactNode }) {
                 <Link
                   href={activeService.caseHref}
                   className="cb-mega-case"
-                  style={{ background: activeService.caseBg }}
+                  style={{ backgroundImage: `url("${activeService.image}")` }}
                   onClick={() => setOpen(null)}
                 >
                   <span className="cb-mega-case-title">{activeService.caseTitle}</span>
+                  <span className="cb-mega-case-arrow" aria-hidden="true"><ArrowRight /></span>
                 </Link>
               </div>
             </motion.div>
