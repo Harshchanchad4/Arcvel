@@ -2501,6 +2501,8 @@ a.mega-promo:hover { color: #fff; }
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
+.cb-header.home-header.header-dark { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 0; }
+.cb-header.home-header.header-light { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 0; }
 .cb-header.legal-header { background: #2b2c30; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
 
 .cb-header.header-dark.is-scrolled {

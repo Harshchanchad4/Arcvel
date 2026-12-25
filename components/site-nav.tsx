@@ -295,7 +295,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
     <>
       <header
         ref={headerRef}
-        className={`cb-header ${overDark ? 'header-dark' : 'header-light'} ${pathname === '/terms' || pathname === '/privacy' ? 'legal-header' : ''} ${scrolledPastHero ? 'is-scrolled' : ''}`}
+        className={`cb-header ${overDark ? 'header-dark' : 'header-light'} ${pathname === '/' ? 'home-header' : ''} ${pathname === '/terms' || pathname === '/privacy' ? 'legal-header' : ''} ${scrolledPastHero ? 'is-scrolled' : ''}`}
         onMouseLeave={() => hideMenu(160)}
         onMouseEnter={() => window.clearTimeout(timer.current)}
       >
