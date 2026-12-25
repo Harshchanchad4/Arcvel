@@ -5562,3 +5562,22 @@ body:has(.hs-scroll[data-automation-banner-active]) .cb-header.is-scrolling-down
 .recruit-theme .report-list li:hover {
   transform: translateY(-2px);
 }
+
+.route-note {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  margin-top: 32px;
+  padding: 18px 0;
+  border-block: 1px solid var(--border);
+}
+.route-note-kicker { color: var(--accent); font-size: .78rem; font-weight: 600; letter-spacing: .04em; }
+.route-note div > p:last-child { margin-top: 5px; color: var(--muted-foreground); line-height: 1.55; }
+.route-note-link { display: inline-flex; align-items: center; gap: 8px; color: var(--foreground); font-weight: 600; white-space: nowrap; }
+.route-note-link span { color: var(--accent); font-size: 1.1em; }
+.route-note-link:hover { color: var(--accent); }
+@media (max-width: 640px) {
+  .route-note { grid-template-columns: 1fr; align-items: start; gap: 14px; }
+  .route-note-link { width: fit-content; padding-bottom: 3px; border-bottom: 1px solid currentColor; }
+}

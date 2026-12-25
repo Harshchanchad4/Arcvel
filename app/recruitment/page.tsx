@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { CTA, CardGrid, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
 import { Faq } from '@/components/faq'
@@ -33,6 +34,13 @@ export default function Recruitment() {
 
         <section id="roles" className="section shell">
           <SectionHeading title="Positions we are hiring for" copy="Early-career technical roles, from freshers to 3 years of experience. Hover or tap a role to see the responsibilities and skills." />
+          <div className="route-note">
+            <div>
+              <p className="route-note-kicker">For current openings</p>
+              <p>These are early-career hiring tracks. Looking for arcvel&apos;s live team openings? See the Careers page.</p>
+            </div>
+            <Link href="/careers" className="route-note-link">See Careers <span aria-hidden="true">↗</span></Link>
+          </div>
           <PositionBoard items={recruitmentPositions} />
           <p className="pos-note"><strong>How to apply</strong>Apply through <a href="https://www.linkedin.com/company/arcvel-ai-labs/" target="_blank" rel="noopener noreferrer">LinkedIn</a> or email your CV and portfolio to <a href="mailto:business@arcvel.tech">business@arcvel.tech</a> with the role in the subject line.</p>
         </section>
