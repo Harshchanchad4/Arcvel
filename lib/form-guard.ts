@@ -6,32 +6,59 @@
 // `hits` for a shared store like Upstash Redis.
 export function createRateLimiter(max: number, windowMs: number) {
   const hits = new Map<string, number[]>()
+  const maxTrackedClients = 5000
+  let nextCleanup = 0
+
   return function isRateLimited(ip: string): boolean {
     const now = Date.now()
-    const recent = (hits.get(ip) || []).filter(t => now - t < windowMs)
-    if (recent.length >= max) {
-      hits.set(ip, recent)
-      return true
+    if (now >= nextCleanup) {
+      for (const [key, times] of hits) {
+        if (times.every(time => now - time >= windowMs)) hits.delete(key)
+      }
+      nextCleanup = now + 60_000
     }
+
+    const previous = hits.get(ip)
+    if (!previous && hits.size >= maxTrackedClients) return true
+    const recent = (previous ?? []).filter(time => now - time < windowMs)
+    if (recent.length >= max) return true
     recent.push(now)
     hits.set(ip, recent)
-    // Opportunistic cleanup so the map can't grow unbounded across many IPs.
-    if (hits.size > 5000) {
-      for (const [k, v] of hits) if (v.every(t => now - t >= windowMs)) hits.delete(k)
-    }
     return false
   }
 }
 
-// Cloudflare sets cf-connecting-ip itself and overwrites any client-sent value,
-// so it can't be spoofed. x-forwarded-for is client-controlled (Cloudflare only
-// appends to it), so it's a fallback for local dev only.
+// The production server is a Cloudflare Worker. Use the address supplied by
+// Cloudflare and keep development requests in a separate local bucket.
 export function clientIp(request: Request): string {
-  const cf = request.headers.get('cf-connecting-ip')
-  if (cf) return cf.trim()
-  const fwd = request.headers.get('x-forwarded-for')
-  if (fwd) return fwd.split(',').pop()!.trim()
-  return request.headers.get('x-real-ip') || 'unknown'
+  return request.headers.get('cf-connecting-ip')?.trim() || 'unknown'
+}
+
+// Enforce the limit on the actual stream as well as the declared length.
+// A null result means the payload was too large.
+export async function readFormBody(request: Request, maxBytes: number): Promise<ArrayBuffer | null> {
+  if (Number(request.headers.get('content-length')) > maxBytes) {
+    await request.body?.cancel().catch(() => {})
+    return null
+  }
+  if (!request.body) return new ArrayBuffer(0)
+
+  let bytes = 0
+  const tooLarge = new Error('Form body too large')
+  const limited = request.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
+    transform(chunk, controller) {
+      bytes += chunk.byteLength
+      if (bytes > maxBytes) throw tooLarge
+      controller.enqueue(chunk)
+    },
+  }))
+
+  try {
+    return await new Response(limited).arrayBuffer()
+  } catch (error) {
+    if (error === tooLarge) return null
+    throw error
+  }
 }
 
 // Honeypot: real users never see or fill the `_gotcha` field. Autofill can

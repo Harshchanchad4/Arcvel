@@ -8,9 +8,8 @@
  *  1. Create a NEW Google Sheet named e.g. "arcvel Careers" (in the Google
  *     account for business@arcvel.tech). Do not reuse the leads sheet.
  *  2. Extensions → Apps Script. Delete the sample code, paste ALL of this file.
- *  3. (Optional but recommended) set a shared secret: replace the empty string
- *     in SECRET below with any random string, and put the SAME value in
- *     .env.local as CAREERS_SHEET_WEBHOOK_TOKEN. Leave both empty to skip the check.
+ *  3. In Apps Script Project Settings → Script Properties, add CAREERS_SHEET_WEBHOOK_TOKEN
+ *     with a generated secret. Set the same value in .env.local and the Worker.
  *  4. Deploy → New deployment → type "Web app".
  *     (Updating an existing deployment? Deploy → Manage deployments → edit →
  *      Version: "New version". Saving the code alone does NOT change the live URL's code.)
@@ -53,7 +52,6 @@
  * per line (Cmd+Enter / Ctrl+Enter starts a new line inside a cell).
  */
 
-var SECRET = '' // must match CAREERS_SHEET_WEBHOOK_TOKEN in .env.local (empty = no check)
 var NOTIFY_TO = '' // where application alerts are emailed (empty = no email; the sheet is the record)
 var CV_FOLDER = 'arcvel Applications — CVs' // Drive folder that stores uploaded CVs
 
@@ -62,15 +60,23 @@ var HEADERS = ['Timestamp', 'Role', 'Name', 'Email', 'Phone', 'Location', 'Exper
 var FIELDS = [['Role', 'role'], ['Name', 'name'], ['Email', 'email'], ['Phone', 'phone'], ['Location', 'location'], ['Experience', 'experience'], ['Notice period', 'notice'], ['LinkedIn', 'linkedin'], ['Portfolio / GitHub', 'portfolio'], ['Heard via', 'referral']]
 
 function doPost(e) {
-  var lock = LockService.getScriptLock()
-  lock.waitLock(30000) // serialize concurrent submissions so rows never collide
+  var secret = PropertiesService.getScriptProperties().getProperty('CAREERS_SHEET_WEBHOOK_TOKEN')
+  if (!secret) return json({ ok: false, error: 'unauthorized' })
+  if (!e || !e.postData || e.postData.length > 8 * 1024 * 1024) {
+    return json({ ok: false, error: 'invalid request' })
+  }
+
+  var data
   try {
-    var data = JSON.parse(e.postData.contents)
+    data = JSON.parse(e.postData.contents)
+  } catch (err) {
+    return json({ ok: false, error: 'invalid request' })
+  }
+  if (!data || data.token !== secret) return json({ ok: false, error: 'unauthorized' })
 
-    if (SECRET && data.token !== SECRET) {
-      return json({ ok: false, error: 'unauthorized' })
-    }
-
+  var lock = LockService.getScriptLock()
+  try {
+    lock.waitLock(30000)
     // Save the CV first so the row can link to it. If Drive fails, the row is
     // still written (the record matters most) and says so.
     var cvBlob = null
@@ -119,9 +125,10 @@ function doPost(e) {
     }
     return json({ ok: true, mailed: mailed })
   } catch (err) {
-    return json({ ok: false, error: String(err) })
+    console.error('Sheet submission failed')
+    return json({ ok: false, error: 'could not save submission' })
   } finally {
-    lock.releaseLock()
+    if (lock.hasLock()) lock.releaseLock()
   }
 }
 
@@ -168,7 +175,8 @@ function doGet(e) {
     var result = readRoles()
     return json({ ok: true, roles: result.roles, skipped: result.problems })
   } catch (err) {
-    return json({ ok: false, error: String(err) })
+    console.error('Sheet submission failed')
+    return json({ ok: false, error: 'could not save submission' })
   }
 }
 

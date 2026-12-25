@@ -6,9 +6,8 @@
 //                        e.g. "arcvel.tech,www.arcvel.tech" (never localhost in production)
 // and NEXT_PUBLIC_TURNSTILE_SITE_KEY at build time, which renders the widget.
 //
-// Until TURNSTILE_SECRET is set the check is skipped, so the forms keep working
-// while the widget is being set up. Once it is set, every failure mode
-// (missing token, siteverify down, wrong action or hostname) rejects.
+// Production requires the widget and a server-side verification secret.
+// Local development can omit both when no widget is configured.
 
 const SITEVERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
 
@@ -17,7 +16,7 @@ export const TURNSTILE_ERROR = 'We couldn’t verify your browser. Please comple
 export async function verifyTurnstile(token: string, action: string, ip: string): Promise<boolean> {
   // Read per request: on Workers, env vars are bound when the request arrives.
   const secret = process.env.TURNSTILE_SECRET
-  if (!secret) return true
+  if (!secret) return process.env.NODE_ENV !== 'production' && !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
 
   const hostnames = new Set((process.env.TURNSTILE_HOSTNAMES ?? '').split(',').map(h => h.trim()).filter(Boolean))
   if (!token || token.length > 2048 || hostnames.size === 0) return false

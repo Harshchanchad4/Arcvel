@@ -4,9 +4,8 @@
  * Setup:
  *  1. Create a new Google Sheet (in the Google account for business@arcvel.tech).
  *  2. Extensions → Apps Script. Delete the sample code, paste ALL of this file.
- *  3. (Optional but recommended) set a shared secret: replace the empty string
- *     in SECRET below with any random string, and put the SAME value in
- *     .env.local as SHEET_WEBHOOK_TOKEN. Leave both empty to skip the check.
+ *  3. In Apps Script Project Settings → Script Properties, add SHEET_WEBHOOK_TOKEN
+ *     with a generated secret. Set the same value in .env.local and the Worker.
  *  4. Deploy → New deployment → type "Web app".
  *     (Updating an existing deployment? Deploy → Manage deployments → edit →
  *      Version: "New version". Saving the code alone does NOT change the live URL's code.)
@@ -21,21 +20,28 @@
  * The first deploy after adding email asks you to authorize sending mail.
  */
 
-var SECRET = '' // must match SHEET_WEBHOOK_TOKEN in .env.local (empty = no check)
 var NOTIFY_TO = 'business@arcvel.tech' // where lead alerts are emailed (empty = no email)
 
 var HEADERS = ['Timestamp', 'Name', 'Email', 'Phone', 'Role', 'Company', 'Website', 'Project type', 'Services', 'Timeline', 'Budget', 'Referral', 'Problem']
 
 function doPost(e) {
-  var lock = LockService.getScriptLock()
-  lock.waitLock(30000) // serialize concurrent submissions so rows never collide
+  var secret = PropertiesService.getScriptProperties().getProperty('SHEET_WEBHOOK_TOKEN')
+  if (!secret) return json({ ok: false, error: 'unauthorized' })
+  if (!e || !e.postData || e.postData.length > 64 * 1024) {
+    return json({ ok: false, error: 'invalid request' })
+  }
+
+  var data
   try {
-    var data = JSON.parse(e.postData.contents)
+    data = JSON.parse(e.postData.contents)
+  } catch (err) {
+    return json({ ok: false, error: 'invalid request' })
+  }
+  if (!data || data.token !== secret) return json({ ok: false, error: 'unauthorized' })
 
-    if (SECRET && data.token !== SECRET) {
-      return json({ ok: false, error: 'unauthorized' })
-    }
-
+  var lock = LockService.getScriptLock()
+  try {
+    lock.waitLock(30000)
     var ss = SpreadsheetApp.getActiveSpreadsheet()
     var sheet = ss.getSheetByName('Leads') || ss.insertSheet('Leads')
     // Header is (re)written whenever it's missing or out of date, so an existing
@@ -68,9 +74,10 @@ function doPost(e) {
     }
     return json({ ok: true, mailed: mailed })
   } catch (err) {
-    return json({ ok: false, error: String(err) })
+    console.error('Sheet submission failed')
+    return json({ ok: false, error: 'could not save submission' })
   } finally {
-    lock.releaseLock()
+    if (lock.hasLock()) lock.releaseLock()
   }
 }
 
