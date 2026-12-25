@@ -20,6 +20,9 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/approach', destination: '/about#method', permanent: true },
+      { source: '/jobs', destination: '/careers', permanent: true },
+      { source: '/join-us', destination: '/careers', permanent: true },
+      { source: '/vacancies', destination: '/careers', permanent: true },
       { source: '/work/scalable-saas-platform', destination: '/work/fashion-logistics-crm', permanent: true },
       { source: '/industries/ecommerce', destination: '/d2c', permanent: true },
     ]
