@@ -4,8 +4,8 @@
 // with client leads. The script saves the CV to a Google Drive folder, appends
 // a row to the "Applications" tab (no alert email unless NOTIFY_TO is set there).
 //
-// The form is multipart. Deliver in the background when KV has a backup.
-// Without a backup, wait for the sheet webhook before returning success.
+// Acknowledge valid applications after parsing the multipart form. Back up
+// the application and deliver it to the sheet after the response.
 import { Buffer } from 'node:buffer'
 import { after } from 'next/server'
 import { EMAIL_RE, clientIp, createRateLimiter, isHoneypotHit, readFormBody } from '@/lib/form-guard'
@@ -52,12 +52,18 @@ type Cv = { name: string; type: string; data: string }
 // 2 × 12s attempts + 3s of backoff = 27s, inside the 30s waitUntil budget.
 const RETRY_DELAYS_MS = [0, 3000]
 
-async function sendToSheet(app: Application, cv: Cv, backupKey: string): Promise<void> {
+async function deliverApplication(app: Application, cv: Cv): Promise<void> {
+  const backupKey = await backupLead('application', { ...app, cv })
+  const { url, token } = sheetConfig()
+  if (!url || (process.env.NODE_ENV === 'production' && !token)) {
+    console.error('Application webhook is missing configuration', { backupKey })
+    return
+  }
   for (const delay of RETRY_DELAYS_MS) {
     if (delay) await new Promise(r => setTimeout(r, delay))
     if (await postToSheet(app, cv)) return clearLeadBackup(backupKey)
   }
-  console.error('APPLICATION DELIVERY FAILED — recover from LEADS KV', { backupKey })
+  console.error('Application delivery failed', { backupKey })
 }
 
 async function postToSheet(app: Application, cv: Cv): Promise<boolean> {
@@ -83,11 +89,6 @@ async function postToSheet(app: Application, cv: Cv): Promise<boolean> {
 }
 
 export async function POST(request: Request) {
-  const { url, token } = sheetConfig()
-  if (!url || (process.env.NODE_ENV === 'production' && !token)) {
-    return Response.json({ error: 'Could not send your application. Please email it to business@arcvel.tech.' }, { status: 500 })
-  }
-
   const ip = clientIp(request)
   if (isRateLimited(ip)) {
     return Response.json({ error: 'Too many applications from this connection. Please try again later.' }, { status: 429 })
@@ -156,7 +157,7 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Your CV must be a PDF or Word document.' }, { status: 400 })
   }
   if (file.size > CV_MAX_BYTES) {
-    return Response.json({ error: `Your CV must be ${CV_MAX_MB} MB or smaller.` }, { status: 400 })
+    return Response.json({ error: `Your CV must be ${CV_MAX_MB} MB or smaller.` }, { status: 413 })
   }
 
   if (!(await verifyTurnstile(get('cf-turnstile-response', 2048), 'application', ip))) {
@@ -179,14 +180,7 @@ export async function POST(request: Request) {
     data: bytes.toString('base64'),
   }
 
-  // Saved before replying, so the application (CV included) survives even if
-  // the sheet never gets it.
-  const backupKey = await backupLead('application', { ...app, cv })
-  if (backupKey) {
-    after(() => sendToSheet(app, cv, backupKey))
-  } else if (!(await postToSheet(app, cv))) {
-    return Response.json({ error: 'Could not send your application. Please email it to business@arcvel.tech.' }, { status: 503 })
-  }
+  after(() => deliverApplication(app, cv))
   return Response.json({ ok: true })
 }
 

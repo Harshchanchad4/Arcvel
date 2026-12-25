@@ -54,6 +54,8 @@
 
 var NOTIFY_TO = '' // where application alerts are emailed (empty = no email; the sheet is the record)
 var CV_FOLDER = 'arcvel Applications — CVs' // Drive folder that stores uploaded CVs
+var CV_MAX_BYTES = 5 * 1024 * 1024 // Match lib/careers-config.ts.
+var WEBHOOK_MAX_BYTES = 8 * 1024 * 1024 // Includes base64 overhead and application fields.
 
 var HEADERS = ['Timestamp', 'Role', 'Name', 'Email', 'Phone', 'Location', 'Experience', 'Notice period', 'LinkedIn', 'Portfolio / GitHub', 'Heard via', 'CV', 'Why this role']
 
@@ -62,7 +64,7 @@ var FIELDS = [['Role', 'role'], ['Name', 'name'], ['Email', 'email'], ['Phone', 
 function doPost(e) {
   var secret = PropertiesService.getScriptProperties().getProperty('CAREERS_SHEET_WEBHOOK_TOKEN')
   if (!secret) return json({ ok: false, error: 'unauthorized' })
-  if (!e || !e.postData || e.postData.length > 8 * 1024 * 1024) {
+  if (!e || !e.postData || e.postData.length > WEBHOOK_MAX_BYTES) {
     return json({ ok: false, error: 'invalid request' })
   }
 
@@ -74,21 +76,20 @@ function doPost(e) {
   }
   if (!data || data.token !== secret) return json({ ok: false, error: 'unauthorized' })
 
+  if (!data.cv || typeof data.cv.data !== 'string' || !data.cv.data) {
+    return json({ ok: false, error: 'CV is required' })
+  }
+
   var lock = LockService.getScriptLock()
   try {
     lock.waitLock(30000)
-    // Save the CV first so the row can link to it. If Drive fails, the row is
-    // still written (the record matters most) and says so.
-    var cvBlob = null
-    var cvUrl = ''
-    try {
-      if (data.cv && data.cv.data) {
-        cvBlob = Utilities.newBlob(Utilities.base64Decode(data.cv.data), data.cv.type, data.cv.name)
-        cvUrl = cvFolder().createFile(cvBlob).getUrl()
-      }
-    } catch (err) {
-      console.error('CV upload to Drive failed', err)
+    var cvBytes = Utilities.base64Decode(data.cv.data)
+    if (!cvBytes.length || cvBytes.length > CV_MAX_BYTES) {
+      return json({ ok: false, error: 'CV must be 5 MB or smaller' })
     }
+    var cvBlob = Utilities.newBlob(cvBytes, data.cv.type, data.cv.name)
+    var cvUrl = cvFolder().createFile(cvBlob).getUrl()
+    if (!cvUrl) return json({ ok: false, error: 'could not save CV' })
 
     var ss = SpreadsheetApp.getActiveSpreadsheet()
     var sheet = ss.getSheetByName('Applications') || ss.insertSheet('Applications')
@@ -110,11 +111,11 @@ function doPost(e) {
       cell(data.linkedin),
       cell(data.portfolio),
       cell(data.referral),
-      cvUrl || (cvBlob ? 'Upload failed — ask the applicant to resend' : 'Not attached'),
+      cvUrl,
       cell(data.note),
     ])
 
-    // The row is the record; a failed alert email must not fail the submission.
+    // The CV and row are saved. A failed alert email does not undo delivery.
     // With alerts off, `mailed` is left out so the site doesn't log a warning.
     if (!NOTIFY_TO) return json({ ok: true })
     var mailed = false
