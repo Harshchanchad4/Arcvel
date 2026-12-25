@@ -37,7 +37,7 @@ export default function Contact() {
           <div className="mx-auto max-w-3xl">
             <div className="text-center">
               <h2 className="text-balance text-[clamp(1.5rem,2.4vw,2.1rem)] font-semibold leading-[1.22] tracking-[-0.04em] text-foreground">Tell us about your project.</h2>
-              <p className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground">The more context you share, the more useful our first reply will be. Everything except your name, email, and the problem is optional—fill in what&apos;s relevant.</p>
+              <p className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-7 text-muted-foreground">A few lines about what you want to improve, build, or hire for are enough to get started. If you’re still working out the scope, tell us what prompted you to reach out.</p>
             </div>
             <ContactForm />
           </div>

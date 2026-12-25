@@ -2458,8 +2458,7 @@ a.mega-promo:hover { color: #fff; }
   transition: transform 0.22s ease, color 0.25s ease;
 }
 
-.cb-header.is-scrolled.is-scrolling-down:not(:has(:focus-visible)),
-body:has(.hs-scroll[data-automation-banner-active]) .cb-header.is-scrolling-down:not(:has(:focus-visible)) {
+.cb-header.is-scrolled.is-scrolling-down:not(:has(:focus-visible)) {
   transform: translateY(-100%);
   pointer-events: none;
 }
@@ -2612,6 +2611,22 @@ body:has(.hs-scroll[data-automation-banner-active]) .cb-header.is-scrolling-down
   font-weight: 500;
   color: #2b2e34;
   transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.cb-industry-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.cb-industry-label svg,
+.cb-mobile-row .cb-industry-label svg {
+  align-self: flex-start;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  color: currentColor;
 }
 
 .cb-sub-link:hover {

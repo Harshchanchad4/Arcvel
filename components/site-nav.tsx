@@ -4,8 +4,27 @@ import { AnimatePresence, motion } from 'motion/react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowRight, Check, ChevronLeft, ChevronRight, Cloud, Code2, Smartphone, Store, Workflow, X, type LucideIcon } from 'lucide-react'
+import { ArrowRight, Building2, Check, ChevronLeft, ChevronRight, Cloud, Code2, Factory, Plane, Rocket, Smartphone, Store, Truck, Workflow, X, type LucideIcon } from 'lucide-react'
 import { industryLinks } from '@/lib/site-data'
+
+const industryIcons: Record<string, LucideIcon> = {
+  '/d2c': Store,
+  '/industries/crm-development': Factory,
+  '/industries/travel': Plane,
+  '/industries/saas-startups': Rocket,
+  '/industries/logistics': Truck,
+  '/industries/professional-services': Building2,
+}
+
+function IndustryLabel({ href, title }: { href: string; title: string }) {
+  const Icon = industryIcons[href] ?? Building2
+  return (
+    <span className="cb-industry-label">
+      <Icon aria-hidden="true" />
+      <span>{title}</span>
+    </span>
+  )
+}
 
 interface ServiceEntry {
   id: string
@@ -282,7 +301,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
                         className="cb-sub-link"
                         onClick={() => setOpen(null)}
                       >
-                        {item.title}
+                        <IndustryLabel href={item.href} title={item.title} />
                       </Link>
                     ))}
                   </motion.div>
@@ -545,7 +564,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
                         className="cb-mobile-row"
                         onClick={closeMobile}
                       >
-                        <span>{item.title}</span>
+                        <IndustryLabel href={item.href} title={item.title} />
                       </Link>
                     ))}
                   </>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { motion, useMotionValue, useMotionValueEvent, useScroll, useSpring, useTransform } from 'motion/react'
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react'
 
 interface FloatingItem {
   src: string
@@ -440,9 +440,6 @@ export function HeroScrollShowcase() {
   const q2Y = useTransform(smooth, [0.36, 0.46, 0.60, 0.70], [44, 0, 0, -36])
   const q2Scale = useTransform(smooth, [0.36, 0.46, 0.60, 0.70], [0.96, 1, 1, 0.96])
   const q2Pointer = useTransform(q2Opacity, (v) => (v > 0.2 ? 'auto' : 'none'))
-  useMotionValueEvent(q2Opacity, 'change', (opacity) => {
-    containerRef.current?.toggleAttribute('data-automation-banner-active', opacity >= 0.5)
-  })
 
   // Stage 3: Dotted Arcvel logo reveal [0.64..0.74 -> 1]
   const stage3Opacity = useTransform(smooth, [0.64, 0.74, 1], [0, 1, 1])
