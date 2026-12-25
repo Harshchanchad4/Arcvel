@@ -1,11 +1,12 @@
-import { CTA, SiteShell } from '@/components/site'
+import Link from 'next/link'
+import { CTA, SectionHeading, SiteShell } from '@/components/site'
 import { AboutAnimatedSections } from '@/components/about-animated'
 import { pageMetadata } from '@/lib/metadata'
 import { images, industryImages } from '@/lib/images'
 
 export const metadata = pageMetadata(
-  'About Us: Senior Software & AI Engineering Team',
-  'A senior engineering team building Shopify storefronts, AI agents, and web platforms for D2C brands and product companies, as projects or embedded engineers.',
+  'About Arcvel: Commerce and Software Engineering',
+  'Meet the senior engineers behind Arcvel’s Shopify storefronts, CRM platforms, and custom software. Work with us on a project or add engineers to your team.',
   '/about'
 )
 
@@ -49,7 +50,15 @@ export default function About() {
             teamCafe: images.teamCafe,
           }}
         />
-        <CTA />
+        <section className="section shell about-expertise">
+          <SectionHeading title="Explore our work and services" />
+          <ul className="about-expertise-list">
+            <li><Link href="/d2c">Shopify and D2C commerce</Link><p>Improve product discovery, checkout, and the systems that support repeat purchases.</p></li>
+            <li><Link href="/industries/crm-development">CRM for manufacturers and D2C brands</Link><p>Connect customer records with enquiries, quotes, and service history.</p></li>
+            <li><Link href="/work">Selected client projects</Link><p>See what teams asked us to solve and how we approached the build.</p></li>
+          </ul>
+        </section>
+        <CTA title="What would you like to improve?" copy="Tell us where customers or your team are getting stuck. An engineer will help you identify a starting point." action={{ label: 'Start a project', href: '/contact' }} />
       </main>
     </SiteShell>
   )

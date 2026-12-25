@@ -8,8 +8,8 @@ import { recruitmentFaqs, recruitmentModels, recruitmentPositions } from '@/lib/
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata = pageMetadata(
-  'Hire Dedicated Developers & AI Engineers',
-  'Hire vetted software, AI, and cloud engineers who join your team, work in your tools, and keep hours that overlap yours. Shortlists in days.',
+  'Hire Vetted Software Developers and AI Engineers',
+  'Hire vetted software, AI, and cloud engineers. See how Arcvel checks skills and references, what comes in a shortlist, and which staffing models are available.',
   '/recruitment',
 )
 
@@ -24,26 +24,19 @@ export default function Recruitment() {
     <SiteShell>
       <main className="solution-theme recruit-theme">
         <SplitHero
-          eyebrow="HIRE DEVELOPERS"
-          title="Hire dedicated developers, vetted by engineers before you meet them."
-          copy="Experienced software, AI, and cloud engineers who join your team, work in your tools and process, and keep hours that overlap with yours."
-          primary={{ label: 'Request engineers', href: '/contact' }}
+          title="Hire developers vetted by senior engineers."
+          copy="Bring software developers, AI engineers, or cloud specialists into your team. They work in your tools and keep hours that overlap with yours."
+          primary={{ label: 'Request engineers', href: '/contact?type=Hire%20developers' }}
           secondary={{ label: 'See how we verify', href: '#verification' }}
           trust={['Engineer-verified', 'Reference-checked', 'Replacement guarantee']}
-        />
-
-        <section id="roles" className="section shell">
-          <SectionHeading title="Positions we are hiring for" copy="Early-career technical roles, from freshers to 3 years of experience. Hover or tap a role to see the responsibilities and skills." />
-          <div className="route-note">
-            <div>
-              <p className="route-note-kicker">For current openings</p>
-              <p>These are early-career hiring tracks. Looking for arcvel&apos;s live team openings? See the Careers page.</p>
-            </div>
-            <Link href="/careers" className="route-note-link">See Careers <span aria-hidden="true">↗</span></Link>
-          </div>
-          <PositionBoard items={recruitmentPositions} />
-          <p className="pos-note"><strong>How to apply</strong>Apply through <a href="https://www.linkedin.com/company/arcvel-ai-labs/" target="_blank" rel="noopener noreferrer">LinkedIn</a> or email your CV and portfolio to <a href="mailto:business@arcvel.tech">business@arcvel.tech</a> with the role in the subject line.</p>
-        </section>
+        >
+          <h2 className="recruitment-brief-title">From role brief to shortlist</h2>
+          <ol className="contact-next recruitment-brief">
+            <li><span aria-hidden="true">1</span><div><strong>Tell us what the role needs</strong><p>Share the skills, level, and hours that need to overlap.</p></div></li>
+            <li><span aria-hidden="true">2</span><div><strong>Review a vetted shortlist</strong><p>Read each candidate’s assessment and reference summary.</p></div></li>
+            <li><span aria-hidden="true">3</span><div><strong>Meet your candidates</strong><p>Use your interviews to focus on fit and the work ahead.</p></div></li>
+          </ol>
+        </SplitHero>
 
         <VerificationSection tinted />
 
@@ -56,12 +49,26 @@ export default function Recruitment() {
           </div>
         </section>
 
+        <aside className="shell recruitment-careers" id="roles" aria-label="For job seekers">
+          <div className="route-note">
+            <div>
+              <h2>Looking for a job at Arcvel?</h2>
+              <p>Browse current openings and apply through Careers.</p>
+            </div>
+            <Link href="/careers" className="route-note-link">See open roles</Link>
+          </div>
+          <details className="recruitment-tracks">
+            <summary>Explore early-career hiring tracks</summary>
+            <PositionBoard items={recruitmentPositions} />
+          </details>
+        </aside>
+
         <section id="faq" className="section shell">
           <SectionHeading title="Common questions about hiring" />
           <Faq items={recruitmentFaqs} />
         </section>
 
-        <CTA title="Tell us who you need to hire." copy="Share the role and the skills that matter. We will come back with a shortlist of vetted engineers." />
+        <CTA title="Tell us who you need to hire." copy="Share the role and the skills that matter. We will come back with a shortlist of vetted engineers." action={{ label: 'Request engineers', href: '/contact?type=Hire%20developers' }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       </main>
     </SiteShell>

@@ -175,10 +175,10 @@ export function Navbar({ logo }: { logo: ReactNode }) {
 
   useEffect(() => {
     const hero = document.querySelector<HTMLElement>(
-      'main :is(.hs-scroll, .split-hero, .svc-hero, .page-hero, .about-intro, .careers-hero, .case-hero)'
+      'main :is(.hs-scroll, .split-hero, .svc-hero, .page-hero, .about-banner, .careers-hero, .case-hero)'
     )
     const heroIsDark = hero?.matches(
-      '.solution-theme :is(.split-hero, .svc-hero), .careers-theme .careers-hero, .case-hero'
+      '.solution-theme :is(.split-hero, .svc-hero), .careers-theme .careers-hero, .about-banner, .case-hero'
     )
 
     const checkSurface = () => {
@@ -252,7 +252,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
     <>
       <header
         ref={headerRef}
-        className={`cb-header ${overDark ? 'header-dark' : 'header-light'} ${scrolledPastHero ? 'is-scrolled' : ''} ${scrollingDown && !open && !mobileOpen ? 'is-scrolling-down' : ''}`}
+        className={`cb-header ${overDark ? 'header-dark' : 'header-light'} ${pathname === '/about' ? 'about-header' : ''} ${scrolledPastHero ? 'is-scrolled' : ''} ${scrollingDown && !open && !mobileOpen ? 'is-scrolling-down' : ''}`}
         onMouseLeave={() => hideMenu(160)}
         onMouseEnter={() => window.clearTimeout(timer.current)}
       >
