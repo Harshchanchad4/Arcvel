@@ -65,7 +65,10 @@ export default async function Careers() {
 
         <section id="open-roles" className="section careers-roles">
           <div className="shell">
-            <SectionHeading eyebrow="OPEN ROLES" title="Roles we're hiring for right now." copy={rolesCopy} />
+            <div className="careers-roles-head">
+              <SectionHeading eyebrow="OPEN ROLES" title="Roles we're hiring for right now." copy={rolesCopy} />
+              <span className="careers-roles-count"><strong>{jobs.length}</strong> open {jobs.length === 1 ? 'role' : 'roles'}</span>
+            </div>
             {jobs.length > 0 ? (
               <>
                 <RoleBrowser jobs={jobs} />

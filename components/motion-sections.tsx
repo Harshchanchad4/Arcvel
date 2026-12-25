@@ -108,8 +108,8 @@ const stackEase = [0.16, 1, 0.3, 1] as const
 export function TechStack({ groups }: { groups: [string, string[]][] }) {
   const reduce = useReducedMotion()
   const chip: Variants = {
-    hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.96 },
-    show: { opacity: 1, y: 0, scale: 1, transition: { duration: reduce ? 0.2 : 0.5, ease: stackEase } },
+    hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 10 },
+    show: { opacity: 1, y: 0, transition: { duration: reduce ? 0.2 : 0.5, ease: stackEase } },
   }
   return (
     <div className="stack">

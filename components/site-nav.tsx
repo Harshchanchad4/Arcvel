@@ -155,6 +155,11 @@ export function Navbar({ logo }: { logo: ReactNode }) {
   // Detect whether the section directly behind the header is dark/blue or light
   useEffect(() => {
     const checkSurface = () => {
+      if (pathname === '/terms' || pathname === '/privacy') {
+        setOverDark(true)
+        setScrolledPastHero(true)
+        return
+      }
       const headerY = 40
       const isThemedPage =
         pathname.startsWith('/solutions') ||
@@ -290,7 +295,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
     <>
       <header
         ref={headerRef}
-        className={`cb-header ${overDark ? 'header-dark' : 'header-light'} ${scrolledPastHero ? 'is-scrolled' : ''}`}
+        className={`cb-header ${overDark ? 'header-dark' : 'header-light'} ${pathname === '/terms' || pathname === '/privacy' ? 'legal-header' : ''} ${scrolledPastHero ? 'is-scrolled' : ''}`}
         onMouseLeave={() => hideMenu(160)}
         onMouseEnter={() => window.clearTimeout(timer.current)}
       >
