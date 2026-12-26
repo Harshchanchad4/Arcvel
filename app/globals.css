@@ -2451,10 +2451,10 @@ a.mega-promo:hover { color: #fff; }
   position: fixed;
   inset: 0 0 auto;
   z-index: 60;
-  background: #ffffff;
-  border-bottom: 1px solid rgba(17, 18, 20, 0.1);
-  color: #111214;
-  transition: transform 0.22s ease;
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom: 0;
+  transition: transform 0.22s ease, color 0.25s ease;
 }
 
 .cb-header.is-scrolling-down:not(:has(:focus-visible)) {
@@ -2463,8 +2463,8 @@ a.mega-promo:hover { color: #fff; }
 }
 
 .cb-header.header-dark {
-  background: #ffffff;
-  color: #111214;
+  background: transparent;
+  color: #f4f5f7;
 }
 
 .cb-header.header-dark.is-scrolled {
@@ -2477,7 +2477,7 @@ a.mega-promo:hover { color: #fff; }
 }
 
 .cb-header.header-light {
-  background: #ffffff;
+  background: transparent;
   color: #111214;
 }
 
