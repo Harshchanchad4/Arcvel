@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from 'motion/react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowRight, Building2, Check, ChevronLeft, ChevronRight, Cloud, Code2, Factory, Plane, Rocket, Smartphone, Store, Truck, Workflow, X, type LucideIcon } from 'lucide-react'
 import { industryLinks } from '@/lib/site-data'
@@ -137,6 +137,7 @@ type OpenMenu = 'services' | 'industries' | null
 
 export function Navbar({ logo }: { logo: ReactNode }) {
   const pathname = usePathname()
+  const router = useRouter()
   const [open, setOpen] = useState<OpenMenu>(null)
   const [activeServiceIdx, setActiveServiceIdx] = useState(0)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -266,7 +267,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
               aria-expanded={open === 'services'}
               aria-controls="cb-services-mega"
               onMouseEnter={() => showMenu('services')}
-              onClick={() => setOpen((m) => (m === 'services' ? null : 'services'))}
+              onClick={() => router.push(SERVICES[0].href)}
             >
               Services
             </button>
@@ -277,7 +278,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
                 className={`cb-pill-item ${open === 'industries' || isActive('/industries') ? 'is-active' : ''}`}
                 aria-expanded={open === 'industries'}
                 aria-controls="cb-industries-menu"
-                onClick={() => setOpen((m) => (m === 'industries' ? null : 'industries'))}
+                onClick={() => router.push(industryLinks[0].href)}
               >
                 Industries
               </button>
