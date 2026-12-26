@@ -2457,7 +2457,7 @@ a.mega-promo:hover { color: #fff; }
   transition: transform 0.22s ease, color 0.25s ease;
 }
 
-.cb-header.is-scrolling-down:not(:has(:focus-visible)) {
+.cb-header.is-scrolled.is-scrolling-down:not(:has(:focus-visible)) {
   transform: translateY(-100%);
   pointer-events: none;
 }
