@@ -59,6 +59,14 @@ export default function Home() {
 
         <CompanyPillars />
 
+        <section className="home-reviews shell" aria-label="Review platforms">
+          <div className="home-reviews-grid">
+            <img src="/images/reviews/clutch.png" alt="Clutch Reviews five-star rating" />
+            <img src="/images/reviews/google.png" alt="Google Reviews five-star rating" />
+            <img src="/images/reviews/trustpilot.png" alt="Trustpilot five-star rating" />
+          </div>
+        </section>
+
         <HomeWork />
 
         <section className="hw-section shell" data-header-surface="dark">
