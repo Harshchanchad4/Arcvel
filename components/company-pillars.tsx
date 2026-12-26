@@ -19,8 +19,8 @@ const PILLARS = [
     copy: 'Automation and agents accelerate routine work while senior engineers solve the hard problems.',
   },
   {
-    title: 'Ever be honest',
-    copy: 'Clear timelines, candid tradeoffs, and direct feedback from day one.',
+    title: 'Trust & Transparency',
+    copy: 'Clear communication, visible progress, and honest tradeoffs keep every decision understandable from day one.',
   },
 ]
 

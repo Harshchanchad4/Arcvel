@@ -23,7 +23,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-destructive: var(--destructive);
-  --font-sans: var(--font-geist-sans), var(--font-inter), 'Geist Fallback';
+  --font-sans: var(--font-display), var(--font-geist-sans), 'Geist Fallback';
   --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
   --font-heading: var(--font-display), var(--font-geist-sans), 'Geist Fallback';
 }
@@ -2057,7 +2057,7 @@ a.mega-promo:hover { color: #fff; }
   right: 0;
   bottom: clamp(32px, 10vh, 92px);
   text-align: center;
-  font-family: var(--font-mono);
+  font-family: var(--font-display), var(--font-geist-sans), sans-serif;
   font-size: 0.78rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
