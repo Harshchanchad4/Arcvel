@@ -141,9 +141,8 @@ export function Navbar({ logo }: { logo: ReactNode }) {
   const [activeServiceIdx, setActiveServiceIdx] = useState(0)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileView, setMobileView] = useState<'root' | 'services' | 'industries'>('root')
-  const [overDark, setOverDark] = useState(false)
-  const [scrolledPastHero, setScrolledPastHero] = useState(false)
   const [scrollingDown, setScrollingDown] = useState(false)
+  const [scrolledPastHero, setScrolledPastHero] = useState(false)
   const timer = useRef<number | undefined>(undefined)
   const headerRef = useRef<HTMLElement>(null)
 
@@ -174,28 +173,11 @@ export function Navbar({ logo }: { logo: ReactNode }) {
   }, [pathname])
 
   useEffect(() => {
-    const hero = document.querySelector<HTMLElement>(
-      'main :is(.hs-scroll, .split-hero, .svc-hero, .page-hero, .about-banner, .careers-hero, .case-hero)'
-    )
-    const heroIsDark = hero?.matches(
-      '.solution-theme :is(.split-hero, .svc-hero), .careers-theme .careers-hero, .about-banner, .case-hero'
-    )
-
-    const checkSurface = () => {
-      const heroBounds = hero?.getBoundingClientRect()
-      const heroBottom = heroBounds?.bottom ?? 0
+    const hero = document.querySelector<HTMLElement>('main :is(.hs-scroll, .split-hero, .svc-hero, .page-hero, .about-banner, .careers-hero, .case-hero)')
+    const checkHero = () => {
+      const bottom = hero?.getBoundingClientRect().bottom ?? 0
       const headerHeight = headerRef.current?.offsetHeight ?? 0
-      const pastHero = window.scrollY > 0 && heroBottom <= headerHeight
-      setScrolledPastHero(pastHero)
-
-      if (hero?.classList.contains('hs-scroll') && !pastHero) {
-        // The animated homepage hero switches to a light background in its final stage.
-        const scrollDistance = Math.max(1, hero.offsetHeight - window.innerHeight)
-        const progress = -(heroBounds?.top ?? 0) / scrollDistance
-        setOverDark(progress < 0.62)
-      } else {
-        setOverDark(pastHero || Boolean(heroIsDark))
-      }
+      setScrolledPastHero(window.scrollY > 0 && bottom <= headerHeight)
     }
 
     let lastScrollY = Math.max(0, window.scrollY)
@@ -212,21 +194,16 @@ export function Navbar({ logo }: { logo: ReactNode }) {
         if (downwardDistance >= 8) setScrollingDown(true)
       }
       lastScrollY = scrollY
-
-      checkSurface()
+      checkHero()
     }
 
-    checkSurface()
+    checkHero()
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', checkSurface)
-    const observer = new ResizeObserver(checkSurface)
-    if (hero) observer.observe(hero)
-    if (headerRef.current) observer.observe(headerRef.current)
+    window.addEventListener('resize', checkHero)
 
     return () => {
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', checkSurface)
-      observer.disconnect()
+      window.removeEventListener('resize', checkHero)
     }
   }, [pathname])
 
@@ -252,7 +229,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
     <>
       <header
         ref={headerRef}
-        className={`cb-header ${overDark ? 'header-dark' : 'header-light'} ${pathname === '/about' ? 'about-header' : ''} ${scrolledPastHero ? 'is-scrolled' : ''} ${scrollingDown && !open && !mobileOpen ? 'is-scrolling-down' : ''}`}
+        className={`cb-header ${scrollingDown && scrolledPastHero && !open && !mobileOpen ? 'is-scrolling-down' : ''}`}
         onMouseLeave={() => hideMenu(160)}
         onMouseEnter={() => window.clearTimeout(timer.current)}
       >
