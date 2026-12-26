@@ -2451,20 +2451,20 @@ a.mega-promo:hover { color: #fff; }
   position: fixed;
   inset: 0 0 auto;
   z-index: 60;
-  background: transparent;
-  backdrop-filter: none;
-  border-bottom: 0;
-  transition: transform 0.22s ease, color 0.25s ease;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(17, 18, 20, 0.1);
+  color: #111214;
+  transition: transform 0.22s ease;
 }
 
-.cb-header.is-scrolled.is-scrolling-down:not(:has(:focus-visible)) {
+.cb-header.is-scrolling-down:not(:has(:focus-visible)) {
   transform: translateY(-100%);
   pointer-events: none;
 }
 
 .cb-header.header-dark {
-  background: transparent;
-  color: #f4f5f7;
+  background: #ffffff;
+  color: #111214;
 }
 
 .cb-header.header-dark.is-scrolled {
@@ -2477,7 +2477,7 @@ a.mega-promo:hover { color: #fff; }
 }
 
 .cb-header.header-light {
-  background: transparent;
+  background: #ffffff;
   color: #111214;
 }
 
