@@ -12,7 +12,7 @@ const reassurances: [string, string][] = [
 ]
 
 /** Closing call-to-action band shared by the careers pages. */
-export function CareersClosing({ title, copy, applyHref = '/careers/apply' }: { title: string; copy: string; applyHref?: string }) {
+export function CareersClosing({ title, copy, applyHref = '/careers/apply', applyLabel = 'Apply now', showRolesLink = true }: { title: string; copy: string; applyHref?: string; applyLabel?: string; showRolesLink?: boolean }) {
   return (
     <section className="careers-closing">
       <div className="shell">
@@ -29,9 +29,9 @@ export function CareersClosing({ title, copy, applyHref = '/careers/apply' }: { 
             <div className="careers-hero-actions">
               {applyHref.startsWith('#')
                 // A plain <a>: next/link ignores a click on a same-page hash it has already navigated to.
-                ? <a href={applyHref} className="button-primary inline-flex min-h-12 items-center gap-2 rounded-sm px-6 py-3">Apply now</a>
-                : <Link href={applyHref} className="button-primary inline-flex min-h-12 items-center gap-2 rounded-sm px-6 py-3">Apply now</Link>}
-              <Link href="/careers#open-roles" className="careers-ghost-link">See open roles</Link>
+                ? <a href={applyHref} className="button-primary inline-flex min-h-12 items-center gap-2 rounded-sm px-6 py-3">{applyLabel}</a>
+                : <Link href={applyHref} className="button-primary inline-flex min-h-12 items-center gap-2 rounded-sm px-6 py-3">{applyLabel}</Link>}
+              {showRolesLink && <Link href="/careers#open-roles" className="careers-ghost-link">See open roles</Link>}
             </div>
           </div>
           <ul className="careers-closing-points">

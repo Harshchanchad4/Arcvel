@@ -66,10 +66,7 @@ export function ApplicationForm({ role, roles = [] }: { role?: string; roles?: s
 
     setLoading(true)
     try {
-      const [res] = await Promise.all([
-        fetch('/api/careers', { method: 'POST', body: fd }),
-        new Promise(r => setTimeout(r, 900)),
-      ])
+      const res = await fetch('/api/careers', { method: 'POST', body: fd })
       if (!res.ok) {
         const d = await res.json().catch(() => ({}))
         setError(typeof d.error === 'string' ? d.error : 'Something went wrong. Please try again.')
