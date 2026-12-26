@@ -4831,15 +4831,20 @@ a.mega-promo:hover { color: #fff; }
   background: #ffffff;
   border: 1px solid rgba(17, 18, 20, 0.08);
   border-radius: 14px;
+  padding: 32px;
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.28s ease;
 }
 
 .solution-theme .home-service:hover,
 .solution-theme .capability-card:hover,
 .solution-theme .case-card:hover {
+  padding-left: 32px;
   transform: translateY(-4px);
   border-color: rgba(42, 86, 196, 0.35);
   box-shadow: 0 24px 56px -24px rgba(17, 18, 20, 0.14);
+}
+@media (max-width: 760px) {
+  .solution-theme .home-service, .solution-theme .home-service:hover { padding: 24px; }
 }
 
 .solution-theme .approach-section {
