@@ -25,7 +25,7 @@ function Row({ items, reverse }: { items: Tech[]; reverse?: boolean }) {
 
 export function TechMarquee() {
   return (
-    <section className="tm" aria-label="Technologies we build with">
+    <section className="tm" aria-label="Technologies we build with" data-header-surface="dark">
       <p className="tm-label shell">Built with the tools your team already trusts</p>
       {rows.map((items, i) => <Row key={i} items={items} reverse={i % 2 === 1} />)}
     </section>

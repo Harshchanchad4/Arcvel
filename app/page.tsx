@@ -61,7 +61,7 @@ export default function Home() {
 
         <HomeWork />
 
-        <section className="hw-section shell">
+        <section className="hw-section shell" data-header-surface="dark">
           <div className="hf-head">
             <h2>From first call to working software. <span>No surprises along the way.</span></h2>
             <p>You commit to nothing until you have a plan in writing. After that you see working software every week or two, and you always know what happens next.</p>

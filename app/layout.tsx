@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from 'next'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
-import { Bricolage_Grotesque, Inter, Schibsted_Grotesk } from 'next/font/google'
+import { Bricolage_Grotesque, Inter, Open_Sans, Overpass } from 'next/font/google'
 import './globals.css'
 
-// Logo wordmark only; headings use Geist.
+// Open Sans is used for titles; Overpass remains the reading/body font.
 const bricolage = Bricolage_Grotesque({ subsets: ['latin'], weight: ['800'], variable: '--font-bricolage', display: 'swap' })
-const schibsted = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
+const openSans = Open_Sans({ subsets: ['latin'], variable: '--font-display', display: 'swap' })
+const overpass = Overpass({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-inter', display: 'swap' })
 
 const homeTitle = 'arcvel | AI-Native Engineering & Dedicated Developers'
@@ -20,8 +21,8 @@ export const metadata: Metadata = {
   openGraph: { title: homeTitle, description: homeDescription, type: 'website', url: 'https://arcvel.tech', siteName: 'arcvel AI Solutions' },
   twitter: { card: 'summary_large_image', title: homeTitle, description: homeDescription },
   icons: {
-    icon: '/icon.svg',
-    apple: '/icon.svg',
+    icon: '/favicon.png',
+    apple: '/favicon.png',
   },
 }
 
@@ -78,7 +79,7 @@ const jsonLd = {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`bg-background ${GeistSans.variable} ${GeistMono.variable} ${inter.variable} ${bricolage.variable} ${schibsted.variable}`}><head>
+  return <html lang="en" className={`bg-background ${GeistSans.variable} ${GeistMono.variable} ${inter.variable} ${bricolage.variable} ${openSans.variable} ${overpass.variable}`}><head>
     {/* Without JS, scroll-reveal and Motion entrances never run — show everything instead of leaving it at opacity 0. */}
     <noscript><style>{'[style*="opacity:0"],[style*="opacity: 0"],.reveal,.capability-card,.profile-card,.case-card,.booking-card,.why-item,.trust-item,.process-step,.tech-group,.overlap-banner,.role-card,.faq-item{opacity:1!important;transform:none!important}'}</style></noscript>
   </head><body className="antialiased">

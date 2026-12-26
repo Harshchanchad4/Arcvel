@@ -7,12 +7,12 @@ import { TechMarquee } from '@/components/tech-marquee'
 
 const PILLARS = [
   {
-    title: 'Customer obsession',
-    copy: 'Every architecture decision and line of code starts with your shopper and your team.',
-  },
-  {
     title: 'Outcome focused',
     copy: 'We measure work by the revenue, retention, and speed it moves — not features shipped.',
+  },
+  {
+    title: 'Customer obsession',
+    copy: 'Every architecture decision and line of code starts with your shopper and your team.',
   },
   {
     title: 'AI driven',

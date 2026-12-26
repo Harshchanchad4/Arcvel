@@ -31,7 +31,7 @@ const CASES = [
     summary: 'Agents handle document intake, triage, and data entry, then pass higher-risk decisions to a person.',
     tags: ['AI & Automation', 'Human review'],
     industry: 'Operations',
-    image: '/images/work-ai-banner.webp',
+    image: '/images/work-ai-operations-platform.webp',
     href: '/work/ai-operations-platform',
     linkLabel: 'Read case study',
   },

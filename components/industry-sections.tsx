@@ -126,7 +126,6 @@ export function IndustryCompliance({ regions }: { regions: IndustryExtras['compl
           whileInView={{ opacity: 1, y: 0 }}
           viewport={VIEWPORT}
           transition={{ duration: 0.5, delay: Math.min(i * 0.07, 0.21), ease: EASE }}
-          whileHover={{ y: -4, transition: { duration: 0.25, ease: EASE } }}
         >
           <h3>{r.region}</h3>
           <ul>{r.rules.map(rule => <li key={rule}><Check aria-hidden="true" />{rule}</li>)}</ul>

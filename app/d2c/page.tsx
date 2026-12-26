@@ -36,7 +36,7 @@ const faqJsonLd = {
 export default function D2C() {
   return (
     <SiteShell>
-      <main>
+      <main className="d2c-theme">
         <SplitHero
           eyebrow="D2C & E-COMMERCE"
           title="Shopify and e-commerce development for D2C brands."

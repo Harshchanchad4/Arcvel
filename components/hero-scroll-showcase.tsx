@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react'
+import { motion, useScroll, useSpring, useTransform } from 'motion/react'
 
 interface FloatingItem {
   src: string
@@ -21,7 +21,7 @@ interface QuoteStage {
   items: FloatingItem[]
 }
 
-const QUOTE_STAGES: [QuoteStage, QuoteStage] = [
+const QUOTE_STAGES: QuoteStage[] = [
   {
     eyebrow: '01 / D2C Brands Tech Consultant',
     title: 'Built for D2C brands',
@@ -126,33 +126,22 @@ const QUOTE_STAGES: [QuoteStage, QuoteStage] = [
       },
     ],
   },
+  {
+    eyebrow: '03 / Engineering Consultant',
+    title: 'Custom solutions.',
+    copy: 'Purpose-built software, data systems, and engineering for your unique challenges.',
+    items: [
+      { src: '/images/hero/analytics-db.png', alt: 'Software engineering system', className: 'hs-float hs-custom-main', floatY: 0, duration: 0, delay: 0 },
+      { src: '/images/hero/workflow-diagram.png', alt: 'Data workflow system', className: 'hs-float hs-custom-side', floatY: 0, duration: 0, delay: 0 },
+    ],
+  },
 ]
 
-function FloatingAsset({ item }: { item: FloatingItem }) {
-  const baseRotate = item.rotate ?? 0
-  return (
-    <motion.div
-      className={item.className}
-      animate={{
-        y: [0, -item.floatY, 0],
-        rotate: [baseRotate, baseRotate + 1.2, baseRotate],
-      }}
-      transition={{
-        duration: item.duration,
-        delay: item.delay,
-        repeat: Infinity,
-        ease: 'easeInOut',
-      }}
-      whileHover={{
-        scale: 1.07,
-        transition: { duration: 0.25, ease: 'easeOut' },
-      }}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={item.src} alt={item.alt} className="hs-float-img" draggable={false} />
-    </motion.div>
-  )
-}
+const HERO_ART = [
+  ['https://klein-paket.de/brand_assets/branchen/merch.jpg', 'Premium commerce fulfilment'],
+  ['https://www.grabarobot.com/images/categories/robot-arm.jpg', 'Industrial automation'],
+  ['https://miro.medium.com/0%2AwdRLJuxn8VwO1P-z.jpg', 'Software engineering workspace'],
+] as const
 
 interface Dot {
   tx: number
@@ -202,9 +191,10 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
       // Logo bounding box centered inside the full-screen canvas
-      const logoW = Math.min(cssW * 0.84, 1080)
+      const logoW = Math.min(cssW * 0.98, 1350)
       const logoH = Math.min(Math.max(logoW * 0.36, 220), 420)
-      const logoOx = (cssW - logoW) * 0.5
+      const logoShift = cssW < 640 ? logoW * 0.06 : logoW * 0.14
+      const logoOx = (cssW - logoW) * 0.5 + logoShift
       const logoOy = (cssH - logoH) * 0.48
 
       const off = document.createElement('canvas')
@@ -227,10 +217,10 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
 
       const spacing = Math.max(7, Math.min(13, Math.round(logoW / 96)))
       const rowH = spacing * 0.866
-      const dotR = spacing * 0.37
+      const dotR = spacing * 0.22
 
       const nextDots: Dot[] = []
-      const palette = ['#14161a', '#14161a', '#14161a', '#14161a', '#14161a', '#14161a', '#2f5fd0', '#7c9cf0', '#c9967a']
+      const palette = ['#F8F8F9']
 
       for (let row = 0, y = spacing; y < logoH - spacing; row++, y += rowH) {
         const offsetX = row % 2 === 0 ? 0 : spacing * 0.5
@@ -270,9 +260,10 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
 
     const drawCurveAndDot = (t: number, w: number, h: number) => {
       if (t <= 0.02) return
-      const logoW = Math.min(w * 0.84, 1080)
+      const logoW = Math.min(w * 0.98, 1350)
       const logoH = Math.min(Math.max(logoW * 0.36, 220), 420)
-      const logoOx = (w - logoW) * 0.5
+      const logoShift = w < 640 ? logoW * 0.06 : logoW * 0.14
+      const logoOx = (w - logoW) * 0.5 + logoShift
       const logoOy = (h - logoH) * 0.48
 
       const scaleX = (logoW * 0.86) / 362
@@ -280,11 +271,11 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
       const ox = logoOx + logoW * 0.07
       const oy = logoOy + logoH * 0.18
 
-      const x0 = ox + 8 * scaleX
+      const x0 = ox + 18 * scaleX
       const y0 = oy + 124 * scaleY
-      const cx = ox + 306 * scaleX
+      const cx = ox + 256 * scaleX
       const cy = oy + 126 * scaleY
-      const x1 = ox + 352 * scaleX
+      const x1 = ox + 306 * scaleX
       const y1 = oy + 54 * scaleY
 
       const curveT = Math.min(1, Math.max(0, (t - 0.18) / 0.6))
@@ -301,7 +292,7 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
           if (i === 0) ctx.moveTo(px, py)
           else ctx.lineTo(px, py)
         }
-        ctx.strokeStyle = '#2f5fd0'
+        ctx.strokeStyle = '#F8F8F9'
         ctx.lineWidth = Math.max(4, Math.min(8, logoW * 0.006))
         ctx.lineCap = 'round'
         ctx.stroke()
@@ -315,7 +306,7 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
         ctx.save()
         ctx.beginPath()
         ctx.arc(x1, y1, bigR, 0, Math.PI * 2)
-        ctx.fillStyle = '#2f5fd0'
+        ctx.fillStyle = '#F8F8F9'
         ctx.fill()
         ctx.restore()
       }
@@ -327,6 +318,8 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
 
       const raw = latestProgressRef.current
       const reveal = Math.min(1, Math.max(0, (raw - 0.58) / 0.34))
+      const scatterProgress = Math.min(1, Math.max(0, (raw - 0.86) / 0.08))
+      const logoProgress = Math.min(1, Math.max(0, (raw - 0.94) / 0.06))
       const mouse = mouseRef.current
 
       const dots = dotsRef.current
@@ -336,9 +329,27 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
         // Smoothstep easing so dots stay distributed across the full screen longer
         const eased = local * local * (3 - 2 * local)
 
-        let x = d.sx + (d.tx - d.sx) * eased
-        let y = d.sy + (d.ty - d.sy) * eased
-        const curR = d.sr + (d.r - d.sr) * eased
+        // The globe particles become the logo particles. They begin on a rotating
+        // sphere, then collect into the exact dotted Arcvel wordmark positions.
+        const globeRadius = Math.min(w, h) * 0.42
+        const globeAngle = (i * 2.399963 + raw * Math.PI * 1.8)
+        const globeY = ((i % 29) / 28) * 2 - 1
+        const globeRing = Math.sqrt(Math.max(0, 1 - globeY * globeY))
+        const globeDepth = Math.sin(globeAngle)
+        const globeX = w / 2 + Math.cos(globeAngle) * globeRadius * globeRing
+        const globeScreenY = h / 2 + globeY * globeRadius
+        const globeVisible = Math.max(0.35, (globeDepth + 1) / 2)
+        const scatterEase = scatterProgress * scatterProgress * (3 - 2 * scatterProgress)
+        const logoEase = logoProgress * logoProgress * (3 - 2 * logoProgress)
+        const hash = Math.sin(i * 91.731 + 17.21) * 43758.5453
+        const hash2 = Math.sin(i * 47.123 + 9.17) * 29834.1234
+        const scatterX = (hash - Math.floor(hash)) * w
+        const scatterY = (hash2 - Math.floor(hash2)) * h
+        const scatteredX = globeX + (scatterX - globeX) * scatterEase
+        const scatteredY = globeScreenY + (scatterY - globeScreenY) * scatterEase
+        let x = scatteredX + (d.tx - scatteredX) * logoEase
+        let y = scatteredY + (d.ty - scatteredY) * logoEase
+        const curR = d.r * (1.45 - scatterEase * 0.45 + logoEase * 0.25) * (logoEase < 0.98 ? globeVisible : 1)
 
         if (mouse.active && local > 0.7) {
           const dx = x - mouse.x
@@ -361,7 +372,7 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
       }
 
       ctx.globalAlpha = 1
-      drawCurveAndDot(reveal, w, h)
+      drawCurveAndDot(logoProgress, w, h)
 
       rafId = requestAnimationFrame(render)
     }
@@ -395,6 +406,97 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
   )
 }
 
+function ConnectedWorld({ progress }: { progress: ReturnType<typeof useSpring> }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const latest = useRef(0)
+
+  useEffect(() => {
+    const unsubscribe = progress.on('change', (value) => { latest.current = value })
+    return () => unsubscribe()
+  }, [progress])
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx) return
+    let raf = 0
+    const points = Array.from({ length: 520 }, (_, i) => {
+      const a = (i * 2.399963) % (Math.PI * 2)
+      const y = 1 - 2 * ((i + 0.5) / 520)
+      return { a, y, seed: Math.sin(i * 12.7) * 0.5 + 0.5 }
+    })
+    const render = () => {
+      const w = canvas.clientWidth
+      const h = canvas.clientHeight
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      }
+      ctx.clearRect(0, 0, w, h)
+      const raw = latest.current
+      const local = Math.min(1, Math.max(0, (raw - 0.69) / 0.2))
+      const fade = Math.min(1, local * 5, (1 - Math.max(0, local - 0.72) / 0.28) * 2)
+      const radius = Math.min(w, h) * (0.16 + local * 0.62)
+      const cx = w / 2
+      const cy = h / 2
+      const rotation = local * Math.PI * 1.6
+
+      const glow = ctx.createRadialGradient(cx, cy, radius * .35, cx, cy, radius * 1.12)
+      glow.addColorStop(0, `rgba(248,248,249,${fade * .08})`)
+      glow.addColorStop(.72, `rgba(248,248,249,${fade * .03})`)
+      glow.addColorStop(1, 'rgba(0,0,0,0)')
+      ctx.fillStyle = glow
+      ctx.beginPath(); ctx.arc(cx, cy, radius * 1.15, 0, Math.PI * 2); ctx.fill()
+
+      ctx.strokeStyle = `rgba(248,248,249,${fade * .16})`
+      ctx.lineWidth = 1
+      for (let latitude = -60; latitude <= 60; latitude += 30) {
+        const lat = latitude * Math.PI / 180
+        const ry = radius * Math.cos(lat)
+        const y = cy + radius * Math.sin(lat)
+        ctx.beginPath(); ctx.ellipse(cx, y, radius * .98, Math.max(1, ry * .18), 0, 0, Math.PI * 2); ctx.stroke()
+      }
+      for (let longitude = 0; longitude < 180; longitude += 30) {
+        const angle = (longitude * Math.PI / 180) + rotation
+        ctx.beginPath(); ctx.ellipse(cx, cy, Math.abs(Math.cos(angle)) * radius, radius, 0, 0, Math.PI * 2); ctx.stroke()
+      }
+      for (const point of points) {
+        const ring = Math.sqrt(Math.max(0, 1 - point.y * point.y))
+        const angle = point.a + rotation + point.seed * 0.12
+        const x = cx + Math.cos(angle) * radius * ring
+        const z = Math.sin(angle) * radius * ring
+        const y = cy + point.y * radius
+        const visible = z > -radius * 0.25
+        if (!visible) continue
+        ctx.globalAlpha = fade * (0.25 + 0.7 * ((z / radius + 1) / 2))
+        ctx.fillStyle = '#F8F8F9'
+        ctx.beginPath(); ctx.arc(x, y, Math.max(1.2, radius * 0.008), 0, Math.PI * 2); ctx.fill()
+      }
+      ctx.globalAlpha = 1
+      raf = requestAnimationFrame(render)
+    }
+    raf = requestAnimationFrame(render)
+    return () => cancelAnimationFrame(raf)
+  }, [])
+
+  return <canvas ref={canvasRef} className="hs-world-canvas" aria-hidden="true" />
+}
+
+function ShutterPane({ progress, index, phaseStart }: { progress: ReturnType<typeof useSpring>; index: number; phaseStart: number }) {
+  const start = phaseStart + index * 0.018
+  // Every curtain travels in the same direction: below the viewport -> up and out.
+  const pane = useTransform(progress, [start, start + 0.14, start + 0.24], ['100%', '0%', '-100%'])
+  return <motion.span style={{ y: pane }} />
+}
+
+function ShutterReveal({ progress, phaseStart }: { progress: ReturnType<typeof useSpring>; phaseStart: number }) {
+  return (
+    <div className="hs-shutter" aria-hidden="true">
+      {Array.from({ length: 5 }, (_, index) => <ShutterPane key={index} progress={progress} index={index} phaseStart={phaseStart} />)}
+    </div>
+  )
+}
+
 export function HeroScrollShowcase() {
   const containerRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
@@ -402,100 +504,49 @@ export function HeroScrollShowcase() {
     offset: ['start start', 'end end'],
   })
 
-  // Smooth mouse parallax (extra.dev style): all floating assets shift opposite the cursor
-  const rawMouseX = useMotionValue(0)
-  const rawMouseY = useMotionValue(0)
-  const parallaxX = useSpring(rawMouseX, { stiffness: 70, damping: 20, mass: 0.5 })
-  const parallaxY = useSpring(rawMouseY, { stiffness: 70, damping: 20, mass: 0.5 })
-
-  const handleHeroMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const nx = (e.clientX - rect.left) / rect.width - 0.5
-    const ny = (e.clientY - rect.top) / rect.height - 0.5
-    rawMouseX.set(-nx * 56)
-    rawMouseY.set(-ny * 44)
-  }
-
-  const handleHeroMouseLeave = () => {
-    rawMouseX.set(0)
-    rawMouseY.set(0)
-  }
-
   const smooth = useSpring(scrollYProgress, {
     stiffness: 110,
     damping: 26,
     mass: 0.35,
   })
 
-  const lightBgOpacity = useTransform(smooth, [0.60, 0.72, 1], [0, 1, 1])
-
   // Stage 1: D2C Brands Tech Consultant — long comfortable hold [0..0.32], fades out [0.32..0.42]
-  const q1Opacity = useTransform(smooth, [0, 0.30, 0.42], [1, 1, 0])
-  const q1Y = useTransform(smooth, [0, 0.30, 0.42], [0, 0, -40])
-  const q1Scale = useTransform(smooth, [0, 0.30, 0.42], [1, 1, 0.96])
+  const q1Opacity = useTransform(smooth, [0, 0.10, 0.22], [1, 1, 0])
+  const q1Y = useTransform(smooth, [0, 0.10, 0.22], [0, 0, -40])
+  const q1Scale = useTransform(smooth, [0, 0.10, 0.22], [1, 1, 0.96])
   const q1Pointer = useTransform(q1Opacity, (v) => (v > 0.2 ? 'auto' : 'none'))
 
   // Stage 2: AI/Automation Consultant — fades in [0.36..0.46], long hold [0.46..0.60], fades out [0.60..0.70]
-  const q2Opacity = useTransform(smooth, [0.36, 0.46, 0.60, 0.70], [0, 1, 1, 0])
-  const q2Y = useTransform(smooth, [0.36, 0.46, 0.60, 0.70], [44, 0, 0, -36])
-  const q2Scale = useTransform(smooth, [0.36, 0.46, 0.60, 0.70], [0.96, 1, 1, 0.96])
+  const q2Opacity = useTransform(smooth, [0.12, 0.22, 0.38, 0.48], [0, 1, 1, 0])
+  const q2Y = useTransform(smooth, [0.12, 0.22, 0.38, 0.48], [44, 0, 0, -36])
+  const q2Scale = useTransform(smooth, [0.12, 0.22, 0.38, 0.48], [0.96, 1, 1, 0.96])
   const q2Pointer = useTransform(q2Opacity, (v) => (v > 0.2 ? 'auto' : 'none'))
 
   // Stage 3: Dotted Arcvel logo reveal [0.64..0.74 -> 1]
-  const stage3Opacity = useTransform(smooth, [0.64, 0.74, 1], [0, 1, 1])
-  const stage3Y = useTransform(smooth, [0.64, 0.76], [28, 0])
+  const q3Opacity = useTransform(smooth, [0.38, 0.50, 0.64, 0.72], [0, 1, 1, 0])
+  const q3Y = useTransform(smooth, [0.38, 0.50, 0.64, 0.72], [44, 0, 0, -36])
+  const q3Scale = useTransform(smooth, [0.38, 0.50, 0.64, 0.72], [0.96, 1, 1, 0.96])
+  const worldOpacity = useTransform(smooth, [0.66, 0.72, 0.92, 0.995], [0, 1, 1, 0])
+  const stage3Opacity = useTransform(smooth, [0.88, 0.985, 1], [0, 1, 1])
+  const stage3Y = useTransform(smooth, [0.88, 0.985], [28, 0])
   const stage3Pointer = useTransform(stage3Opacity, (v) => (v > 0.2 ? 'auto' : 'none'))
 
   const hintOpacity = useTransform(smooth, [0, 0.08], [1, 0])
-  // Praella-style filled circle wipe starts immediately when user begins scrolling
-  const wipeScale = useTransform(smooth, [0, 0.34], [0, 1])
-  const wipeOpacity = useTransform(smooth, [0, 0.03, 0.58, 0.66], [0, 1, 1, 0])
 
   return (
     <section ref={containerRef} className="hs-scroll" aria-label="arcvel hero showcase">
       <div
         className="hs-sticky"
-        onMouseMove={handleHeroMouseMove}
-        onMouseLeave={handleHeroMouseLeave}
       >
-        {/* Light surface fade-in for Stage 3 dotted Arcvel logo */}
-        <motion.div className="hs-bg-light" style={{ opacity: lightBgOpacity }} aria-hidden="true" />
-
-        {/* Praella-style full filled circle wipe that scales from 0 to cover screen before Stage 2 */}
-        <motion.div
-          className="hs-wipe-wrap"
-          style={{ opacity: wipeOpacity }}
-          aria-hidden="true"
-        >
-          <motion.div className="hs-wipe-circle" style={{ scale: wipeScale }} />
-        </motion.div>
-
-        {/* Stage 1 floating assets (D2C) */}
-        <motion.div
-          className="hs-float-layer"
-          style={{ opacity: q1Opacity, pointerEvents: q1Pointer, x: parallaxX, y: parallaxY }}
-        >
-          {QUOTE_STAGES[0].items.map((item) => (
-            <FloatingAsset key={item.src} item={item} />
-          ))}
-        </motion.div>
-
-        {/* Stage 2 floating assets (AI & Automation) */}
-        <motion.div
-          className="hs-float-layer"
-          style={{ opacity: q2Opacity, pointerEvents: q2Pointer, x: parallaxX, y: parallaxY }}
-        >
-          {QUOTE_STAGES[1].items.map((item) => (
-            <FloatingAsset key={item.src} item={item} />
-          ))}
-        </motion.div>
+        <ShutterReveal progress={smooth} phaseStart={0.08} />
+        <ShutterReveal progress={smooth} phaseStart={0.34} />
 
         {/* Stage 1: D2C Brands Tech Consultant */}
         <motion.div
-          className="hs-stage shell"
+          className="hs-stage hs-banner hs-banner-d2c shell"
           style={{ opacity: q1Opacity, y: q1Y, scale: q1Scale, pointerEvents: q1Pointer }}
         >
-          <div className="hs-center-copy">
+          <div className="hs-banner-copy">
             <p className="hs-eyebrow">{QUOTE_STAGES[0].eyebrow}</p>
             <h1 className="hs-title">{QUOTE_STAGES[0].title}</h1>
             <p className="hs-sub">{QUOTE_STAGES[0].copy}</p>
@@ -504,18 +555,33 @@ export function HeroScrollShowcase() {
               <Link href="/work" className="hv-btn hv-btn-ghost">See our work</Link>
             </div>
           </div>
+          <div className="hs-banner-art"><img src="/images/hero/d2c/brand-strategy-roadmap-v2.png" alt="D2C brand strategy roadmap" /><img src="/images/hero/d2c/commerce-cart.png" alt="D2C commerce cart" /></div>
+        </motion.div>
+
+        <motion.div className="hs-world" style={{ opacity: worldOpacity }} aria-hidden="true">
+          <ConnectedWorld progress={smooth} />
         </motion.div>
 
         {/* Stage 2: AI & Automation Consultant */}
         <motion.div
-          className="hs-stage shell"
+          className="hs-stage hs-banner hs-banner-ai shell"
           style={{ opacity: q2Opacity, y: q2Y, scale: q2Scale, pointerEvents: q2Pointer }}
         >
-          <div className="hs-center-copy">
+          <div className="hs-banner-copy">
             <p className="hs-eyebrow">{QUOTE_STAGES[1].eyebrow}</p>
             <h2 className="hs-title">{QUOTE_STAGES[1].title}</h2>
             <p className="hs-sub">{QUOTE_STAGES[1].copy}</p>
           </div>
+          <div className="hs-banner-art"><img src={HERO_ART[1][0]} alt={HERO_ART[1][1]} /><img src="/images/hero/chatbot-mascot.png" alt="AI agent" /></div>
+        </motion.div>
+
+        <motion.div className="hs-stage hs-banner hs-banner-custom shell" style={{ opacity: q3Opacity, y: q3Y, scale: q3Scale, pointerEvents: 'none' }}>
+          <div className="hs-banner-copy">
+            <p className="hs-eyebrow">{QUOTE_STAGES[2].eyebrow}</p>
+            <h2 className="hs-title">{QUOTE_STAGES[2].title}</h2>
+            <p className="hs-sub">{QUOTE_STAGES[2].copy}</p>
+          </div>
+          <div className="hs-banner-art"><img src={HERO_ART[2][0]} alt={HERO_ART[2][1]} /><img src="/images/hero/analytics-db.png" alt="Data workflow system" /></div>
         </motion.div>
 
         {/* Stage 3: Dotted Arcvel logo with blue dot-arrow */}
