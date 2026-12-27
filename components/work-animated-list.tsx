@@ -1,10 +1,11 @@
 'use client'
 
+import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion } from 'motion/react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import type { Project } from '@/lib/work'
+import styles from '@/app/work/work.module.css'
 
 export interface WorkListItem extends Project {
   imageSrc: string
@@ -12,85 +13,57 @@ export interface WorkListItem extends Project {
   hasCaseStudy: boolean
 }
 
+const categoryLabels: Record<string, string> = {
+  D2C: 'D2C commerce',
+  CRM: 'CRM concepts',
+  'AI & Automation': 'AI & automation',
+  'Food & Hospitality': 'Food & hospitality',
+}
+
+
 export function WorkAnimatedList({ items }: { items: WorkListItem[] }) {
+  const [category, setCategory] = useState('All')
+  const categories = ['All', ...new Set(items.map(item => item.category))]
+  const visible = category === 'All' ? items : items.filter(item => item.category === category)
+
   return (
-    <div className="work-list">
-      {items.map((item, i) => (
-        <motion.article
-          key={item.title}
-          className="work-row"
-          initial={{ opacity: 0, y: 36 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.12 }}
-          transition={{ duration: 0.55, delay: Math.min(i * 0.06, 0.18), ease: [0.16, 1, 0.3, 1] }}
-        >
-          {item.hasCaseStudy ? (
-            <Link href={`/work/${item.slug}`} className="work-media" tabIndex={-1} aria-hidden="true">
-              <Image src={item.imageSrc} alt="" fill sizes="(max-width: 900px) 100vw, 560px" />
-            </Link>
-          ) : (
-            <div className="work-media">
-              <Image src={item.imageSrc} alt={item.imageAlt} fill sizes="(max-width: 900px) 100vw, 560px" />
-            </div>
-          )}
-
-          <div className="work-body">
-            <p className="work-meta">
-              {item.proposed && 'MVP concept · '}
-              {item.category} · {item.sector}
-            </p>
-            <h3>
-              {item.hasCaseStudy ? <Link href={`/work/${item.slug}`}>{item.title}</Link> : item.title}
-            </h3>
-            {item.metric && (
-              <p className="work-metric">
-                <strong>{item.metric.value}</strong> {item.metric.label}
-              </p>
-            )}
-            <p className="work-result">{item.result}</p>
-
-            <dl className="work-details">
-              <div>
-                <dt>The challenge</dt>
-                <dd>{item.problem}</dd>
+    <>
+      <div className={styles.toolbar}>
+        <div className={styles.filters} role="group" aria-label="Filter projects">
+          {categories.map(value => (
+            <button key={value} type="button" aria-pressed={category === value} aria-controls="work-results" onClick={() => setCategory(value)}>
+              {categoryLabels[value] ?? value}
+            </button>
+          ))}
+        </div>
+        <p role="status">{visible.length} {visible.length === 1 ? 'project' : 'projects'}</p>
+      </div>
+      <div id="work-results" className={styles.grid}>
+        {visible.map((item, index) => {
+          const featured = category === 'All' && index === 0
+          const content = (
+            <>
+              <div className={styles.media}>
+                <Image src={item.imageSrc} alt={item.imageAlt} fill sizes={featured ? '(max-width: 760px) 100vw, 630px' : '(max-width: 760px) 100vw, (max-width: 1023px) 50vw, 420px'} />
               </div>
-              <div>
-                <dt>{item.proposed ? 'Proposed build' : 'What we built'}</dt>
-                <dd>
-                  {item.solution}
-                  {item.highlights && (
-                    <ul>
-                      {item.highlights.map((h) => (
-                        <li key={h}>{h}</li>
-                      ))}
-                    </ul>
-                  )}
-                </dd>
+              <div className={styles.body}>
+                <p className={styles.sector}>{item.sector}{item.proposed && <span>Proposed concept</span>}</p>
+                <h2>{item.title}</h2>
+                <p>{item.problem}</p>
+                <p>{item.solution}</p>
+                {item.hasCaseStudy && <span className={styles.read}>{item.proposed ? 'Explore the concept' : 'Read case study'} <ArrowUpRight size={16} aria-hidden="true" /></span>}
               </div>
-            </dl>
-
-            {item.quote && (
-              <figure className="work-quote">
-                <blockquote>&ldquo;{item.quote.text}&rdquo;</blockquote>
-                <figcaption>{item.quote.by}</figcaption>
-              </figure>
-            )}
-
-            <ul className="work-stack" aria-label={item.proposed ? 'Planned integrations' : 'Technology'}>
-              {item.technology.split(' · ').map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-
-            {item.hasCaseStudy && (
-              <Link href={`/work/${item.slug}`} className="card-link work-read">
-                <span>{item.proposed ? 'Explore the MVP' : 'Read the case study'}</span>
-                <ArrowRight className="size-4 work-read-arrow" aria-hidden="true" />
-              </Link>
-            )}
-          </div>
-        </motion.article>
-      ))}
-    </div>
+            </>
+          )
+          return (
+            <article key={item.slug} className={featured ? styles.featured : undefined}>
+              {item.hasCaseStudy
+                ? <Link className={styles.card} href={`/work/${item.slug}`}>{content}</Link>
+                : <div className={styles.card}>{content}</div>}
+            </article>
+          )
+        })}
+      </div>
+    </>
   )
 }

@@ -39,16 +39,18 @@ export default function D2C() {
   return (
     <SiteShell>
       <main className="d2c-theme">
-        <SplitHero
-          eyebrow="D2C & E-COMMERCE"
-          title="Shopify and e-commerce development for D2C brands."
-          copy="Shopify, Fynd, and custom headless commerce are our home ground. We build the storefront, checkout, retention, and AI systems behind D2C brands, for brands selling in the US, UK, Europe, India, and beyond, so more traffic converts, more customers come back, and the store holds up on sale day."
-          primary={{ label: 'Get a free store audit', href: '/contact' }}
-          secondary={{ label: 'What we build', href: '#build' }}
-        />
+        <div className="d2c-hero" data-nav-hero>
+          <SplitHero
+            eyebrow="D2C & E-COMMERCE"
+            title="Shopify and e-commerce development for D2C brands."
+            copy="Shopify, Fynd, and custom headless commerce are our home ground. We build the storefront, checkout, retention, and AI systems behind D2C brands, for brands selling in the US, UK, Europe, India, and beyond, so more traffic converts, more customers come back, and the store holds up on sale day."
+            primary={{ label: 'Get a free store audit', href: '/contact' }}
+            secondary={{ label: 'What we build', href: '#build' }}
+          />
 
-        <div className="shell pb-16 md:pb-24">
-          <PhotoBand image={industryImages['/d2c']} />
+          <div className="shell pb-16 md:pb-24">
+            <PhotoBand image={industryImages['/d2c']} />
+          </div>
         </div>
 
         <section className="section home-process">

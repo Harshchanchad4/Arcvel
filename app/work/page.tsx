@@ -1,10 +1,10 @@
-import { CTA, SectionHeading, SiteShell } from '@/components/site'
-import { SplitHero } from '@/components/motion-sections'
+import { SiteShell } from '@/components/site'
 import { WorkAnimatedList } from '@/components/work-animated-list'
 import { pageMetadata } from '@/lib/metadata'
 import { workImages } from '@/lib/images'
 import { projects } from '@/lib/work'
 import { caseStudies } from '@/lib/case-studies'
+import styles from './work.module.css'
 
 export const metadata = pageMetadata('Software Development Case Studies & Work', 'Explore arcvel’s commerce, AI operations, and restaurant projects, plus a logistics-integrated fashion CRM concept.', '/work')
 
@@ -14,17 +14,12 @@ const orderedProjects = [...projects].sort((a, b) => Number(b.category === 'D2C'
 export default function Work() {
   return (
     <SiteShell>
-      <main className="solution-theme work-theme">
-        <SplitHero
-          eyebrow="OUR WORK"
-          title="Work across commerce, CRM, and operations."
-          copy="Explore delivered projects and a proposed fashion CRM. Each story shows the business problem, the approach, and the outcomes that matter."
-          primary={{ label: 'Start a project', href: '/contact' }}
-          secondary={{ label: 'See projects', href: '#work' }}
-        />
-
-        <section id="work" className="section shell">
-          <SectionHeading title="Projects" copy="Storefronts, retail integrations, fashion CRM, AI operations, and restaurant ordering." />
+      <main className={styles.page}>
+        <section id="work" className="shell" aria-labelledby="work-title">
+          <header className={styles.intro} data-nav-hero>
+            <h1 id="work-title">Selected work</h1>
+            <p>How we build Shopify storefronts, connect retail systems, and take routine work off operations teams.</p>
+          </header>
           <WorkAnimatedList
             items={orderedProjects.map((p) => ({
               ...p,
@@ -35,7 +30,6 @@ export default function Work() {
           />
         </section>
 
-        <CTA />
       </main>
     </SiteShell>
   )

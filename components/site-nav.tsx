@@ -144,6 +144,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
   const [mobileView, setMobileView] = useState<'root' | 'services' | 'industries'>('root')
   const [overDark, setOverDark] = useState(false)
   const [scrolledPastHero, setScrolledPastHero] = useState(false)
+  const [heroBound, setHeroBound] = useState(false)
   const [scrollingDown, setScrollingDown] = useState(false)
   const timer = useRef<number | undefined>(undefined)
   const headerRef = useRef<HTMLElement>(null)
@@ -176,11 +177,13 @@ export function Navbar({ logo }: { logo: ReactNode }) {
 
   useEffect(() => {
     const hero = document.querySelector<HTMLElement>(
-      'main :is(.hs-scroll, .split-hero, .svc-hero, .page-hero, .about-banner, .careers-hero, .case-hero)'
+      'main :is([data-nav-hero], .hs-scroll, .split-hero, .svc-hero, .page-hero, .about-banner, .careers-hero, .case-hero)'
     )
     const heroIsDark = hero?.matches(
-      '.solution-theme :is(.split-hero, .svc-hero), .careers-theme .careers-hero, .about-banner, .case-hero'
+      '.solution-theme :is(.split-hero, .svc-hero), .d2c-hero, .careers-theme .careers-hero, .about-banner, .case-hero'
     )
+
+    setHeroBound(Boolean(hero))
 
     const checkSurface = () => {
       const heroBounds = hero?.getBoundingClientRect()
@@ -217,10 +220,17 @@ export function Navbar({ logo }: { logo: ReactNode }) {
       checkSurface()
     }
 
-    checkSurface()
+    const measureHeader = () => {
+      if (hero?.classList.contains('hs-scroll') && headerRef.current) {
+        hero.style.setProperty('--hs-header-height', `${headerRef.current.offsetHeight}px`)
+      }
+      checkSurface()
+    }
+
+    measureHeader()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', checkSurface)
-    const observer = new ResizeObserver(checkSurface)
+    const observer = new ResizeObserver(measureHeader)
     if (hero) observer.observe(hero)
     if (headerRef.current) observer.observe(headerRef.current)
 
@@ -228,6 +238,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', checkSurface)
       observer.disconnect()
+      hero?.style.removeProperty('--hs-header-height')
     }
   }, [pathname])
 
@@ -253,7 +264,10 @@ export function Navbar({ logo }: { logo: ReactNode }) {
     <>
       <header
         ref={headerRef}
-        className={`cb-header ${overDark ? 'header-dark' : 'header-light'} ${pathname === '/about' ? 'about-header' : ''} ${scrolledPastHero ? 'is-scrolled' : ''} ${scrollingDown && scrolledPastHero && !open && !mobileOpen ? 'is-scrolling-down' : ''}`}
+        className={`cb-header ${overDark ? 'header-dark' : 'header-light'} ${pathname === '/about' ? 'about-header' : ''} ${scrolledPastHero ? 'is-scrolled' : ''} ${!heroBound && scrollingDown && scrolledPastHero && !open && !mobileOpen ? 'is-scrolling-down' : ''}`}
+        data-hero-header={heroBound ? '' : undefined}
+        data-past-hero={heroBound && scrolledPastHero ? '' : undefined}
+        inert={heroBound && scrolledPastHero && !mobileOpen}
         onMouseLeave={() => hideMenu(160)}
         onMouseEnter={() => window.clearTimeout(timer.current)}
       >

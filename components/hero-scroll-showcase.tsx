@@ -23,7 +23,7 @@ interface QuoteStage {
 
 const QUOTE_STAGES: QuoteStage[] = [
   {
-    eyebrow: '01 / Shopify storefronts',
+    eyebrow: '01 / Commerce development',
     title: 'Shopify storefronts for D2C brands.',
     copy: 'We build Shopify stores, connect orders to your CRM, and build AI tools that answer questions from your catalogue.',
     items: [
@@ -647,9 +647,10 @@ export function HeroScrollShowcase() {
               <Link href="/work" className="hv-btn hv-btn-ghost">See our work</Link>
             </div>
           </div>
-          <div className="hs-banner-art"><img src="/images/hero/d2c-assortment.webp" alt="An assortment of apparel, skincare, coffee, homeware and headphones" fetchPriority="high" />
-            <div className="hs-example"><small>Shopify · Example storefront</small><strong>Help shoppers compare and choose</strong><span>Fit guides, ingredient lists and product bundles</span></div>
-          </div>
+          <figure className="hs-banner-art hs-service-preview">
+            <img src="/images/hero/responsive-d2c-storefront.webp" alt="Desktop product catalogue beside a mobile product page with size and colour options" fetchPriority="high" />
+            <figcaption>Illustrative storefront · Desktop and mobile</figcaption>
+          </figure>
         </motion.div>
 
         <motion.div className="hs-world" style={{ opacity: worldOpacity }} aria-hidden="true">
@@ -666,9 +667,10 @@ export function HeroScrollShowcase() {
             <h2 className="hs-title">{QUOTE_STAGES[1].title}</h2>
             <p className="hs-sub">{QUOTE_STAGES[1].copy}</p>
           </div>
-          <div className="hs-banner-art"><img src="/images/work-retail-ops-banner.webp" alt="" />
-            <div className="hs-example"><small>CRM · Example replacement</small><strong>Damaged item reported</strong><span>Order found · Replacement dispatched</span></div>
-          </div>
+          <figure className="hs-banner-art hs-service-preview">
+            <img src="/images/hero/connected-customer-record.webp" alt="Order details, a support conversation, and a shipping update connected to one customer record" />
+            <figcaption>Illustrative CRM workflow · Orders, support and shipping</figcaption>
+          </figure>
         </motion.div>
 
         <motion.div className="hs-stage hs-banner hs-banner-custom shell" style={{ opacity: q3Opacity, y: q3Y, scale: q3Scale, pointerEvents: 'none' }}>
@@ -677,9 +679,10 @@ export function HeroScrollShowcase() {
             <h2 className="hs-title">{QUOTE_STAGES[2].title}</h2>
             <p className="hs-sub">{QUOTE_STAGES[2].copy}</p>
           </div>
-          <div className="hs-banner-art"><img src="/images/sol-ai-catalogue.webp" alt="" />
-            <div className="hs-example"><small>Custom AI · Example answer</small><strong>“Is this mug dishwasher safe?”</strong><span>Yes, according to the product care guide.</span></div>
-          </div>
+          <figure className="hs-banner-art hs-service-preview">
+            <img src="/images/sol-ai-catalogue.webp" alt="" />
+            <figcaption>Illustrative AI use case · Product catalogue questions</figcaption>
+          </figure>
         </motion.div>
 
         {/* Stage 3: Dotted arcvel logo with blue dot-arrow */}
