@@ -183,23 +183,16 @@ export function Navbar({ logo }: { logo: ReactNode }) {
       '.solution-theme :is(.split-hero, .svc-hero), .d2c-hero, .careers-theme .careers-hero, .about-banner, .case-hero'
     )
 
+    const homeShowcase = hero?.classList.contains('hs-scroll') ? hero : null
     setHeroBound(Boolean(hero))
 
     const checkSurface = () => {
-      const heroBounds = hero?.getBoundingClientRect()
-      const heroBottom = heroBounds?.bottom ?? 0
+      const heroBottom = hero?.getBoundingClientRect().bottom ?? 0
       const headerHeight = headerRef.current?.offsetHeight ?? 0
-      const pastHero = window.scrollY > 0 && heroBottom <= headerHeight
+      const pastHero = hero?.hasAttribute('data-past-banners') ||
+        (window.scrollY > 0 && heroBottom <= headerHeight)
       setScrolledPastHero(pastHero)
-
-      if (hero?.classList.contains('hs-scroll') && !pastHero) {
-        // The animated homepage hero switches to a light background in its final stage.
-        const scrollDistance = Math.max(1, hero.offsetHeight - window.innerHeight)
-        const progress = -(heroBounds?.top ?? 0) / scrollDistance
-        setOverDark(progress < 0.62)
-      } else {
-        setOverDark(pastHero || Boolean(heroIsDark))
-      }
+      setOverDark(pastHero || Boolean(heroIsDark) || Boolean(homeShowcase))
     }
 
     let lastScrollY = Math.max(0, window.scrollY)
@@ -221,10 +214,15 @@ export function Navbar({ logo }: { logo: ReactNode }) {
     }
 
     const measureHeader = () => {
-      if (hero?.classList.contains('hs-scroll') && headerRef.current) {
-        hero.style.setProperty('--hs-header-height', `${headerRef.current.offsetHeight}px`)
+      if (homeShowcase && headerRef.current) {
+        homeShowcase.style.setProperty('--hs-header-height', `${headerRef.current.offsetHeight}px`)
       }
       checkSurface()
+    }
+
+    const stageObserver = new MutationObserver(checkSurface)
+    if (homeShowcase) {
+      stageObserver.observe(homeShowcase, { attributeFilter: ['data-past-banners'] })
     }
 
     measureHeader()
@@ -238,7 +236,8 @@ export function Navbar({ logo }: { logo: ReactNode }) {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', checkSurface)
       observer.disconnect()
-      hero?.style.removeProperty('--hs-header-height')
+      stageObserver.disconnect()
+      homeShowcase?.style.removeProperty('--hs-header-height')
     }
   }, [pathname])
 

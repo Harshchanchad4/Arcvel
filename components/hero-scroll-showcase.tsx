@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { motion, useScroll, useSpring, useTransform } from 'motion/react'
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'motion/react'
 
 interface FloatingItem {
   src: string
@@ -520,7 +520,16 @@ export function HeroScrollShowcase() {
   const q3Opacity = useTransform(smooth, [0.34, 0.45, 0.58, 0.65], [0, 1, 1, 0])
   const q3Y = useTransform(smooth, [0.34, 0.45, 0.58, 0.65], [44, 0, 0, -36])
   const q3Scale = useTransform(smooth, [0.34, 0.45, 0.58, 0.65], [0.96, 1, 1, 0.96])
-  const worldOpacity = useTransform(smooth, [0.60, 0.65, 0.83, 0.895], [0, 1, 1, 0])
+  const logoStageStart = 0.60
+  const worldOpacity = useTransform(smooth, [logoStageStart, 0.65, 0.83, 0.895], [0, 1, 1, 0])
+  useMotionValueEvent(smooth, 'change', (progress) => {
+    const hero = containerRef.current
+    const pastBanners = progress >= logoStageStart
+    if (hero && hero.hasAttribute('data-past-banners') !== pastBanners) {
+      hero.toggleAttribute('data-past-banners', pastBanners)
+    }
+  })
+
   const stage3Opacity = useTransform(smooth, [0.79, 0.885, 1], [0, 1, 1])
   const stage3Y = useTransform(smooth, [0.79, 0.885], [28, 0])
   const stage3Pointer = useTransform(stage3Opacity, (v) => (v > 0.2 ? 'auto' : 'none'))
