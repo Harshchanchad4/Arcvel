@@ -15,11 +15,13 @@ export default function Work() {
   return (
     <SiteShell>
       <main className={styles.page}>
-        <section id="work" className="shell" aria-labelledby="work-title">
-          <header className={styles.intro} data-nav-hero>
+        <header className={`work-hero ${styles.intro}`} data-nav-hero>
+          <div className="shell">
             <h1 id="work-title">Selected work</h1>
             <p>How we build Shopify storefronts, connect retail systems, and take routine work off operations teams.</p>
-          </header>
+          </div>
+        </header>
+        <section id="work" className="shell" aria-labelledby="work-title">
           <WorkAnimatedList
             items={orderedProjects.map((p) => ({
               ...p,
@@ -29,7 +31,6 @@ export default function Work() {
             }))}
           />
         </section>
-
       </main>
     </SiteShell>
   )

@@ -180,7 +180,7 @@ export function Navbar({ logo }: { logo: ReactNode }) {
       'main :is([data-nav-hero], .hs-scroll, .split-hero, .svc-hero, .page-hero, .about-banner, .careers-hero, .case-hero)'
     )
     const heroIsDark = hero?.matches(
-      '.solution-theme :is(.split-hero, .svc-hero), .d2c-hero, .careers-theme .careers-hero, .about-banner, .case-hero'
+      '.solution-theme :is(.split-hero, .svc-hero), .d2c-hero, .work-hero, .careers-theme .careers-hero, .about-banner, .case-hero'
     )
 
     const homeShowcase = hero?.classList.contains('hs-scroll') ? hero : null
