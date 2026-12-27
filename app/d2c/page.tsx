@@ -1,9 +1,11 @@
 import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
-import { SolutionStack, SplitHero, TechStack } from '@/components/motion-sections'
+import { SolutionStack, SplitHero } from '@/components/motion-sections'
+import { IndustryEcosystem } from '@/components/industry-ecosystem'
+import { industryEcosystems } from '@/lib/industry-ecosystems'
 import { Faq } from '@/components/faq'
 import { industryImages } from '@/lib/images'
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/metadata'
-import { d2cFaqs, d2cFluency, d2cPillars, d2cPlatforms, d2cProblems, servedCountries } from '@/lib/site-data'
+import { d2cFaqs, d2cPillars, d2cPlatforms, d2cProblems, servedCountries } from '@/lib/site-data'
 
 export const metadata = pageMetadata(
   'Shopify & D2C E-commerce Development Agency',
@@ -36,17 +38,19 @@ const faqJsonLd = {
 export default function D2C() {
   return (
     <SiteShell>
-      <main>
-        <SplitHero
-          eyebrow="D2C & E-COMMERCE"
-          title="Shopify and e-commerce development for D2C brands."
-          copy="Shopify, Fynd, and custom headless commerce are our home ground. We build the storefront, checkout, retention, and AI systems behind D2C brands, for brands selling in the US, UK, Europe, India, and beyond, so more traffic converts, more customers come back, and the store holds up on sale day."
-          primary={{ label: 'Get a free store audit', href: '/contact' }}
-          secondary={{ label: 'What we build', href: '#build' }}
-        />
+      <main className="d2c-theme">
+        <div className="d2c-hero" data-nav-hero>
+          <SplitHero
+            eyebrow="D2C & E-COMMERCE"
+            title="Shopify and e-commerce development for D2C brands."
+            copy="Shopify, Fynd, and custom headless commerce are our home ground. We build the storefront, checkout, retention, and AI systems behind D2C brands, for brands selling in the US, UK, Europe, India, and beyond, so more traffic converts, more customers come back, and the store holds up on sale day."
+            primary={{ label: 'Get a free store audit', href: '/contact' }}
+            secondary={{ label: 'What we build', href: '#build' }}
+          />
 
-        <div className="shell pb-16 md:pb-24">
-          <PhotoBand image={industryImages['/d2c']} />
+          <div className="shell pb-16 md:pb-24">
+            <PhotoBand image={industryImages['/d2c']} />
+          </div>
         </div>
 
         <section className="section home-process">
@@ -77,12 +81,7 @@ export default function D2C() {
           <SolutionStack items={d2cPillars.map(p => ({ id: p.href.split('#')[1], tab: p.tab, title: p.title, copy: p.copy, points: p.points, cta: { label: `Talk to us about ${p.tab.toLowerCase()}`, href: '/contact' } }))} label="What we build" />
         </section>
 
-        <section className="section home-process">
-          <div className="shell">
-            <SectionHeading title="We speak D2C" copy="You won't need to explain RTO, AOV, or why COD-to-prepaid matters. We start from the numbers your brand is measured on." />
-            <TechStack groups={d2cFluency} />
-          </div>
-        </section>
+        <IndustryEcosystem id="ecosystem" data={industryEcosystems.d2c} />
 
         <section id="faq" className="section shell">
           <SectionHeading title="Questions D2C founders ask us" />

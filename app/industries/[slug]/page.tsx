@@ -1,9 +1,12 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import { Check } from 'lucide-react'
-import { CardGrid, CTA, SectionHeading, SiteShell } from '@/components/site'
-import { SplitHero, TechStack } from '@/components/motion-sections'
-import { IndustryChallenges, IndustryCommerce, IndustryCompliance, IndustrySolutions } from '@/components/industry-sections'
+import { CTA, SectionHeading, SiteShell } from '@/components/site'
+import { SplitHero } from '@/components/motion-sections'
+import { IndustryEcosystem } from '@/components/industry-ecosystem'
+import { industryEcosystems } from '@/lib/industry-ecosystems'
+import { IndustryCardGrid, IndustryChallenges, IndustryCommerce, IndustryCompliance, IndustrySolutions } from '@/components/industry-sections'
 import { Faq } from '@/components/faq'
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/metadata'
 import { industryData, serviceLinks, servedCountries, solutionLinks } from '@/lib/site-data'
@@ -17,7 +20,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const extra = industryExtras[slug]
-  if (!extra) return pageMetadata('Industries', 'arcvel industry expertise and software engineering services.', '/industries/' + slug)
+  if (!Object.hasOwn(industryExtras, slug)) notFound()
   return pageMetadata(extra.seoTitle, extra.seoDescription, '/industries/' + slug)
 }
 
@@ -29,8 +32,8 @@ const linkInfo = (href: string) => {
 }
 
 export default async function IndustryDetail({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug: requested } = await params
-  const slug = industryData[requested] ? requested : 'fintech'
+  const { slug } = await params
+  if (!Object.hasOwn(industryData, slug) || !Object.hasOwn(industryExtras, slug)) notFound()
   const item = industryData[slug]
   const extra = industryExtras[slug]
   const photo = industryImages[`/industries/${slug}`]
@@ -56,7 +59,7 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
   }
   return (
     <SiteShell>
-      <main>
+      <main className="solution-theme">
         <SplitHero
           eyebrow={item.eyebrow}
           title={item.title}
@@ -81,12 +84,10 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
           <IndustrySolutions items={extra.solutions} />
         </section>
 
-        <section id="integrations" className="section approach-section">
-          <div className="shell">
-            <SectionHeading title="Integrations we work with" copy="The platforms these systems usually connect to. If yours is not listed, we can usually connect it." />
-            <TechStack groups={extra.integrations} />
-          </div>
-        </section>
+        <IndustryEcosystem
+          id="integrations"
+          data={industryEcosystems[slug] ?? industryEcosystems.d2c}
+        />
 
         <section id="build" className="section shell">
           <SectionHeading title="How arcvel helps" copy="One senior team that already knows the domain, from the first plan to running it in production." />
@@ -125,7 +126,7 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
 
         <section id="related" className="section shell">
           <SectionHeading title="Related solutions" />
-          <div className="mt-12"><CardGrid items={extra.related.map(href => ({ ...linkInfo(href), href, cta: 'Explore', image: serviceImages[href] }))} /></div>
+          <div className="mt-12"><IndustryCardGrid items={extra.related.map(href => ({ ...linkInfo(href), href, cta: 'Explore', image: serviceImages[href] }))} /></div>
         </section>
 
         <section id="faq" className="section approach-section">

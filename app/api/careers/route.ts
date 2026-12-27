@@ -4,12 +4,11 @@
 // with client leads. The script saves the CV to a Google Drive folder, appends
 // a row to the "Applications" tab (no alert email unless NOTIFY_TO is set there).
 //
-// The form is multipart (it carries a file). The applicant gets an answer as
-// soon as the input is validated; the upload to Apps Script runs afterwards via
-// `after()` (Cloudflare's waitUntil, up to 30s), so they never wait on it.
+// Acknowledge valid applications after parsing the multipart form. Back up
+// the application and deliver it to the sheet after the response.
 import { Buffer } from 'node:buffer'
 import { after } from 'next/server'
-import { EMAIL_RE, clientIp, createRateLimiter, isHoneypotHit } from '@/lib/form-guard'
+import { EMAIL_RE, clientIp, createRateLimiter, isHoneypotHit, readFormBody } from '@/lib/form-guard'
 import { CV_MAX_MB } from '@/lib/careers-config'
 import { backupLead, clearLeadBackup } from '@/lib/lead-backup'
 import { TURNSTILE_ERROR, verifyTurnstile } from '@/lib/turnstile'
@@ -26,11 +25,11 @@ const sheetConfig = () => ({
 const isRateLimited = createRateLimiter(5, 30 * 60 * 1000) // 5 per IP per 30 minutes
 
 const CV_MAX_BYTES = CV_MAX_MB * 1024 * 1024
-const CV_TYPES: Record<string, string> = {
-  pdf: 'application/pdf',
-  doc: 'application/msword',
-  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-}
+const CV_FORMATS = new Map([
+  ['pdf', { type: 'application/pdf', signature: Buffer.from('%PDF-') }],
+  ['doc', { type: 'application/msword', signature: Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]) }],
+  ['docx', { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', signature: Buffer.from([0x50, 0x4b, 0x03, 0x04]) }],
+])
 
 type Application = {
   role: string
@@ -53,15 +52,18 @@ type Cv = { name: string; type: string; data: string }
 // 2 × 12s attempts + 3s of backoff = 27s, inside the 30s waitUntil budget.
 const RETRY_DELAYS_MS = [0, 3000]
 
-async function sendToSheet(app: Application, cv: Cv, backupKey: string | null): Promise<void> {
+async function deliverApplication(app: Application, cv: Cv): Promise<void> {
+  const backupKey = await backupLead('application', { ...app, cv })
+  const { url, token } = sheetConfig()
+  if (!url || (process.env.NODE_ENV === 'production' && !token)) {
+    console.error('Application webhook is missing configuration', { backupKey })
+    return
+  }
   for (const delay of RETRY_DELAYS_MS) {
     if (delay) await new Promise(r => setTimeout(r, delay))
     if (await postToSheet(app, cv)) return clearLeadBackup(backupKey)
   }
-  // The applicant has already been told it was sent. The copy in LEADS
-  // (lib/lead-backup.ts) keeps the CV too; the CV is too big to log, so the log
-  // holds everything else, in case that write failed as well.
-  console.error('APPLICATION NOT SAVED — recover from LEADS KV or this log', backupKey, JSON.stringify({ ...app, cv: cv.name }))
+  console.error('Application delivery failed', { backupKey })
 }
 
 async function postToSheet(app: Application, cv: Cv): Promise<boolean> {
@@ -75,7 +77,7 @@ async function postToSheet(app: Application, cv: Cv): Promise<boolean> {
     })
     const out = await res.json().catch(() => ({}))
     if (!res.ok || out.ok !== true) {
-      console.error('Sheet webhook error (application)', res.status, out)
+      console.error('Sheet webhook error (application)', res.status)
       return false
     }
     if (out.mailed === false) console.warn('Application saved but alert email was not sent')
@@ -87,13 +89,24 @@ async function postToSheet(app: Application, cv: Cv): Promise<boolean> {
 }
 
 export async function POST(request: Request) {
-  if (!sheetConfig().url) {
-    return Response.json({ error: 'Could not send your application. Please email it to business@arcvel.tech.' }, { status: 500 })
+  const ip = clientIp(request)
+  if (isRateLimited(ip)) {
+    return Response.json({ error: 'Too many applications from this connection. Please try again later.' }, { status: 429 })
+  }
+
+  const contentType = request.headers.get('content-type') ?? ''
+  if (!/^multipart\/form-data\s*;/i.test(contentType)) {
+    return Response.json({ error: 'Invalid application format.' }, { status: 415 })
   }
 
   let form: FormData
   try {
-    form = await request.formData()
+    // Allow room for multipart boundaries, metadata and the application fields.
+    const body = await readFormBody(request, CV_MAX_BYTES + 64 * 1024)
+    if (body === null) {
+      return Response.json({ error: 'Application is too large.' }, { status: 413 })
+    }
+    form = await new Response(body, { headers: { 'Content-Type': contentType } }).formData()
   } catch {
     return Response.json({ error: 'Invalid request.' }, { status: 400 })
   }
@@ -122,11 +135,6 @@ export async function POST(request: Request) {
     return Response.json({ ok: true })
   }
 
-  const ip = clientIp(request)
-  if (isRateLimited(ip)) {
-    return Response.json({ error: 'Too many applications from this connection. Please try again later.' }, { status: 429 })
-  }
-
   // Open roles come from the Roles sheet at build time, so the Worker doesn't
   // hold the list; any short role name is accepted and recorded as sent.
   if (!app.role || app.role.length > 120) {
@@ -144,11 +152,12 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Please attach your CV.' }, { status: 400 })
   }
   const ext = file.name.split('.').pop()?.toLowerCase() ?? ''
-  if (!CV_TYPES[ext]) {
+  const format = CV_FORMATS.get(ext)
+  if (!format) {
     return Response.json({ error: 'Your CV must be a PDF or Word document.' }, { status: 400 })
   }
   if (file.size > CV_MAX_BYTES) {
-    return Response.json({ error: `Your CV must be ${CV_MAX_MB} MB or smaller.` }, { status: 400 })
+    return Response.json({ error: `Your CV must be ${CV_MAX_MB} MB or smaller.` }, { status: 413 })
   }
 
   if (!(await verifyTurnstile(get('cf-turnstile-response', 2048), 'application', ip))) {
@@ -156,19 +165,22 @@ export async function POST(request: Request) {
   }
 
   // Read the file before responding: the request body isn't available after.
-  const cv: Cv = {
-    // Keep the extension but drop anything path-like from the visitor's filename.
-    name: `${app.name.replace(/[^\w\- ]+/g, '').trim() || 'Applicant'} - ${app.role} - CV.${ext}`,
-    type: CV_TYPES[ext],
-    // Buffer's base64 encoder is native, so even a 5 MB CV stays well inside
-    // the Workers CPU budget (a JS btoa loop over the bytes would not).
-    data: Buffer.from(await file.arrayBuffer()).toString('base64'),
+  const bytes = Buffer.from(await file.arrayBuffer())
+  if (!bytes.subarray(0, format.signature.length).equals(format.signature)) {
+    return Response.json({ error: 'The CV file does not match its document format.' }, { status: 400 })
   }
 
-  // Saved before replying, so the application (CV included) survives even if
-  // the sheet never gets it.
-  const backupKey = await backupLead('application', { ...app, cv })
-  after(() => sendToSheet(app, cv, backupKey))
+  const safeName = (value: string) => value.replace(/[^\p{L}\p{N} -]+/gu, '').trim()
+  const cv: Cv = {
+    // Keep the extension but drop anything path-like from the visitor's filename.
+    name: `${safeName(app.name) || 'Applicant'} - ${safeName(app.role) || 'Application'} - CV.${ext}`,
+    type: format.type,
+    // Buffer's base64 encoder is native, so even a 5 MB CV stays well inside
+    // the Workers CPU budget (a JS btoa loop over the bytes would not).
+    data: bytes.toString('base64'),
+  }
+
+  after(() => deliverApplication(app, cv))
   return Response.json({ ok: true })
 }
 

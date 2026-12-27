@@ -4,31 +4,23 @@ import { Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Turnstile, type TurnstileHandle } from '@/components/turnstile'
 
-// `compact` keeps only what's needed to start a conversation (the API requires
-// name, email, and problem); the /contact page shows the full brief.
-const HELP = ['Shopify / storefront', 'Conversion & retention', 'Hire developers', 'AI & automation', 'Software engineering', 'Mobile', 'Cloud & DevOps', 'Data & analytics']
+const PROJECT_TYPES = ['D2C / e-commerce brand', 'Hire developers', 'AI & automation', 'Software engineering', 'Mobile', 'Cloud & DevOps']
+const SERVICES = ['Shopify / storefront', 'Conversion & retention', 'Hire developers', 'AI & automation', 'Software engineering', 'Mobile', 'Cloud & DevOps', 'Data & analytics']
 
-export function ContactForm({ compact = false }: { compact?: boolean }) {
+export function ContactForm() {
   const [sent, setSent] = useState(false)
-  const [budget, setBudget] = useState('Choose one')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const warmed = useRef(false)
-  const formRef = useRef<HTMLFormElement>(null)
-
-  // Footer "Get Started" links arrive with ?type=…&help=… to pre-fill the brief.
-  // Read once on mount from location (not useSearchParams) so the page stays static.
-  useEffect(() => {
-    const form = formRef.current
-    if (!form) return
-    const q = new URLSearchParams(window.location.search)
-    const type = q.get('type')
-    const select = form.elements.namedItem('type') as HTMLSelectElement | null
-    if (type && select && Array.from(select.options).some(o => o.value === type)) select.value = type
-    const help = q.getAll('help')
-    form.querySelectorAll<HTMLInputElement>('input[name="services"]').forEach(box => { if (help.includes(box.value)) box.checked = true })
-  }, [])
   const turnstile = useRef<TurnstileHandle>(null)
+  const projectType = useRef<HTMLSelectElement>(null)
+
+  useEffect(() => {
+    const type = new URLSearchParams(window.location.search).get('type')
+    if (projectType.current && type && PROJECT_TYPES.includes(type)) {
+      projectType.current.value = type
+    }
+  }, [])
 
   // Wake the API Worker as soon as someone starts the form, so a cold start is
   // paid while they type rather than after they press submit.
@@ -50,22 +42,16 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
     setError('')
     const fd = new FormData(e.currentTarget)
     const str = (k: string) => (fd.get(k) ?? '').toString().trim()
-    const clean = (v: string) => (v === 'Choose one' ? '' : v)
-    const budgetRaw = str('budget')
+    const query = new URLSearchParams(window.location.search)
+    const type = str('type')
     const payload = {
       name: str('name'),
       email: str('email'),
-      phone: str('phone'),
-      role: str('role'),
       company: str('company'),
-      website: str('website'),
-      type: clean(str('type')),
-      services: fd.getAll('services').map(s => s.toString()).join(', '),
       problem: str('problem'),
-      timeline: clean(str('timeline')),
-      budget: budgetRaw === 'Custom range' ? str('budgetCustom') : clean(budgetRaw),
-      referral: clean(str('referral')),
-      _gotcha: str('_gotcha'), // honeypot — must stay empty
+      type: PROJECT_TYPES.includes(type) ? type : '',
+      services: SERVICES.filter(service => query.getAll('help').includes(service)).join(', '),
+      _gotcha: str('_gotcha'),
       'cf-turnstile-response': str('cf-turnstile-response'),
     }
 
@@ -98,7 +84,7 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <form ref={formRef} className="contact-form" onSubmit={handleSubmit} onFocus={warmUp}>
+    <form className="contact-form" onSubmit={handleSubmit} onFocus={warmUp}>
       {/* Honeypot: hidden from real users, tempting to bots. Leave it empty.
           The name must not resemble a real field (e.g. company_url), or browser
           autofill fills it and real submissions get dropped as spam. */}
@@ -112,76 +98,32 @@ export function ContactForm({ compact = false }: { compact?: boolean }) {
         aria-hidden="true"
         style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }}
       />
-      {compact ? <>
       <div className="form-row">
-        <label><span className="field-label">Full Name</span><input required name="name" autoComplete="name" /></label>
-        <label><span className="field-label">Work Email</span><input required type="email" name="email" autoComplete="email" /></label>
-      </div>
-      <label><span className="field-label">Company <span className="form-optional">optional</span></span><input name="company" autoComplete="organization" /></label>
-      <fieldset className="form-fieldset">
-        <span className="form-field-label">What do you need help with? <span className="form-optional">(select any)</span></span>
-        <div className="form-checks">
-          {HELP.map(s => (
-            <label className="form-check" key={s}><input type="checkbox" name="services" value={s} /><span>{s}</span></label>
-          ))}
-        </div>
-      </fieldset>
-      <label><span className="field-label">What are you trying to solve?</span><textarea required name="problem" rows={4} maxLength={5000} placeholder="A few lines is enough: the problem and what a good outcome looks like." /></label>
-      </> : <>
-      <div className="form-row">
-        <label><span className="field-label">Full Name</span><input required name="name" autoComplete="name" /></label>
-        <label><span className="field-label">Work Email</span><input required type="email" name="email" autoComplete="email" /></label>
+        <label><span className="field-label">Name</span><input required name="name" autoComplete="name" /></label>
+        <label><span className="field-label">Email</span><input required type="email" name="email" autoComplete="email" /></label>
       </div>
       <div className="form-row">
-        <label><span className="field-label">Phone <span className="form-optional">optional</span></span><input type="tel" name="phone" autoComplete="tel" /></label>
-        <label><span className="field-label">Your Role <span className="form-optional">optional</span></span><input name="role" placeholder="e.g. Founder, CTO, Product Lead" /></label>
-      </div>
-      <div className="form-row">
-        <label><span className="field-label">Company <span className="form-optional">optional</span></span><input name="company" autoComplete="organization" /></label>
-        <label><span className="field-label">Company Website <span className="form-optional">optional</span></span><input type="url" name="website" placeholder="https://" autoComplete="url" /></label>
-      </div>
-      <label><span className="field-label">Project Type</span><select name="type"><option>Choose one</option><option>D2C / e-commerce brand</option><option>Hire developers</option><option>AI &amp; automation</option><option>Software engineering</option><option>Mobile</option><option>Cloud &amp; DevOps</option></select></label>
-      <fieldset className="form-fieldset">
-        <span className="form-field-label">What do you need help with? <span className="form-optional">(select any)</span></span>
-        <div className="form-checks">
-          {HELP.map(s => (
-            <label className="form-check" key={s}><input type="checkbox" name="services" value={s} /><span>{s}</span></label>
-          ))}
-        </div>
-      </fieldset>
-      <label><span className="field-label">What are you trying to solve?</span><textarea required name="problem" rows={6} maxLength={5000} placeholder="Describe the problem, what you've tried, and what a good outcome looks like." /></label>
-      <div className="form-row">
-        <label><span className="field-label">Expected Timeline</span><select name="timeline"><option>Choose one</option><option>Exploring</option><option>Next 1–3 months</option><option>Immediate</option></select></label>
-        <label><span className="field-label">Budget Range</span>
-          <select name="budget" value={budget} onChange={e => setBudget(e.target.value)}>
-            <option>Choose one</option>
-            <option>$1k – $5k (≈ ₹1L – ₹4L)</option>
-            <option>$5k – $10k (≈ ₹4L – ₹9L)</option>
-            <option>$10k – $25k (≈ ₹9L – ₹22L)</option>
-            <option>Custom range</option>
+        <label>
+          <span className="field-label">Company <span className="form-optional">optional</span></span>
+          <input name="company" autoComplete="organization" />
+        </label>
+        <label>
+          <span className="field-label">Project type <span className="form-optional">optional</span></span>
+          <select name="type" ref={projectType} defaultValue="">
+            <option value="">Choose a project type</option>
+            {PROJECT_TYPES.map(type => <option key={type} value={type}>{type}</option>)}
           </select>
         </label>
       </div>
-      {budget === 'Custom range' && (
-        <label><span className="field-label">Your budget range</span><input required name="budgetCustom" placeholder="e.g. $30k – $50k, or ₹25L – ₹40L" /></label>
-      )}
-      <label><span className="field-label">How did you hear about us? <span className="form-optional">optional</span></span>
-        <select name="referral">
-          <option>Choose one</option>
-          <option>Google / search</option>
-          <option>Referral</option>
-          <option>LinkedIn</option>
-          <option>Social media</option>
-          <option>Blog / article</option>
-          <option>Other</option>
-        </select>
+      <label>
+        <span className="field-label">What can we help you with?</span>
+        <textarea required name="problem" rows={3} maxLength={5000} placeholder="A couple of lines is enough." />
       </label>
-      </>}
       <Turnstile action="contact" handle={turnstile} />
-      {error && <p className="form-error">{error}</p>}
-      <p className="form-consent">We use your details only to reply to this brief, as described in our <a href="/privacy">Privacy Policy</a>.</p>
-      <Button className={`button-primary mt-2 min-h-14 w-fit rounded-sm px-10 py-4 text-base ${compact ? '' : 'mx-auto'}`} type="submit" disabled={loading}>
-        {loading ? 'Sending…' : <>{compact ? 'Send message' : 'Send Project Brief'} <Send className="ml-2 size-5 shrink-0" /></>}
+      {error && <p className="form-error" role="alert">{error}</p>}
+      <p className="form-consent">We use your details to reply. See our <a href="/privacy">Privacy Policy</a>.</p>
+      <Button className="button-primary min-h-12 w-fit px-6" type="submit" disabled={loading}>
+        {loading ? 'Sending…' : <>Send message <Send className="ml-1 size-4 shrink-0" aria-hidden="true" /></>}
       </Button>
     </form>
   )

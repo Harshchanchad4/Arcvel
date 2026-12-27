@@ -4,14 +4,10 @@
 // Everything goes over plain HTTPS fetch, so it runs on Cloudflare Workers,
 // which can't reliably hold the SMTP connection Nodemailer needs.
 //
-// The visitor never waits on the webhook: a brief is validated synchronously
-// (so bad input still gets a real error), the response goes out at once, and
-// the sheet write runs afterwards via `after()` — on Cloudflare that is the
-// Worker's waitUntil, which keeps the invocation alive for up to 30s after the
-// response. Apps Script cold starts can take several seconds, which is why
-// this isn't done inline.
+// Deliver in the background when KV has a backup. Without a backup, wait for
+// the sheet webhook to confirm delivery before returning success.
 import { after } from 'next/server'
-import { EMAIL_RE, clientIp, createRateLimiter, isHoneypotHit } from '@/lib/form-guard'
+import { EMAIL_RE, clientIp, createRateLimiter, isHoneypotHit, readFormBody } from '@/lib/form-guard'
 import { backupLead, clearLeadBackup } from '@/lib/lead-backup'
 import { TURNSTILE_ERROR, verifyTurnstile } from '@/lib/turnstile'
 
@@ -47,15 +43,12 @@ type Brief = {
 // all attempts well inside the 30s waitUntil budget.
 const RETRY_DELAYS_MS = [0, 2000, 5000]
 
-async function appendToSheet(b: Brief, backupKey: string | null): Promise<void> {
+async function appendToSheet(b: Brief, backupKey: string): Promise<void> {
   for (const delay of RETRY_DELAYS_MS) {
     if (delay) await new Promise(r => setTimeout(r, delay))
     if (await postToSheet(b)) return clearLeadBackup(backupKey)
   }
-  // Every attempt failed. The visitor has already been told it was sent. The
-  // copy in LEADS (lib/lead-backup.ts) stays; the log is the fallback in case
-  // that write failed too.
-  console.error('LEAD NOT SAVED — recover from LEADS KV or this log', backupKey, JSON.stringify(b))
+  console.error('LEAD DELIVERY FAILED — recover from LEADS KV', { backupKey })
 }
 
 async function postToSheet(b: Brief): Promise<boolean> {
@@ -72,7 +65,7 @@ async function postToSheet(b: Brief): Promise<boolean> {
     // Only an explicit { ok: true } counts: an HTML page (Google login or error
     // page from a misconfigured deployment) parses to {} and must not clear the backup.
     if (!res.ok || out.ok !== true) {
-      console.error('Sheet webhook error', res.status, out)
+      console.error('Sheet webhook error', res.status)
       return false
     }
     if (out.mailed === false) console.warn('Sheet row saved but alert email was not sent')
@@ -84,14 +77,33 @@ async function postToSheet(b: Brief): Promise<boolean> {
 }
 
 export async function POST(request: Request) {
-  if (!sheetConfig().url) {
+  const { url, token } = sheetConfig()
+  if (!url || (process.env.NODE_ENV === 'production' && !token)) {
     // Setup detail goes to the logs, not to visitors.
     return Response.json({ error: 'Could not send your message. Please email us directly.' }, { status: 500 })
   }
 
+  const ip = clientIp(request)
+  if (isRateLimited(ip)) {
+    return Response.json({ error: 'Too many submissions. Please try again in a few minutes.' }, { status: 429 })
+  }
+
+  const contentType = request.headers.get('content-type')?.split(';', 1)[0].trim().toLowerCase()
+  if (contentType !== 'application/json') {
+    return Response.json({ error: 'Invalid message format.' }, { status: 415 })
+  }
+
   let data: Record<string, unknown>
   try {
-    data = await request.json()
+    const body = await readFormBody(request, 64 * 1024)
+    if (body === null) {
+      return Response.json({ error: 'Message is too large.' }, { status: 413 })
+    }
+    const parsed: unknown = JSON.parse(new TextDecoder().decode(body))
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return Response.json({ error: 'Invalid request.' }, { status: 400 })
+    }
+    data = parsed as Record<string, unknown>
   } catch {
     return Response.json({ error: 'Invalid request.' }, { status: 400 })
   }
@@ -105,16 +117,10 @@ export async function POST(request: Request) {
   // Logged so a misfiring honeypot (e.g. browser autofill) is visible, not silent.
   // Autofill can still copy a real value (e.g. the visitor's email) into it, so a
   // value that matches another field is treated as autofill, not a bot.
-  const others = Object.entries(data).flatMap(([k, v]) => (k !== '_gotcha' && typeof v === 'string' ? [v] : []))
-  if (isHoneypotHit(get('_gotcha'), others)) {
+  const autofillFields = ['name', 'email', 'phone', 'role', 'company', 'website']
+  if (isHoneypotHit(get('_gotcha'), autofillFields.map(field => get(field)))) {
     console.warn('Contact form: submission dropped by honeypot', { email: get('email') ? '[provided]' : '[none]' })
     return Response.json({ ok: true })
-  }
-
-  // Rate limit by IP.
-  const ip = clientIp(request)
-  if (isRateLimited(ip)) {
-    return Response.json({ error: 'Too many submissions. Please try again in a few minutes.' }, { status: 429 })
   }
 
   const brief: Brief = {
@@ -144,7 +150,11 @@ export async function POST(request: Request) {
 
   // Saved before replying, so the brief survives even if the sheet never gets it.
   const backupKey = await backupLead('contact', brief)
-  after(() => appendToSheet(brief, backupKey))
+  if (backupKey) {
+    after(() => appendToSheet(brief, backupKey))
+  } else if (!(await postToSheet(brief))) {
+    return Response.json({ error: 'Could not send your message. Please email us directly.' }, { status: 503 })
+  }
   return Response.json({ ok: true })
 }
 

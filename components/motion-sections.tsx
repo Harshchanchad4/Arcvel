@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { createRef, Fragment, useEffect, useLayoutEffect, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { ChevronRight, Check } from 'lucide-react'
@@ -107,8 +108,8 @@ const stackEase = [0.16, 1, 0.3, 1] as const
 export function TechStack({ groups }: { groups: [string, string[]][] }) {
   const reduce = useReducedMotion()
   const chip: Variants = {
-    hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.96 },
-    show: { opacity: 1, y: 0, scale: 1, transition: { duration: reduce ? 0.2 : 0.5, ease: stackEase } },
+    hidden: reduce ? { opacity: 0 } : { opacity: 0, y: 10 },
+    show: { opacity: 1, y: 0, transition: { duration: reduce ? 0.2 : 0.5, ease: stackEase } },
   }
   return (
     <div className="stack">
@@ -132,7 +133,15 @@ export function TechStack({ groups }: { groups: [string, string[]][] }) {
 // - Mobile/tablet: the cards stack, each pinning just below the header while
 //   the next slides over it. A card taller than the screen pins only once its
 //   bottom is visible, and covered cards shrink back slightly.
-export type SolutionItem = { id?: string; tab: string; title: string; copy: string; points: string[]; cta: { label: string; href: string } }
+export type SolutionItem = {
+  id?: string
+  tab: string
+  title: string
+  copy: string
+  points: string[]
+  cta: { label: string; href: string }
+  image?: { src: string; alt: string }
+}
 
 const DESKTOP = '(min-width: 1025px)'
 
@@ -184,6 +193,11 @@ function SolutionCard({ item, i, last, active, stacked, cardRef, next }: {
         <Link href={item.cta.href} className="home-text-link">{item.cta.label}</Link>
       </div>
       <div className="solution-row-panel">
+        {item.image && (
+          <figure className="solution-row-media">
+            <Image src={item.image.src} alt={item.image.alt} fill sizes="(max-width: 900px) 100vw, 420px" />
+          </figure>
+        )}
         <p className="solution-row-label">What we build</p>
         <ul>{item.points.map(pt => <li key={pt}><Check className="size-4 shrink-0" aria-hidden="true" />{pt}</li>)}</ul>
       </div>

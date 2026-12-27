@@ -8,9 +8,8 @@
  *  1. Create a NEW Google Sheet named e.g. "arcvel Careers" (in the Google
  *     account for business@arcvel.tech). Do not reuse the leads sheet.
  *  2. Extensions → Apps Script. Delete the sample code, paste ALL of this file.
- *  3. (Optional but recommended) set a shared secret: replace the empty string
- *     in SECRET below with any random string, and put the SAME value in
- *     .env.local as CAREERS_SHEET_WEBHOOK_TOKEN. Leave both empty to skip the check.
+ *  3. In Apps Script Project Settings → Script Properties, add CAREERS_SHEET_WEBHOOK_TOKEN
+ *     with a generated secret. Set the same value in .env.local and the Worker.
  *  4. Deploy → New deployment → type "Web app".
  *     (Updating an existing deployment? Deploy → Manage deployments → edit →
  *      Version: "New version". Saving the code alone does NOT change the live URL's code.)
@@ -53,36 +52,44 @@
  * per line (Cmd+Enter / Ctrl+Enter starts a new line inside a cell).
  */
 
-var SECRET = '' // must match CAREERS_SHEET_WEBHOOK_TOKEN in .env.local (empty = no check)
 var NOTIFY_TO = '' // where application alerts are emailed (empty = no email; the sheet is the record)
 var CV_FOLDER = 'arcvel Applications — CVs' // Drive folder that stores uploaded CVs
+var CV_MAX_BYTES = 5 * 1024 * 1024 // Match lib/careers-config.ts.
+var WEBHOOK_MAX_BYTES = 8 * 1024 * 1024 // Includes base64 overhead and application fields.
 
 var HEADERS = ['Timestamp', 'Role', 'Name', 'Email', 'Phone', 'Location', 'Experience', 'Notice period', 'LinkedIn', 'Portfolio / GitHub', 'Heard via', 'CV', 'Why this role']
 
 var FIELDS = [['Role', 'role'], ['Name', 'name'], ['Email', 'email'], ['Phone', 'phone'], ['Location', 'location'], ['Experience', 'experience'], ['Notice period', 'notice'], ['LinkedIn', 'linkedin'], ['Portfolio / GitHub', 'portfolio'], ['Heard via', 'referral']]
 
 function doPost(e) {
-  var lock = LockService.getScriptLock()
-  lock.waitLock(30000) // serialize concurrent submissions so rows never collide
+  var secret = PropertiesService.getScriptProperties().getProperty('CAREERS_SHEET_WEBHOOK_TOKEN')
+  if (!secret) return json({ ok: false, error: 'unauthorized' })
+  if (!e || !e.postData || e.postData.length > WEBHOOK_MAX_BYTES) {
+    return json({ ok: false, error: 'invalid request' })
+  }
+
+  var data
   try {
-    var data = JSON.parse(e.postData.contents)
+    data = JSON.parse(e.postData.contents)
+  } catch (err) {
+    return json({ ok: false, error: 'invalid request' })
+  }
+  if (!data || data.token !== secret) return json({ ok: false, error: 'unauthorized' })
 
-    if (SECRET && data.token !== SECRET) {
-      return json({ ok: false, error: 'unauthorized' })
-    }
+  if (!data.cv || typeof data.cv.data !== 'string' || !data.cv.data) {
+    return json({ ok: false, error: 'CV is required' })
+  }
 
-    // Save the CV first so the row can link to it. If Drive fails, the row is
-    // still written (the record matters most) and says so.
-    var cvBlob = null
-    var cvUrl = ''
-    try {
-      if (data.cv && data.cv.data) {
-        cvBlob = Utilities.newBlob(Utilities.base64Decode(data.cv.data), data.cv.type, data.cv.name)
-        cvUrl = cvFolder().createFile(cvBlob).getUrl()
-      }
-    } catch (err) {
-      console.error('CV upload to Drive failed', err)
+  var lock = LockService.getScriptLock()
+  try {
+    lock.waitLock(30000)
+    var cvBytes = Utilities.base64Decode(data.cv.data)
+    if (!cvBytes.length || cvBytes.length > CV_MAX_BYTES) {
+      return json({ ok: false, error: 'CV must be 5 MB or smaller' })
     }
+    var cvBlob = Utilities.newBlob(cvBytes, data.cv.type, data.cv.name)
+    var cvUrl = cvFolder().createFile(cvBlob).getUrl()
+    if (!cvUrl) return json({ ok: false, error: 'could not save CV' })
 
     var ss = SpreadsheetApp.getActiveSpreadsheet()
     var sheet = ss.getSheetByName('Applications') || ss.insertSheet('Applications')
@@ -104,11 +111,11 @@ function doPost(e) {
       cell(data.linkedin),
       cell(data.portfolio),
       cell(data.referral),
-      cvUrl || (cvBlob ? 'Upload failed — ask the applicant to resend' : 'Not attached'),
+      cvUrl,
       cell(data.note),
     ])
 
-    // The row is the record; a failed alert email must not fail the submission.
+    // The CV and row are saved. A failed alert email does not undo delivery.
     // With alerts off, `mailed` is left out so the site doesn't log a warning.
     if (!NOTIFY_TO) return json({ ok: true })
     var mailed = false
@@ -119,9 +126,10 @@ function doPost(e) {
     }
     return json({ ok: true, mailed: mailed })
   } catch (err) {
-    return json({ ok: false, error: String(err) })
+    console.error('Sheet submission failed')
+    return json({ ok: false, error: 'could not save submission' })
   } finally {
-    lock.releaseLock()
+    if (lock.hasLock()) lock.releaseLock()
   }
 }
 
@@ -168,7 +176,8 @@ function doGet(e) {
     var result = readRoles()
     return json({ ok: true, roles: result.roles, skipped: result.problems })
   } catch (err) {
-    return json({ ok: false, error: String(err) })
+    console.error('Sheet submission failed')
+    return json({ ok: false, error: 'could not save submission' })
   }
 }
 

@@ -1,5 +1,5 @@
 import { pageMetadata } from '@/lib/metadata'
-import { PageHero, SiteShell } from '@/components/site'
+import { SiteShell } from '@/components/site'
 // Describes what the site actually does with data: the contact and careers
 // forms (app/api/*), the LEADS backup (lib/lead-backup.ts), Turnstile, and
 // Cloudflare Web Analytics. Update it when any of those change.
@@ -16,4 +16,4 @@ const sections: [string, string][] = [
   ['Children','The site and our services are meant for businesses and job seekers aged 18 or over. We do not knowingly collect information from children.'],
   ['Changes to this policy','If we change how we handle your information, we will update this page and the date above it.'],
 ]
-export default function Privacy(){return <SiteShell><main><PageHero title="Privacy Policy" copy="What we collect when you send a brief or an application, why we need it, who processes it for us, and how to have it corrected or deleted."/><section className="legal-content shell"><p className="legal-updated">Last updated October 14, 2026</p><div className="legal-sections">{sections.map(([heading,body],i)=><article className="legal-row" key={heading}><div className="legal-row-head"><span className="legal-num">{String(i+1).padStart(2,'0')}</span><h2>{heading}</h2></div><p>{body}</p></article>)}</div></section></main></SiteShell>}
+export default function Privacy(){return <SiteShell><main className="legal-page"><section className="legal-content shell"><div className="legal-intro"><span className="legal-kicker">01 — PRIVACY</span><p>We believe useful digital products should be clear about the data behind them. This policy explains what we collect, why we use it, and the choices you have.</p></div><div className="legal-layout"><aside className="legal-nav"><span>ON THIS PAGE</span>{sections.map(([heading],i)=><a href={`#legal-${i+1}`} key={heading}>{String(i+1).padStart(2,'0')} {heading}</a>)}</aside><div><p className="legal-updated">Last updated October 14, 2026</p><div className="legal-sections">{sections.map(([heading,body],i)=><article id={`legal-${i+1}`} className="legal-row" key={heading}><div className="legal-row-head"><span className="legal-num">{String(i+1).padStart(2,'0')}</span><h2>{heading}</h2></div><p>{body}</p></article>)}</div></div></div></section></main></SiteShell>}
