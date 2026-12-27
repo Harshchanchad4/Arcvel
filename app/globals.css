@@ -2404,7 +2404,7 @@ a.mega-promo:hover { color: #fff; }
 .cb-header[data-hero-header].header-light .cb-mobile-trigger { border-color: #717c8d; }
 .cb-header[data-past-hero] { transform: translateY(-100%); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
-  .cb-header[data-hero-header] { transition: none; }
+  .cb-header:is([data-hero-header], .is-scrolled) { transition: none; }
 }
 
 /* Homepage stage-aware header: transparent over dark stages, readable over light stages. */

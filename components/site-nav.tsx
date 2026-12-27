@@ -258,15 +258,16 @@ export function Navbar({ logo }: { logo: ReactNode }) {
   }, [open])
 
   const activeService = SERVICES[activeServiceIdx] ?? SERVICES[0]
+  const hideHeader = scrollingDown && scrolledPastHero && !open && !mobileOpen
 
   return (
     <>
       <header
         ref={headerRef}
-        className={`cb-header ${overDark ? 'header-dark' : 'header-light'} ${pathname === '/about' ? 'about-header' : ''} ${scrolledPastHero ? 'is-scrolled' : ''} ${!heroBound && scrollingDown && scrolledPastHero && !open && !mobileOpen ? 'is-scrolling-down' : ''}`}
-        data-hero-header={heroBound ? '' : undefined}
-        data-past-hero={heroBound && scrolledPastHero ? '' : undefined}
-        inert={heroBound && scrolledPastHero && !mobileOpen}
+        className={`cb-header ${overDark ? 'header-dark' : 'header-light'} ${pathname === '/about' ? 'about-header' : ''} ${scrolledPastHero ? 'is-scrolled' : ''} ${!heroBound && hideHeader ? 'is-scrolling-down' : ''}`}
+        data-hero-header={heroBound && !scrolledPastHero ? '' : undefined}
+        data-past-hero={heroBound && hideHeader ? '' : undefined}
+        inert={heroBound && hideHeader}
         onMouseLeave={() => hideMenu(160)}
         onMouseEnter={() => window.clearTimeout(timer.current)}
       >
