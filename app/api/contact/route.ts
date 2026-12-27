@@ -78,7 +78,7 @@ async function postToSheet(b: Brief): Promise<boolean> {
 
 export async function POST(request: Request) {
   const { url, token } = sheetConfig()
-  if (!url || (process.env.NODE_ENV === 'production' && !token)) {
+  if (process.env.NODE_ENV === 'production' && (!url || !token)) {
     // Setup detail goes to the logs, not to visitors.
     return Response.json({ error: 'Could not send your message. Please email us directly.' }, { status: 500 })
   }
@@ -148,6 +148,11 @@ export async function POST(request: Request) {
     return Response.json({ error: TURNSTILE_ERROR }, { status: 403 })
   }
 
+  if (!url) {
+    console.info('[contact] SHEET_WEBHOOK_URL not set; skipping sheet delivery in development', brief)
+    return Response.json({ ok: true })
+  }
+
   // Saved before replying, so the brief survives even if the sheet never gets it.
   const backupKey = await backupLead('contact', brief)
   if (backupKey) {
@@ -158,8 +163,10 @@ export async function POST(request: Request) {
   return Response.json({ ok: true })
 }
 
-// Warm-up ping. The form calls this as soon as a visitor starts filling it in,
-// so the Worker is already running by the time they press submit.
+// Warm-up ping & runtime Turnstile site-key check. The form calls this as
+// soon as a visitor starts filling it in, so the Worker is already running by
+// the time they press submit.
 export function GET() {
-  return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } })
+  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || process.env.TURNSTILE_SITE_KEY || ''
+  return Response.json({ turnstileSiteKey }, { headers: { 'Cache-Control': 'no-store' } })
 }
