@@ -6,7 +6,7 @@ import { HomeFlow } from '@/components/home-flow'
 import { HeroScrollShowcase } from '@/components/hero-scroll-showcase'
 import type { Differentiator } from '@/components/home-differentiators'
 import { HomeWork } from '@/components/home-work'
-import { PlatformEcosystem, commerceTools } from '@/components/platform-ecosystem'
+import { TechMarquee } from '@/components/tech-marquee'
 
 // The homepage leads with D2C commerce, then keeps the adjacent industries visible.
 const capabilities: HomeCapability[] = [
@@ -78,6 +78,8 @@ export default function Home() {
           </div>
         </section>
 
+        <TechMarquee />
+
         <section className="hw-section shell" data-header-surface="dark">
           <div className="hf-head">
             <h2>From first call to working software. <span>No surprises along the way.</span></h2>
@@ -85,8 +87,6 @@ export default function Home() {
           </div>
           <HomeFlow promises={differentiators} />
         </section>
-
-        <PlatformEcosystem id="ecosystem" tools={commerceTools} intro="From Shopify storefronts to the software behind them, we choose tools around what your team needs to deliver." />
 
         <section className="home-trust shell" aria-labelledby="trust-title">
           <div><p className="home-kicker">Independent signals</p><h2 id="trust-title">A senior team for work that has to hold up.</h2></div>
