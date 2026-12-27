@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation'
 import { Check } from 'lucide-react'
 import { CTA, SectionHeading, SiteShell } from '@/components/site'
 import { SplitHero } from '@/components/motion-sections'
-import { PlatformEcosystem, commerceTools } from '@/components/platform-ecosystem'
+import { IndustryEcosystem } from '@/components/industry-ecosystem'
+import { industryEcosystems } from '@/lib/industry-ecosystems'
 import { IndustryCardGrid, IndustryChallenges, IndustryCommerce, IndustryCompliance, IndustrySolutions } from '@/components/industry-sections'
 import { Faq } from '@/components/faq'
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/metadata'
@@ -83,16 +84,9 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
           <IndustrySolutions items={extra.solutions} />
         </section>
 
-        <PlatformEcosystem
+        <IndustryEcosystem
           id="integrations"
-          intro={`Examples of platforms and workflows we can connect for ${extra.name} teams.`}
-          tools={extra.integrations.flatMap(([use, names], index) =>
-            names.slice(0, index < 2 ? 2 : 1).map(name => ({
-              name,
-              use,
-              icon: commerceTools.find(tool => tool.name === name)?.icon,
-            })),
-          )}
+          data={industryEcosystems[slug] ?? industryEcosystems.d2c}
         />
 
         <section id="build" className="section shell">

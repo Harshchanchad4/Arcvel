@@ -311,9 +311,9 @@ function DottedWordmark({ progress }: { progress: ReturnType<typeof useSpring> }
       ctx.clearRect(0, 0, w, h)
 
       const raw = latestProgressRef.current
-      const reveal = Math.min(1, Math.max(0, (raw - 0.58) / 0.34))
-      const scatterProgress = Math.min(1, Math.max(0, (raw - 0.86) / 0.08))
-      const logoProgress = Math.min(1, Math.max(0, (raw - 0.94) / 0.06))
+      const reveal = Math.min(1, Math.max(0, (raw - 0.52) / 0.31))
+      const scatterProgress = Math.min(1, Math.max(0, (raw - 0.77) / 0.07))
+      const logoProgress = Math.min(1, Math.max(0, (raw - 0.84) / 0.06))
       const mouse = mouseRef.current
 
       const dots = dotsRef.current
@@ -428,7 +428,7 @@ function ConnectedWorld({ progress }: { progress: ReturnType<typeof useSpring> }
       }
       ctx.clearRect(0, 0, w, h)
       const raw = latest.current
-      const local = Math.min(1, Math.max(0, (raw - 0.69) / 0.2))
+      const local = Math.min(1, Math.max(0, (raw - 0.62) / 0.18))
       const fade = Math.min(1, local * 5, (1 - Math.max(0, local - 0.72) / 0.28) * 2)
       const radius = Math.min(w, h) * (0.16 + local * 0.62)
       const cx = w / 2
@@ -504,28 +504,126 @@ export function HeroScrollShowcase() {
     mass: 0.35,
   })
 
-  // Stage 1: D2C Brands Tech Consultant — long comfortable hold [0..0.32], fades out [0.32..0.42]
-  const q1Opacity = useTransform(smooth, [0, 0.10, 0.22], [1, 1, 0])
-  const q1Y = useTransform(smooth, [0, 0.10, 0.22], [0, 0, -40])
-  const q1Scale = useTransform(smooth, [0, 0.10, 0.22], [1, 1, 0.96])
+  // Stage 1: D2C Brands Tech Consultant — long comfortable hold [0..0.20], fades out
+  const q1Opacity = useTransform(smooth, [0, 0.09, 0.20], [1, 1, 0])
+  const q1Y = useTransform(smooth, [0, 0.09, 0.20], [0, 0, -40])
+  const q1Scale = useTransform(smooth, [0, 0.09, 0.20], [1, 1, 0.96])
   const q1Pointer = useTransform(q1Opacity, (v) => (v > 0.2 ? 'auto' : 'none'))
 
-  // Stage 2: AI/Automation Consultant — fades in [0.36..0.46], long hold [0.46..0.60], fades out [0.60..0.70]
-  const q2Opacity = useTransform(smooth, [0.12, 0.22, 0.38, 0.48], [0, 1, 1, 0])
-  const q2Y = useTransform(smooth, [0.12, 0.22, 0.38, 0.48], [44, 0, 0, -36])
-  const q2Scale = useTransform(smooth, [0.12, 0.22, 0.38, 0.48], [0.96, 1, 1, 0.96])
+  // Stage 2: AI/Automation Consultant — fades in [0.11..0.20], hold [0.20..0.34], fades out [0.34..0.43]
+  const q2Opacity = useTransform(smooth, [0.11, 0.20, 0.34, 0.43], [0, 1, 1, 0])
+  const q2Y = useTransform(smooth, [0.11, 0.20, 0.34, 0.43], [44, 0, 0, -36])
+  const q2Scale = useTransform(smooth, [0.11, 0.20, 0.34, 0.43], [0.96, 1, 1, 0.96])
   const q2Pointer = useTransform(q2Opacity, (v) => (v > 0.2 ? 'auto' : 'none'))
 
-  // Stage 3: Dotted arcvel logo reveal [0.64..0.74 -> 1]
-  const q3Opacity = useTransform(smooth, [0.38, 0.50, 0.64, 0.72], [0, 1, 1, 0])
-  const q3Y = useTransform(smooth, [0.38, 0.50, 0.64, 0.72], [44, 0, 0, -36])
-  const q3Scale = useTransform(smooth, [0.38, 0.50, 0.64, 0.72], [0.96, 1, 1, 0.96])
-  const worldOpacity = useTransform(smooth, [0.66, 0.72, 0.92, 0.995], [0, 1, 1, 0])
-  const stage3Opacity = useTransform(smooth, [0.88, 0.985, 1], [0, 1, 1])
-  const stage3Y = useTransform(smooth, [0.88, 0.985], [28, 0])
+  // Stage 3: Dotted arcvel logo reveal [0.79..0.90], then held [0.90..1]
+  const q3Opacity = useTransform(smooth, [0.34, 0.45, 0.58, 0.65], [0, 1, 1, 0])
+  const q3Y = useTransform(smooth, [0.34, 0.45, 0.58, 0.65], [44, 0, 0, -36])
+  const q3Scale = useTransform(smooth, [0.34, 0.45, 0.58, 0.65], [0.96, 1, 1, 0.96])
+  const worldOpacity = useTransform(smooth, [0.60, 0.65, 0.83, 0.895], [0, 1, 1, 0])
+  const stage3Opacity = useTransform(smooth, [0.79, 0.885, 1], [0, 1, 1])
+  const stage3Y = useTransform(smooth, [0.79, 0.885], [28, 0])
   const stage3Pointer = useTransform(stage3Opacity, (v) => (v > 0.2 ? 'auto' : 'none'))
 
   const hintOpacity = useTransform(smooth, [0, 0.08], [1, 0])
+
+  // Hold the completed logo on screen for 1 second once the dots finish creating it
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const LOGO_DONE_PROGRESS = 0.9
+    const HOLD_DURATION_MS = 1000
+
+    let holding = false
+    let hasHeld = smooth.get() >= LOGO_DONE_PROGRESS
+    let prevProgress = smooth.get()
+    let holdTimer: number | null = null
+    let lastTouchY = 0
+
+    const clearHold = () => {
+      holding = false
+      if (holdTimer !== null) {
+        window.clearTimeout(holdTimer)
+        holdTimer = null
+      }
+    }
+
+    const onWheel = (e: WheelEvent) => {
+      if (!holding) return
+      if (e.deltaY > 0) {
+        e.preventDefault()
+      } else if (e.deltaY < 0) {
+        clearHold()
+      }
+    }
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length > 0) {
+        lastTouchY = e.touches[0].clientY
+      }
+    }
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (!holding || e.touches.length === 0) return
+      const currentY = e.touches[0].clientY
+      const delta = lastTouchY - currentY
+      lastTouchY = currentY
+      if (delta > 0) {
+        e.preventDefault()
+      } else if (delta < -4) {
+        clearHold()
+      }
+    }
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!holding) return
+      if (
+        e.key === 'ArrowDown' ||
+        e.key === 'PageDown' ||
+        e.key === 'End' ||
+        (e.key === ' ' && !e.shiftKey)
+      ) {
+        e.preventDefault()
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'Home') {
+        clearHold()
+      }
+    }
+
+    const unsubscribe = smooth.on('change', (v) => {
+      if (v < 0.84) {
+        hasHeld = false
+        clearHold()
+      } else if (
+        !hasHeld &&
+        !holding &&
+        prevProgress < LOGO_DONE_PROGRESS &&
+        v >= LOGO_DONE_PROGRESS &&
+        scrollYProgress.get() < 0.995
+      ) {
+        hasHeld = true
+        holding = true
+        holdTimer = window.setTimeout(() => {
+          holding = false
+          holdTimer = null
+        }, HOLD_DURATION_MS)
+      }
+      prevProgress = v
+    })
+
+    window.addEventListener('wheel', onWheel, { passive: false })
+    window.addEventListener('touchstart', onTouchStart, { passive: true })
+    window.addEventListener('touchmove', onTouchMove, { passive: false })
+    window.addEventListener('keydown', onKeyDown)
+
+    return () => {
+      unsubscribe()
+      clearHold()
+      window.removeEventListener('wheel', onWheel)
+      window.removeEventListener('touchstart', onTouchStart)
+      window.removeEventListener('touchmove', onTouchMove)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [smooth, scrollYProgress])
 
   return (
     <section ref={containerRef} className="hs-scroll" aria-label="arcvel hero showcase">

@@ -1,6 +1,7 @@
 import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
 import { SolutionStack, SplitHero } from '@/components/motion-sections'
-import { PlatformEcosystem, commerceTools } from '@/components/platform-ecosystem'
+import { IndustryEcosystem } from '@/components/industry-ecosystem'
+import { industryEcosystems } from '@/lib/industry-ecosystems'
 import { Faq } from '@/components/faq'
 import { industryImages } from '@/lib/images'
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/metadata'
@@ -78,7 +79,7 @@ export default function D2C() {
           <SolutionStack items={d2cPillars.map(p => ({ id: p.href.split('#')[1], tab: p.tab, title: p.title, copy: p.copy, points: p.points, cta: { label: `Talk to us about ${p.tab.toLowerCase()}`, href: '/contact' } }))} label="What we build" />
         </section>
 
-        <PlatformEcosystem id="ecosystem" tools={commerceTools} intro="Tools for storefronts, product content, customer records and the operations behind a D2C brand." />
+        <IndustryEcosystem id="ecosystem" data={industryEcosystems.d2c} />
 
         <section id="faq" className="section shell">
           <SectionHeading title="Questions D2C founders ask us" />
