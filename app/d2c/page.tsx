@@ -1,9 +1,10 @@
 import { CTA, PhotoBand, SectionHeading, SiteShell } from '@/components/site'
-import { SolutionStack, SplitHero, TechStack } from '@/components/motion-sections'
+import { SolutionStack, SplitHero } from '@/components/motion-sections'
+import { PlatformEcosystem, commerceTools } from '@/components/platform-ecosystem'
 import { Faq } from '@/components/faq'
 import { industryImages } from '@/lib/images'
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/metadata'
-import { d2cFaqs, d2cFluency, d2cPillars, d2cPlatforms, d2cProblems, servedCountries } from '@/lib/site-data'
+import { d2cFaqs, d2cPillars, d2cPlatforms, d2cProblems, servedCountries } from '@/lib/site-data'
 
 export const metadata = pageMetadata(
   'Shopify & D2C E-commerce Development Agency',
@@ -77,12 +78,7 @@ export default function D2C() {
           <SolutionStack items={d2cPillars.map(p => ({ id: p.href.split('#')[1], tab: p.tab, title: p.title, copy: p.copy, points: p.points, cta: { label: `Talk to us about ${p.tab.toLowerCase()}`, href: '/contact' } }))} label="What we build" />
         </section>
 
-        <section className="section home-process">
-          <div className="shell">
-            <SectionHeading title="We speak D2C" copy="You won't need to explain RTO, AOV, or why COD-to-prepaid matters. We start from the numbers your brand is measured on." />
-            <TechStack groups={d2cFluency} />
-          </div>
-        </section>
+        <PlatformEcosystem id="ecosystem" tools={commerceTools} intro="Tools for storefronts, product content, customer records and the operations behind a D2C brand." />
 
         <section id="faq" className="section shell">
           <SectionHeading title="Questions D2C founders ask us" />

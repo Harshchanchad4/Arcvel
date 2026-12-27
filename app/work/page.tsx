@@ -6,7 +6,7 @@ import { workImages } from '@/lib/images'
 import { projects } from '@/lib/work'
 import { caseStudies } from '@/lib/case-studies'
 
-export const metadata = pageMetadata('Software Development Case Studies & Work', 'Explore Arcvel’s commerce, AI operations, and restaurant projects, plus a logistics-integrated fashion CRM concept.', '/work')
+export const metadata = pageMetadata('Software Development Case Studies & Work', 'Explore arcvel’s commerce, AI operations, and restaurant projects, plus a logistics-integrated fashion CRM concept.', '/work')
 
 // D2C first; everything else keeps its authored order (stable sort).
 const orderedProjects = [...projects].sort((a, b) => Number(b.category === 'D2C') - Number(a.category === 'D2C'))

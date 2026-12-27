@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/metadata'
 
 export const metadata = pageMetadata(
   'Hire Vetted Software Developers and AI Engineers',
-  'Hire vetted software, AI, and cloud engineers. See how Arcvel checks skills and references, what comes in a shortlist, and which staffing models are available.',
+  'Hire vetted software, AI, and cloud engineers. See how arcvel checks skills and references, what comes in a shortlist, and which staffing models are available.',
   '/recruitment',
 )
 
@@ -52,7 +52,7 @@ export default function Recruitment() {
         <aside className="shell recruitment-careers" id="roles" aria-label="For job seekers">
           <div className="route-note">
             <div>
-              <h2>Looking for a job at Arcvel?</h2>
+              <h2>Looking for a job at arcvel?</h2>
               <p>Browse current openings and apply through Careers.</p>
             </div>
             <Link href="/careers" className="route-note-link">See open roles</Link>

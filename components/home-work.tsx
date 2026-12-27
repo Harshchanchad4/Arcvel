@@ -3,13 +3,11 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { motion } from 'motion/react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
-
-const SERVICE_TAGS = ['D2C Storefronts', 'AI & Automation', 'Platforms', 'Embedded Pods']
 
 const CASES = [
   {
+    selector: 'Shopify storefront',
     brand: 'D2C Apparel',
     badge: 'Shopify',
     badgeLabel: 'Apparel storefront',
@@ -23,6 +21,7 @@ const CASES = [
     linkLabel: 'Read case study',
   },
   {
+    selector: 'AI document intake',
     brand: 'AI Operations',
     badge: 'AI agents',
     badgeLabel: 'Operations workflows',
@@ -36,6 +35,7 @@ const CASES = [
     linkLabel: 'Read case study',
   },
   {
+    selector: 'Retail systems integration',
     brand: 'Retail Operations',
     badge: 'Inventory sync',
     badgeLabel: 'Retail integration',
@@ -49,6 +49,7 @@ const CASES = [
     linkLabel: 'Read case study',
   },
   {
+    selector: 'Embedded engineering',
     brand: 'Embedded Engineering',
     badge: 'Senior engineers',
     badgeLabel: 'Embedded teams',
@@ -84,11 +85,6 @@ export function HomeWork() {
 
   const prevIdx = (active - 1 + total) % total
   const nextIdx = (active + 1) % total
-  const visible = [
-    { idx: prevIdx, role: 'prev' as const },
-    { idx: active, role: 'center' as const },
-    { idx: nextIdx, role: 'next' as const },
-  ]
 
   return (
     <section className="cbcar-section" aria-labelledby="experience-heading">
@@ -96,18 +92,18 @@ export function HomeWork() {
         <div className="cbcar-head">
           <div>
             <h2 id="experience-heading" className="cbcar-title">
-              Experience that travels.
+              Selected commerce and engineering work
             </h2>
-            <p className="cbcar-services-label">Services</p>
-            <div className="cbcar-filter-row">
-              {SERVICE_TAGS.map((tag, i) => (
+            <div className="cbcar-filter-row" role="group" aria-label="Choose featured work">
+              {CASES.map(({ selector }, i) => (
                 <button
-                  key={tag}
+                  key={selector}
                   type="button"
+                  aria-pressed={active === i}
                   className={`cbcar-filter-pill ${active === i ? 'is-active' : ''}`}
                   onClick={() => goTo(i)}
                 >
-                  {tag}
+                  {selector}
                 </button>
               ))}
             </div>
@@ -116,6 +112,11 @@ export function HomeWork() {
             View All Case Studies
           </Link>
         </div>
+      </div>
+
+      <div className="cbcar-current shell" aria-live="polite">
+        <span>{active + 1} of {total}</span>
+        <strong>{CASES[active].brand}</strong>
       </div>
 
       <div className="cbcar-stage">
@@ -129,17 +130,16 @@ export function HomeWork() {
         </button>
 
         <div className="cbcar-track">
-          {visible.map(({ idx, role }) => {
-            const item = CASES[idx]
-            const isCenter = role === 'center'
+          {CASES.map((item, idx) => {
+            const role = idx === active ? 'center' : idx === prevIdx ? 'prev' : idx === nextIdx ? 'next' : 'parked'
             return (
-              <motion.article
-                key={`${active}-${role}`}
-                initial={{ opacity: isCenter ? 0.45 : 0.18, x: dir * 64 }}
-                animate={{ opacity: isCenter ? 1 : 0.38, x: 0 }}
-                transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
+              <article
+                key={item.href}
                 className={`cbcar-slide is-${role}`}
+                data-direction={dir}
+                inert={role === 'parked'}
               >
+                <Link className="cbcar-project-link" href={item.href} aria-label={item.linkLabel + ': ' + item.brand}>
                 <div className="cbcar-card">
                   <Image
                     src={item.image}
@@ -165,7 +165,6 @@ export function HomeWork() {
                 </div>
 
                 <div className="cbcar-meta">
-                  <p className="cbcar-meta-brand">{item.brand}</p>
                   <h3 className="cbcar-meta-title">
                     <span className="cbcar-highlight">{item.headlineStart}</span>{' '}
                     {item.headlineRest}
@@ -175,12 +174,13 @@ export function HomeWork() {
                     <span className="cbcar-industry">
                       Industries: <strong>{item.industry}</strong>
                     </span>
-                    <Link href={item.href} className="cbcar-view-link">
+                    <span className="cbcar-view-link">
                       {item.linkLabel}
-                    </Link>
+                    </span>
                   </div>
                 </div>
-              </motion.article>
+                </Link>
+              </article>
             )
           })}
         </div>

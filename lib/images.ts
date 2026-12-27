@@ -17,12 +17,12 @@ export const images = {
 const unsplashImg = (file: string, alt: string, id: string): SiteImage => ({ src: `/images/${file}.webp`, alt, source: unsplash(id) })
 
 export const industryImages: Record<string, SiteImage> = {
-  '/d2c': { src: '/images/d2c-brand-systems-banner.webp', alt: 'D2C merchandiser arranging fashion, beauty, wellness and packaged goods for an online brand', source: 'Generated campaign asset — Magnific, Arcvel D2C category-atlas brief' },
-  '/industries/crm-development': { src: '/images/industry-crm-development.webp', alt: 'Manufacturing workbench and production floor with a CRM dashboard for quotes and customer accounts', source: 'Generated campaign asset — Arcvel manufacturing and D2C CRM brief' },
-  '/industries/travel': { src: '/images/industry-travel-booking.webp', alt: 'Couple using a phone beside a lake in Queenstown, with a mobile travel booking website shown alongside them', source: 'Generated illustration for Arcvel — Queenstown travel booking concept' },
-  '/industries/saas-startups': { src: '/images/industry-saas-premium.webp', alt: 'SaaS product team collaborating around a product analytics prototype', source: 'Generated campaign asset — Arcvel SaaS product team brief' },
-  '/industries/logistics': { src: '/images/industry-logistics-premium.webp', alt: 'Logistics operations lead checking inventory and dispatch in a modern fulfillment center', source: 'Generated campaign asset — Arcvel logistics operations brief' },
-  '/industries/professional-services': { src: '/images/industry-professional-services-premium.webp', alt: 'Senior consultant and client reviewing a decision framework in a premium meeting room', source: 'Generated campaign asset — Arcvel professional services brief' },
+  '/d2c': { src: '/images/d2c-brand-systems-banner.webp', alt: 'D2C merchandiser arranging fashion, beauty, wellness and packaged goods for an online brand', source: 'Generated campaign asset — Magnific, arcvel D2C category-atlas brief' },
+  '/industries/crm-development': { src: '/images/industry-crm-development.webp', alt: 'Manufacturing workbench and production floor with a CRM dashboard for quotes and customer accounts', source: 'Generated campaign asset — arcvel manufacturing and D2C CRM brief' },
+  '/industries/travel': { src: '/images/industry-travel-booking.webp', alt: 'Couple using a phone beside a lake in Queenstown, with a mobile travel booking website shown alongside them', source: 'Generated illustration for arcvel — Queenstown travel booking concept' },
+  '/industries/saas-startups': { src: '/images/industry-saas-premium.webp', alt: 'SaaS product team collaborating around a product analytics prototype', source: 'Generated campaign asset — arcvel SaaS product team brief' },
+  '/industries/logistics': { src: '/images/industry-logistics-premium.webp', alt: 'Logistics operations lead checking inventory and dispatch in a modern fulfillment center', source: 'Generated campaign asset — arcvel logistics operations brief' },
+  '/industries/professional-services': { src: '/images/industry-professional-services-premium.webp', alt: 'Senior consultant and client reviewing a decision framework in a premium meeting room', source: 'Generated campaign asset — arcvel professional services brief' },
 }
 
 // One photograph per project card on /work, keyed by project title.
@@ -32,22 +32,23 @@ export const industryImages: Record<string, SiteImage> = {
 // the client's own screens, which stay private.
 export const workImages: Record<string, SiteImage> = {
   'Shopify Store for a Clothing Brand': { src: '/images/work-apparel-banner.jpg', thumbnailSrc: '/images/work-apparel-thumb.webp', alt: 'Two fashion models in a designed fashion campaign set, one standing and one seated in a chair', source: 'Generated campaign asset selected from Magnific' },
-  'Headless Shopify + Strapi for a Skincare Brand': { src: '/images/work-skincare-model.webp', thumbnailSrc: '/images/work-skincare-thumb.webp', alt: 'Male model holding an amber skincare serum bottle', source: 'Generated editorial illustration for Arcvel' },
-  'Retail Operations Integration': { src: '/images/work-retail-ops-banner.webp', thumbnailSrc: '/images/work-retail-ops-thumb.webp', alt: 'Retail worker scanning merchandise at a stock counter', source: 'Generated editorial illustration for Arcvel' },
+  'Headless Shopify + Strapi for a Skincare Brand': { src: '/images/work-skincare-model.webp', thumbnailSrc: '/images/work-skincare-thumb.webp', alt: 'Male model holding an amber skincare serum bottle', source: 'Generated editorial illustration for arcvel' },
+  'Retail Operations Integration': { src: '/images/work-retail-ops-banner.webp', thumbnailSrc: '/images/work-retail-ops-thumb.webp', alt: 'Retail worker scanning merchandise at a stock counter', source: 'Generated editorial illustration for arcvel' },
   'AI Operations Platform': { src: '/images/work-ai-operations-platform.webp', thumbnailSrc: '/images/work-ai-operations-platform-thumb.webp', alt: 'Operations specialist reviewing document intake, AI workflow automation and human review in an operations workspace', source: 'User-provided case-study hero asset' },
-  'Logistics-integrated CRM for a fashion brand': { src: '/images/work-fashion-crm-banner.webp', thumbnailSrc: '/images/work-fashion-crm-thumb.webp', alt: 'Two apparel workers checking a tablet and sorting garments at a dispatch counter', source: 'Generated editorial illustration for Arcvel' },
-  'Ordering Platform for a Multi-Restaurant Chain': { src: '/images/work-restaurant-banner.webp', thumbnailSrc: '/images/work-restaurant-thumb.webp', alt: 'Chef packing a takeaway order next to a kitchen terminal', source: 'Generated editorial illustration for Arcvel' },
+  'Logistics-integrated CRM for a fashion brand': { src: '/images/work-fashion-crm-banner.webp', thumbnailSrc: '/images/work-fashion-crm-thumb.webp', alt: 'Two apparel workers checking a tablet and sorting garments at a dispatch counter', source: 'Generated editorial illustration for arcvel' },
+  'Ordering Platform for a Multi-Restaurant Chain': { src: '/images/work-restaurant-banner.webp', thumbnailSrc: '/images/work-restaurant-thumb.webp', alt: 'Chef packing a takeaway order next to a kitchen terminal', source: 'Generated editorial illustration for arcvel' },
 }
 
 // One photograph per service row on the homepage, keyed by the service's route.
 export const serviceImages: Record<string, SiteImage> = {
-  '/d2c': { src: '/images/d2c-premium-mall-banner.webp', alt: 'Premium multi-floor mall filled with fashion, beauty, wellness, home, electronics, jewellery and kids D2C storefronts', source: 'Generated campaign asset — Arcvel D2C multi-brand mall brief' },
-  '/solutions/ai-automation': { src: '/images/sol-ai-automation-workflow-banner.webp', alt: 'D2C operations team moving spreadsheets, order lists and manual work into approved AI workflows', source: 'Generated campaign asset — Arcvel spreadsheet-to-AI automation brief' },
-  '/solutions/software-engineering': { src: '/images/sol-software-premium-store-banner.webp', alt: 'Customer purchasing at a premium store counter while a seller uses the brand web app on a tablet', source: 'Generated campaign asset — Magnific, Arcvel premium-store software brief' },
-  '/solutions/mobile': { src: '/images/sol-mobile-app-mockup-banner.webp', alt: 'Customer using a D2C shopping app beside a full premium mobile app mockup', source: 'Generated campaign asset — Magnific, Arcvel premium mobile app mockup brief' },
-  '/solutions/cloud-devops': { src: '/images/sol-cloud-modern-datacenter-banner.webp', alt: 'Professional infrastructure engineer reviewing a modern server aisle in a high-density data center', source: 'Generated campaign asset — Magnific, Arcvel modern data-center brief' },
-  '/services#capabilities': { src: '/images/d2c-data-analytics-banner.webp', alt: 'D2C commerce team reviewing revenue, retention, inventory and demand analytics in one workspace', source: 'Generated campaign asset — Arcvel trusted commerce analytics brief' },
-  '/recruitment': { src: '/images/recruitment-premium-office-banner.webp', alt: 'Senior engineers collaborating around a shared product table in a premium modern office', source: 'Generated campaign asset — Arcvel dedicated engineers office brief' },
+  '/industries/crm-development': industryImages['/industries/crm-development'],
+  '/d2c': { src: '/images/d2c-premium-mall-banner.webp', alt: 'Premium multi-floor mall filled with fashion, beauty, wellness, home, electronics, jewellery and kids D2C storefronts', source: 'Generated campaign asset — arcvel D2C multi-brand mall brief' },
+  '/solutions/ai-automation': { src: '/images/sol-ai-automation-workflow-banner.webp', alt: 'D2C operations team moving spreadsheets, order lists and manual work into approved AI workflows', source: 'Generated campaign asset — arcvel spreadsheet-to-AI automation brief' },
+  '/solutions/software-engineering': { src: '/images/sol-software-premium-store-banner.webp', alt: 'Customer purchasing at a premium store counter while a seller uses the brand web app on a tablet', source: 'Generated campaign asset — Magnific, arcvel premium-store software brief' },
+  '/solutions/mobile': { src: '/images/sol-mobile-app-mockup-banner.webp', alt: 'Customer using a D2C shopping app beside a full premium mobile app mockup', source: 'Generated campaign asset — Magnific, arcvel premium mobile app mockup brief' },
+  '/solutions/cloud-devops': { src: '/images/sol-cloud-modern-datacenter-banner.webp', alt: 'Professional infrastructure engineer reviewing a modern server aisle in a high-density data center', source: 'Generated campaign asset — Magnific, arcvel modern data-center brief' },
+  '/services#capabilities': { src: '/images/d2c-data-analytics-banner.webp', alt: 'D2C commerce team reviewing revenue, retention, inventory and demand analytics in one workspace', source: 'Generated campaign asset — arcvel trusted commerce analytics brief' },
+  '/recruitment': { src: '/images/recruitment-premium-office-banner.webp', alt: 'Senior engineers collaborating around a shared product table in a premium modern office', source: 'Generated campaign asset — arcvel dedicated engineers office brief' },
 }
 
 // Example builds on each /solutions page: three per solution, keyed by file name.

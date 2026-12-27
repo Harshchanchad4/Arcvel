@@ -1,12 +1,12 @@
-# Arcvel design system
+# arcvel design system
 
-This is the shared design context for Arcvel. Future design and implementation sessions should use this file together with `AGENTS.md`.
+This is the shared design context for arcvel. Future design and implementation sessions should use this file together with `AGENTS.md`.
 
 ## Product direction
 
-Arcvel is an AI-native engineering company with deep expertise in D2C commerce and CRM, with experience across entertainment and manufacturing. It builds high-performance Shopify storefronts, AI agents, digital platforms, and custom software, and embeds senior engineers directly into product teams worldwide.
+arcvel is an AI-native engineering company with deep expertise in D2C commerce and CRM, with experience across entertainment and manufacturing. It builds high-performance Shopify storefronts, AI agents, digital platforms, and custom software, and embeds senior engineers directly into product teams worldwide.
 
-Homepage positioning: Arcvel's strongest story is D2C storefronts and CRM, plus custom digital experiences for manufacturers. Start with business outcomes such as conversion, retention, service efficiency, and qualified enquiries. Show how Arcvel diagnoses a buying journey, recommends what to improve, and then builds it. AI belongs in specific use cases, not as a generic leading claim. Do not claim “best” without independently verifiable proof.
+Homepage positioning: arcvel's strongest story is D2C storefronts and CRM, plus custom digital experiences for manufacturers. Start with business outcomes such as conversion, retention, service efficiency, and qualified enquiries. Show how arcvel diagnoses a buying journey, recommends what to improve, and then builds it. AI belongs in specific use cases, not as a generic leading claim. Do not claim “best” without independently verifiable proof.
 
 Homepage capability visuals: use code-native journey diagrams for CRM (storefront → customer record → service context → retention) and manufacturing (product discovery → specifications → enquiry → quote). They explain the work without fabricated dashboards or stock imagery that does not fit the service.
 
@@ -18,7 +18,7 @@ The site should feel exact, calm, technical, and accountable. It should show sen
 
 - **General Sans:** headings, hero statements, section titles, body copy, navigation, buttons, labels, and forms. Self-hosted with `next/font/local`; replaces Schibsted Grotesk and Geist Sans.
 - **Geist Mono:** process steps, technical metadata, status values, and numbers that benefit from alignment
-- **Bricolage Grotesque:** Arcvel wordmark only
+- **Bricolage Grotesque:** arcvel wordmark only
 
 General Sans is the selected site typeface. The footer heading uses tracking of `-.03em` and line-height `1.04`; the marketing label uses General Sans, not mono. Do not introduce another typeface without a specific brand reason.
 
@@ -77,7 +77,7 @@ The footer is a large closing section, not a link dump. It has one job: convert 
 Footer copy leads with a concrete business outcome and a clear next action. Prefer “ship”, “launch”, “integrate”, or “improve” when the claim is true; avoid vague agency language.
 
 1. Large CTA and one clear action
-2. Short Arcvel positioning statement
+2. Short arcvel positioning statement
 3. Two useful link groups: Industries and Company. Do not include a Solutions group.
 4. Social/email contact
 5. Privacy, terms, and copyright
@@ -94,7 +94,7 @@ Footer navigation links only to standalone pages; do not include section-specifi
 
 Recent work uses a full-width, near-black pinned stage on desktop. Vertical page scrolling advances a horizontal gallery of large, readable case-study cards; reversing scroll moves back through them. The section releases into the next section after the final card. Controls can jump between projects. On mobile and with reduced motion, use native horizontal scrolling and controls instead of pinning.
 
-The homepage advisory section uses three open, editorial problem rows on a light surface: D2C storefront, CRM and retention, and manufacturing. One row expands on selection to show the friction, what Arcvel would inspect, a recommended direction, the outcome sought, and a small buyer-journey marker. These are illustrative challenges, not client results. Motion follows user input and respects reduced-motion settings. Avoid generic process promises, fabricated metrics, and decorative device mockups.
+The homepage advisory section uses three open, editorial problem rows on a light surface: D2C storefront, CRM and retention, and manufacturing. One row expands on selection to show the friction, what arcvel would inspect, a recommended direction, the outcome sought, and a small buyer-journey marker. These are illustrative challenges, not client results. Motion follows user input and respects reduced-motion settings. Avoid generic process promises, fabricated metrics, and decorative device mockups.
 
 - One restrained entrance sequence per section
 - Use opacity and small transforms, not animated layout properties
@@ -108,7 +108,7 @@ The homepage advisory section uses three open, editorial problem rows on a light
 
 Source: [YouTube Short](https://www.youtube.com/shorts/KL-VDqsJx30)
 
-The supplied transcript emphasizes five skills: typography, layout, color, code, and conversion. For Arcvel, the practical takeaways are:
+The supplied transcript emphasizes five skills: typography, layout, color, code, and conversion. For arcvel, the practical takeaways are:
 
 - Choose type with personality and use a consistent scale
 - Keep body text near 16px with generous line height
@@ -120,7 +120,7 @@ The supplied transcript emphasizes five skills: typography, layout, color, code,
 
 Source: [YouTube video](https://youtu.be/PKfZ1gnVJ44?si=lQeQHWIget5rx3P3)
 
-This reference is about conversion-focused visual storytelling. The useful principle for the website is one screen/section, one message: use the visual as proof, keep the headline dominant, remove extra claims, and order content so the visitor understands what Arcvel does before scanning the supporting links.
+This reference is about conversion-focused visual storytelling. The useful principle for the website is one screen/section, one message: use the visual as proof, keep the headline dominant, remove extra claims, and order content so the visitor understands what arcvel does before scanning the supporting links.
 
 ## Skills used
 

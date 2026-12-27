@@ -3,7 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Check } from 'lucide-react'
 import { CTA, SectionHeading, SiteShell } from '@/components/site'
-import { SplitHero, TechStack } from '@/components/motion-sections'
+import { SplitHero } from '@/components/motion-sections'
+import { PlatformEcosystem, commerceTools } from '@/components/platform-ecosystem'
 import { IndustryCardGrid, IndustryChallenges, IndustryCommerce, IndustryCompliance, IndustrySolutions } from '@/components/industry-sections'
 import { Faq } from '@/components/faq'
 import { breadcrumbJsonLd, pageMetadata } from '@/lib/metadata'
@@ -82,12 +83,17 @@ export default async function IndustryDetail({ params }: { params: Promise<{ slu
           <IndustrySolutions items={extra.solutions} />
         </section>
 
-        <section id="integrations" className="section approach-section">
-          <div className="shell">
-            <SectionHeading title="Integrations we work with" copy="The platforms these systems usually connect to. If yours is not listed, we can usually connect it." />
-            <TechStack groups={extra.integrations} />
-          </div>
-        </section>
+        <PlatformEcosystem
+          id="integrations"
+          intro={`Examples of platforms and workflows we can connect for ${extra.name} teams.`}
+          tools={extra.integrations.flatMap(([use, names], index) =>
+            names.slice(0, index < 2 ? 2 : 1).map(name => ({
+              name,
+              use,
+              icon: commerceTools.find(tool => tool.name === name)?.icon,
+            })),
+          )}
+        />
 
         <section id="build" className="section shell">
           <SectionHeading title="How arcvel helps" copy="One senior team that already knows the domain, from the first plan to running it in production." />

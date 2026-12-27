@@ -59,7 +59,7 @@ export default async function SolutionDetail({ params }: { params: Promise<{ slu
         >
             <figure className={`sol-hero-photo sol-hero-photo-${key}`}>
             <Image src={extra.heroImage.src} alt={extra.heroImage.alt} fill priority sizes="(max-width: 900px) 100vw, 560px" />
-              <figcaption>Arcvel / capability study</figcaption>
+              <figcaption>arcvel / capability study</figcaption>
           </figure>
           <p className="svc-panel-label">In this capability</p>
           <div className="tag-list">{item.items.map(i => <span key={i}>{i}</span>)}</div>

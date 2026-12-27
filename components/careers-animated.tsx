@@ -29,7 +29,7 @@ export function CareersStats({ stats }: { stats: CareerStatItem[] }) {
   )
 }
 
-/** Staggered scroll-reveal for the Life at Arcvel values list. */
+/** Staggered scroll-reveal for the Life at arcvel values list. */
 export function CareersLifeList({ values }: { values: readonly (readonly [string, string])[] }) {
   return (
     <ol className="life-list">

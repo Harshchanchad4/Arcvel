@@ -113,7 +113,7 @@ export function HomeCapabilities({ items }: { items: HomeCapability[] }) {
 
         {/* Pinned editorial heading */}
         <motion.div className="pproj-head shell" style={{ opacity: titleOpacity }}>
-          <h2>Everything your brand runs on</h2>
+          <h2>What does your team need to solve?</h2>
           {activeBg && <span className="pproj-active-label">{activeItem.name}</span>}
         </motion.div>
 
@@ -160,7 +160,7 @@ export function HomeCapabilities({ items }: { items: HomeCapability[] }) {
             <div className="pproj-slide pproj-slide-end">
               <div className="pproj-end">
                 <motion.h3 style={{ opacity: endHeadingOpacity }}>
-                  There&apos;s more to discover.
+                  Explore our engineering services.
                 </motion.h3>
                 <motion.div
                   className="pproj-end-cta-wrap"

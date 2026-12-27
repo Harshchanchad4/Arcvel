@@ -6,21 +6,14 @@ import { HomeFlow } from '@/components/home-flow'
 import { HeroScrollShowcase } from '@/components/hero-scroll-showcase'
 import type { Differentiator } from '@/components/home-differentiators'
 import { HomeWork } from '@/components/home-work'
-import { CompanyPillars } from '@/components/company-pillars'
-import { projects } from '@/lib/work'
+import { PlatformEcosystem, commerceTools } from '@/components/platform-ecosystem'
 
-// What we build, starting with the storefront, each tied back to what it means for a D2C brand.
+// The homepage leads with D2C commerce, then keeps the adjacent industries visible.
 const capabilities: HomeCapability[] = [
-  { name: 'D2C storefronts', title: 'A storefront built for how your category sells.', copy: 'Fashion, beauty, food, wellness, home, electronics, jewellery, or kids: each sells differently. We build the features your shoppers expect, on Shopify, Strapi, Fynd, or a custom stack.', examples: ['Size guides and lookbooks for fashion', 'Routine quizzes and refills for beauty', 'Subscribe-and-save for food and wellness', 'Configurators and AR for home and electronics'], href: '/d2c', cta: 'How we work with D2C brands' },
-  { name: 'AI agents & automation', title: 'AI agents that take routine work off your team.', copy: 'Support, merchandising, and operations agents on OpenAI, Anthropic, or open models, with evals, guardrails, and a person in control.', examples: ['Order-status and returns support', 'Product Q&A grounded in your catalogue', 'Catalogue tagging and enrichment', 'Copilots for CX and ops teams'], href: '/solutions/ai-automation', cta: 'Explore AI agents' },
-  { name: 'Web software & APIs', title: 'The software behind the store.', copy: 'Custom platforms, internal tools, and the APIs that connect your commerce stack to the rest of the business.', examples: ['Headless storefronts on Next.js', 'OMS, ERP, and 3PL integrations', 'Admin panels and internal tools', 'B2B and wholesale portals'], href: '/solutions/software-engineering', cta: 'Explore software engineering' },
-  { name: 'Mobile apps', title: 'An app your best customers open every week.', copy: 'iOS and Android apps, cross-platform or native, connected to your store, payments, and notifications.', examples: ['Shopping apps synced with your store', 'Push notifications and app-only offers', 'Loyalty and rewards in the app', 'App Store and Play Store release'], href: '/solutions/mobile', cta: 'Explore mobile apps' },
-  { name: 'Cloud & DevOps', title: 'Infrastructure that holds up on sale day.', copy: 'Cloud setup, deploy pipelines, and monitoring built around your product, so traffic spikes and releases stay uneventful.', examples: ['Autoscaling for launches and sales', 'CI/CD so releases are routine', 'Alerts before customers notice', 'Security hardening and cost control'], href: '/solutions/cloud-devops', cta: 'Explore cloud & DevOps' },
-  { name: 'Data & analytics', title: 'One trusted view of revenue, retention, and stock.', copy: 'Pipelines and dashboards that bring store, marketing, and operations data together into numbers your team agrees on.', examples: ['Store, ads, and ops data in one place', 'Cohort, LTV, and repeat-rate dashboards', 'Inventory and demand reporting', 'Data quality checks'], href: '/services#capabilities', cta: 'Explore data & analytics' },
-  { name: 'Dedicated engineers', title: 'Senior engineers who join your team.', copy: 'Vetted engineers who work in your tools, rituals, and hours, from a single specialist to a small pod.', examples: ['Shopify and storefront developers', 'React, Node.js, and Python engineers', 'Single engineers or small pods', 'Long-term team extension'], href: '/recruitment', cta: 'Hire developers' },
+  { name: 'Shopify storefronts', title: 'Help shoppers choose the right product.', copy: 'Storefronts built around your catalogue and buying journey.', examples: ['Fit and size guides', 'Product bundles'], href: '/d2c', cta: 'Explore Shopify storefronts' },
+  { name: 'CRM development', title: 'Connect orders, service and follow-up.', copy: 'Give sales and support a shared customer history.', examples: ['Order and return history', 'Dealer enquiries'], href: '/industries/crm-development', cta: 'Explore CRM development' },
+  { name: 'Custom AI', title: 'Answer routine questions from your own data.', copy: 'Build tools for your support and operations teams.', examples: ['Catalogue questions', 'Document intake'], href: '/solutions/ai-automation', cta: 'Explore custom AI' },
 ]
-
-const platforms = 'E-commerce platforms (Shopify, Fynd, Strapi, BigCommerce), Next.js, Strapi, Node.js, Python, OpenAI and Anthropic models, and AWS.'
 
 
 
@@ -33,13 +26,41 @@ const differentiators: Differentiator[] = [
   { icon: 'ai', title: 'AI in how we build', copy: 'Routine work moves faster; seniors take the hard parts.' },
 ]
 
-const enter = (i: number) => ({ '--i': i } as React.CSSProperties)
-
 export default function Home() {
   return (
     <SiteShell>
       <main className="home">
         <HeroScrollShowcase />
+
+        <HomeWork />
+
+        <section className="home-advisory" aria-labelledby="advisory-title">
+          <div className="shell home-advisory-layout">
+            <header>
+              <h2 id="advisory-title">Where does the buying journey break down?</h2>
+              <p>Three examples of what we’d investigate before recommending a build.</p>
+            </header>
+            <div>
+              {[
+                { area: 'Shopify storefront', problem: 'Shoppers hesitate at the size selector', inspect: 'Review mobile product pages and size-related returns to see where fit guidance is missing.', build: 'Put product-specific measurements beside the size selector so shoppers can choose without leaving the page.', journey: 'Product page → Fit guidance → Add to bag', href: '/d2c', label: 'Explore Shopify storefronts' },
+                { area: 'CRM and retention', problem: 'Support starts from scratch on every exchange', inspect: 'Follow an exchange across Shopify, fulfilment and the support inbox. Note where agents look up the same information twice.', build: 'Bring order history and replacement status into the customer record so the next agent can pick up the conversation.', journey: 'Order → Customer record → Exchange follow-up', href: '/industries/crm-development', label: 'Explore CRM development' },
+                { area: 'Manufacturing', problem: 'Quote requests arrive without specifications', inspect: 'Review recent enquiries with sales to find which dimensions, materials and quantities they have to chase.', build: 'Give each product family a tailored enquiry form that sends the required specifications to the quoting team.', journey: 'Product discovery → Specifications → Quote request', href: '/industries/crm-development', label: 'Explore manufacturing CRM' },
+              ].map((item, index) => (
+                <details key={item.area} name="arcvel-advisory" open={index === 0}>
+                  <summary><span>{item.area}</span><strong>{item.problem}</strong></summary>
+                  <div className="home-advisory-detail">
+                    <dl>
+                      <div><dt>What we’d check</dt><dd>{item.inspect}</dd></div>
+                      <div><dt>What we’d build</dt><dd>{item.build}</dd></div>
+                    </dl>
+                    <p className="home-advisory-journey">{item.journey}</p>
+                    <Link href={item.href}>{item.label}</Link>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
 
         <section className="hw-section shell" id="capabilities">
           <HomeCapabilities items={capabilities} />
@@ -49,25 +70,13 @@ export default function Home() {
           <div className="shell">
             <HomeIndustries head={
               <div className="hi-head">
-                <p className="hi-eyebrow">/ Industries</p>
-                <h2>Where we go deep.</h2>
-                <p>Every industry has its own rules, systems, and numbers that matter. We bring that context to the first call, so you don&apos;t spend weeks explaining it.</p>
+                <p className="hi-eyebrow">/ D2C first, adjacent industries</p>
+                <h2>Commerce is the starting point.</h2>
+                <p>Most of our work starts with a storefront, customer record, or buying journey. We bring the same engineering judgment to manufacturing, travel, logistics, SaaS, and professional services.</p>
               </div>
             } />
           </div>
         </section>
-
-        <CompanyPillars />
-
-        <section className="home-reviews shell" aria-label="Review platforms">
-          <div className="home-reviews-grid">
-            <img src="/images/reviews/clutch.png" alt="Clutch Reviews five-star rating" />
-            <img src="/images/reviews/google.png" alt="Google Reviews five-star rating" />
-            <img src="/images/reviews/trustpilot.png" alt="Trustpilot five-star rating" />
-          </div>
-        </section>
-
-        <HomeWork />
 
         <section className="hw-section shell" data-header-surface="dark">
           <div className="hf-head">
@@ -75,6 +84,13 @@ export default function Home() {
             <p>You commit to nothing until you have a plan in writing. After that you see working software every week or two, and you always know what happens next.</p>
           </div>
           <HomeFlow promises={differentiators} />
+        </section>
+
+        <PlatformEcosystem id="ecosystem" tools={commerceTools} intro="From Shopify storefronts to the software behind them, we choose tools around what your team needs to deliver." />
+
+        <section className="home-trust shell" aria-labelledby="trust-title">
+          <div><p className="home-kicker">Independent signals</p><h2 id="trust-title">A senior team for work that has to hold up.</h2></div>
+          <div className="home-trust-grid"><img src="/images/reviews/clutch.png" alt="Clutch review rating" /><img src="/images/reviews/google.png" alt="Google review rating" /><img src="/images/reviews/trustpilot.png" alt="Trustpilot review rating" /><span className="home-trust-badge">Shopify<br /><strong>storefront delivery</strong></span></div>
         </section>
 
       </main>

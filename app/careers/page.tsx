@@ -17,7 +17,7 @@ export async function generateMetadata() {
   const hiring = openings.length
     ? `Current openings include ${openings.slice(0, 2).map(job => job.role).join(' and ')}.`
     : 'See how we work and what to expect when you apply.'
-  return pageMetadata('Careers and Remote Engineering Jobs', `Explore jobs at Arcvel, a remote-first software engineering team. ${hiring}`, '/careers')
+  return pageMetadata('Careers and Remote Engineering Jobs', `Explore jobs at arcvel, a remote-first software engineering team. ${hiring}`, '/careers')
 }
 
 const faqJsonLd = {
@@ -91,7 +91,7 @@ export default async function Careers() {
         </section>
 
         <section id="faq" className="section shell">
-          <SectionHeading title="Common questions about working at Arcvel" />
+          <SectionHeading title="Common questions about working at arcvel" />
           <Faq items={careerFaqs} />
         </section>
 

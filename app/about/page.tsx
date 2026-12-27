@@ -5,8 +5,8 @@ import { pageMetadata } from '@/lib/metadata'
 import { images, industryImages } from '@/lib/images'
 
 export const metadata = pageMetadata(
-  'About Arcvel: Commerce and Software Engineering',
-  'Meet the senior engineers behind Arcvel’s Shopify storefronts, CRM platforms, and custom software. Work with us on a project or add engineers to your team.',
+  'About arcvel: Commerce and Software Engineering',
+  'Meet the senior engineers behind arcvel’s Shopify storefronts, CRM platforms, and custom software. Work with us on a project or add engineers to your team.',
   '/about'
 )
 

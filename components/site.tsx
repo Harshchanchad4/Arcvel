@@ -31,7 +31,7 @@ export function Footer() {
           <a href="mailto:business@arcvel.tech" className="cbf-email">
             business@arcvel.tech
           </a>
-          <p className="cbf-addr-label">Arcvel AI Solutions</p>
+          <p className="cbf-addr-label">arcvel AI Solutions</p>
           <p className="cbf-addr">
             AI-native engineering &amp; D2C commerce partner. Senior engineers working with product teams worldwide.
           </p>

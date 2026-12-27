@@ -23,9 +23,9 @@ interface QuoteStage {
 
 const QUOTE_STAGES: QuoteStage[] = [
   {
-    eyebrow: '01 / D2C Brands Tech Consultant',
-    title: 'Built for D2C brands',
-    copy: 'Your tech partner for D2C brands — building high-converting storefronts, commerce stacks, and retention-driven experiences.',
+    eyebrow: '01 / Shopify storefronts',
+    title: 'Shopify storefronts for D2C brands.',
+    copy: 'We build Shopify stores, connect orders to your CRM, and build AI tools that answer questions from your catalogue.',
     items: [
       {
         src: '/images/hero/growth-arrow.png',
@@ -75,9 +75,9 @@ const QUOTE_STAGES: QuoteStage[] = [
     ],
   },
   {
-    eyebrow: '02 / AI/Automation Consultant',
-    title: 'AI/Automation that scales',
-    copy: 'Production AI agents, smart workflows, and custom automation engineered to scale support, ops, and revenue.',
+    eyebrow: '02 / CRM development',
+    title: 'Remember the order. Know the customer.',
+    copy: 'We connect your storefront, fulfilment and support tools so a D2C team can see what was bought, what shipped and what happens next.',
     items: [
       {
         src: '/images/hero/workflow-diagram.png',
@@ -127,21 +127,15 @@ const QUOTE_STAGES: QuoteStage[] = [
     ],
   },
   {
-    eyebrow: '03 / Engineering Consultant',
-    title: 'Custom solutions.',
-    copy: 'Purpose-built software, data systems, and engineering for your unique challenges.',
+    eyebrow: '03 / Custom AI',
+    title: 'Put your catalogue to work.',
+    copy: 'We build AI tools for product questions, support triage and operations, grounded in your own data and handed to a person when the answer is uncertain.',
     items: [
       { src: '/images/hero/analytics-db.png', alt: 'Software engineering system', className: 'hs-float hs-custom-main', floatY: 0, duration: 0, delay: 0 },
       { src: '/images/hero/workflow-diagram.png', alt: 'Data workflow system', className: 'hs-float hs-custom-side', floatY: 0, duration: 0, delay: 0 },
     ],
   },
 ]
-
-const HERO_ART = [
-  ['https://klein-paket.de/brand_assets/branchen/merch.jpg', 'Premium commerce fulfilment'],
-  ['https://www.grabarobot.com/images/categories/robot-arm.jpg', 'Industrial automation'],
-  ['https://miro.medium.com/0%2AwdRLJuxn8VwO1P-z.jpg', 'Software engineering workspace'],
-] as const
 
 interface Dot {
   tx: number
@@ -154,7 +148,7 @@ interface Dot {
   delay: number
 }
 
-function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> }) {
+function DottedWordmark({ progress }: { progress: ReturnType<typeof useSpring> }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const dotsRef = useRef<Dot[]>([])
   const sizeRef = useRef({ w: 0, h: 0 })
@@ -330,7 +324,7 @@ function ArcvelDotLogo({ progress }: { progress: ReturnType<typeof useSpring> })
         const eased = local * local * (3 - 2 * local)
 
         // The globe particles become the logo particles. They begin on a rotating
-        // sphere, then collect into the exact dotted Arcvel wordmark positions.
+        // sphere, then collect into the exact dotted arcvel wordmark positions.
         const globeRadius = Math.min(w, h) * 0.42
         const globeAngle = (i * 2.399963 + raw * Math.PI * 1.8)
         const globeY = ((i % 29) / 28) * 2 - 1
@@ -522,7 +516,7 @@ export function HeroScrollShowcase() {
   const q2Scale = useTransform(smooth, [0.12, 0.22, 0.38, 0.48], [0.96, 1, 1, 0.96])
   const q2Pointer = useTransform(q2Opacity, (v) => (v > 0.2 ? 'auto' : 'none'))
 
-  // Stage 3: Dotted Arcvel logo reveal [0.64..0.74 -> 1]
+  // Stage 3: Dotted arcvel logo reveal [0.64..0.74 -> 1]
   const q3Opacity = useTransform(smooth, [0.38, 0.50, 0.64, 0.72], [0, 1, 1, 0])
   const q3Y = useTransform(smooth, [0.38, 0.50, 0.64, 0.72], [44, 0, 0, -36])
   const q3Scale = useTransform(smooth, [0.38, 0.50, 0.64, 0.72], [0.96, 1, 1, 0.96])
@@ -555,7 +549,9 @@ export function HeroScrollShowcase() {
               <Link href="/work" className="hv-btn hv-btn-ghost">See our work</Link>
             </div>
           </div>
-          <div className="hs-banner-art"><img src="/images/hero/d2c/brand-strategy-roadmap-v2.png" alt="D2C brand strategy roadmap" /><img src="/images/hero/d2c/commerce-cart.png" alt="D2C commerce cart" /></div>
+          <div className="hs-banner-art"><img src="/images/hero/d2c-assortment.webp" alt="An assortment of apparel, skincare, coffee, homeware and headphones" fetchPriority="high" />
+            <div className="hs-example"><small>Shopify · Example storefront</small><strong>Help shoppers compare and choose</strong><span>Fit guides, ingredient lists and product bundles</span></div>
+          </div>
         </motion.div>
 
         <motion.div className="hs-world" style={{ opacity: worldOpacity }} aria-hidden="true">
@@ -572,7 +568,9 @@ export function HeroScrollShowcase() {
             <h2 className="hs-title">{QUOTE_STAGES[1].title}</h2>
             <p className="hs-sub">{QUOTE_STAGES[1].copy}</p>
           </div>
-          <div className="hs-banner-art"><img src={HERO_ART[1][0]} alt={HERO_ART[1][1]} /><img src="/images/hero/chatbot-mascot.png" alt="AI agent" /></div>
+          <div className="hs-banner-art"><img src="/images/work-retail-ops-banner.webp" alt="" />
+            <div className="hs-example"><small>CRM · Example replacement</small><strong>Damaged item reported</strong><span>Order found · Replacement dispatched</span></div>
+          </div>
         </motion.div>
 
         <motion.div className="hs-stage hs-banner hs-banner-custom shell" style={{ opacity: q3Opacity, y: q3Y, scale: q3Scale, pointerEvents: 'none' }}>
@@ -581,16 +579,18 @@ export function HeroScrollShowcase() {
             <h2 className="hs-title">{QUOTE_STAGES[2].title}</h2>
             <p className="hs-sub">{QUOTE_STAGES[2].copy}</p>
           </div>
-          <div className="hs-banner-art"><img src={HERO_ART[2][0]} alt={HERO_ART[2][1]} /><img src="/images/hero/analytics-db.png" alt="Data workflow system" /></div>
+          <div className="hs-banner-art"><img src="/images/sol-ai-catalogue.webp" alt="" />
+            <div className="hs-example"><small>Custom AI · Example answer</small><strong>“Is this mug dishwasher safe?”</strong><span>Yes, according to the product care guide.</span></div>
+          </div>
         </motion.div>
 
-        {/* Stage 3: Dotted Arcvel logo with blue dot-arrow */}
+        {/* Stage 3: Dotted arcvel logo with blue dot-arrow */}
         <motion.div
           className="hs-stage hs-stage-logo shell"
           style={{ opacity: stage3Opacity, y: stage3Y, pointerEvents: stage3Pointer }}
         >
-          <ArcvelDotLogo progress={smooth} />
-          <p className="hs-logo-caption">D2C Commerce &middot; AI &amp; Automation &middot; Custom Software</p>
+          <DottedWordmark progress={smooth} />
+          <p className="hs-logo-caption">Shopify storefronts &middot; CRM &middot; Custom AI</p>
         </motion.div>
 
         {/* Bottom scroll indicator */}

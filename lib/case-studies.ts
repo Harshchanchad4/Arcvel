@@ -221,7 +221,7 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
 
   'fashion-logistics-crm': {
-    seoTitle: 'Logistics-Integrated CRM for a Fashion Brand | Arcvel',
+    seoTitle: 'Logistics-Integrated CRM for a Fashion Brand | arcvel',
     seoDescription: 'A proposed CRM for Surat apparel brands connecting wholesale assortments, sample dispatch, exchanges, reorders, and WhatsApp.',
     discover: {
       summary: 'This concept is designed for a Surat fashion brand selling through wholesalers, multi-brand outlets, and its own storefront. Its teams need to see style, colour, size, customer history, and shipment status in the same workflow.',
