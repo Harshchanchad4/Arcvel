@@ -53,8 +53,12 @@ type Cv = { name: string; type: string; data: string }
 const RETRY_DELAYS_MS = [0, 3000]
 
 async function deliverApplication(app: Application, cv: Cv): Promise<void> {
-  const backupKey = await backupLead('application', { ...app, cv })
   const { url, token } = sheetConfig()
+  if (process.env.NODE_ENV !== 'production' && !url) {
+    console.info('[careers] CAREERS_SHEET_WEBHOOK_URL not set; skipping sheet delivery in development', { role: app.role, email: app.email, cv: cv.name })
+    return
+  }
+  const backupKey = await backupLead('application', { ...app, cv })
   if (!url || (process.env.NODE_ENV === 'production' && !token)) {
     console.error('Application webhook is missing configuration', { backupKey })
     return
@@ -186,5 +190,6 @@ export async function POST(request: Request) {
 
 // Warm-up ping, sent when the visitor starts filling in the form.
 export function GET() {
-  return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } })
+  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || process.env.TURNSTILE_SITE_KEY || ''
+  return Response.json({ turnstileSiteKey }, { headers: { 'Cache-Control': 'no-store' } })
 }

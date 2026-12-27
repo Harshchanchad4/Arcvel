@@ -16,9 +16,11 @@ export const TURNSTILE_ERROR = 'We couldn’t verify your browser. Please comple
 export async function verifyTurnstile(token: string, action: string, ip: string): Promise<boolean> {
   // Read per request: on Workers, env vars are bound when the request arrives.
   const secret = process.env.TURNSTILE_SECRET
-  if (!secret) return process.env.NODE_ENV !== 'production' && !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || process.env.TURNSTILE_SITE_KEY
+  if (!secret) return !siteKey
 
-  const hostnames = new Set((process.env.TURNSTILE_HOSTNAMES ?? '').split(',').map(h => h.trim()).filter(Boolean))
+  const rawHostnames = process.env.TURNSTILE_HOSTNAMES ?? 'arcvel.tech,www.arcvel.tech'
+  const hostnames = new Set(rawHostnames.split(',').map(h => h.trim()).filter(Boolean))
   if (!token || token.length > 2048 || hostnames.size === 0) return false
 
   try {

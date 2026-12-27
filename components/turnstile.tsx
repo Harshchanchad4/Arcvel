@@ -1,6 +1,6 @@
 'use client'
 import Script from 'next/script'
-import { useEffect, useRef, type RefObject } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 
 // Cloudflare Turnstile widget for the public forms. Rendered explicitly so each
 // form keeps its widget id and can reset it: tokens are single-use, so a form
@@ -8,9 +8,10 @@ import { useEffect, useRef, type RefObject } from 'react'
 //
 // The widget adds a hidden `cf-turnstile-response` input inside its container,
 // so a FormData built from the surrounding form already carries the token.
-// Renders nothing until NEXT_PUBLIC_TURNSTILE_SITE_KEY is set (see lib/turnstile.ts).
+// Reads NEXT_PUBLIC_TURNSTILE_SITE_KEY at build time, or falls back to the
+// Worker runtime key returned by GET /api/contact.
 
-const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+const BUILD_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ''
 
 type TurnstileApi = {
   render: (el: HTMLElement, options: Record<string, unknown>) => string
@@ -26,16 +27,17 @@ declare global {
 
 export type TurnstileHandle = { reset: () => void }
 
-export const turnstileEnabled = Boolean(SITE_KEY)
+export const turnstileEnabled = Boolean(BUILD_SITE_KEY)
 
 export function Turnstile({ action, handle }: { action: string; handle: RefObject<TurnstileHandle | null> }) {
+  const [siteKey, setSiteKey] = useState(BUILD_SITE_KEY)
   const container = useRef<HTMLDivElement>(null)
   const widgetId = useRef<string | null>(null)
 
-  function render() {
-    if (!SITE_KEY || !window.turnstile || !container.current || widgetId.current !== null) return
+  function renderWidget(key = siteKey) {
+    if (!key || !window.turnstile || !container.current || widgetId.current !== null) return
     widgetId.current = window.turnstile.render(container.current, {
-      sitekey: SITE_KEY,
+      sitekey: key,
       action,
       theme: 'auto',
       size: 'flexible',
@@ -43,21 +45,35 @@ export function Turnstile({ action, handle }: { action: string; handle: RefObjec
   }
 
   useEffect(() => {
+    if (BUILD_SITE_KEY) return
+    let cancelled = false
+    fetch('/api/contact', { method: 'GET', cache: 'no-store' })
+      .then(res => (res.ok ? res.json() : null))
+      .then((data: { turnstileSiteKey?: string } | null) => {
+        if (!cancelled && data?.turnstileSiteKey) {
+          setSiteKey(data.turnstileSiteKey)
+        }
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useEffect(() => {
     handle.current = { reset: () => { if (widgetId.current !== null) window.turnstile?.reset(widgetId.current) } }
-    // Client-side navigation back to a form: the script is already loaded, so
-    // onReady won't fire again.
-    render()
+    if (siteKey) renderWidget(siteKey)
     return () => {
       if (widgetId.current !== null) window.turnstile?.remove(widgetId.current)
       widgetId.current = null
       handle.current = null
     }
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [siteKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!SITE_KEY) return null
+  if (!siteKey) return null
   return (
     <>
-      <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={render} />
+      <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={() => renderWidget(siteKey)} />
       <div ref={container} className="form-turnstile" />
     </>
   )
