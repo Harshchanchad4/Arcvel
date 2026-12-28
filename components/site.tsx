@@ -18,7 +18,7 @@ export function Logo() { return <Link href="/" className="logo-wordmark" aria-la
 const footerColumns: [string, [string, string][]][] = [
   ['Solutions', [['AI & Automation', '/solutions/ai-automation'], ['Software Engineering', '/solutions/software-engineering'], ['Mobile', '/solutions/mobile'], ['Cloud & DevOps', '/solutions/cloud-devops'], ['Commerce platforms', '/d2c#platforms']]],
   ['Industries', industryLinks.map(i => [i.title, i.href])],
-  ['Company', [['About', '/about'], ['How We Work', '/about#method'], ['Hire Developers', '/recruitment'], ['Careers', '/careers'], ['Work', '/work'], ['Contact', '/contact']]],
+  ['Company', [['About', '/about'], ['How We Work', '/about#method'], ['Hire Developers', '/recruitment'], ['Careers', '/careers'], ['Work', '/work'], ['Insights', '/blogs'], ['Contact', '/contact']]],
 ]
 
 export function Footer() {
