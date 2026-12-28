@@ -6448,3 +6448,11 @@ a.mega-promo:hover { color: #fff; }
     padding-inline: 20px;
   }
 }
+
+/* The Insights link expands the shared primary menu; keep the contact controls
+   and wordmark clear at compact desktop widths. */
+@media (min-width: 901px) and (max-width: 1250px) {
+  .cb-email { display: none; }
+  .cb-pill-item { padding-inline: 10px; }
+  .cb-header-bar { gap: 12px; }
+}
