@@ -333,6 +333,15 @@ export function Navbar({ logo }: { logo: ReactNode }) {
             </Link>
 
             <Link
+              href="/blogs"
+              className={`cb-pill-item ${isActive('/blogs') ? 'is-active' : ''}`}
+              aria-current={isActive('/blogs') ? 'page' : undefined}
+              onMouseEnter={() => hideMenu(80)}
+            >
+              Insights
+            </Link>
+
+            <Link
               href="/about"
               className={`cb-pill-item ${isActive('/about') ? 'is-active' : ''}`}
               onMouseEnter={() => hideMenu(80)}
@@ -526,6 +535,9 @@ export function Navbar({ logo }: { logo: ReactNode }) {
                     </button>
                     <Link href="/work" className="cb-mobile-row" onClick={closeMobile}>
                       <span>Work</span>
+                    </Link>
+                    <Link href="/blogs" className="cb-mobile-row" aria-current={isActive('/blogs') ? 'page' : undefined} onClick={closeMobile}>
+                      <span>Insights</span>
                     </Link>
                     <Link href="/about" className="cb-mobile-row" onClick={closeMobile}>
                       <span>About</span>
