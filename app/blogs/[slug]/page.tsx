@@ -90,7 +90,8 @@ export default async function ArticlePage({ params }: Props) {
               <Link href={article.service.href} className={styles.sidebarService}>{article.service.label}<ArrowUpRight size={16} aria-hidden="true" /></Link>
             </aside>
             <div className={styles.prose}>
-              {!article.publishedAt && <p className={styles.draftNote}>Editorial draft · updated {dateLabel(article.updatedAt)}. Further review pending.</p>}
+              {!article.publishedAt && <p className={styles.draftNote}>Editorial draft · updated {dateLabel(article.updatedAt)}. Publication review pending.</p>}
+              <p className={styles.draftNote}><strong>Editorial note.</strong> This guide is for general information, not legal, financial or compliance advice. Examples, estimates and cover imagery are illustrative, not client results, quotations or guaranteed outcomes. Third-party features, prices and requirements can change; verify the applicable documentation and local requirements. Product names identify the products discussed and do not imply endorsement.</p>
               {article.intro.map((p,i) => <p className={i===0 ? styles.lede : undefined} key={i}>{p}</p>)}
               {article.sections.map(s => (
                 <section id={s.id} key={s.id} className={styles.proseSection}>
