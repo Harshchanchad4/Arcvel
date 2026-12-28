@@ -41,8 +41,12 @@ export const sources = {
   checkout: { title: 'Shopify Help Center — Customer abandons checkout', url: 'https://help.shopify.com/en/manual/shopify-flow/reference/triggers/customer-abandons-checkout' },
   agentic: { title: 'Shopify Help Center — Agentic storefronts', url: 'https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts' },
   product: { title: 'Google Search Central — Product structured data', url: 'https://developers.google.com/search/docs/appearance/structured-data/product' },
-  risk: { title: 'NIST — AI Risk Management Framework', url: 'https://www.nist.gov/itl/ai-risk-management-framework' },
+  risk: { title: 'NIST — AI Risk Management Framework 1.0 (2023)', url: 'https://doi.org/10.6028/NIST.AI.100-1' },
   security: { title: 'OWASP — Application Security Verification Standard', url: 'https://devguide.owasp.org/en/03-requirements/05-asvs/' },
   hotel: { title: 'Google Hotel Center — Free booking links', url: 'https://support.google.com/hotelprices/answer/10472394' },
+  advertising: { title: 'US FTC — Advertising guidance for businesses', url: 'https://www.ftc.gov/business-guidance/resources/advertising-faqs-guide-small-business' },
+  privacy: { title: 'UK ICO — Data minimisation guidance (UK GDPR)', url: 'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/' },
+  marketingUk: { title: 'UK ICO — Planning direct marketing', url: 'https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/direct-marketing-guidance/plan-direct-marketing/' },
+  marketingUs: { title: 'US FTC — CAN-SPAM compliance guide', url: 'https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business' },
   inventory: { title: 'Shopify Help Center — Inventory states', url: 'https://help.shopify.com/en/manual/inventory-and-locations/fundamentals/inventory-states' },
 }
